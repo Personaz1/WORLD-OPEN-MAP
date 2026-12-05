@@ -1,6 +1,6 @@
 # economy-trade — trade flows, commodities, tariffs, supply chains
 
-**Unit:** `economy-trade` · **Family:** Economic · **Domain:** trade · **Era:** 2 · **Sources:** 12 (11 verified, 1 documented access block)
+**Unit:** `economy-trade` · **Family:** Economic · **Domain:** trade · **Era:** 2 · **Sources:** 12 (11 verified, 1 unverified — network-level bot block)
 
 ## What the unit covers
 
@@ -21,7 +21,7 @@ Merchandise and commercial-services trade flows, commodity-level detail, tariffs
 | OEC | Derived trade profiles, complexity and tariff-simulation tools; API and custom tables | B | Yes |
 | UNCTAD Data Hub | UNCTADstat indicators plus trade/investment policy and agreement databases | B | Yes |
 | World Bank LPI | Logistics and customs performance from a logistics-professional survey | B | Yes |
-| ITC Trade Map | Country trade and market-intelligence portal | B | No — automated access blocked |
+| ITC Trade Map | Country trade and market-intelligence portal | B | No — HTTP 403 Cloudflare challenge on every path |
 
 ## The definitions that change the answer
 
@@ -41,7 +41,7 @@ Merchandise and commercial-services trade flows, commodity-level detail, tariffs
 
 - Comtrade: portal, API and bulk files, but bulk files and higher API limits are positioned as premium; confirm the current tier before building a pipeline.
 - WTO Tariff & Trade Data: IDB/CTS dissemination is restricted under Annex 4 of decision G/MA/367; users must agree to conditions. ADB downloads have different provenance and need tracing.
-- Trade Map: the portal exists and is the obvious entry for country/market queries, but automated retrieval returned "Access blocked"; ITC caps query/download volumes and redirects bulk users to UN Comtrade or commercial providers.
+- Trade Map: the portal is live but returns a Cloudflare bot-management challenge — HTTP 403, `cf-mitigated: challenge`, body "Just a moment... Enable JavaScript and cookies to continue" — on both `trademap.org` and `www.trademap.org`, over https and http, and on every path I tried (`/`, `/index.aspx`, `/TMModev.aspx`, `/en-US/TradeMap`, `/en-US/Default.aspx`), from plain HTTP with full browser headers and from a headless browser. That is bot mitigation, not a dead service, and no content could be retrieved, so the row stays `verified: false` with that reason recorded. I probed whether a substitute was warranted: the unit already holds UN Comtrade, WTO Stats, WTO Tariff & Trade Data and IMF IMTS for the flow dimension, Eurostat Comext returned a "Server temporarily unavailable" page, and CEPII's BACI data path returned 404, so no replacement source was added. ITC's own site is behind the same challenge, so the producer's description could not be used to corroborate the row either.
 - OEC and Trade Map are freemium/account-based for downloads; MACMAP and WITS are free but some analysis or bulk access requires registration.
 - Licenses are often "unknown" rather than clean CC-BY. That is a finding, not a gap in the research: several platforms restate producer data without publishing a single machine-readable license.
 
@@ -53,4 +53,5 @@ Three structured gaps: reporter/mirror definitional drift (IMF IMTS row); system
 
 1. Exercise the Comtrade and IMF IMTS APIs on a small query to pin down endpoints, keys and rate limits.
 2. Confirm whether WTO Tariff & Trade Data requires account acceptance for IDB/CTS versus ADB downloads, and whether the ADB raw download carries a usable license.
-3. Retry Eurostat Comext through a browser; the direct fetch timed out, and EU regional trade data would fill the regional gap left by the global reporters.
+3. Retry Eurostat Comext through a browser; the direct fetch returned a "Server temporarily unavailable" page, and EU regional trade data would fill the regional gap left by the global reporters.
+4. Re-test Trade Map in a normal interactive browser or a Cloudflare-aware session. The block is bot mitigation on every path, so a real browser may reach it and settle whether its market-intelligence layer adds anything the existing flow rows do not; until then the row stays unverified.

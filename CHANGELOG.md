@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1 — second wave (5 December 2026)
+
+- **474 sources**, **473 verified** (99.8%), 50/50 units, 0 structural errors, release gate PASS.
+- 21 new sources deepened six thin units: industry 11, infrastructure 11, water-access 10, boundaries 11, education 11, health-surveillance 12.
+- Verified/replaced: IMF Debt (data.bis.org), OECD Data Explorer ODA, Uptime Institute Global Data Center Survey 2026 (executive-summary PDF), and the CORINE CLC2018 canonical page.
+- `economy-trade-012` (Trademap) remains the one unverified row: paywalled commercial database, disclosed with a precise caveat.
+- `research/SECOND-WAVE.md` updated to the completed wave; `research/url-failures.json` retains the original 28-probe register.
+
 ## v1.0 — registry complete (5 December 2026)
 
 **Scope.** OSINT atlas of the world in a Civilization-style frame: theory + source registry + 3D explorer.

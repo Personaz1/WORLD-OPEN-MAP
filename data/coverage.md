@@ -1,33 +1,39 @@
 # Coverage report
 
-Generated: 2026-12-05T03:54:40Z
+Generated: 2026-12-05T04:02:57Z
 Units: 50/50 with sources
-Sources: 453
+Sources: 474
 Countries with measurement data: 175
 
 ## By family
 
 | Family | Sources | Verified | A | B | C | D | Domains |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Planet | 122 | 122 | 40 | 70 | 12 | 0 | 13 |
+| Planet | 125 | 125 | 40 | 72 | 13 | 0 | 13 |
 | Society | 86 | 86 | 16 | 53 | 17 | 0 | 9 |
-| Life | 69 | 69 | 27 | 40 | 2 | 0 | 8 |
-| Material | 42 | 42 | 15 | 21 | 6 | 0 | 5 |
-| Economic | 39 | 36 | 18 | 20 | 1 | 0 | 4 |
+| Life | 79 | 79 | 28 | 48 | 3 | 0 | 8 |
+| Material | 46 | 46 | 15 | 25 | 6 | 0 | 5 |
+| Economic | 39 | 38 | 19 | 19 | 1 | 0 | 4 |
+| Built | 36 | 36 | 11 | 22 | 2 | 1 | 4 |
 | People | 33 | 33 | 14 | 15 | 3 | 1 | 4 |
-| Built | 32 | 32 | 9 | 20 | 2 | 1 | 4 |
 | Knowledge | 30 | 30 | 13 | 12 | 5 | 0 | 3 |
 
 ## By domain
 
 | Domain | Sources | Verified | A | B | C | D |
 |---|---:|---:|---:|---:|---:|---:|
+| surveillance | 12 | 12 | 5 | 5 | 2 | 0 |
 | trade | 12 | 11 | 5 | 7 | 0 | 0 |
 | cyber | 12 | 12 | 2 | 5 | 5 | 0 |
 | data_systems | 12 | 12 | 8 | 4 | 0 | 0 |
+| education | 11 | 11 | 4 | 7 | 0 | 0 |
+| infrastructure | 11 | 11 | 4 | 5 | 2 | 0 |
+| boundaries | 11 | 11 | 1 | 7 | 3 | 0 |
 | hazards | 11 | 11 | 4 | 6 | 1 | 0 |
+| industry | 11 | 11 | 1 | 9 | 1 | 0 |
 | coasts | 11 | 11 | 8 | 3 | 0 | 0 |
 | food_production | 10 | 10 | 4 | 6 | 0 | 0 |
+| water_access | 10 | 10 | 2 | 8 | 0 | 0 |
 | economy_macro | 10 | 10 | 5 | 5 | 0 | 0 |
 | climate_impacts | 10 | 10 | 2 | 8 | 0 | 0 |
 | biodiversity | 10 | 10 | 1 | 6 | 3 | 0 |
@@ -61,17 +67,11 @@ Countries with measurement data: 175
 | population | 8 | 8 | 4 | 4 | 0 | 0 |
 | urbanization | 8 | 8 | 6 | 2 | 0 | 0 |
 | gridded_population | 8 | 8 | 0 | 4 | 3 | 1 |
-| surveillance | 8 | 8 | 4 | 3 | 1 | 0 |
-| education | 8 | 8 | 4 | 4 | 0 | 0 |
 | minerals | 8 | 8 | 1 | 6 | 1 | 0 |
-| finance_aid | 8 | 6 | 4 | 4 | 0 | 0 |
+| finance_aid | 8 | 8 | 5 | 3 | 0 | 0 |
 | mobility | 8 | 8 | 3 | 5 | 0 | 0 |
-| boundaries | 8 | 8 | 1 | 5 | 2 | 0 |
 | soil | 8 | 8 | 1 | 6 | 1 | 0 |
 | housing | 8 | 8 | 3 | 5 | 0 | 0 |
-| water_access | 7 | 7 | 2 | 5 | 0 | 0 |
-| infrastructure | 7 | 7 | 2 | 3 | 2 | 0 |
-| industry | 7 | 7 | 1 | 5 | 1 | 0 |
 
 ## Unit status
 
@@ -79,34 +79,34 @@ Countries with measurement data: 175
 |---|---|---:|---:|---|
 | cities-built | Built | 9 | 9 | ok  |
 | housing | Built | 8 | 8 | ok  |
-| infrastructure | Built | 7 | 7 | ok  |
+| infrastructure | Built | 11 | 11 | ok  |
 | mobility | Built | 8 | 8 | ok  |
 | economy-macro | Economic | 10 | 10 | ok  |
 | economy-trade | Economic | 12 | 11 | ok  |
-| finance-aid | Economic | 8 | 6 | ok  |
+| finance-aid | Economic | 8 | 8 | ok  |
 | labour-poverty | Economic | 9 | 9 | ok  |
 | connectivity | Knowledge | 9 | 9 | ok  |
 | data-systems | Knowledge | 12 | 12 | ok  |
 | space-traffic | Knowledge | 9 | 9 | ok  |
-| education | Life | 8 | 8 | ok  |
+| education | Life | 11 | 11 | ok  |
 | food-production | Life | 10 | 10 | ok  |
 | food-security | Life | 9 | 9 | ok  |
 | health-mortality | Life | 9 | 9 | ok  |
-| health-surveillance | Life | 8 | 8 | ok  |
+| health-surveillance | Life | 12 | 12 | ok  |
 | health-systems | Life | 9 | 9 | ok  |
-| water-access | Life | 7 | 7 | ok  |
+| water-access | Life | 10 | 10 | ok  |
 | water-hydrology | Life | 9 | 9 | ok  |
 | energy-access | Material | 9 | 9 | ok  |
 | energy-fuels | Material | 9 | 9 | ok  |
 | energy-grid | Material | 9 | 9 | ok  |
-| industry | Material | 7 | 7 | ok  |
+| industry | Material | 11 | 11 | ok  |
 | minerals | Material | 8 | 8 | ok  |
 | pop-core | People | 8 | 8 | ok  |
 | pop-gridded | People | 8 | 8 | ok  |
 | pop-migration | People | 9 | 9 | ok  |
 | pop-urban | People | 8 | 8 | ok  |
 | biodiversity | Planet | 10 | 10 | ok  |
-| boundaries | Planet | 8 | 8 | ok  |
+| boundaries | Planet | 11 | 11 | ok  |
 | climate-history | Planet | 9 | 9 | ok  |
 | coasts | Planet | 11 | 11 | ok  |
 | emissions | Planet | 9 | 9 | ok  |

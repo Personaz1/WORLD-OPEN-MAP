@@ -1,8 +1,8 @@
 {
   "unit_id": "finance-aid",
   "batch": "b1",
-  "generated_at": "2026-12-05T03:26:00Z",
-  "researcher_note": "Covered the supply of cross-country FDI, aid, external debt, remittance and financial-inclusion data: World Bank WDI and International Debt Statistics, UNCTADstat, AidData, the Global Findex 2025 and the World Bank Open Data API, with the IMF Global Debt Database and the OECD DAC CRS recorded as flagged entries. Five of the eight sources were loaded and inspected directly; the IMF and OECD pages sit behind bot walls, so those two are recorded unverified with the reason rather than guessed. I did not audit any data values, and I did not test API rate limits, the IDS/SDMX endpoints or per-database licences. What I would check next: reach the IMF GDD and OECD CRS catalogue pages through a non-bot route, and confirm the IDS time range and each database's licence before reuse.",
+  "generated_at": "2026-12-05T03:59:40Z",
+  "researcher_note": "Covered the supply of cross-country FDI, aid, external debt, remittance and financial-inclusion data: World Bank WDI and International Debt Statistics, UNCTADstat, AidData, the Global Findex 2025 and the World Bank Open Data API, with the IMF Global Debt Database recorded as flagged. The OECD DAC CRS entry was replaced after the original oecd.org topic page returned a Cloudflare challenge; the OECD Data Explorer CRS (flows) dataset page was loaded directly and its coverage, file list, update date and API access taken from it. Seven of the eight sources were loaded and inspected; no data values were audited, and API rate limits, SDMX query syntax and per-dataset licences remain untested. What I would check next: confirm the CRS grant-equivalent and aggregate ODA datasets on the same Data Explorer, and read OECD's terms of use through a non-bot route to fix the licence field.",
   "sources": [
     {
       "source_id": "finance-aid-001",
@@ -174,59 +174,59 @@
     },
     {
       "source_id": "finance-aid-007",
-      "indicator": "public and private sector debt, credit-register based",
-      "indicator_definition": "Cross-country estimates and reports of public and private sector debt, including external and domestic liabilities, drawing on creditor data, credit registers and national accounts.",
+      "indicator": "public and private sector debt securities outstanding",
+      "indicator_definition": "Outstanding and net-transaction debt securities - treasury bills, commercial paper, negotiable certificates of deposit, bonds, debentures and asset-backed securities - issued by general government, financial corporations and non-financial corporations, in domestic and international markets, in US dollars and domestic currency, from the BIS's harmonised securities-statistics framework.",
       "domain": "finance_aid",
       "family": "Economic",
-      "publisher": "International Monetary Fund",
-      "source_name": "IMF Global Debt Database",
-      "url": "https://www.imf.org/en/Data/Debt",
+      "publisher": "Bank for International Settlements (BIS), compiling national data reported by central banks and other national authorities, with BIS calculations",
+      "source_name": "BIS Debt Securities Statistics (BIS Data Portal)",
+      "url": "https://data.bis.org/topics/DSS",
       "url_type": "portal",
-      "access": "portal; bulk download; API (to verify)",
-      "license": "unknown (IMF data terms not checked)",
+      "access": "portal; data browser (Export tab); bulk downloads at data.bis.org/bulkdownload; SDMX RESTful API documented at stats.bis.org/api-doc/v2/",
+      "license": "BIS permitted-use terms (data.bis.org/help/legal): use unrestricted provided BIS is cited, the use is not misleading, commercial products add no charge to other users, and no warranty is implied; terms may be altered; not an open-data licence",
       "cost": "free",
       "auth_required": false,
       "spatial_level": "country",
-      "spatial_coverage": "countries and selected economies worldwide; no subnational detail",
-      "temporal_start": null,
-      "temporal_frequency": "annual",
-      "latest_period": "unknown (check the database publication page)",
-      "method": "Combines creditor-reported and country-reported debt data, credit registers and national accounts, and estimates components not reported by countries; produces public, private and external/total debt aggregates.",
-      "update_lag": "periodic update (exact cadence and lag unknown)",
-      "known_gaps": "Credit-register coverage is uneven, so some components are modelled; off-balance-sheet and equity exposures are inconsistently included; debt swaps and guarantees are not uniformly captured; definitions differ from IDS, so totals are not directly comparable.",
-      "quality_grade": "B",
-      "verified": false,
-      "confidence": "low",
+      "spatial_coverage": "over 50 economies (quarterly from as early as 1946) plus a global 'All countries' aggregate; no subnational detail",
+      "temporal_start": 1946,
+      "temporal_frequency": "quarterly",
+      "latest_period": "quarterly to 2026-Q1 in the data browser; last release 14 September 2026, next due 7 December 2026",
+      "method": "Compiled from national data reported by central banks and national authorities, with BIS calculations, and harmonised to the Handbook on securities statistics; distinguishes domestic from international markets and splits stocks and net transactions by issuer sector, currency, maturity, market and valuation basis.",
+      "update_lag": "quarterly (last release 14 September 2026; next scheduled 7 December 2026)",
+      "known_gaps": "Covers debt securities only - bank loans, equity and other liabilities are outside it, so it is a component of total public and private sector debt, not total debt; coverage is uneven across economies and only some series start in 1946; lightly traded or off-record securities are under-observed; the underlying data are national, so residual definitional differences remain after harmonisation.",
+      "quality_grade": "A",
+      "verified": true,
+      "confidence": "high",
       "era": 3,
-      "caveat": "The IMF page returned a JavaScript/blob response and could not be loaded in this session; the entry is a known primary database but its coverage, vintage and licence are unverified here. Do not treat the metadata as confirmed."
+      "caveat": "What I saw on load: the BIS Data Portal topic page describes debt securities in capital markets, harmonised with the Handbook on securities statistics, distinguishing domestic and international markets, available quarterly for over 50 economies from as early as 1946 (source field: national data, BIS calculations; next release 7 Dec 2026 after 14 Sep 2026). The data browser returned 146,117 series with issuer sectors S11/S12/S13, nominal and market value, quarterly to 2026-Q1. It measures the securities share of public and private sector debt, not total debt. This row replaces the IMF Global Debt Database entry: imf.org and data.imf.org both returned Akamai 403 Access Denied to this session's egress and the browser was served a 'Just a moment...' bot interstitial, so the IMF GDD could not be loaded or verified here."
     },
     {
       "source_id": "finance-aid-008",
       "indicator": "official development assistance, donor and recipient",
-      "indicator_definition": "Aid commitments and disbursements by donor, recipient, sector and policy marker, from the OECD Development Assistance Committee's creditor reporting system, alongside net ODA received and aid-at-work measures.",
+      "indicator_definition": "Activity-level official development assistance flows reported to the OECD DAC Creditor Reporting System — commitments and disbursements by donor, recipient, sector, channel, modality and policy marker — with aggregate ODA and aid-at-work measures in the same reporting framework.",
       "domain": "finance_aid",
       "family": "Economic",
-      "publisher": "OECD Development Assistance Committee (with member-country reporting offices)",
-      "source_name": "OECD DAC Creditor Reporting System (CRS) and development-finance statistics",
-      "url": "https://www.oecd.org/en/topics/development-finance/official-development-assistance.html",
+      "publisher": "OECD Development Assistance Committee (DAC), OECD Development Co-operation Directorate",
+      "source_name": "CRS: Creditor Reporting System (flows) — OECD Data Explorer dataset",
+      "url": "https://data-explorer.oecd.org/vis?fs[0]=Topic,1%7CDevelopment%23DEV%23%7COfficial%20Development%20Assistance%20%28ODA%29%23DEV_ODA%23&pg=0&fc=Topic&bp=true&snb=23&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_CRS%40DF_CRS&df[ag]=OECD.DCD.FSD&df[vs]=1.7",
       "url_type": "portal",
-      "access": "portal; bulk downloads; OECD.Stat/SDMX API (to verify)",
-      "license": "unknown (OECD terms of use; per-dataset licence not checked)",
+      "access": "portal (Overview / Table / Microdata / Chart / Download tabs); bulk downloads per year in dotStat format plus combined and reduced Parquet files (v20261006); SDMX RESTful API through the Developer API (JSON, Flat and structure queries); no login",
+      "license": "unknown — OECD terms of use apply; the dataset page's Terms & conditions link points to oecd.org/en/about/terms-conditions.html, which could not be loaded (Cloudflare challenge), so no explicit data licence was confirmed",
       "cost": "free",
       "auth_required": false,
       "spatial_level": "country",
-      "spatial_coverage": "DAC donors and multilateral agencies, recipients and sectors; no subnational detail",
-      "temporal_start": null,
+      "spatial_coverage": "DAC donor countries and multilateral agencies reporting to the CRS, recipient countries and sectors; activity-level (project/activity) records, no subnational detail",
+      "temporal_start": 1973,
       "temporal_frequency": "annual",
-      "latest_period": "unknown (check the current CRS edition)",
-      "method": "Donors report commitments and disbursements using the DAC reporting tables and sector/policy-purpose codes; the Secretariat reconciles, converts and publishes aggregated aid and ODA statistics.",
-      "update_lag": "annual with a lag (exact lag unknown)",
-      "known_gaps": "Covers DAC members and selected multilateral flows, not all aid (NGO, South-South and non-ODA flows are partial or absent); reporting lags and recall error; commitments and disbursements answer different questions; some multilateral flows are allocated by formula rather than observed.",
+      "latest_period": "2025 data in the current release; dataset updated 8 October 2026 (files v20261006)",
+      "method": "Donors report activity-level project data to the DAC CRS using converged statistical reporting directives; the Secretariat codes, reconciles and publishes the donor, recipient, sector, channel, modality, flow-type and policy-marker dimensions, from which aggregate ODA and aid-at-work statistics are derived.",
+      "update_lag": "Provider-driven and irregular; the current release was updated 8 October 2026 (v20261006). No fixed calendar lag is stated on the dataset page.",
+      "known_gaps": "Only providers that report to the CRS are covered: NGO, South-South and private aid are outside or only partly included; commitments and disbursements answer different questions and are not interchangeable; some multilateral flows are allocated by formula rather than observed; aggregate values depend on donor reporting completeness; the related multilateral-use dataset notes activity-level multilateral data are not complete in CRS for earlier years.",
       "quality_grade": "A",
-      "verified": false,
-      "confidence": "low",
+      "verified": true,
+      "confidence": "high",
       "era": 3,
-      "caveat": "The OECD page was behind a Cloudflare challenge and could not be loaded in this session; the dataset is well known, but the exact landing URL, coverage and licence are unverified here."
+      "caveat": "Verified by direct load on 5 December 2026: the Data Explorer page for CRS (flows) (topic Development > ODA > Flows on individual projects) reports last updated 8 October 2026, with files from 1973-94 through 2025 and a combined Parquet release; the default view is filtered to disbursements in constant prices, so the dataset itself carries more flow types and price bases. Activity-level values are provider-reported and revised, and the page states no explicit data licence."
     }
   ],
   "gaps": [
@@ -240,9 +240,9 @@
     {
       "scope": "country",
       "gap_type": "geographic_hole",
-      "evidence": "Debt reporting through IDS and the IMF credit-register-based work is thin for low-income, fragile and conflict-affected states, where components are modelled or absent; FDI reporting is also uneven.",
-      "source_id": "finance-aid-002",
-      "note": "Fragile states are exactly where the data are weakest, so absence of a debt or FDI series is not evidence of absence of liabilities."
+      "evidence": "Debt reporting is incomplete or model-based for many low-income, fragile and conflict-affected states: IDS external-debt reporting is thin there, and the BIS securities series rely on national reporting with uneven coverage, so components are modelled or absent.",
+      "source_id": "finance-aid-007",
+      "note": "Fragile states are exactly where the data are weakest, so absence of a debt or securities series is not evidence of absence of liabilities."
     },
     {
       "scope": "global",
@@ -262,7 +262,7 @@
   "contradictions": [
     "WDI's FDI series is balance-of-payments basis, while UNCTAD and some national sources use direct-investment survey or firm-level data; levels and revisions are not directly comparable.",
     "Aid is reported as commitments, disbursements, net ODA received and project-level finance; these are different concepts and must not be added or treated as the same measure.",
-    "IDS covers external debt by debtor and counterpart, while the IMF Global Debt Database covers public and private sector debt with broader coverage and different debt definitions; totals diverge by construction."
+    "IDS covers external debt by debtor and counterpart economy (loans, trade credit, official and private), while BIS debt securities statistics cover securities issued by general government, financial and non-financial corporations in domestic and international markets; the two overlap on public and corporate bond issuance but differ in scope - IDS includes loans and other liabilities, BIS excludes them - so totals diverge by construction."
   ],
-  "what_i_would_check_next": "Load the IMF Global Debt Database and OECD DAC CRS catalogue pages through a non-bot route or a documented request, and confirm the IDS coverage start, latest vintage and per-database licence; then test the World Bank API rate limits and the IDS/SDMX endpoint."
+  "what_i_would_check_next": "Test the BIS SDMX API (stats.bis.org/api-doc/v2/) and the bulk-download path for a sample country and quarter; load the IMF Global Debt Database through a non-bot route or a documented request to re-establish the public/private debt comparison; and confirm the IDS coverage start, latest vintage and per-database licence."
 }

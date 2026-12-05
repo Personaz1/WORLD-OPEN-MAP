@@ -1,8 +1,8 @@
 {
   "unit_id": "economy-trade",
   "batch": "b1",
-  "generated_at": "2026-12-05T03:24:46Z",
-  "researcher_note": "Opened the main open trade data landscape: Comtrade and IMF IMTS for goods flows, WTO Stats, WTO Tariff & Trade Data and WITS for trade and tariffs, US Census for a national customs reporter, MACMAP and WCO for tariffs and classification, and OEC, UNCTAD and LPI for derived, development and logistics lenses. Eleven of the twelve pages returned usable content; ITC Trade Map was blocked to automated retrieval, so its row is marked unverified, and most rows rest on landing pages rather than data extracts, leaving API behavior, licenses and vintages partly unverified. What I would check next:",
+  "generated_at": "2026-12-05T03:57:00Z",
+  "researcher_note": "Re-verified the Trade Map row on 5 December 2026: the site is live but sits behind a Cloudflare bot-management challenge, so both hosts and every tested path returned HTTP 403 with a 'Just a moment... Enable JavaScript and cookies to continue' body and no record content was retrievable. The row stays verified=false with that precise reason, and I kept it instead of substituting a Comtrade/WTO mirror, because the unit already holds UN Comtrade, WTO Stats, WTO Tariff & Trade Data and IMF IMTS and another flow export would duplicate them. WTO Stats, UN Comtrade and CEPII loaded normally from the same network, which shows the block is site-specific bot mitigation rather than a general network failure. What I would check next: a normal interactive browser or a Cloudflare-aware session against www.trademap.org, and only then decide whether Trade Map's market-intelligence layer is worth keeping over the existing flow rows.",
   "sources": [
     {
       "source_id": "economy-trade-001",
@@ -322,7 +322,7 @@
       "source_name": "ITC Trade Map",
       "url": "https://www.trademap.org/",
       "url_type": "portal",
-      "access": "portal and query tools; account/registration for some data; downloads limited to permitted amounts; ITC directs bulk users to UN Comtrade or commercial providers such as Trade Data Monitor",
+      "access": "portal and query tools; account/registration for some data; downloads limited to permitted amounts; ITC directs bulk users to UN Comtrade or commercial providers such as Trade Data Monitor (access terms not re-confirmed — see caveat)",
       "license": "unknown (ITC terms; use restricted to permitted query and download volumes)",
       "cost": "freemium",
       "auth_required": true,
@@ -333,12 +333,12 @@
       "latest_period": "unknown (the page displayed no data vintage)",
       "method": "ITC aggregates and harmonizes customs and partner trade statistics and adds market-intelligence overlays; it is a delivery layer over reported data, not an independent collector.",
       "update_lag": "unknown; data are refreshed periodically",
-      "known_gaps": "Automated access was blocked by ITC's usage monitoring, query and download volumes are capped, and bulk access is redirected to UN Comtrade or commercial providers.",
+      "known_gaps": "Automated retrieval is blocked at the network edge: both hosts and every path tested return a Cloudflare bot challenge with HTTP 403, so coverage, query/download caps and account requirements could not be inspected. The caps and the redirection of bulk users to UN Comtrade or commercial providers were recorded earlier in this batch but were not re-confirmed here, as no page content was available.",
       "quality_grade": "B",
       "verified": false,
       "confidence": "medium",
       "era": 2,
-      "caveat": "The page loaded but returned 'Access blocked' to automated retrieval, so I could not confirm the dataset contents, coverage or account requirements. It is recorded as a real portal, but this row is unverified."
+      "caveat": "Not loaded: https://www.trademap.org/ and https://trademap.org/ both returned HTTP 403 with cf-mitigated: challenge and the body 'Just a moment... Enable JavaScript and cookies to continue' (checked 2026-12-05, with full browser headers, over https and http, and via a headless browser, on /, /index.aspx, /TMModev.aspx, /en-US/TradeMap and /en-US/Default.aspx). The origin is live and Cloudflare-fronted, so this is bot mitigation, not evidence that the service is down. No data vintage, coverage, query cap or account requirement could be confirmed, so every field here is recorded from the earlier batch and remains unconfirmed."
     }
   ],
   "gaps": [
