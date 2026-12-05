@@ -1,6 +1,6 @@
 # Coverage report
 
-Generated: 2026-12-05T03:52:48Z
+Generated: 2026-12-05T03:54:40Z
 Units: 50/50 with sources
 Sources: 453
 Countries with measurement data: 175
@@ -16,7 +16,7 @@ Countries with measurement data: 175
 | Economic | 39 | 36 | 18 | 20 | 1 | 0 | 4 |
 | People | 33 | 33 | 14 | 15 | 3 | 1 | 4 |
 | Built | 32 | 32 | 9 | 20 | 2 | 1 | 4 |
-| Knowledge | 30 | 29 | 13 | 12 | 5 | 0 | 3 |
+| Knowledge | 30 | 30 | 13 | 12 | 5 | 0 | 3 |
 
 ## By domain
 
@@ -49,7 +49,7 @@ Countries with measurement data: 175
 | land_cover | 9 | 9 | 4 | 4 | 1 | 0 |
 | oceans | 9 | 9 | 4 | 5 | 0 | 0 |
 | earth_observation | 9 | 9 | 2 | 7 | 0 | 0 |
-| connectivity | 9 | 8 | 2 | 4 | 3 | 0 |
+| connectivity | 9 | 9 | 2 | 4 | 3 | 0 |
 | governance | 9 | 9 | 1 | 4 | 4 | 0 |
 | identity | 9 | 9 | 2 | 5 | 2 | 0 |
 | tourism | 9 | 9 | 5 | 4 | 0 | 0 |
@@ -85,7 +85,7 @@ Countries with measurement data: 175
 | economy-trade | Economic | 12 | 11 | ok  |
 | finance-aid | Economic | 8 | 6 | ok  |
 | labour-poverty | Economic | 9 | 9 | ok  |
-| connectivity | Knowledge | 9 | 8 | ok  |
+| connectivity | Knowledge | 9 | 9 | ok  |
 | data-systems | Knowledge | 12 | 12 | ok  |
 | space-traffic | Knowledge | 9 | 9 | ok  |
 | education | Life | 8 | 8 | ok  |

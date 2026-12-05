@@ -1,6 +1,6 @@
 # Research roster
 
-Units: 50 · sources: 453 · verified: 449
+Units: 50 · sources: 453 · verified: 450
 
 Status: `ok` = at least the unit minimum · `THIN` = below minimum but non-empty · `MISSING` = no `sources.json`.
 This is a status board, not evidence. The evidence is each unit's `sources.json` and the validation gate.
@@ -15,7 +15,7 @@ This is a status board, not evidence. The evidence is each unit's `sources.json`
 | economy-trade | Economic | 2 | 12 | 11 | 5 | 7 | 0 | 0 | ok |
 | finance-aid | Economic | 3 | 8 | 6 | 4 | 4 | 0 | 0 | ok |
 | labour-poverty | Economic | 3 | 9 | 9 | 4 | 4 | 1 | 0 | ok |
-| connectivity | Knowledge | 4 | 9 | 8 | 2 | 4 | 3 | 0 | ok |
+| connectivity | Knowledge | 4 | 9 | 9 | 2 | 4 | 3 | 0 | ok |
 | data-systems | Knowledge | 5 | 12 | 12 | 8 | 4 | 0 | 0 | ok |
 | space-traffic | Knowledge | 6 | 9 | 9 | 3 | 4 | 2 | 0 | ok |
 | education | Life | 3 | 8 | 8 | 4 | 4 | 0 | 0 | ok |
@@ -64,7 +64,7 @@ This is a status board, not evidence. The evidence is each unit's `sources.json`
 - Units below minimum: 0
 - Missing units: 0
 - Sources: 453
-- Verified: 449
+- Verified: 450
 
 ## Second-wave targets
 
