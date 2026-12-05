@@ -236,10 +236,10 @@
       "family": "Planet",
       "publisher": "European Environment Agency (EEA), Copernicus Land Monitoring Service",
       "source_name": "CORINE Land Cover 2018 (CLC2018), version 2020_20u1",
-      "url": "https://land.copernicus.eu/global/products/corine",
+      "url": "https://land.copernicus.eu/en/products/corine-land-cover/clc2018?tab",
       "url_type": "portal",
-      "access": "portal, bulk raster (100 m) and vector downloads, WMS/WMTS, API",
-      "license": "unknown",
+      "access": "portal, bulk raster (100 m) and vector downloads, WMS/WMTS, CLMS download API",
+      "license": "Copernicus data policy / EEA terms (specific dataset license to confirm in the product metadata)",
       "cost": "free",
       "auth_required": false,
       "spatial_level": "grid",
@@ -248,13 +248,13 @@
       "temporal_frequency": "irregular",
       "latest_period": "2018 (version 2020_20u1, May 2020)",
       "method": "National teams classified satellite imagery with 100 m positional accuracy and a 25 ha minimum mapping unit for status layers into the 44-class CLC nomenclature; national inventories were then integrated into a seamless pan-European map, with change layers using a 5 ha minimum mapping unit.",
-      "update_lag": "Six-yearly cycle (CLC2000, CLC2006, CLC2012, CLC2018); the 2018 release appeared in May 2020. The next update was not confirmed during this work.",
-      "known_gaps": "Europe-only; the 100 m grid and 25 ha status mapping unit miss small parcels, gardens and the fine fabric of informal settlement; national inventories differ in classification practice before harmonisation; status maps do not measure intensity of land use such as yield or harvest; no global consistency with other continental schemes.",
+      "update_lag": "6-yearly cycle (CLC2000, CLC2006, CLC2012, CLC2018); CLC2018 is version 2020_20u1 (May 2020). The next update was not confirmed during this work.",
+      "known_gaps": "Europe-only (EEA39); 100 m grid and 25 ha minimum mapping unit miss small parcels, gardens and the fine fabric of informal settlement; national inventories differ in classification practice before harmonisation; status layers do not measure intensity of land use such as yield or harvest; no global consistency with other continental schemes.",
       "quality_grade": "B",
-      "verified": false,
-      "confidence": "medium",
+      "verified": true,
+      "confidence": "high",
       "era": 4,
-      "caveat": "Could not load the page: EEA/Copernicus services returned a temporary disruption in a real browser and HTTP 502 to the fetcher. The metadata above comes from the Copernicus product API record and the EEA SDI catalogue entry as indexed, not from a page I opened. Verify before relying on it."
+      "caveat": "Validated Copernicus product: version 2020_20u1, EPSG:3035, 2017-2018, 25 ha/100 m, 100 m positional accuracy and >=85% thematic accuracy. Europe-only and 6-yearly; status layers do not measure intensity of land use. DOIs: raster 10.2909/960998c1-1870-4e82-8051-6485205ebbac; vector 10.2909/71c95a07-e296-44fc-b22b-415f42acfdf0. Do not treat a status difference between two vintages as pure land-use change without checking the change layers and the revised-status notes."
     }
   ],
   "gaps": [

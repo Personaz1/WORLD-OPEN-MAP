@@ -1,6 +1,6 @@
 # Coverage report
 
-Generated: 2026-12-05T03:48:00Z
+Generated: 2026-12-05T03:52:48Z
 Units: 50/50 with sources
 Sources: 453
 Countries with measurement data: 175
@@ -9,7 +9,7 @@ Countries with measurement data: 175
 
 | Family | Sources | Verified | A | B | C | D | Domains |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Planet | 122 | 121 | 40 | 70 | 12 | 0 | 13 |
+| Planet | 122 | 122 | 40 | 70 | 12 | 0 | 13 |
 | Society | 86 | 86 | 16 | 53 | 17 | 0 | 9 |
 | Life | 69 | 69 | 27 | 40 | 2 | 0 | 8 |
 | Material | 42 | 42 | 15 | 21 | 6 | 0 | 5 |
@@ -46,7 +46,7 @@ Countries with measurement data: 175
 | built_environment | 9 | 9 | 1 | 7 | 0 | 1 |
 | climate_history | 9 | 9 | 7 | 2 | 0 | 0 |
 | emissions | 9 | 9 | 3 | 4 | 2 | 0 |
-| land_cover | 9 | 8 | 4 | 4 | 1 | 0 |
+| land_cover | 9 | 9 | 4 | 4 | 1 | 0 |
 | oceans | 9 | 9 | 4 | 5 | 0 | 0 |
 | earth_observation | 9 | 9 | 2 | 7 | 0 | 0 |
 | connectivity | 9 | 8 | 2 | 4 | 3 | 0 |
@@ -114,7 +114,7 @@ Countries with measurement data: 175
 | glaciers | Planet | 9 | 9 | ok  |
 | hazards | Planet | 11 | 11 | ok  |
 | impacts | Planet | 10 | 10 | ok  |
-| land-cover | Planet | 9 | 8 | ok  |
+| land-cover | Planet | 9 | 9 | ok  |
 | oceans | Planet | 9 | 9 | ok  |
 | soil | Planet | 8 | 8 | ok  |
 | space-eo | Planet | 9 | 9 | ok  |

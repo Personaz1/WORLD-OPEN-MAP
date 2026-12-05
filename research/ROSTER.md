@@ -1,6 +1,6 @@
 # Research roster
 
-Units: 50 · sources: 453 · verified: 448
+Units: 50 · sources: 453 · verified: 449
 
 Status: `ok` = at least the unit minimum · `THIN` = below minimum but non-empty · `MISSING` = no `sources.json`.
 This is a status board, not evidence. The evidence is each unit's `sources.json` and the validation gate.
@@ -44,7 +44,7 @@ This is a status board, not evidence. The evidence is each unit's `sources.json`
 | glaciers | Planet | 6 | 9 | 9 | 0 | 9 | 0 | 0 | ok |
 | hazards | Planet | 5 | 11 | 11 | 4 | 6 | 1 | 0 | ok |
 | impacts | Planet | 5 | 10 | 10 | 2 | 8 | 0 | 0 | ok |
-| land-cover | Planet | 4 | 9 | 8 | 4 | 4 | 1 | 0 | ok |
+| land-cover | Planet | 4 | 9 | 9 | 4 | 4 | 1 | 0 | ok |
 | oceans | Planet | 4 | 9 | 9 | 4 | 5 | 0 | 0 | ok |
 | soil | Planet | 6 | 8 | 8 | 1 | 6 | 1 | 0 | ok |
 | space-eo | Planet | 4 | 9 | 9 | 2 | 7 | 0 | 0 | ok |
@@ -64,7 +64,7 @@ This is a status board, not evidence. The evidence is each unit's `sources.json`
 - Units below minimum: 0
 - Missing units: 0
 - Sources: 453
-- Verified: 448
+- Verified: 449
 
 ## Second-wave targets
 
