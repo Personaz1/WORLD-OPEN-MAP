@@ -147,7 +147,7 @@ docs/                         theory, data model, quality rubric
 
 ## Status (5 December 2026)
 
-- **50/50 units · 453 sources · 448 verified (98.9%) · 0 structural errors · release gate PASS.**
+- **50/50 units · 453 sources · 449 verified (99.1%) · 0 structural errors · release gate PASS.**
 - URL probe: 425/453 pass (93.8%). The 28 failures are logged in `research/url-failures.json` — mostly bot-blocking/TLS/network limits, 5 access gates and 3 transient. One 404 (NOAA CO-OPS API root) was fixed to the canonical endpoint.
 - 5 unverified rows, 2 low-confidence rows and 2 D-grade rows are disclosed in the registry, not hidden.
 - Second wave (targeted verification) is planned; see `research/SECOND-WAVE.md`.
