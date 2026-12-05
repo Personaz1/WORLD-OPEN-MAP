@@ -1,0 +1,31 @@
+# Licenses and data terms
+
+This project is a research artifact that links to and embeds data from many producers. The registry records each source's terms; it does not grant, waive or transfer them.
+
+## Code
+
+The code in this repository (HTML, CSS, JavaScript, Python build/validation scripts, documentation) is released under the MIT License. See `LICENSE`.
+
+## Vendored software and assets
+
+- **three.js** — MIT License. Vendored in `vendor/three.module.js`. Copyright three.js authors.
+- **Earth texture** — `vendor/earth.jpg` is a public-domain Blue Marble-style equirectangular image (NASA Visible Earth / Blue Marble derivation, via the webgl-earth sample collection). NASA material is generally not copyrighted; check the originating source for the specific product. The previous texture is kept as `vendor/earth_atmos_backup.jpg` for reference.
+- **Country boundaries** — `data/ne110.countries.json` is derived from Natural Earth 1:110m Admin 0, which is public domain.
+- **Fonts** — system fonts only; no webfont is embedded.
+
+## Measurement data
+
+- **World Bank World Development Indicators** — used via the World Bank API. The World Bank's terms of use apply; many WDI series are available under open licenses (often CC BY 4.0), but the specific terms and any attribution requirements should be checked for the exact series and extract. This repository does not claim a license for the underlying data.
+- **Our World in Data / Global Carbon Project** — CO₂ per capita is fetched from the Our World in Data grapher CSV, which is sourced from the Global Carbon Project. Our World in Data's terms and the Global Carbon Project's licensing apply; check the specific dataset before redistribution.
+
+## Registry sources
+
+Each entry in `data/sources.json` records the license/terms as known (`"unknown"` where not known) and the access conditions. The registry is a bibliography and structured description; it is not a redistribution of the underlying data. If you reuse an entry, follow the source's own terms and attribution requirements. Do not assume that a public URL or an open API implies freedom to redistribute, scrape at scale, or reuse for commercial purposes.
+
+## Opinions and judgments
+
+Quality grades, confidence flags, family/domain assignments, era assignments and the `what_it_misses` notes are the research team's judgments, documented in `docs/quality-rubric.md` and the unit notes. They are not official statistics and not publisher endorsements.
+
+## A note on "open"
+
+"Open" in this project means publicly accessible with a described method and, where known, a license. It does not automatically mean free of restrictions, free of charge, or free to redistribute. The openness scale in `docs/theory.md` distinguishes these cases; the registry's `access`, `license`, `cost` and `auth_required` fields carry the specifics.

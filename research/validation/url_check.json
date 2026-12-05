@@ -1,0 +1,2636 @@
+{
+"https://www.unhcr.org/global-trends": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:23Z"
+},
+"https://www.oecd.org/en/data/datasets/oecd-definition-of-cities-and-functional-urban-areas.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:23Z"
+},
+"https://www.who.int/data/gho": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:23Z"
+},
+"https://data.worldbank.org/indicator/SP.POP.TOTL": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:23Z"
+},
+"https://unstats.un.org/unsd/demographic-social/products/dyb/index.cshtml": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://dtm.iom.int/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://ec.europa.eu/eurostat/cache/metadata/en/urb_esms.htm": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://worldmigrationreport.iom.int/world-migration-report-2024": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://human-settlement.emergency.copernicus.eu/ghs_smod2023.php": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://ec.europa.eu/eurostat/web/main/data/database": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://refugeedata.unhcr.org/en/data-finder/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://geoservice.dlr.de/web/datasets/wsf_tracker": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://hub.worldpop.org/project/list": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.mortality.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://data.jrc.ec.europa.eu/dataset/341c0608-5ca5-4ddb-b068-a412e35a3326": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://data.jrc.ec.europa.eu/dataset/1a338be6-7eaf-480c-9664-3a8ade88cbcd": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://population.un.org/wup/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://population.un.org/wpp/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.internal-displacement.org/global-report/grid2026/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://childmortality.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://wopr.worldpop.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.who.int/data/data-collection-tools/who-mortality-database": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://data.jrc.ec.europa.eu/dataset/2ff68a52-5b5b-4a22-8f40-c41da8332cfe": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.who.int/data/global-health-estimates": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://data.worldbank.org/indicator/SP.DYN.LE00.IN": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.un.org/development/desa/pd/data/international-migration-flows": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.who.int/data/gho/info/gho-odata-api": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.un.org/development/desa/pd/content/international-migrant-stock": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://immunizationdata.who.int/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.oecd.org/en/data/datasets/oecd-health-statistics.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.who.int/emergencies/disease-outbreak-news": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://data.who.int/indicators/i/AC597B1": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.who.int/teams/immunization-vaccines-and-biologicals/immunization-analysis-and-insights/global-monitoring/immunization-coverage/who-unicef-estimates-of-national-immunization-coverage": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://databank.worldbank.org/source/health-nutrition-and-population-statistics": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.who.int/tools/flunet": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://promedmail.org/": {
+"ok": true,
+"status": 308,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://apps.who.int/nha/database/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://ec.europa.eu/eurostat/web/migration-asylum/asylum/database?node_code=migr_asy": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.ecdc.europa.eu/en/surveillance-atlas-infectious-diseases": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://datacatalog.worldbank.org/search/dataset/0038633/health-equity-and-financial-protection-indicators": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://databank.worldbank.org/Migration-/id/f03cfb78": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.osti.gov/biblio/2587445": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-grumpv1-popdens-1.00": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://nextstrain.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.oecd.org/en/publications/education-at-a-glance-2026_b4968bbc-en.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://www.who.int/initiatives/glass": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:24Z"
+},
+"https://data.grid3.org/datasets/GRID3::grid3-cod-gridded-population-estimates-v4-4": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://dhsprogram.com/data/dataset-types.cfm": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://wahis.woah.org/#/home": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/faostat/en/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/faostat/en/docs/redoc-static.html": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://vizhub.healthdata.org/gbd-results/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.unesco.org/gem-report/en": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://databrowser.uis.unesco.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://databrowser.uis.unesco.org/resources/bulk": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/forest-resources-assessment/en/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://childmortality.org/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/world-census-agriculture/en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://ipcinfo.org": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1129)>",
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/markets-and-trade/publications/oecd-fao-agricultural-outlook/3/en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://ghdx.healthdata.org/series/afripop": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://datacatalog.worldbank.org/search/dataset/0038480/education-statistics": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://api.worldbank.org/v2/country/ALL/indicator/SE.XPD.TOTL.GD.ZS?format=json": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/prices/en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://hungermap.wfp.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/worldfoodsituation/foodpricesindex/en/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/publications/sofi/en/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.worldbank.org/en/topic/agriculture/brief/food-security-update": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://openknowledge.fao.org/handle/20.500.14283/cd8357en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.nass.usda.gov/quick-stats": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://apps.fas.usda.gov/psdonline/app/index.html#/app/home": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://data.cdc.gov/NNDSS/NNDSS-Weekly-Data/x9gk-5huc": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://mics.unicef.org/surveys": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators": {
+"ok": true,
+"status": 308,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://data.apps.fao.org/catalog/dataset/955d6564-40a9-48b4-b51b-f19d65bb3539": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.mapspam.info/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.globalhungerindex.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.hydrosheds.org/products/hydrolakes": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.who.int/data/gho/data/themes/water-sanitation-and-hygiene": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://fews.net": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.fao.org/aquastat/en/databases/maindatabase/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://grdc.bafg.de/data/data_portal/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://www.seaaroundus.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://washdata.org/data": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:25Z"
+},
+"https://washdata.org/reports/jmp-2025-wash-households": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.who.int/data/gho/data/themes/air-pollution/household-air-pollution": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.who.int/data/gho/data/themes/air-pollution/who-household-energy-db": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://global-surface-water.appspot.com/download": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.iea.org/reports/tracking-sdg7-the-energy-progress-report-2026": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.iea.org/data-and-statistics/data-product/sdg7-database": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://figshare.com/articles/dataset/Global_Dam_Watch_database_version_1_0/25988293": {
+"ok": false,
+"status": 202,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://unstats.un.org/unsd/energystats/pubs/yearbook": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://drought.emergency.copernicus.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://udiseplus.gov.in/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://waterdata.usgs.gov/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.eia.gov/international/data/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.eia.gov/electricity/annual/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://ggis.un-igrac.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.iaea.org/PRIS": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://dhsprogram.com/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.irena.org/Data": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.earthdata.nasa.gov/data/catalog/pocloud-tellus-grfo-l3-jpl-rl06.3-lnd-v04-rl06.3v04": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://ember-energy.org/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://api.worldbank.org/v2/country/all/indicator/EG.CFT.ACCS.ZS?format=json&per_page=5": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.eia.gov/opendata/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://pris-stats.iaea.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.eia.gov/international/data/world": {
+"ok": false,
+"status": 404,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.opec.org/annual-statistical-bulletin.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://energyinst.org/statistical-review": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://pxweb.irena.org/pxweb/en/IRENASTAT": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.jodidata.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.who.int/data/data-collection-tools/harmonized-health-facility-assessment": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://globalenergymonitor.org/projects/global-integrated-power-tracker": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://data.open-power-system-data.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://data.worldbank.org/indicator/NY.GDP.MKTP.CD": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://nsidc.org/data/glims": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://unstats.un.org/SDGAPI/v1/sdg/Indicator/Data?indicator=7.1.1": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://data.imf.org/en/datasets/IMF.RES:WEO": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://unstats.un.org/UNSD/SNAAMA/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.iea.org/data-and-statistics/data-product/world-energy-statistics": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.worldbank.org/en/programs/icp": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:26Z"
+},
+"https://www.iea.org/data-and-statistics/data-product/critical-minerals-dataset": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://mrdata.usgs.gov/mrds/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://pubs.usgs.gov/publication/mcs2026": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://data.bis.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.federalreserve.gov/releases/h6/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://data-explorer.oecd.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.bgs.ac.uk/mineralsuk/statistics/world-mineral-statistics/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://data.imf.org/Datasets/IMTS": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://stats.wto.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://datasets.wri.org/dataset/globalpowerplantdatabase": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.macmap.org/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.rug.nl/ggdc/productivity/pwt/?lang=en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://doi.org/10.5066/P1WKQ63T": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://mmsd.nrcan-rncan.gc.ca/prod-prod/ann-ann-eng.aspx?FileT=2024&wbdisable=true": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.trademap.org/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://ilostat.ilo.org/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://lpi.worldbank.org/international": {
+"ok": false,
+"status": 404,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.oecd.org/en/data/datasets/income-and-wealth-distribution-database.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://pip.worldbank.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://oec.world/en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://unctadstat.unctad.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://data.ecb.europa.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.ilo.org/publications/flagship-reports/global-wage-report-2024-25-wage-inequality-decreasing-globally": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://ttd.wto.org/en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.bls.gov/cps/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://wid.world/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://pubs.usgs.gov/publication/70048194": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.worldbank.org/en/publication/globalfindex": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://api.worldbank.org/v2/indicator?format=json&per_page=1": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://wits.worldbank.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.imf.org/en/Data/Debt": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://comtradeplus.un.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://www.oecd.org/en/topics/development-finance/official-development-assistance.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://transparency.entsoe.eu/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://databank.worldbank.org/source/world-development-indicators": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://databank.worldbank.org/source/international-debt-statistics": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:27Z"
+},
+"https://human-settlement.emergency.copernicus.eu/datasets.php": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://essd.copernicus.org/articles/17/6647/2025/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.lincolninst.edu/data/atlas-of-urban-expansion/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://ec.europa.eu/eurostat/web/income-and-living-conditions/information-data": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.ilo.org/publications/women-and-men-informal-economy-statistical-picture-third-edition": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://sites.research.google/gr/open-buildings/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.census.gov/foreign-trade/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.ophi.org.uk/global-mpi/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://data.jrc.ec.europa.eu/dataset/f41a22f1-5741-4c41-86eb-6384654f6927": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://download.geofabrik.de/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.itf-oecd.org/transport-data-and-statistics": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.openstreetmap.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://docs.overturemaps.org/getting-data/cloud-sources/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://github.com/microsoft/GlobalMLBuildingFootprints": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://ourairports.com/data/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://opensky-network.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://climate.esa.int/en/projects/land-cover/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://aiddata.org/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://globalfishingwatch.org/our-apis/documentation/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.gov.uk/government/collections/national-travel-survey-statistics": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.metoffice.gov.uk/hadobs/hadcrut5/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://data.giss.nasa.gov/gistemp/": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>",
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.wcoomd.org/en/topics/nomenclature/overview/what-is-the-harmonized-system.aspx": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://portwatch.imf.org/datasets/83b1bbc7b3354c5fb1f40673bb8f852e/about": {
+"ok": false,
+"status": 404,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://berkeleyearth.org/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.usgs.gov/programs/mineral-resources-program/science/about-2025-list-critical-minerals": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:28Z"
+},
+"https://www.naturalearthdata.com/downloads/10m-cultural-vectors/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.dwd.de/EN/ourservices/gpcc/gpcc.html": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://edgar.jrc.ec.europa.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.chc.ucsb.edu/data/chirps3": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://climatetrace.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.globalcarbonbudget.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://openaq.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://hub.marinecadastre.gov/pages/vesseltraffic": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.emdat.be/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.undrr.org/sfm": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.epa.gov/ghgreporting": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.undrr.org/building-risk-knowledge/data": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://atmosphere.copernicus.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://climateknowledgeportal.worldbank.org/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://www.climatewatchdata.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://drmkc.jrc.ec.europa.eu/inform-index": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://gml.noaa.gov/ccgg/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://gdacs.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://dynamicworld.app/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:29Z"
+},
+"https://esa-worldcover.org/en/data-access": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.iea.org/reports/global-methane-tracker-2024": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://emergency.copernicus.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://data.humdata.org/": {
+"ok": false,
+"status": 202,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.gbif.org/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.fao.org/faostat/en/#data/LND": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://global-surface-water.appspot.com/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.iucnredlist.org/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://gain.nd.edu/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://land.copernicus.eu/global/products/corine": {
+"ok": false,
+"status": 503,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.transtats.bts.gov/ontime": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://data-api.globalforestwatch.org/dataset/umd_tree_cover_loss": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.catalogueoflife.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://obis.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.globalforestwatch.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://weltrisikobericht.de/worldriskreport/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://msi.nga.mil/Publications/WPI": {
+"ok": false,
+"status": 503,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://obis.org/data/access/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.inaturalist.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://ebird.org/home": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.fao.org/fishery/statistics-query/en?dataset=capture&timeseries=capture_quantity": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://data.marine.copernicus.eu/product/SST_GLO_SST_L4_NRT_OBSERVATIONS_010_001/description": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://globalfishingwatch.org/datasets-and-code-anchorages/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://www.iucngisd.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:30Z"
+},
+"https://eolp.jaxa.jp/research/ALOS_Global_DSM_dataset.html": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.ncei.noaa.gov/products/optimum-interpolation-sst": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.protectedplanet.net/en/data": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.keybiodiversityareas.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.ncei.noaa.gov/products/global-argo-data-management": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.seaaroundus.org/fact-sheet/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.gebco.net/data-products/gridded-bathymetry-data": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.geoboundaries.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.ala.org.au/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.geonames.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://unstats.un.org/unsd/methodology/m49": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://icgem.gfz-potsdam.de/tom_longtime": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.wikidata.org/wiki/Wikidata:Database_download": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://gadm.org/data.html": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.protectedplanet.net/en/thematic-areas/wdpa": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://data.humdata.org/cod": {
+"ok": false,
+"status": 202,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://www.copernicus.eu/en/access-data": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:31Z"
+},
+"https://science.nasa.gov/mission/nisar/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://data.humdata.org/dataset/global-pcodes": {
+"ok": false,
+"status": 202,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://earthdata.nasa.gov/s3fs-public/2025-04/SARHB_CH2_Content.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://earthdata.nasa.gov/s3fs-public/2024-10/ASF_SAR_ALOS_PALSAR_00149_ALOS_HB_RevC_EN.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/swot": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://old.earthobservations.org/documents/open_eo_data/PB-23-12_Revised%20GEO%20Data%20Sharing%20and%20Data%20Management%20Principles.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://datahub.itu.int/": {
+"ok": false,
+"status": 202,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://data.worldbank.org/indicator/IT.NET.USER.ZS": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://radar.cloudflare.com/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://go.speedtest.net/global-index": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://globalfishingwatch.org/dataset-and-code-fishing-activity/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://science.nasa.gov/earth-science/csda/commercial-datasets/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_households_and_individuals": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://broadbandmap.fcc.gov/data-download/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://netblocks.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:32Z"
+},
+"https://ooni.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://censoredplanet.org": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://uptimeinstitute.com/uptime_assets/77a6191bef6c85cb4ac9bfb169ddc313cae517030b48709697b1f80bc10edc90-uptime-institute-global-data-center-survey-results-2026.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://freedomhouse.org/report/freedom-net": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://www.accessnow.org/campaign/keepiton/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://www.cisa.gov/known-exploited-vulnerabilities-catalog": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://www.iea.org/energy-system/electricity/data-centres-and-data-transmission-networks": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://haveibeenpwned.com/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://www.enisa.europa.eu/topics/cyber-threats/threat-landscape": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://transparencyreport.google.com/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://datacatalog.worldbank.org/dataset/worldwide-governance-indicators": {
+"ok": false,
+"status": 404,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://nvd.nist.gov/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://osv.dev/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://ekap.desa.un.org/Reports/Detail/1": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1129)>",
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://www.arcticdem.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:33Z"
+},
+"https://www.openbudgetsurvey.org/": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>",
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://freedomhouse.org/report/freedom-world": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://www.transparency.org/en/cpi": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://ioda.live/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://www.worldjusticeproject.org/rule-of-law-index": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://acleddata.com/conflict-data/download-data": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://ucdp.uu.se/Downloads/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://www.start.umd.edu/data-tools/GTD": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://www.sipri.org/databases/milex": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://www.sipri.org/databases/armstransfers": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://afrobarometer.org/data/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://worldcover2021.esa.int/": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error [Errno 51] Network is unreachable>",
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://data.unodc.org/datareport/hom-victim": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://europeanvaluesstudy.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:34Z"
+},
+"https://www.worldvaluessurvey.org/WVSContents.jsp?CMSID=Documentation&CMSID=Documentation": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.gdeltproject.org/data.html": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.v-dem.net/data/the-v-dem-dataset": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://disarmament.unoda.org/convarms/Register/": {
+"ok": false,
+"status": 404,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://latinobarometro.org/documentacion-datos": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.europeansocialsurvey.org/data-portal": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://europa.eu/eurobarometer/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://worldhappiness.report/data-sharing/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.idea.int/data-tools/data/voter-turnout-database": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.worldvaluessurvey.org/WVSContents.jsp?CMSID=Documentation": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.ons.gov.uk/datasets/RM088/editions/2021/versions/1": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.afrobarometer.org/data/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www12.statcan.gc.ca/census-recensement/2021/rt-td/ethno-religion-eng.cfm": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://iso639-3.sil.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://glottolog.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.swissre.com/dam/jcr:4b5669a3-b7e2-4682-bf96-a597085958a6/sigma-1-2026-natural-catastrophes-report.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.wikidata.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.undrr.org/building-risk-knowledge/risk-and-resilience": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/11/global-insurance-market-trends-2026_93a6054b/c8be6585-en.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://unstats.un.org/sdgs/indicators/database/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.paris21.org/tools-and-data": {
+"ok": false,
+"status": null,
+"error": "RemoteDisconnected: Remote end closed connection without response",
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://unstats.un.org/sdgs/metadata/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-grumpv1-ext-1.00": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:35Z"
+},
+"https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://www.iii.org/fact-statistic/facts-statistics-industry-overview": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://www.pewresearch.org/dataset/global-religious-futures-dataset-estimates-and-projections-for-2010-2070/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://sdmx.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://www.ccrif.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-gpwv4-popcount-r11-4.11": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://api.beta.ons.gov.uk/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://data.un.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://data.imf.org/en/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://population.un.org/dataportal/": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=3": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://data.europa.eu/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://radar.cloudflare.com/outage-center": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://news.gallup.com/topic/world-poll.aspx": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://ec.europa.eu/eurostat/databrowser/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://www.pewresearch.org/global/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://www.submarinecablemap.com/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://atlas.ripe.net/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://psmsl.org/data/obtaining/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://microdata.worldbank.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:36Z"
+},
+"https://www.iscpc.org/news/media-enquiries/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://www.peeringdb.com/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://api.ioda.inetintel.cc.gatech.edu/v2/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://tidesandcurrents.noaa.gov/trends-and-extremes/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://www.arabbarometer.org/data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://climate.copernicus.eu/climate-indicators/sea-level": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://tidesandcurrents.noaa.gov/api": {
+"ok": false,
+"status": 404,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://www.caida.org/catalog/datasets/as-relationships/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://www.caida.org/catalog/datasets/as-organizations/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://data.marine.copernicus.eu/product/OMI_CLIMATE_SL_GLOBAL_area_averaged_anomalies/services": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://data.jrc.ec.europa.eu/dataset/944f6d9b-2fbf-422e-ae3e-4b3aa391ed48": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://coralreefwatch.noaa.gov/product/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://coralreefwatch.noaa.gov/product/marine_heatwave/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://wgms.ch/data_databaseversions/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://coast.noaa.gov/digitalcoast/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://climate.esa.int/en/projects/snow/Snow_data/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://sealevel.nasa.gov/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://glaciers-cci.enveo.at/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://www.fao.org/global-soil-partnership/soil-data/global-soil-organic-carbon-map-gsocmap/en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://stac.openlandmap.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:37Z"
+},
+"https://gtnp.arcticportal.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.fao.org/land-water/resources/tools/databases/hwsd/en": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://isric.org/explore/soilgrids": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://isric.org/explore/wosis": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://wocat.net/en/database/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://data.unodc.org/datareport/hom-estimate": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.unodc.org/documents/data-and-analysis/gsh/2023/Global_study_on_homicide_2023_web.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.prisonstudies.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://ec.europa.eu/eurostat/databrowser/view/crim_hom/default/table": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://websoilsurvey.nrcs.usda.gov/app/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://nsidc.org/data/nsidc-0770/versions/7": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://data.unodc.org/datareport/cjs-convicted": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://data.unodc.org/datareport/prison-held": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://bjs.ojp.gov/data-collection/ncvs": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://nsidc.org/data/mod10a1/versions/7": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.usgs.gov/tools/coastal-change-hazards-portal": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.ucsusa.org/resources/satellite-database": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://nsidc.org/data/atl06/versions/7": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.esa.int/Space_Safety/Space_Debris": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_latest.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://www.unoosa.org/unoosa/en/osoindex/search/search-objects.html": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://fred.stlouisfed.org/": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:38Z"
+},
+"https://climate.esa.int/en/catalogue/5675b0be944f45a8af0e7ddbeb47a011/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:39Z"
+},
+"https://planet4589.org/stats/launches.html": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:39Z"
+},
+"https://ccmc.gsfc.nasa.gov/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:41:39Z"
+},
+"https://www.swpc.noaa.gov/": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>",
+"checked_at": "2026-12-05T03:41:39Z"
+},
+"https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/home": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:39Z"
+},
+"https://celestrak.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:39Z"
+},
+"https://orbitaldebris.jsc.nasa.gov/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:39Z"
+},
+"https://lehd.ces.census.gov/data/lodes/": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:40Z"
+},
+"https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:42Z"
+},
+"https://marineregions.org/": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>",
+"checked_at": "2026-12-05T03:41:42Z"
+},
+"https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model": {
+"ok": false,
+"status": null,
+"error": "URLError: <urlopen error timed out>",
+"checked_at": "2026-12-05T03:41:42Z"
+},
+"https://www.earthdata.nasa.gov/data/catalog/lpcloud-astgtm-003": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:42Z"
+},
+"https://esdac.jrc.ec.europa.eu/content/soil-degradation-indicators-eu": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:41:43Z"
+},
+"https://www.earthdata.nasa.gov/data/catalog/ges-disc-gpm-3imerghh-07": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:44Z"
+},
+"https://www.munichre.com/en/solutions/reinsurance-property-casualty/natcatservice.html": {
+"ok": false,
+"status": null,
+"error": "timeout: The read operation timed out",
+"checked_at": "2026-12-05T03:41:47Z"
+},
+"https://api.worldbank.org/v2/country/all/indicator/ST.INT.ARVL?format=json": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://www.untourism.int/tourism-data/un-tourism-tourism-dashboard": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://www.untourism.int/tourism-statistics/tourism-data-outbound-tourism": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://www.untourism.int/tourism-statistics/tourism-data-inbound-tourism": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://unctadstat.unctad.org/datacentre/reportInfo/US.CreativeGoodsValue": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://www.arc.int/risk-pools": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://stat.unido.org/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://skytruth.org/cerulean": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://global-flood.emergency.copernicus.eu/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_arnat?lang=en&geo=FR&time=2024&time=2025": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://data.worldbank.org/indicator/NV.IND.MANF.CD": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://www.oecd.org/en/data/datasets/structural-analysis-database.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://new.gdacs.org/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://ilostat.ilo.org/databases/lfs/description/": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:42:03Z"
+},
+"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/cult_emp_art?lang=en&geo=DE&time=2024&time=2025": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://gwis.jrc.ec.europa.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://forest-fire.emergency.copernicus.eu/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://land.copernicus.eu/en/products/temperature-and-reflectance/hourly-land-surface-temperature-global-v3-0-3km": {
+"ok": false,
+"status": 503,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://unosat.org/products/": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://www.oecd.org/en/data/datasets/oecd-affordable-housing-database.html": {
+"ok": true,
+"status": 403,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://drought.emergency.copernicus.eu/gdo": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://unstats.un.org/sdgs/metadata/files/Metadata-11-01-01.pdf": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/teiis500?lang=en&time=2026-09": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://www.enterprisesurveys.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://w3.unece.org/PXWeb/en/Table?IndicatorCode=8": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://firms.modaps.eosdis.nasa.gov/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://www.earthdata.nasa.gov/topics/human-dimensions/floods/data-access-tools": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://data.unesco.org/explore/dataset/whc001/?flg=en-us": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://ec.europa.eu/eurostat/web/housing": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://data.unesco.org/explore/dataset/ich001/?flg=en-us": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://unhabitat.org/knowledge/housing-platform/housing-data": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://data.unhabitat.org/pages/housing-slums-and-informal-settlements": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://www.census.gov/programs-surveys/ahs.html": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://www.huduser.gov/portal/datasets/cp.html": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:04Z"
+},
+"https://unhabitat.org/knowledge/publications/world-cities-report-2026-the-global-housing-crisis-pathways-to-action": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:42:05Z"
+},
+"https://lpi.worldbank.org/": {
+"ok": true,
+"status": 206,
+"error": null,
+"checked_at": "2026-12-05T03:43:54Z"
+},
+"https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:43:54Z"
+},
+"https://disarmament.unoda.org/en/our-work/cross-cutting-issues/military-confidence-building-measures/register-conventional-arms": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:43:55Z"
+},
+"https://portwatch.imf.org/datasets/acc668d199d1472abaaf2467133d4ca4_0/about": {
+"ok": true,
+"status": 200,
+"error": null,
+"checked_at": "2026-12-05T03:43:55Z"
+}
+}

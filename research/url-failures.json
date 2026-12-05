@@ -1,0 +1,230 @@
+{
+ "generated_at": "2026-12-05T05:10:00Z",
+ "total": 28,
+ "items": [
+  {
+   "source_id": "pop-core-002",
+   "unit_id": "pop-core",
+   "url": "https://population.un.org/dataportal/",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "pop-urban-007",
+   "unit_id": "pop-urban",
+   "url": "https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-grumpv1-ext-1.00",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "pop-gridded-004",
+   "unit_id": "pop-gridded",
+   "url": "https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-gpwv4-popcount-r11-4.11",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "food-security-004",
+   "unit_id": "food-security",
+   "url": "https://ipcinfo.org",
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1129)>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "water-hydrology-009",
+   "unit_id": "water-hydrology",
+   "url": "https://figshare.com/articles/dataset/Global_Dam_Watch_database_version_1_0/25988293",
+   "status": 202,
+   "error": "",
+   "action": "verify with browser; bot challenge / access gate"
+  },
+  {
+   "source_id": "energy-fuels-005",
+   "unit_id": "energy-fuels",
+   "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "economy-macro-007",
+   "unit_id": "economy-macro",
+   "url": "https://fred.stlouisfed.org/",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "cities-built-002",
+   "unit_id": "cities-built",
+   "url": "https://worldcover2021.esa.int/",
+   "status": null,
+   "error": "URLError: <urlopen error [Errno 51] Network is unreachable>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "infrastructure-005",
+   "unit_id": "infrastructure",
+   "url": "https://msi.nga.mil/Publications/WPI",
+   "status": 503,
+   "error": "",
+   "action": "retry with browser; likely transient"
+  },
+  {
+   "source_id": "mobility-007",
+   "unit_id": "mobility",
+   "url": "https://lehd.ces.census.gov/data/lodes/",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "climate-history-001",
+   "unit_id": "climate-history",
+   "url": "https://data.giss.nasa.gov/gistemp/",
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "impacts-009",
+   "unit_id": "impacts",
+   "url": "https://data.humdata.org/",
+   "status": 202,
+   "error": "",
+   "action": "verify with browser; bot challenge / access gate"
+  },
+  {
+   "source_id": "land-cover-009",
+   "unit_id": "land-cover",
+   "url": "https://land.copernicus.eu/global/products/corine",
+   "status": 503,
+   "error": "",
+   "action": "retry with browser; likely transient"
+  },
+  {
+   "source_id": "oceans-009",
+   "unit_id": "oceans",
+   "url": "https://marineregions.org/",
+   "status": null,
+   "error": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "geomatics-001",
+   "unit_id": "geomatics",
+   "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "geomatics-002",
+   "unit_id": "geomatics",
+   "url": "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
+   "status": null,
+   "error": "URLError: <urlopen error timed out>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "geomatics-004",
+   "unit_id": "geomatics",
+   "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-astgtm-003",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "boundaries-006",
+   "unit_id": "boundaries",
+   "url": "https://data.humdata.org/cod",
+   "status": 202,
+   "error": "",
+   "action": "verify with browser; bot challenge / access gate"
+  },
+  {
+   "source_id": "boundaries-007",
+   "unit_id": "boundaries",
+   "url": "https://data.humdata.org/dataset/global-pcodes",
+   "status": 202,
+   "error": "",
+   "action": "verify with browser; bot challenge / access gate"
+  },
+  {
+   "source_id": "space-eo-008",
+   "unit_id": "space-eo",
+   "url": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-gpm-3imerghh-07",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "hazards-007",
+   "unit_id": "hazards",
+   "url": "https://land.copernicus.eu/en/products/temperature-and-reflectance/hourly-land-surface-temperature-global-v3-0-3km",
+   "status": 503,
+   "error": "",
+   "action": "retry with browser; likely transient"
+  },
+  {
+   "source_id": "connectivity-002",
+   "unit_id": "connectivity",
+   "url": "https://datahub.itu.int/",
+   "status": 202,
+   "error": "",
+   "action": "verify with browser; bot challenge / access gate"
+  },
+  {
+   "source_id": "governance-005",
+   "unit_id": "governance",
+   "url": "https://ekap.desa.un.org/Reports/Detail/1",
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1129)>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "governance-008",
+   "unit_id": "governance",
+   "url": "https://www.openbudgetsurvey.org/",
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "insurance-002",
+   "unit_id": "insurance",
+   "url": "https://www.munichre.com/en/solutions/reinsurance-property-casualty/natcatservice.html",
+   "status": null,
+   "error": "timeout: The read operation timed out",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "data-systems-003",
+   "unit_id": "data-systems",
+   "url": "https://www.paris21.org/tools-and-data",
+   "status": null,
+   "error": "RemoteDisconnected: Remote end closed connection without response",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "coasts-002",
+   "unit_id": "coasts",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/",
+   "status": null,
+   "error": "",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  },
+  {
+   "source_id": "space-traffic-006",
+   "unit_id": "space-traffic",
+   "url": "https://www.swpc.noaa.gov/",
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>",
+   "action": "retry with browser; likely bot-blocking or SSL/network limit"
+  }
+ ]
+}

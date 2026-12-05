@@ -1,0 +1,466 @@
+{
+  "project": "WORLD-OPEN-MAP",
+  "contract": "research/CONTRACT.md",
+  "families": [
+    "People",
+    "Life",
+    "Material",
+    "Economic",
+    "Planet",
+    "Built",
+    "Society",
+    "Knowledge"
+  ],
+  "units": [
+    {
+      "id": "pop-core",
+      "family": "People",
+      "domain": "population",
+      "title": "Population totals, age/sex, fertility, mortality, projections",
+      "era": 1,
+      "min_sources": 6,
+      "scope": "Global; country-level and where relevant subnational. Total population, age/sex structure, fertility, mortality, life expectancy, and demographic projections. Prioritize UN DESA WPP, national censuses, vital registration, Demographic Yearbook. Capture de facto vs de jure definitions, projection uncertainty, and sparse-registration bias."
+    },
+    {
+      "id": "pop-urban",
+      "family": "People",
+      "domain": "urbanization",
+      "title": "Urban/rural classification, cities, urban extents",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global; country, city and grid where available. Urban/rural definitions, agglomeration populations, degree of urbanisation, built-up extent. Prioritize UN World Urbanization Prospects, GHSL/urban frameworks, city-level datasets. Capture administrative vs functional city definitions and the urban-rural classification problem."
+    },
+    {
+      "id": "pop-migration",
+      "family": "People",
+      "domain": "migration",
+      "title": "International migrants, refugees, asylum seekers, IDPs",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global; country and origin/destination. Migrant stock, refugees, asylum applications, internal displacement, return migration. Prioritize UN DESA International Migrant Stock, UNHCR, IOM, IDMC. Capture definitions (refugee vs migrant vs IDP), reporting lag, and conflict-driven undercount."
+    },
+    {
+      "id": "pop-gridded",
+      "family": "People",
+      "domain": "gridded_population",
+      "title": "Gridded and subnational population products",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global grids and subnational estimates. WorldPop, GHS-POP, LandScan, GPW, built-up and settlement overlays. Capture spatial resolution, temporal frequency, modeling method, licensing, validation, and where products disagree. This is a raster/product domain, so record download/access mechanics precisely."
+    },
+    {
+      "id": "health-mortality",
+      "family": "Life",
+      "domain": "mortality",
+      "title": "Mortality, life expectancy, cause of death, child/maternal mortality",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global; country and (where available) subnational. Life expectancy, under-5 and maternal mortality, cause-of-death estimates. Prioritize WHO GHO, IHME GBD, UN IGME/MMEIG. Capture model-based vs vital-registration estimates, uncertainty intervals, and cause-classification gaps."
+    },
+    {
+      "id": "health-systems",
+      "family": "Life",
+      "domain": "health_systems",
+      "title": "Health financing, workforce, facilities, UHC, immunization",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country. Health expenditure, workforce density, facilities, UHC service coverage, immunization coverage. Prioritize WHO, World Bank, UNICEF, national ministries. Capture indicator definitions (per capita vs total, public vs private), survey vs administrative data, and reporting completeness."
+    },
+    {
+      "id": "health-surveillance",
+      "family": "Life",
+      "domain": "surveillance",
+      "title": "Disease surveillance, outbreaks, event-based data",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and country; event-driven. Outbreak reports, case counts, event-based surveillance, IDSR. Prioritize WHO Disease Outbreak News, national surveillance systems, established event feeds. Capture latency (event vs confirmed), reporting bias, confidentiality rules, and why absence of reports is not absence of disease."
+    },
+    {
+      "id": "education",
+      "family": "Life",
+      "domain": "education",
+      "title": "Enrollment, attainment, literacy, teachers, spending",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country. Enrollment, completion, literacy, teachers, education spending. Prioritize UNESCO UIS, World Bank EdStats, national ministries. Capture gross vs net enrollment, age-specific vs total, definitional drift, and survey/measurement differences."
+    },
+    {
+      "id": "food-production",
+      "family": "Life",
+      "domain": "food_production",
+      "title": "Crop and livestock production, yields, land use, fisheries",
+      "era": 2,
+      "min_sources": 6,
+      "scope": "Global and country; annual. Crop/livestock production, yields, harvested area, aquaculture and capture fisheries. Prioritize FAOSTAT, national statistics, USDA/FAO commodity sources. Capture production vs supply, area vs yield, reporting thresholds, and missing smallholders."
+    },
+    {
+      "id": "food-security",
+      "family": "Life",
+      "domain": "food_security",
+      "title": "Hunger, food insecurity, prices, IPC, famine",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global, country and subnational; where measured. Undernourishment, food insecurity experience, commodity prices, IPC phases. Prioritize FAO, WFP, IPC, GHI. Capture model vs survey, price vs consumption, and the political sensitivity of famine classification."
+    },
+    {
+      "id": "water-access",
+      "family": "Life",
+      "domain": "water_access",
+      "title": "Drinking water, sanitation, hygiene, irrigation use",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country; household and service level. Drinking water, sanitation, hygiene, irrigation water use. Prioritize JMP/UNICEF-WHO, AQUASTAT, national utilities. Capture service ladders (basic/advanced/safely managed), survey vs modeled, and urban/rural splits."
+    },
+    {
+      "id": "water-hydrology",
+      "family": "Life",
+      "domain": "hydrology",
+      "title": "River discharge, lakes, reservoirs, glaciers, groundwater",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global and regional; rivers, lakes, reservoirs, glaciers, groundwater, drought. Prioritize GRDC, HydroLAKES, GRACE, GLIMS, IGRAC, national hydrological services. Capture station vs remote sensing, resolution, latency, and the difference between water availability and water use."
+    },
+    {
+      "id": "energy-access",
+      "family": "Material",
+      "domain": "energy_access",
+      "title": "Electricity access, clean cooking, energy poverty",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and country; household and national. Electricity access, clean cooking, energy consumption, energy poverty. Prioritize World Bank, IEA, SDG7/UN, national regulators. Capture connection vs consumption, urban/rural, survey vs modeled, and definitional differences in 'access'."
+    },
+    {
+      "id": "energy-grid",
+      "family": "Material",
+      "domain": "energy_grid",
+      "title": "Power plants, grids, capacity, generation by source",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global, country and plant level where available. Power plant inventories, grid operators, capacity and generation by source. Prioritize Global Energy Monitor, ENTSO-E, EIA, national TSOs. Capture planned vs operating, installed vs capacity factor, proprietary vs open plant data, and grid topology openness."
+    },
+    {
+      "id": "energy-fuels",
+      "family": "Material",
+      "domain": "energy_fuels",
+      "title": "Oil, gas, coal, nuclear, renewables: production, reserves, trade",
+      "era": 2,
+      "min_sources": 6,
+      "scope": "Global and country; annual to monthly. Production, consumption, reserves, trade, prices for fossil fuels, nuclear and renewables. Prioritize EIA, JODI, IAEA, IRENA, Energy Institute. Capture primary production vs trade flows, reserve definitions, and revisions."
+    },
+    {
+      "id": "minerals",
+      "family": "Material",
+      "domain": "minerals",
+      "title": "Mineral production, reserves, mining, materials",
+      "era": 2,
+      "min_sources": 6,
+      "scope": "Global and country; annual. Mine production, reserves, exploration, critical minerals, materials flows. Prioritize USGS Mineral Commodity Summaries, BGS, national mining departments. Capture mine vs refined output, reserve/resource definitions, and unreported production."
+    },
+    {
+      "id": "economy-macro",
+      "family": "Economic",
+      "domain": "economy_macro",
+      "title": "GDP, growth, inflation, money, exchange rates, national accounts",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country; annual to quarterly. GDP, growth, inflation, monetary aggregates, exchange rates, national accounts. Prioritize World Bank, IMF WEO/IFS, UN National Accounts. Capture nominal vs real, PPP vs market rates, informal economy, and revision policy."
+    },
+    {
+      "id": "economy-trade",
+      "family": "Economic",
+      "domain": "trade",
+      "title": "Trade flows, commodities, tariffs, supply chains",
+      "era": 2,
+      "min_sources": 6,
+      "scope": "Global and country; annual to monthly. Imports/exports, commodities, tariffs, value chains, re-exports. Prioritize UN Comtrade, WTO, ITC, OEC. Capture mirror statistics, customs vs balance-of-payments, valuation (FOB/CIF), and non-tariff measures."
+    },
+    {
+      "id": "labour-poverty",
+      "family": "Economic",
+      "domain": "labour_poverty",
+      "title": "Employment, wages, informal work, poverty, inequality",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country; survey-based. Employment, unemployment, wages, informal employment, poverty lines, inequality. Prioritize ILO, World Bank PIP, WID, OPHI. Capture ILO vs national definitions, survey vs modeled poverty, informal economy, and inequality measurement (Gini vs Palma)."
+    },
+    {
+      "id": "finance-aid",
+      "family": "Economic",
+      "domain": "finance_aid",
+      "title": "FDI, aid, debt, remittances, financial development",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country; annual. Foreign direct investment, aid, debt, remittances, financial inclusion/development. Prioritize World Bank, OECD, IMF, KNOMAD. Capture gross vs net, disbursement vs commitment, debt metrics, and statistical capacity limits."
+    },
+    {
+      "id": "cities-built",
+      "family": "Built",
+      "domain": "built_environment",
+      "title": "Built-up land, settlement extent, urban form, construction",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global grids and country/city where available. Built-up area, settlement extent, urban form, construction activity. Prioritize GHSL, World Settlement Footprint, ESA WorldCover, OSM. Capture proxy vs direct, resolution, classification, and informal settlements."
+    },
+    {
+      "id": "infrastructure",
+      "family": "Built",
+      "domain": "infrastructure",
+      "title": "Roads, railways, ports, airports, infrastructure stock",
+      "era": 2,
+      "min_sources": 6,
+      "scope": "Global and country; point/network. Road/rail networks, ports, airports, infrastructure stock. Prioritize OSM, Overture, ITF, port/airport inventories. Capture completeness and currency of crowdsourced data, official vs open inventories, and network topology gaps."
+    },
+    {
+      "id": "mobility",
+      "family": "Built",
+      "domain": "mobility",
+      "title": "Air traffic, shipping, port calls, mobility patterns",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and corridor/airport/port level; real-time to annual. Flights, vessel traffic, port calls, mobility patterns. Prioritize PortWatch, OurAirports, IMO, civil aviation authorities; note commercial flight-data restrictions. Capture coverage, latency, and privacy/commercial constraints."
+    },
+    {
+      "id": "climate-history",
+      "family": "Planet",
+      "domain": "climate_history",
+      "title": "Temperature, precipitation, extremes, climate normals",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global, country, grid; station to reanalysis. Temperature, precipitation, extremes, normals. Prioritize NASA GISTEMP, NOAA, Copernicus, GHCN, Berkeley Earth. Capture station vs reanalysis, homogenization, coverage gaps, and the difference between weather and climate records."
+    },
+    {
+      "id": "emissions",
+      "family": "Planet",
+      "domain": "emissions",
+      "title": "GHG emissions, air quality, carbon",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global, country, facility/grid where available. CO2 and other GHGs, air pollutants, methane, carbon. Prioritize Global Carbon Budget, EDGAR, OpenAQ, CAMS, national inventories. Capture inventory vs satellite/operational, scope (1-3), uncertainty, and reporting thresholds."
+    },
+    {
+      "id": "impacts",
+      "family": "Planet",
+      "domain": "climate_impacts",
+      "title": "Climate vulnerability, adaptation, disasters, risk",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and country; index/asset/event. Vulnerability, adaptation, disaster losses, risk. Prioritize UNDP, ND-GAIN, EM-DAT, GDACS, UNDRR. Capture model vs observed, exposure vs vulnerability, event definitions, and the difference between hazard, risk and disaster."
+    },
+    {
+      "id": "land-cover",
+      "family": "Planet",
+      "domain": "land_cover",
+      "title": "Land cover, land use, forest change, agriculture",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global grids and country; satellite-derived. Land cover, land use, forest change, cropland. Prioritize ESA WorldCover, FAO FRA, Global Forest Watch, Hansen GFC. Capture classification scheme, resolution, revisit, algorithm, and the land-cover vs land-use distinction."
+    },
+    {
+      "id": "biodiversity",
+      "family": "Planet",
+      "domain": "biodiversity",
+      "title": "Species occurrence, protected areas, extinction risk",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global and country; occurrence/attribute. Species distributions, protected areas, Red List status. Prioritize GBIF, IUCN Red List, WDPA. Capture observer bias, sampling effort, spatial resolution, and the difference between presence records and distributions."
+    },
+    {
+      "id": "oceans",
+      "family": "Planet",
+      "domain": "oceans",
+      "title": "Ocean data, fisheries, marine areas, sea temperature",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global and regional; ocean/grid. Ocean observation, fisheries catches, marine protected areas, sea temperature. Prioritize OBIS, SeaAroundUs, Copernicus Marine, FAO. Capture coverage, resolution, model vs observation, and the underrepresentation of the global south in observing capacity."
+    },
+    {
+      "id": "geomatics",
+      "family": "Planet",
+      "domain": "geomatics",
+      "title": "Elevation, terrain, geoid, imagery, place names",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global and local; raster/vector. DEMs, terrain, geoid, imagery, gazetteers. Prioritize SRTM, Copernicus DEM, ASTER, OpenTopography, GeoNames. Capture vertical datum, resolution, accuracy, licensing, and the difference between elevation models and imagery."
+    },
+    {
+      "id": "boundaries",
+      "family": "Planet",
+      "domain": "boundaries",
+      "title": "Administrative boundaries, gazetteers, codes",
+      "era": 1,
+      "min_sources": 6,
+      "scope": "Global and country; vector. Admin boundaries, place names, country codes, vantage points. Prioritize GADM, geoBoundaries, OCHA COD, ISO 3166, Wikidata. Capture revision cycles, disputed boundaries, granularity, and the politics of boundary data."
+    },
+    {
+      "id": "space-eo",
+      "family": "Planet",
+      "domain": "earth_observation",
+      "title": "Earth observation missions, sensors, data products, policy",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global; mission/sensor/product. EO missions, sensors, data products, access policies. Prioritize ESA/Copernicus, NASA, USGS, JAXA, commercial providers. Capture open vs commercial, revisit/coverage, processing levels, and the difference between a mission and a usable product."
+    },
+    {
+      "id": "hazards",
+      "family": "Planet",
+      "domain": "hazards",
+      "title": "Satellite-detected hazards: fire, flood, drought, heat, spills",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and regional; near-real-time. Fire, flood, drought, heat, oil spills, other hazards. Prioritize FIRMS, Copernicus EMS, GDACS, UNOSAT. Capture detection threshold, latency, false positives, and the difference between detection, alert and impact."
+    },
+    {
+      "id": "connectivity",
+      "family": "Knowledge",
+      "domain": "connectivity",
+      "title": "Internet, telecom, mobile, broadband, data centers",
+      "era": 4,
+      "min_sources": 6,
+      "scope": "Global and country; annual to real-time. Internet penetration, subscriptions, broadband, mobile coverage, data centers. Prioritize ITU, national regulators, Ookla, DataReportal. Capture measured vs surveyed vs modeled, fixed vs mobile, urban/rural, and the difference between coverage and usage."
+    },
+    {
+      "id": "cyber",
+      "family": "Society",
+      "domain": "cyber",
+      "title": "Cyber attacks, censorship, surveillance, digital rights",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and country; event/indicator. Cyber incidents, censorship, surveillance, digital rights. Prioritize OONI, Freedom House, Access Now, CERT reports. Capture reporting bias, definition, attribution limits, and why official statistics are rare."
+    },
+    {
+      "id": "governance",
+      "family": "Society",
+      "domain": "governance",
+      "title": "Governance, corruption, rule of law, elections, public administration",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country; survey/index/event. Governance indicators, corruption, rule of law, elections, administration. Prioritize WGI, Transparency International, V-Dem, Polity, IDEA. Capture perception vs objective, index methodology, coverage, and the politics of measurement."
+    },
+    {
+      "id": "conflict",
+      "family": "Society",
+      "domain": "conflict",
+      "title": "Conflict, violence, terrorism, arms, military",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country/subnational; event. Conflict events, casualties, terrorism, military spending, arms. Prioritize ACLED, UCDP, GTD, SIPRI, IISS. Capture event definitions, reporting bias, undercount in inaccessible areas, and the difference between incidents, fatalities and conflict intensity."
+    },
+    {
+      "id": "attitudes",
+      "family": "Society",
+      "domain": "attitudes",
+      "title": "Values, trust, happiness, discrimination, surveys",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country; survey. Values, trust, happiness, discrimination, public opinion. Prioritize WVS, Gallup, Eurobarometer, Afrobarometer, Latinobarometer. Capture sampling, mode effects, question wording, non-response, and the limits of comparing surveys across regimes."
+    },
+    {
+      "id": "identity",
+      "family": "Society",
+      "domain": "identity",
+      "title": "Religion, language, ethnicity, identity",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country; census/survey. Religion, language, ethnicity, migration identity. Prioritize Pew, World Religion Database, Ethnologue, national censuses. Capture self-identification vs classification, question design, and political sensitivity of ethnic/religious data."
+    },
+    {
+      "id": "tourism",
+      "family": "Society",
+      "domain": "tourism",
+      "title": "Tourism arrivals, receipts, heritage, creative economy",
+      "era": 2,
+      "min_sources": 6,
+      "scope": "Global and country; annual/monthly. Tourism arrivals, receipts, heritage sites, creative economy. Prioritize UNWTO, UNESCO, national tourism boards, OSM. Capture international vs domestic, raw vs adjusted, and the difference between visitation and economic impact."
+    },
+    {
+      "id": "insurance",
+      "family": "Society",
+      "domain": "insurance",
+      "title": "Natural catastrophe risk, insurance, penetration",
+      "era": 3,
+      "min_sources": 6,
+      "scope": "Global and country/catastrophe; annual/model. Cat risk, insurance penetration, claims, exposure. Prioritize Swiss Re, Munich Re, UNDRR, INFORM. Capture modeled vs insured vs actual losses, underinsurance, and the difference between risk and insurable risk."
+    },
+    {
+      "id": "industry",
+      "family": "Material",
+      "domain": "industry",
+      "title": "Manufacturing, industrial production, construction",
+      "era": 2,
+      "min_sources": 6,
+      "scope": "Global and country; annual/quarterly. Manufacturing output, industrial production, construction, industrial structure. Prioritize UN Industrial Statistics, World Bank, national statistical offices. Capture value added vs volume, formal vs informal, and sampling coverage."
+    },
+    {
+      "id": "data-systems",
+      "family": "Knowledge",
+      "domain": "data_systems",
+      "title": "Statistical systems, open data portals, SDMX, metadata, governance",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and country/institutional. Statistical capacity, open data portals, standards, metadata, data governance. Prioritize PARIS21, UN SDG, OECD, national statistical offices. Capture formal vs actual capacity, API availability, metadata quality, and the difference between a portal and usable data."
+    },
+    {
+      "id": "cables",
+      "family": "Society",
+      "domain": "cables",
+      "title": "Submarine cables, internet infrastructure, outages",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and cable/route/landing point; event/static. Submarine cables, latency, capacity, outages. Prioritize TeleGeography, IODA, Cloudflare Radar, operator disclosures. Capture ownership vs route data, real-time outage coverage, and commercial restrictions."
+    },
+    {
+      "id": "coasts",
+      "family": "Planet",
+      "domain": "coasts",
+      "title": "Coasts, sea level, erosion, marine heatwaves",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and coastal; satellite/tide gauge. Sea level, coastal change, erosion, marine heatwaves. Prioritize NOAA, Copernicus, NASA, regional tide gauges. Capture tide gauge vs satellite altimetry, datum, resolution, and the difference between global mean and local relative sea level."
+    },
+    {
+      "id": "glaciers",
+      "family": "Planet",
+      "domain": "glaciers_permafrost",
+      "title": "Glacier mass, permafrost, snow",
+      "era": 6,
+      "min_sources": 6,
+      "scope": "Global and regional; satellite/field. Glacier mass balance, extent, permafrost, snow cover. Prioritize NSIDC, GLIMS, IGP, NASA, national programs. Capture remote-sensing vs field, temporal gaps, and the difficulty of measuring sub-surface ice."
+    },
+    {
+      "id": "soil",
+      "family": "Planet",
+      "domain": "soil",
+      "title": "Soil properties, organic carbon, degradation",
+      "era": 6,
+      "min_sources": 6,
+      "scope": "Global and regional; grid/survey. Soil properties, organic carbon, degradation, erosion. Prioritize ISRIC, GSOC, national soil surveys, remote sensing. Capture point vs grid, depth, sampling bias, and the difference between soil maps and soil measurements."
+    },
+    {
+      "id": "crime",
+      "family": "Society",
+      "domain": "crime_justice",
+      "title": "Crime, homicide, justice, prisons, victimization",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and country/city; annual/event. Crime, homicide, justice, prisons, victimization. Prioritize UN-CTS, national police/justice ministries, victimization surveys. Capture reporting bias, police recording vs actual incidence, definitional differences, and the absence of data in fragile states."
+    },
+    {
+      "id": "housing",
+      "family": "Built",
+      "domain": "housing",
+      "title": "Housing stock, tenure, affordability, slums",
+      "era": 5,
+      "min_sources": 6,
+      "scope": "Global and country/city; census/survey. Housing stock, tenure, affordability, informal settlements. Prioritize UN-Habitat, World Bank, national censuses. Capture definition of adequate housing, survey vs estimate, and the invisibility of informal housing."
+    },
+    {
+      "id": "space-traffic",
+      "family": "Knowledge",
+      "domain": "space_traffic",
+      "title": "Satellites, launches, orbital debris, space weather",
+      "era": 6,
+      "min_sources": 6,
+      "scope": "Global and object/region; catalog/event. Satellite catalogs, launches, debris, space weather. Prioritize UCS, ESA, CelesTrak, NOAA SWPC, UNOOSA. Capture catalog completeness, ownership transparency, update frequency, and the difference between tracked and untracked objects."
+    }
+  ]
+}
