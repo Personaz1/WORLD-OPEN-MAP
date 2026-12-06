@@ -1,0 +1,82 @@
+import * as THREE from '../vendor/three.module.js';
+import {lonLatVector, vectorLonLat, textureXY, polygons, pickCountry} from './globe-geo.mjs';
+
+// A genuine 3D sphere; geographic raster is generated from local GeoJSON,
+// not from an external basemap. Pointer controls redraw on demand.
+export class GlobeView {
+  constructor(canvas,onCountry) {
+    this.canvas=canvas;this.onCountry=onCountry;this.lon=12;this.lat=22;this.distance=3.1;
+    this.features=[];this.drag=null;this.frame=0;this.overlays=[];
+    this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x07121d);
+    this.camera=new THREE.PerspectiveCamera(42,1,.05,30);
+    this.scene.add(new THREE.AmbientLight(0xffffff,1.8));
+    const light=new THREE.DirectionalLight(0xcbe4ff,2.0);light.position.set(3,4,5);this.scene.add(light);
+    this.textureCanvas=document.createElement('canvas');
+    this.textureCanvas.width=Math.min(4096,this.renderer.capabilities.maxTextureSize);
+    this.textureCanvas.height=this.textureCanvas.width/2;
+    this.texture=new THREE.CanvasTexture(this.textureCanvas);this.texture.colorSpace=THREE.SRGBColorSpace;
+    this.earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({map:this.texture,shininess:12,emissive:0x09121d,emissiveIntensity:.35}));
+    this.scene.add(this.earth);
+    const rim=new THREE.Mesh(new THREE.SphereGeometry(1.014,64,48),new THREE.ShaderMaterial({
+      vertexShader:'varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
+      fragmentShader:'varying vec3 n; varying vec3 v; void main(){float a=pow(1.-max(dot(normalize(n),normalize(v)),0.),3.);gl_FragColor=vec4(.25,.68,.85,a*.52);}',
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+    }));this.scene.add(rim);
+    this.points=new THREE.Group();this.scene.add(this.points);
+    this.ray=new THREE.Raycaster();
+    this.bind();this.setWorld([],new Map(),null,false,[]);this.render();
+  }
+  bind(){
+    const c=this.canvas;
+    c.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,moved:0};c.setPointerCapture(e.pointerId);});
+    c.addEventListener('pointermove',e=>{if(!this.drag)return;const d=this.drag,dx=e.clientX-d.x,dy=e.clientY-d.y;
+      d.x=e.clientX;d.y=e.clientY;d.moved+=Math.abs(dx)+Math.abs(dy);
+      this.lon=((this.lon-dx*.35+180)%360+360)%360-180;this.lat=Math.max(-85,Math.min(85,this.lat+dy*.35));this.schedule();});
+    c.addEventListener('pointerup',e=>{const d=this.drag;this.drag=null;if(d&&d.moved<5)this.pick(e);});
+    c.addEventListener('pointercancel',()=>{this.drag=null;});
+    c.addEventListener('wheel',e=>{e.preventDefault();this.distance=Math.max(1.35,Math.min(7,this.distance*Math.exp(e.deltaY*.001)));this.schedule();},{passive:false});
+    this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(c);
+  }
+  reset(){this.lon=12;this.lat=22;this.distance=3.1;this.schedule();}
+  setWorld(features,energy,selected,energyMode,overlays){
+    this.features=features;
+    const c=this.textureCanvas,g=c.getContext('2d'),w=c.width,h=c.height;
+    g.fillStyle='#15394b';g.fillRect(0,0,w,h);
+    g.strokeStyle='#234d5d';g.lineWidth=.8;
+    for(let lon=-150;lon<180;lon+=30){const [x]=textureXY(lon,0,w,h);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
+    for(let lat=-60;lat<=60;lat+=30){const [,y]=textureXY(0,lat,w,h);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+    for(const f of features){
+      const p=f.properties,r=energy.get(p.iso3),v=r?.value;
+      g.fillStyle=selected===p?'#d9b879':energyMode?(Number.isFinite(v)?'hsl(165 52% '+(26+Math.min(45,Math.log10(1+v)*12))+'%)':'#53636a'):'#527e70';
+      g.strokeStyle=selected===p?'#ffe9b0':'#a0bcb2';g.lineWidth=selected===p?3:1.05;
+      g.beginPath();
+      for(const poly of polygons(f))for(const ring of poly){ring.forEach(([lon,lat],i)=>{const [x,y]=textureXY(lon,lat,w,h);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();}
+      g.fill('evenodd');g.stroke();
+    }
+    this.texture.needsUpdate=true;
+    for(const obj of [...this.points.children]){this.points.remove(obj);obj.geometry.dispose();obj.material.dispose();}
+    for(const {key,features:rows} of overlays){
+      const coords=[];
+      for(const f of rows){const p=f.geometry?.coordinates;if(f.geometry?.type!=='Point'||!Array.isArray(p)||p.length<2||!p.slice(0,2).every(Number.isFinite)||Math.abs(p[0])>180||Math.abs(p[1])>90)continue;coords.push(...lonLatVector(p[0],p[1],1.008));}
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
+      const material=new THREE.PointsMaterial({color:{airports:0x83d8ff,earthquakes:0xff9d71,history:0xf5d58c}[key],size:key==='history'?.009:.016,transparent:true,opacity:.85,sizeAttenuation:true,depthWrite:false});
+      this.points.add(new THREE.Points(geometry,material));
+    }
+    this.schedule();
+  }
+  schedule(){if(!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.render();});}
+  render(){
+    const c=this.canvas,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+    this.renderer.setSize(w,h,false);this.camera.aspect=w/h;
+    this.camera.position.set(...lonLatVector(this.lon,this.lat,this.distance));this.camera.lookAt(0,0,0);this.camera.updateProjectionMatrix();this.renderer.render(this.scene,this.camera);
+  }
+  pick(event){
+    const rect=this.canvas.getBoundingClientRect();
+    this.ray.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1),this.camera);
+    const hit=this.ray.intersectObject(this.earth,false)[0];if(!hit)return;
+    const [lon,lat]=vectorLonLat(hit.point.x,hit.point.y,hit.point.z);
+    const f=pickCountry(this.features,lon,lat);if(f)this.onCountry(f.properties);
+  }
+}
