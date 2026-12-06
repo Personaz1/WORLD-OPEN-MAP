@@ -16,3 +16,18 @@ The five modes consume the v1 research-only bundle: country polygons, 2024 total
 
 ## Limits
 This is a dependency-free flat Canvas baseline, not the final map engine or globe. Antimeridian behavior, accessibility, mobile performance and real geometry validation require work. Crosswalk checksum is verified but mapping semantics are not yet consumed; the current energy join is explicitly provisional. Bundle integrity is not evidence of publication permission. Do not deploy research data. The existing main atlas is unchanged.
+
+## Iteration 2 — source chronology and strict overview joins
+
+Dot's Issue #3 research is now available in PR #2. The historical control filters Pleiades records by their inclusive source date bounds. Unknown/reversed intervals remain unknown and can be included explicitly. Signed source year zero is retained as provided; no calendar convention or founding date is inferred. Modern Natural Earth boundaries remain a geographic reference, not historical borders.
+
+Energy accepts only unique exact ISO3 matches in the actual overview geometry, 2024 total electricity generation in TWh, finite nonnegative values, and holds FRA/NOR/XKX based on Dot's documented scope review. The hold list is provisional and must eventually be supplied by a versioned crosswalk. Dot's 1:50m sidecar is not yet consumed: applying its IDs to 1:110m as though the geometries were equivalent would be incorrect. The UI displays held/matched counts rather than fabricating missing observations.
+
+Local verification on 2026-12-06:
+- `node --input-type=module --check < atlas/atlas.js`: passed.
+- `node atlas/test_logic.cjs`: four checks passed.
+- `node --test atlas/test_temporal.mjs`: nine tests passed.
+- All five changed code/HTML blobs match the locally checked files by Git SHA.
+- Browser rendering, performance, actual interaction and real bundle import are still unverified. No public release or full live source import was performed.
+
+Next: WDI population series reader, review-bound crosswalk consumer, and comparative renderer smoke test. Pleiades public display remains blocked pending contributor attribution restoration and review.
