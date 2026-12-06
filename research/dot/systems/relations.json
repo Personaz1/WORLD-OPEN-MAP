@@ -1,0 +1,242 @@
+{
+  "schema": "civilization_os_relations_research_v1",
+  "status": "research contract candidates only; not foundation or a deployed release",
+  "kind_taxonomy": {
+    "observed": "source interpretation as published (may include provider estimates)",
+    "derived": "deterministic transform of source inputs",
+    "modeled": "estimated with explicit analytical model and uncertainty, not introduced in this issue",
+    "hypothetical": "sandbox assumptions, not actual data or forecast"
+  },
+  "relations": [
+    {
+      "id": "electricity.generation_per_midyear_person.v1",
+      "kind": "derived",
+      "inputs": [
+        {
+          "series_id": "ember.yearly.total_generation",
+          "statistical_scope": "annual generation by Ember economy, declared EIs/Eurostat etc",
+          "licence": "CC BY 4.0",
+          "terms_url": "https://ember-energy.org/creative-commons/",
+          "attribution": "Ember — Yearly Electricity Data",
+          "use_limit": null
+        },
+        {
+          "series_id": "wdi.SP.POP.TOTL.source2",
+          "statistical_scope": "WDI de facto midyear population",
+          "licence": "CC BY 4.0 exact series label; dataset terms/third-party exceptions",
+          "terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+          "attribution": "The World Bank: World Development Indicators, Population, total; UN Population Division, NSOs, Eurostat and UNSD as listed",
+          "use_limit": null
+        }
+      ],
+      "formula": "1e9 * annual_generation_twh / midyear_population_persons",
+      "unit": "kWh/person/year",
+      "denominator": "positive total midyear persons for same publisher economy and year",
+      "time": {
+        "resolution": "calendar_year",
+        "sample": 2024,
+        "alignment": "same nominal annual year; no nearest or previous year"
+      },
+      "geography": {
+        "join": "explicit reviewed publisher economy allowlist; matching code alone is not evidence of equivalent footprint",
+        "reviewed_sample": [
+          "BRA",
+          "ESP",
+          "IND",
+          "ZAF"
+        ],
+        "withheld": [
+          "FRA",
+          "NOR",
+          "XKX"
+        ],
+        "geometry_assignment": false
+      },
+      "null_zero": "Input null/absence/forecast or denominator zero => hold numeric result. Source generation equal zero is a valid zero if population > 0.",
+      "validation": [
+        "Check same publisher economy and year",
+        "Check TWh and persons units",
+        "Require nonnegative finite generation and positive finite population",
+        "Never sum a total and its component fuels"
+      ],
+      "uncertainty": "Generation has producer-specific methodological differences and can be revised; denominator is estimated. No uncertainty interval inferred; compatible here only at publisher-economy level.",
+      "output_use": {
+        "status": "minimal attributed transformed sample; no public release approved",
+        "attribution": "Ember and World Bank WDI + named underlying publishers; preserve sources and mark transformations.",
+        "nonmeanings": [
+          "electricity consumption or access",
+          "grid reliability",
+          "household per-person use"
+        ]
+      },
+      "evidence_urls": [
+        "https://ember-energy.org/data/yearly-electricity-data/",
+        "https://files.ember-energy.org/public-downloads/ember_electricity_data_methodology.pdf",
+        "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      ],
+      "verification": "../verification/world-systems-results.json#energy_per_person"
+    },
+    {
+      "id": "access.urban_and_internet_same_year_pair.v1",
+      "kind": "derived",
+      "inputs": [
+        {
+          "series_id": "wdi.SP.URB.TOTL.IN.ZS.source2",
+          "statistical_scope": "urban share under national definitions",
+          "licence": "CC BY 4.0 exact series label; dataset terms",
+          "terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+          "attribution": "The World Bank WDI; UN Population Division World Urbanization Prospects",
+          "use_limit": null
+        },
+        {
+          "series_id": "wdi.IT.NET.USER.ZS.source2",
+          "statistical_scope": "internet use in surveyed population in last 3 months",
+          "licence": "CC BY 4.0 exact WDI series, subject to third-party conditions",
+          "terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+          "attribution": "The World Bank WDI; ITU World Telecommunication/ICT Indicators Database",
+          "use_limit": "Cannot treat direct raw ITU data as CC BY WDI series"
+        }
+      ],
+      "formula": "pair(urban_percent, internet_use_percent) on (publisher_economy, year); no gap or inferred conditional proportion",
+      "unit": "two percentages (0–100), not ratios or percentage points",
+      "denominator": "Total population for urban; eligible study population for internet use.",
+      "time": {
+        "resolution": "calendar_year",
+        "sample": 2024,
+        "alignment": "same year; no silent carry-forward"
+      },
+      "geography": {
+        "join": "same publisher WDI economy ID within reviewed release",
+        "geometry_assignment": false
+      },
+      "null_zero": "Explicit null, not returned, provider forecast and measured zero distinct; withheld when either is unavailable.",
+      "validation": [
+        "Exact source=2 and expected indicator IDs",
+        "Check each semantic percentage unit and [0,100]",
+        "Require paired year/economy"
+      ],
+      "uncertainty": "Survey sampling and urban definition differences. These are aggregate marginals, not an urban/rural cross-tab; selection is not representative worldwide.",
+      "output_use": {
+        "status": "minimal attributed WDI pairing; hold any raw/direct ITU reuse pending applicable terms",
+        "attribution": "World Bank WDI, UN Population Division and ITU; indicator URLs and release vintage."
+      },
+      "evidence_urls": [
+        "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+        "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+        "https://datahub.itu.int/about/"
+      ],
+      "verification": "../verification/world-systems-results.json#urban_internet_pairs"
+    },
+    {
+      "id": "trade.bilateral_annual_goods_export.v1",
+      "kind": "provider_reported_or_estimated_edge",
+      "inputs": [
+        {
+          "series_id": "un_comtrade.public_preview.C/A/HS.X.TOTAL.primaryValue",
+          "statistical_scope": "annual merchandise exports by reporting/partner statistical areas; TOTAL; X; HS class actual H6",
+          "licence": "UN Comtrade service/licence; not an unrestricted open-data grant",
+          "terms_url": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+          "attribution": "Source: UN Comtrade",
+          "use_limit": "Free bounded preview; avoid bulk raw API, proxies and broad raw re-dissemination; small attributed display only within policy."
+        }
+      ],
+      "formula": "Observed or provider-estimated edge: exporter reporting code -> partner statistical code; X from that reporter; no mirrored M substitution.",
+      "unit": "nominal USD (primaryValue; export sample FOB-compatible, not weight)",
+      "denominator": null,
+      "time": {
+        "resolution": "year",
+        "sample": 2023,
+        "alignment": "both directions use same reference year; no temporal harmonization"
+      },
+      "geography": {
+        "namespace": "UN_Comtrade_reporter_partner_statistical_codes",
+        "sample_codes": [
+          724,
+          251
+        ],
+        "join": "251 refers to French customs/statistical area, not M49 250 or a polygon; opposite exporter queries are separate records",
+        "geometry_assignment": false
+      },
+      "null_zero": "An unavailable edge or limited preview response is missing, never zero; explicit nulls distinct; numeric zero retained if returned.",
+      "validation": [
+        "Verify C/A, commodity TOTAL, X, exact IDs/year; keep classification/version, isAggregate, isReported and estimation flags",
+        "Check secondary partner=0, customs=C00, mode=0 for this sample scope",
+        "Do not infer route, mode, transit, capacity or complete graph from preview",
+        "Verify reverse via swapped exporter/partner with X, not mirror imports"
+      ],
+      "uncertainty": "Trade valuation, customs statistical areas, re-exports, classification, annual revisions, aggregate flags and coverage affect interpretation. Reported field is false for sample rows.",
+      "output_use": {
+        "status": "validation and hashes only; no raw values in Git, no raw public mirror",
+        "attribution": "Source: UN Comtrade, with codes, annual slice and policy link. Production/viz rights to be reviewed separately."
+      },
+      "evidence_urls": [
+        "https://comtrade.un.org/en/api-docs",
+        "https://uncomtrade.org/docs/reporter-country-codes-and-their-custom-areas/",
+        "https://uncomtrade.org/docs/trade-valuation/",
+        "https://uncomtrade.org/docs/re-dissemination-of-data/"
+      ],
+      "verification": "../verification/world-systems-results.json#trade_edges_validation_only"
+    },
+    {
+      "id": "electricity.bilateral_signed_net_power_integral.v1",
+      "kind": "derived",
+      "inputs": [
+        {
+          "series_id": "energy_charts.v2.cbpf",
+          "statistical_scope": "provider physical cross-border power",
+          "licence": "CC BY 4.0 displayed in response",
+          "terms_url": "https://api.energy-charts.info/openapi.json",
+          "attribution": "Energy-Charts.info / Fraunhofer ISE",
+          "use_limit": null
+        },
+        {
+          "series_id": "energy_charts.v2.cbet",
+          "statistical_scope": "provider scheduled commercial exchanges; kept in a separate layer",
+          "licence": "CC BY 4.0 displayed in response",
+          "terms_url": "https://api.energy-charts.info/openapi.json",
+          "attribution": "Energy-Charts.info / Fraunhofer ISE",
+          "use_limit": null
+        }
+      ],
+      "formula": "For reporter-neighbour signed NET power p_t in GW at interval start, integrate 0.25h×sum(max(p_t,0)) into reporter and 0.25h×sum(max(-p_t,0)) out. These are direction components of NET power, not gross coincident exchange. Separate physical and scheduled.",
+      "unit": "GWh on explicit window; input GW",
+      "denominator": "15-minute interval length; coverage denominator = expected intervals in window",
+      "time": {
+        "resolution": "PT15M",
+        "sample_window_utc": [
+          "2025-01-15T00:00:00Z",
+          "2025-01-15T02:00:00Z"
+        ],
+        "alignment": "normalize offset to UTC, half-open [start,end), reject misaligned or duplicate interval"
+      },
+      "geography": {
+        "namespace": "energy_charts_country_series",
+        "reporter": "ES",
+        "neighbours": [
+          "FR",
+          "PT"
+        ],
+        "join": "Use published reporter and labelled neighbour series; no plant, line, political footprint or implicit mapping. Do not double-count reciprocal feed."
+      },
+      "null_zero": "Missing timestamp, explicit null, zero distinct. With gaps show coverage and labelled partial data, suppress complete-period total; zeros require numeric samples.",
+      "validation": [
+        "Check schema/unit, sign convention and attribution metadata",
+        "Require explicit bilateral series id; ignore source sum",
+        "Physical cbpf and scheduled cbet distinct, do not add them",
+        "For a future two-sided reconciliation compare sign and scope; never silently average discrepancy"
+      ],
+      "uncertainty": "Integration assumes interval-representative power. Net series not gross bidirectional transmission, capacity, no causal or outage claims. Short historical window not annual evidence.",
+      "output_use": {
+        "status": "small attributed derived window fixture; code does not expose live feed, sites or equipment",
+        "attribution": "Energy-Charts.info / Fraunhofer ISE, CC BY 4.0; identify selected windows and integration."
+      },
+      "evidence_urls": [
+        "https://api.energy-charts.info/openapi.json",
+        "https://www.energy-charts.info/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "verification": "../verification/world-systems-results.json#electricity_windows"
+    }
+  ],
+  "deferred": "No transport corridor inferred from airport coordinates or reporting-country totals. A fifth layer needs observed bilateral aggregate stage/partner data and a compatible licence."
+}
