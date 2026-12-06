@@ -1,0 +1,210 @@
+{
+  "snapshot_utc": "2026-12-06",
+  "meaning": "Temporary probe error or non-data result in the released snapshot, not an assertion of upstream downtime. Earlier documentation attempts are separately retained in documentation-probes.json.",
+  "candidate_not_confirmed": [
+    {
+      "id": "core:gdacs-global-disaster-events",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP",
+      "result": "not-confirmed",
+      "evidence": "HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "core:un-locode",
+      "url": "https://unece.org/trade/cefact/unlocode-code-list-country-and-territory",
+      "result": "not-confirmed",
+      "evidence": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "core:world-bank-wits-trade-stats",
+      "url": "https://wits.worldbank.org/API/V1/SDMX/V21/rest/data/datasource/tradestats-trade/reporter/USA/year/2019/partner/WLD/product/Total/indicator/XPRT-TRD-VL?format=JSON",
+      "result": "not-confirmed",
+      "evidence": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "core:federal-reserve-fred-csv-fed-funds-rate",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS&cosd=2024-01-01",
+      "result": "not-confirmed",
+      "evidence": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "core:us-census-acs-5-year-total-population",
+      "url": "https://api.census.gov/data/2023/acs/acs5?get=NAME%2CB01003_001E&for=state%3A%2A",
+      "result": "not-confirmed",
+      "evidence": "Expecting value: line 1 column 1 (char 0)"
+    }
+  ],
+  "documentation_http_errors": [
+    {
+      "url": "https://comtrade.un.org/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://developers.openalex.org/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://docs.overturemaps.org/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://docs.overturemaps.org/attribution/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://docs.whgazetteer.org/content/license.html",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://docs.whgazetteer.org/content/technical/apis.html",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/STAC.html",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://download.geonames.org/export/dump/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://earthquake.usgs.gov/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://ember-energy.org/creative-commons/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://ember-energy.org/data/electricity-data-explorer/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://eonet.gsfc.nasa.gov/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://eonet.gsfc.nasa.gov/docs/v3",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://eonet.gsfc.nasa.gov/what-is-eonet",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://epoch.ai/data/notable-ai-models",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/faq/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/legal/",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "url": "https://fredhelp.stlouisfed.org/fred/data/downloading/",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "url": "https://obis.org/data/policy/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://pleiades.stoa.org/credits",
+      "error": "The read operation timed out"
+    },
+    {
+      "url": "https://power.larc.nasa.gov/docs/references/acknowledgements/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://ror.org/",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://ror.org/terms/",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://support.datacite.org/docs/datacite-metadata-schema-v44",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://ucdp.uu.se/downloads/ucdp-codebook-peace-agreements-221.pdf",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://unece.org/trade/cefact/unlocode-code-list-country-and-territory",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://unece.org/trade/uncefact/unlocode",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Accessing_data",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://www.census.gov/about/policies/open-gov/data.html",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://www.earthdata.nasa.gov/data/tools/gibs",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.gbif.org/terms",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.wri.org/data/global-power-plant-database",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ]
+}

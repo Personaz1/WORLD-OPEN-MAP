@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Civilization OS Research source manifest",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "provider",
+      "type",
+      "theme",
+      "title",
+      "available_data",
+      "coverage",
+      "cadence",
+      "last_provider_update",
+      "free_limits",
+      "registration",
+      "license",
+      "restrictions",
+      "terms_url",
+      "public_web_mode",
+      "official_url",
+      "api_docs_url",
+      "probe_url",
+      "verification",
+      "evidence",
+      "checked_utc",
+      "coverage_details",
+      "provider_dataset_id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "provider": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "theme": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "available_data": {
+        "type": "string"
+      },
+      "coverage": {
+        "type": "string"
+      },
+      "cadence": {
+        "type": "string"
+      },
+      "last_provider_update": {
+        "type": "string"
+      },
+      "free_limits": {
+        "type": "string"
+      },
+      "registration": {
+        "type": "string"
+      },
+      "license": {
+        "type": "string"
+      },
+      "restrictions": {
+        "type": "string"
+      },
+      "terms_url": {
+        "type": "string"
+      },
+      "public_web_mode": {
+        "type": "string"
+      },
+      "official_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      },
+      "api_docs_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      },
+      "probe_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      },
+      "verification": {
+        "type": "string",
+        "enum": [
+          "catalog-only",
+          "data",
+          "documentation",
+          "file-sample",
+          "file-signature",
+          "granule-index",
+          "not-confirmed",
+          "stac-items"
+        ]
+      },
+      "evidence": {
+        "type": "string"
+      },
+      "checked_utc": {
+        "type": "string",
+        "format": "date"
+      },
+      "coverage_details": {
+        "type": "string"
+      },
+      "provider_dataset_id": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,912 @@
+[
+  {
+    "url": "https://api.energy-charts.info/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://api.obis.org/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://api.opencitations.net/index/v2",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://api.protectedplanet.net/",
+    "http": 200,
+    "content_type": "text/html;charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://bulks-faostat.fao.org/production/datasets_E.json",
+    "http": 200,
+    "content_type": "application/json",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://centre.humdata.org/ufaqs/about-the-humanitarian-data-exchange-api/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
+    "http": 200,
+    "content_type": "text/html;charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf",
+    "http": 200,
+    "content_type": "application/pdf",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://comtrade.un.org/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://comtrade.un.org/en/api-docs",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://data.ecb.europa.eu/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://data.ecb.europa.eu/help/api/overview",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://data.humdata.org/faqs/licenses",
+    "http": 202,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://databrowser.uis.unesco.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://datacite.org/",
+    "http": 202,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://dataspace.copernicus.eu/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://dataspace.copernicus.eu/terms-and-conditions",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://developers.cloudflare.com/radar/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://developers.openalex.org/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://docs.overturemaps.org/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://docs.overturemaps.org/attribution/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://docs.whgazetteer.org/content/license.html",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://docs.whgazetteer.org/content/technical/apis.html",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://documentation.dataspace.copernicus.eu/APIs/STAC.html",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://download.geonames.org/export/dump/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://earthquake.usgs.gov/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://ember-energy.org/creative-commons/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://ember-energy.org/data/electricity-data-explorer/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://ember-energy.org/data/yearly-electricity-data/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://eonet.gsfc.nasa.gov/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://eonet.gsfc.nasa.gov/docs/v3",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://eonet.gsfc.nasa.gov/what-is-eonet",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://epoch.ai/data/notable-ai-models",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://firms.modaps.eosdis.nasa.gov/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://firms.modaps.eosdis.nasa.gov/api/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://firms.modaps.eosdis.nasa.gov/faq/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://fred.stlouisfed.org/legal/",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://fredhelp.stlouisfed.org/fred/data/downloading/",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://geodata.bts.gov/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://github.com/wri/global-power-plant-database",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://globalfishingwatch.org/datasets-and-code/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://globalfishingwatch.org/our-apis/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://help.openalex.org/data/licenses/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://hub.marinecadastre.gov/pages/vesseltraffic",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://huggingface.co/docs/hub/api",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://huggingface.co/docs/hub/rate-limits",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://huggingface.co/models",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://icr.ethz.ch/data/cshapes/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ioda.inetintel.cc.gatech.edu/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ioda.inetintel.cc.gatech.edu/ioda-api-documentation",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://nasa-gibs.github.io/gibs-api-docs/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://nominatim.org/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://nominatim.org/release-docs/latest/api/Search/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://obis.org/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://obis.org/data/policy/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://open-meteo.com/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://open-meteo.com/en/docs",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://open-meteo.com/en/pricing",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://openalex.org/",
+    "http": 200,
+    "content_type": "text/html;charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://opencitations.net/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://opencitations.net/download",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://opentopography.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://opentopography.org/developers",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://operations.osmfoundation.org/policies/nominatim/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ourairports.com/data/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ourairports.com/help/data-dictionary.html",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://overturemaps.org/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://pageviews.wmcloud.org/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://planetarycomputer.microsoft.com/docs/concepts/data-catalog/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://planetarycomputer.microsoft.com/docs/concepts/sas/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://pleiades.stoa.org/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://pleiades.stoa.org/credits",
+    "error": "The read operation timed out"
+  },
+  {
+    "url": "https://pleiades.stoa.org/downloads",
+    "http": 200,
+    "content_type": "text/html;charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://population.un.org/dataportalapi/index.html",
+    "http": 200,
+    "content_type": "text/html;charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://population.un.org/wpp",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/docs/references/acknowledgements/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://radar.cloudflare.com/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ror.org/",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "url": "https://ror.org/terms/",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "url": "https://ror.readme.io/docs/rest-api",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://stat.ripe.net/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://stat.ripe.net/docs/data-api/ripestat-data-api",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://support.datacite.org/docs/api",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://support.datacite.org/docs/datacite-metadata-schema-v44",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://techdocs.gbif.org/en/openapi/v1/occurrence",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ucdp.uu.se/apidocs/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ucdp.uu.se/downloads/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://ucdp.uu.se/downloads/ucdp-codebook-peace-agreements-221.pdf",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261.pdf",
+    "http": 200,
+    "content_type": "application/pdf",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://uis.unesco.org/en/terms-use",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://uis.unesco.org/en/uis-api",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://unece.org/trade/cefact/unlocode-code-list-country-and-territory",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://unece.org/trade/uncefact/unlocode",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://unstats.un.org/SDGAPI/swagger/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://unstats.un.org/sdgs/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://unstats.un.org/sdgs/dataportal",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://whgazetteer.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Accessing_data",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://wiki.openstreetmap.org/wiki/Planet.osm",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://wits.worldbank.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://wits.worldbank.org/witsapiintro.aspx",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.bts.gov/geospatial/national-transportation-atlas-database",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.census.gov/about/policies/open-gov/data.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.census.gov/programs-surveys/acs/data.html",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.cloudflare.com/terms/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.crossref.org/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.earthdata.nasa.gov/data/tools/gibs",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.eia.gov/opendata/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.eia.gov/opendata/documentation.php",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.energy-charts.info/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.gbif.org/terms",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.gdacs.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.gdacs.org/Knowledge/overview.aspx",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.gdeltproject.org/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.gdeltproject.org/about.html",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.gdeltproject.org/data.html",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.geoboundaries.org/",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.geoboundaries.org/api.html",
+    "http": 200,
+    "content_type": "text/html",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.geonames.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.geonames.org/export/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.hydrosheds.org/page/license",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.hydrosheds.org/products/hydrobasins",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.naturalearthdata.com/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+    "http": 200,
+    "content_type": "text/plain",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.openhistoricalmap.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.openhistoricalmap.org/copyright",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.openstreetmap.org/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.openstreetmap.org/copyright",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.protectedplanet.net/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.protectedplanet.net/en/legal",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/",
+    "http": 200,
+    "content_type": "text/html;charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023",
+    "http": 200,
+    "content_type": "text/html;charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.seismicportal.eu/",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.seismicportal.eu/fdsn-wsevent.html",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.un.org/en/about-us/terms-of-use",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.usgs.gov/coastal-changes-and-impacts/gmted2010",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.wikidata.org/",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "http": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "method": "GET (max 1 KiB)"
+  },
+  {
+    "url": "https://www.wri.org/data/global-power-plant-database",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

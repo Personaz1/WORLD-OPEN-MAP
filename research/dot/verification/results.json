@@ -1,0 +1,66 @@
+{
+  "snapshot_utc": "2026-12-06",
+  "summary": {
+    "main": 1491,
+    "wdi": 656,
+    "candidate": 28,
+    "verification": {
+      "file-sample": 58,
+      "data": 1055,
+      "file-signature": 79,
+      "granule-index": 275,
+      "stac-items": 24
+    },
+    "providers": {
+      "Прямые источники": 36,
+      "GBIF": 97,
+      "HDX": 52,
+      "Eurostat": 938,
+      "FAOSTAT": 69,
+      "NASA Earthdata": 275,
+      "Microsoft Planetary Computer": 24
+    },
+    "topics": {
+      "Авиация": 2,
+      "Биоразнообразие": 97,
+      "География": 6,
+      "Геополитика": 2,
+      "Гуманитарные данные": 23,
+      "Демография": 96,
+      "Дополнительно: вода": 1,
+      "Дополнительно: знания": 1,
+      "Дополнительно: космос": 1,
+      "Дополнительно: экология": 1,
+      "Здоровье": 19,
+      "Здоровье, образование и общество": 93,
+      "ИИ": 1,
+      "Интернет": 3,
+      "Интернет, наука и технологии": 128,
+      "История": 3,
+      "Катастрофы": 6,
+      "Климат": 1,
+      "Климат и экология": 128,
+      "Наука": 4,
+      "Продовольствие и гуманитарные данные": 3,
+      "Продовольствие, сельское хозяйство и ресурсы": 69,
+      "Региональная и социальная статистика": 94,
+      "Сельское хозяйство и рыболовство": 70,
+      "Спутники и науки о Земле": 275,
+      "Спутники, климат и география": 24,
+      "Судоходство": 1,
+      "Торговля": 26,
+      "Транспорт и логистика": 129,
+      "Экономика": 98,
+      "Энергетика": 86
+    }
+  },
+  "detail_location": "../catalog/sources.json (probe_url, verification, evidence, checked_utc); ../catalog/world-bank.json (same fields)",
+  "authoritative_snapshot": true,
+  "links_checked": "documentation-probes.json",
+  "files": {
+    "catalog/sources.json": "cd2ba153341e7347735fabb028d81a955cb90da80857198d2fd31f017c82bd78",
+    "catalog/sources.csv": "91e59051447559ee604d31e8f8da7d4efe2019af1d2e12bf747d4167d9e419aa",
+    "catalog/world-bank.json": "2fa2eff033aa9cc42bac490970d553dbc12260a1c3fed15b15b79328efccfbcf",
+    "platforms/comparison.csv": "985c6b51183e8b2fbe0de75779995f477e6ff9db44772f723609fedd0264ac9d"
+  }
+}

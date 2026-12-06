@@ -1,0 +1,10 @@
+# Civilization OS / Dot Research
+
+Изолированный исследовательский контур Civilization OS. Этот каталог дополняет (и не заменяет) существующий реестр платформы. Он не меняет код, схему приложения или архитектурную ветку.
+
+- [Статус](STATUS.md) и [изменения](CHANGELOG.md).
+- [Снимок источников (JSON)](catalog/sources.json), [CSV](catalog/sources.csv), [656 рядов WDI](catalog/world-bank.json) и [схема](catalog/schema.json).
+- [Результаты и контрольные суммы](verification/results.json), [исключения](verification/failures.json).
+- [23 платформы и библиотеки](platforms/comparison.md), [первичный отчёт](reports/initial-research.md).
+
+Идентичность записи задаёт издательский ключ / dataset ID, а не наблюдение, страна в таблице или числовое значение. Источники с общим API не являются независимыми поставщиками. Уровни `data`, `file-sample`, `file-signature`, `granule-index` и `stac-items` не взаимозаменяемы. Бесплатный доступ не даёт прав на публичное отображение или переиздание сам по себе.
