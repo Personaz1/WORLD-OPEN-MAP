@@ -18,3 +18,5 @@
 [Воспроизводимый пилот пяти слоёв](pilot/README.md): холодная загрузка, кэш, сопоставление и локальный экспорт.
 
 [Issue #3: crosswalk](standards/crosswalk.md) · [annual WDI series](history/annual-series.md) · [pilot release review](reports/pilot-release-review.md).
+
+[Issue #4: global demography](history/global-demography.md) · [Pleiades preferred JSON and credits](history/pleiades-attribution.md) · [private atlas handoff](reports/atlas-handoff.md).

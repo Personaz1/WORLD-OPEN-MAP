@@ -1,11 +1,11 @@
 # Статус
 
-**Issue #3** · 6 декабря 2026 UTC · ветка `research/dot`; [PR #2](https://github.com/Personaz1/WORLD-OPEN-MAP/pull/2). Foundation и main не изменяются, merge не выполняется.
+**Issue #4, 6 декабря 2026 UTC.** Ветка `research/dot`; [PR #2](https://github.com/Personaz1/WORLD-OPEN-MAP/pull/2). Foundation/UI/core и main не изменяются, merge не выполняется.
 
-- [Кроссворк](standards/crosswalk.md): 191/194 Ember и 4 094/4 224 аэропортов по строгому ключу 1:50m против 164 и 3 923 соответственно на 1:110m. FRA/NOR/XKX сохранены без автоматической привязки. Землетрясения и исторические места не получают современных стран.
-- [Годовой ряд WDI](history/annual-series.md): 396 записей на пяти страницах, шесть областей/стран, 1960–2025. Не вернувшийся 2026 не считается нулём или прогнозом. Отдельная живая проверка подтвердила явные null; исходные ответы и числовой ряд не коммитились.
-- [Условия выпуска](reports/pilot-release-review.md): проверены отдельно по пяти слоям. У Pleiades legacy CSV, переход на предпочтительный JSON требует отдельного бюджета и восстановления атрибуции.
-- [TTL/revalidation](verification/issue3-pilot-recheck.json): USGS естественно истёк; у четырёх других TTL не прошёл. В принудительном повторе 4 ответа 304 и неизменный 200 Ember. Подтверждена совместимость экспортера; повтор после суток ещё ожидается.
-- [Пилот](pilot/README.md), [100 контрактов](connectors/index.json), [исходный каталог](catalog/sources.json), [656 WDI рядов](catalog/world-bank.json), [23 платформы](platforms/comparison.md) сохранены.
+- [Глобальная демография](history/global-demography.md): 217 экономик и 49 агрегатов, 17 556 строк с сохранёнными null/пропусками. 21 GET, 18 страниц. Основной v1 и отдельные агрегаты, roster и coverage; полные данные только в приватной выгрузке.
+- [Pleiades JSON](history/pleiades-attribution.md): 6 pinned мест, сохранены роли авторства и неопределённость. Контрольный образец разрешённой маленькой проекции. ZIP ~286,6 MB не скачивался; описана отдельная безопасная обработка полного региона.
+- [Hermes/local handoff](reports/atlas-handoff.md): приватный пятислойный v1 воспроизведён из локального кэша и проверен; v2 identity предложен, не реализован.
+- [Issue #3](standards/crosswalk.md) и [его TTL-замеры](verification/issue3-pilot-recheck.json) раздельны. Офлайн replay Issue #4 не является суточной проверкой; ранее запланированный повтор остаётся pending, новый не создан.
+- [Исходный каталог](catalog/sources.json), [100 контрактов](connectors/index.json), [23 платформы](platforms/comparison.md) сохранены.
 
-Проверки: `python3 research/dot/scripts/test_issue3.py -v` (12 тестов); `python3 research/dot/scripts/test_ingest_pilot.py` (13 тестов). Следующий шаг: дождаться независимого пост-суточного прогона и передать границы выпуска основному проекту без изменений его кода.
+Проверки: `python3 research/dot/scripts/test_issue4.py -v` (10 тестов), независимый валидатор проверил все пять v1 файлов. В Git только минимальные атрибутированные образцы, код, методология и хеши.

@@ -1,0 +1,112 @@
+{
+  "attribution": "Pleiades and the per-object creators and contributors named below. Selected fields from a pinned JSON release.",
+  "kind": "one selected pinned place and one location; not full record",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "one_location": {
+    "accuracy_source": "https://pleiades.stoa.org/features/metadata/dare-3",
+    "accuracy_value_source": 10.0,
+    "association_certainty_uri": "https://pleiades.stoa.org/vocabularies/association-certainty/certain",
+    "attestations": [
+      {
+        "confidence": "confident",
+        "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident",
+        "timePeriod": "roman",
+        "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/roman"
+      }
+    ],
+    "credits": {
+      "contributors": [],
+      "creators": [
+        {
+          "display_name": "Johan Åhlfeldt",
+          "source_author_uri": "https://pleiades.stoa.org/author/jahlfeldt",
+          "status": "named"
+        }
+      ]
+    },
+    "geometry": {
+      "coordinates": [
+        8.681124,
+        49.413509
+      ],
+      "type": "Point"
+    },
+    "id": "dare-location",
+    "location_type_source": [
+      "representative"
+    ],
+    "location_type_uri_source": [
+      "https://pleiades.stoa.org/vocabularies/place-types/settlement"
+    ],
+    "precision_source": null,
+    "source_end_year": 300,
+    "source_start_year": -30,
+    "title": "DARE Location",
+    "uri": "https://pleiades.stoa.org/places/118731/dare-location"
+  },
+  "place": {
+    "canonical_uri": "https://pleiades.stoa.org/places/118731",
+    "credits": {
+      "contributors": [
+        {
+          "display_name": "G. Moosbauer",
+          "source_author_uri": null,
+          "status": "named"
+        },
+        {
+          "display_name": "Sean Gillies",
+          "source_author_uri": "https://pleiades.stoa.org/author/sgillies",
+          "status": "named"
+        },
+        {
+          "display_name": "Johan Åhlfeldt",
+          "source_author_uri": "https://pleiades.stoa.org/author/jahlfeldt",
+          "status": "named"
+        },
+        {
+          "display_name": "Jeffrey Becker",
+          "source_author_uri": "https://pleiades.stoa.org/author/jbecker",
+          "status": "named"
+        },
+        {
+          "display_name": "Tom Elliott",
+          "source_author_uri": "https://pleiades.stoa.org/author/thomase",
+          "status": "named"
+        },
+        {
+          "display_name": "DARMC",
+          "source_author_uri": null,
+          "status": "named"
+        },
+        {
+          "display_name": "M. Puhane",
+          "source_author_uri": null,
+          "status": "named"
+        },
+        {
+          "display_name": "R. Talbert",
+          "source_author_uri": null,
+          "status": "named"
+        }
+      ],
+      "creators": [
+        {
+          "display_name": "H. Bender",
+          "source_author_uri": null,
+          "status": "named"
+        }
+      ]
+    },
+    "id": "pleiades:118731",
+    "modern_country_assignment": null,
+    "representative_point_is_exact_location": false,
+    "representative_point_source": [
+      8.681124,
+      49.413509
+    ],
+    "title": "Roman Heidelberg"
+  },
+  "publisher_rights_notice": "Copyright © The Creators. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+  "release_commit": "b6a6790f71c45e4a4ef60fce296c506f28f458bf",
+  "release_doi": "https://doi.org/10.5281/zenodo.15540082"
+}
