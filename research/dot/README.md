@@ -14,3 +14,5 @@
 - [Ресурсы и эксплуатация](reports/infrastructure.md), [допуск данных к публикации](reports/licensing.md).
 
 Локальная проверка контрактов: `python3 research/dot/scripts/audit_contracts.py`.
+
+[Воспроизводимый пилот пяти слоёв](pilot/README.md): холодная загрузка, кэш, сопоставление и локальный экспорт.
