@@ -1,0 +1,5332 @@
+{
+  "actual": {
+    "elapsed_seconds": 25.918,
+    "logical_gets": 18,
+    "observation_pages": 10,
+    "observations_per_page_limit": 350,
+    "parallelism_limit": 3,
+    "sample_observation_body_bytes": 724233,
+    "successful_response_body_bytes": 854628,
+    "within_byte_budget": 6000000
+  },
+  "api_documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
+  "batch_reported_sourceid": null,
+  "bounded_attempt_note": "First run deliberately rejected a combined null sourceid header; standalone source=2 metadata and explicit source=2 request were confirmed, then rerun retained sourceid=null separately. Prior exploratory requests are outside these actual counts.",
+  "coverage": {
+    "EG.ELC.ACCS.ZS": {
+      "by_economy": {
+        "BRA": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "ESP": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "IND": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            2025
+          ],
+          "explicit_nulls": 34,
+          "first_numeric_year": 1993,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 32,
+          "returned_rows": 66
+        },
+        "KIR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2025
+          ],
+          "explicit_nulls": 41,
+          "first_numeric_year": 2000,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 25,
+          "returned_rows": 66
+        },
+        "NOR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "PSE": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            2025
+          ],
+          "explicit_nulls": 38,
+          "first_numeric_year": 1997,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 28,
+          "returned_rows": 66
+        },
+        "XKX": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "explicit_nulls": 56,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 1999,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 10,
+          "returned_rows": 66
+        },
+        "ZAF": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            2025
+          ],
+          "explicit_nulls": 37,
+          "first_numeric_year": 1996,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 29,
+          "returned_rows": 66
+        }
+      },
+      "by_year": {
+        "1960": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1961": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1962": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1963": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1964": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1965": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1966": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1967": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1968": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1969": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1970": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1971": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1972": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1973": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1974": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1975": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1976": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1977": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1978": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1979": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1980": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1981": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1982": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1983": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1984": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1985": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1986": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1987": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1988": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1989": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1990": {
+          "domain_warnings": 0,
+          "explicit_nulls": 4,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 4,
+          "returned_rows": 8
+        },
+        "1991": {
+          "domain_warnings": 0,
+          "explicit_nulls": 4,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 4,
+          "returned_rows": 8
+        },
+        "1992": {
+          "domain_warnings": 0,
+          "explicit_nulls": 4,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 4,
+          "returned_rows": 8
+        },
+        "1993": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1994": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1995": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1996": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1997": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1998": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1999": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2000": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2001": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2002": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2003": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2004": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2005": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2006": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2007": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2008": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2009": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2010": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2011": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2012": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2013": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2014": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2015": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2016": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2017": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2018": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2019": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2020": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2021": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2022": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2023": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2024": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2025": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "2026": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 8,
+          "numeric": 0,
+          "returned_rows": 0
+        }
+      },
+      "domain_warnings": 0,
+      "explicit_nulls": 299,
+      "forecast_flags": 0,
+      "not_returned": 8,
+      "numeric": 229,
+      "raw_observation_statuses": {
+        "": 528
+      },
+      "raw_units": {
+        "": 528
+      },
+      "returned_rows": 528
+    },
+    "IT.NET.USER.ZS": {
+      "by_economy": {
+        "BRA": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "ESP": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "IND": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1991
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "KIR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            2025
+          ],
+          "explicit_nulls": 38,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 28,
+          "returned_rows": 66
+        },
+        "NOR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "PSE": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2021,
+            2024,
+            2025
+          ],
+          "explicit_nulls": 42,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2023,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 24,
+          "returned_rows": 66
+        },
+        "XKX": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "explicit_nulls": 64,
+          "first_numeric_year": 2017,
+          "forecast_flags": 0,
+          "last_numeric_year": 2018,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 2,
+          "returned_rows": 66
+        },
+        "ZAF": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        }
+      },
+      "by_year": {
+        "1960": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1961": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1962": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1963": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1964": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1965": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1966": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1967": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1968": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1969": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1970": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1971": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1972": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1973": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1974": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1975": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1976": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1977": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1978": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1979": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1980": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1981": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1982": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1983": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1984": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1985": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1986": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1987": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1988": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1989": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1990": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1991": {
+          "domain_warnings": 0,
+          "explicit_nulls": 4,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 4,
+          "returned_rows": 8
+        },
+        "1992": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1993": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1994": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1995": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1996": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1997": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1998": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1999": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "2000": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2001": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2002": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2003": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2004": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2005": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2006": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2007": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2008": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2009": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2010": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2011": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2012": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2013": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2014": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2015": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2016": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2017": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2018": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2019": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2020": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2021": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "2022": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2023": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2024": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "2025": {
+          "domain_warnings": 0,
+          "explicit_nulls": 7,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 1,
+          "returned_rows": 8
+        },
+        "2026": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 8,
+          "numeric": 0,
+          "returned_rows": 0
+        }
+      },
+      "domain_warnings": 0,
+      "explicit_nulls": 299,
+      "forecast_flags": 0,
+      "not_returned": 8,
+      "numeric": 229,
+      "raw_observation_statuses": {
+        "": 528
+      },
+      "raw_units": {
+        "": 528
+      },
+      "returned_rows": 528
+    },
+    "NY.GDP.MKTP.CD": {
+      "by_economy": {
+        "BRA": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "ESP": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "IND": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "KIR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969
+          ],
+          "explicit_nulls": 10,
+          "first_numeric_year": 1970,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 56,
+          "returned_rows": 66
+        },
+        "NOR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "PSE": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993
+          ],
+          "explicit_nulls": 34,
+          "first_numeric_year": 1994,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 32,
+          "returned_rows": 66
+        },
+        "XKX": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007
+          ],
+          "explicit_nulls": 48,
+          "first_numeric_year": 2008,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 18,
+          "returned_rows": 66
+        },
+        "ZAF": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        }
+      },
+      "by_year": {
+        "1960": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1961": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1962": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1963": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1964": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1965": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1966": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1967": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1968": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1969": {
+          "domain_warnings": 0,
+          "explicit_nulls": 3,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 5,
+          "returned_rows": 8
+        },
+        "1970": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1971": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1972": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1973": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1974": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1975": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1976": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1977": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1978": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1979": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1980": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1981": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1982": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1983": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1984": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1985": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1986": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1987": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1988": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1989": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1990": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1991": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1992": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1993": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1994": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1995": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1996": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1997": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1998": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1999": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2000": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2001": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2002": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2003": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2004": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2005": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2006": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2007": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2008": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2009": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2010": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2011": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2012": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2013": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2014": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2015": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2016": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2017": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2018": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2019": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2020": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2021": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2022": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2023": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2024": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2025": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2026": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 8,
+          "numeric": 0,
+          "returned_rows": 0
+        }
+      },
+      "domain_warnings": 0,
+      "explicit_nulls": 92,
+      "forecast_flags": 0,
+      "not_returned": 8,
+      "numeric": 436,
+      "raw_observation_statuses": {
+        "": 528
+      },
+      "raw_units": {
+        "": 528
+      },
+      "returned_rows": 528
+    },
+    "NY.GDP.PCAP.PP.KD": {
+      "by_economy": {
+        "BRA": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989
+          ],
+          "explicit_nulls": 30,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 36,
+          "returned_rows": 66
+        },
+        "ESP": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989
+          ],
+          "explicit_nulls": 30,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 36,
+          "returned_rows": 66
+        },
+        "IND": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989
+          ],
+          "explicit_nulls": 30,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 36,
+          "returned_rows": 66
+        },
+        "KIR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989
+          ],
+          "explicit_nulls": 30,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 36,
+          "returned_rows": 66
+        },
+        "NOR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989
+          ],
+          "explicit_nulls": 30,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 36,
+          "returned_rows": 66
+        },
+        "PSE": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993
+          ],
+          "explicit_nulls": 34,
+          "first_numeric_year": 1994,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 32,
+          "returned_rows": 66
+        },
+        "XKX": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007
+          ],
+          "explicit_nulls": 48,
+          "first_numeric_year": 2008,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 18,
+          "returned_rows": 66
+        },
+        "ZAF": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989
+          ],
+          "explicit_nulls": 30,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 36,
+          "returned_rows": 66
+        }
+      },
+      "by_year": {
+        "1960": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1961": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1962": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1963": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1964": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1965": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1966": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1967": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1968": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1969": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1970": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1971": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1972": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1973": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1974": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1975": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1976": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1977": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1978": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1979": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1980": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1981": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1982": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1983": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1984": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1985": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1986": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1987": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1988": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1989": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "1990": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1991": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1992": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1993": {
+          "domain_warnings": 0,
+          "explicit_nulls": 2,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 6,
+          "returned_rows": 8
+        },
+        "1994": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1995": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1996": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1997": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1998": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1999": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2000": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2001": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2002": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2003": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2004": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2005": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2006": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2007": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "2008": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2009": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2010": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2011": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2012": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2013": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2014": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2015": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2016": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2017": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2018": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2019": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2020": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2021": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2022": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2023": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2024": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2025": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2026": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 8,
+          "numeric": 0,
+          "returned_rows": 0
+        }
+      },
+      "domain_warnings": 0,
+      "explicit_nulls": 262,
+      "forecast_flags": 0,
+      "not_returned": 8,
+      "numeric": 266,
+      "raw_observation_statuses": {
+        "": 528
+      },
+      "raw_units": {
+        "": 528
+      },
+      "returned_rows": 528
+    },
+    "SP.DYN.LE00.IN": {
+      "by_economy": {
+        "BRA": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            2025
+          ],
+          "explicit_nulls": 1,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 65,
+          "returned_rows": 66
+        },
+        "ESP": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            2025
+          ],
+          "explicit_nulls": 1,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 65,
+          "returned_rows": 66
+        },
+        "IND": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            2025
+          ],
+          "explicit_nulls": 1,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 65,
+          "returned_rows": 66
+        },
+        "KIR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            2025
+          ],
+          "explicit_nulls": 1,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 65,
+          "returned_rows": 66
+        },
+        "NOR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            2025
+          ],
+          "explicit_nulls": 1,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 65,
+          "returned_rows": 66
+        },
+        "PSE": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            2025
+          ],
+          "explicit_nulls": 31,
+          "first_numeric_year": 1990,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 35,
+          "returned_rows": 66
+        },
+        "XKX": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            2025
+          ],
+          "explicit_nulls": 1,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 65,
+          "returned_rows": 66
+        },
+        "ZAF": {
+          "domain_warnings": 0,
+          "explicit_null_years": [
+            2025
+          ],
+          "explicit_nulls": 1,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2024,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 65,
+          "returned_rows": 66
+        }
+      },
+      "by_year": {
+        "1960": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1961": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1962": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1963": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1964": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1965": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1966": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1967": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1968": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1969": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1970": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1971": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1972": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1973": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1974": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1975": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1976": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1977": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1978": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1979": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1980": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1981": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1982": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1983": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1984": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1985": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1986": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1987": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1988": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1989": {
+          "domain_warnings": 0,
+          "explicit_nulls": 1,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 7,
+          "returned_rows": 8
+        },
+        "1990": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1991": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1992": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1993": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1994": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1995": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1996": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1997": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1998": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1999": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2000": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2001": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2002": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2003": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2004": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2005": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2006": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2007": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2008": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2009": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2010": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2011": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2012": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2013": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2014": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2015": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2016": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2017": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2018": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2019": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2020": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2021": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2022": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2023": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2024": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2025": {
+          "domain_warnings": 0,
+          "explicit_nulls": 8,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 0,
+          "returned_rows": 8
+        },
+        "2026": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 8,
+          "numeric": 0,
+          "returned_rows": 0
+        }
+      },
+      "domain_warnings": 0,
+      "explicit_nulls": 38,
+      "forecast_flags": 0,
+      "not_returned": 8,
+      "numeric": 490,
+      "raw_observation_statuses": {
+        "": 528
+      },
+      "raw_units": {
+        "": 528
+      },
+      "returned_rows": 528
+    },
+    "SP.URB.TOTL.IN.ZS": {
+      "by_economy": {
+        "BRA": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "ESP": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "IND": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "KIR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "NOR": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "PSE": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "XKX": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        },
+        "ZAF": {
+          "domain_warnings": 0,
+          "explicit_null_years": [],
+          "explicit_nulls": 0,
+          "first_numeric_year": 1960,
+          "forecast_flags": 0,
+          "last_numeric_year": 2025,
+          "not_returned": 1,
+          "not_returned_years": [
+            2026
+          ],
+          "numeric": 66,
+          "returned_rows": 66
+        }
+      },
+      "by_year": {
+        "1960": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1961": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1962": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1963": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1964": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1965": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1966": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1967": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1968": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1969": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1970": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1971": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1972": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1973": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1974": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1975": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1976": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1977": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1978": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1979": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1980": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1981": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1982": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1983": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1984": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1985": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1986": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1987": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1988": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1989": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1990": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1991": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1992": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1993": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1994": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1995": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1996": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1997": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1998": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "1999": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2000": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2001": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2002": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2003": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2004": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2005": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2006": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2007": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2008": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2009": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2010": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2011": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2012": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2013": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2014": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2015": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2016": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2017": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2018": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2019": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2020": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2021": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2022": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2023": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2024": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2025": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 0,
+          "numeric": 8,
+          "returned_rows": 8
+        },
+        "2026": {
+          "domain_warnings": 0,
+          "explicit_nulls": 0,
+          "forecast_flags": 0,
+          "not_returned": 8,
+          "numeric": 0,
+          "returned_rows": 0
+        }
+      },
+      "domain_warnings": 0,
+      "explicit_nulls": 0,
+      "forecast_flags": 0,
+      "not_returned": 8,
+      "numeric": 528,
+      "raw_observation_statuses": {
+        "": 528
+      },
+      "raw_units": {
+        "": 528
+      },
+      "returned_rows": 528
+    }
+  },
+  "first_year_requested": 1960,
+  "full_values_committed_to_git": false,
+  "global_retrieval_estimate": {
+    "max_grid_if_all_67_requested_years_present": 106932,
+    "metadata_logical_gets": 8,
+    "observation_logical_gets_if_page_size_1000": 106,
+    "response_body_bytes_estimate_based_on_sample_row_weight": 24080747,
+    "rows_working_estimate": 105336,
+    "scenario": "266 publisher roster codes including aggregates × 66 returned years × 6, modelled from Issue #4 population; not measured worldwide.",
+    "warning": "Provider series and page weights can differ. This is a separate large batch, outside the bounded sample limit; no price or SLA quoted.",
+    "working_estimate_not_upper_bound": true
+  },
+  "input_hashes": {
+    "meta-EG.ELC.ACCS.ZS": {
+      "bytes": 812,
+      "sha256": "b97baf3b8af89e755fb51e00bf690940fddff51d8af3dbf32849662ece66559b",
+      "url": "https://api.worldbank.org/v2/indicator/EG.ELC.ACCS.ZS?source=2&format=json"
+    },
+    "meta-IT.NET.USER.ZS": {
+      "bytes": 629,
+      "sha256": "6e6fc76f94bda17bd30c3303f1e8965698c93d344c26a556ea6ee18a86c3cc32",
+      "url": "https://api.worldbank.org/v2/indicator/IT.NET.USER.ZS?source=2&format=json"
+    },
+    "meta-NY.GDP.MKTP.CD": {
+      "bytes": 938,
+      "sha256": "51cec1e144a5bad8d92238630c0a305e20116e86d34ad95c7c315ed166255b28",
+      "url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?source=2&format=json"
+    },
+    "meta-NY.GDP.PCAP.PP.KD": {
+      "bytes": 2444,
+      "sha256": "55af4b25be9dc57c2865bc4a208710e7405b00306f8381038d884841d3b1e686",
+      "url": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.PP.KD?source=2&format=json"
+    },
+    "meta-SP.DYN.LE00.IN": {
+      "bytes": 969,
+      "sha256": "a39cb6fddfbbb953053690366243dffe77a266c4deae79c46ce5a06da9f5fc31",
+      "url": "https://api.worldbank.org/v2/indicator/SP.DYN.LE00.IN?source=2&format=json"
+    },
+    "meta-SP.URB.TOTL.IN.ZS": {
+      "bytes": 719,
+      "sha256": "ada77d666a1469f69379933d0597cdd420299806163905af52de79d538da95e6",
+      "url": "https://api.worldbank.org/v2/indicator/SP.URB.TOTL.IN.ZS?source=2&format=json"
+    },
+    "page-001": {
+      "bytes": 72282,
+      "sha256": "6cfe43b06b74a1d47b66f624c457aa1e191c167c0ecc7708997abf97c1ebb76c",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=1"
+    },
+    "page-002": {
+      "bytes": 79161,
+      "sha256": "badb871d789091e73d45193ce0e7b560f38fc7c891c482343d3605f58f04fc29",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=2"
+    },
+    "page-003": {
+      "bytes": 86204,
+      "sha256": "2739378ad88d090162984de1f79b5839dd6c0accc9f114d406cd5306b45ca9e9",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=3"
+    },
+    "page-004": {
+      "bytes": 78040,
+      "sha256": "60c9b73bc48b82e4f8f2b221296b649753a4d49b745cce57d76477db95b4886b",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=4"
+    },
+    "page-005": {
+      "bytes": 79891,
+      "sha256": "f8cd0e958a624ae63c6187ae627cb87c5cf2e153fb6cdea97a341099c4ca403a",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=5"
+    },
+    "page-006": {
+      "bytes": 82460,
+      "sha256": "ff01419350e539207b6812a0d40e4d6f03aaf02244203007cb3bd7a0af55d631",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=6"
+    },
+    "page-007": {
+      "bytes": 77943,
+      "sha256": "a2bb620a20f6485f24793119734a9455434f5208f6ffe09535bd168627be071d",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=7"
+    },
+    "page-008": {
+      "bytes": 80802,
+      "sha256": "cb5291845248c8a4c22947c0501024b7bbb88ba68f93b3c6291958fa0ab466e1",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=8"
+    },
+    "page-009": {
+      "bytes": 82997,
+      "sha256": "5e751075883ee10c07b971d2fda4867a27ba151f45c747d059a01b9f5ea21ce9",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=9"
+    },
+    "page-010": {
+      "bytes": 4453,
+      "sha256": "ca3d706db68f756e025a959757603473d79497ea3748dff260827dde8a71a418",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;KIR;PSE;BRA;ZAF;NOR;XKX/indicator/NY.GDP.MKTP.CD;NY.GDP.PCAP.PP.KD;SP.DYN.LE00.IN;SP.URB.TOTL.IN.ZS;EG.ELC.ACCS.ZS;IT.NET.USER.ZS?source=2&date=1960:2026&format=json&per_page=350&page=10"
+    },
+    "publisher-country-roster": {
+      "bytes": 113954,
+      "sha256": "84a5d5037833b4ea9933917ce845d59c01539cf21b289e49e085a819e35695e8",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=300&page=1"
+    },
+    "wdi-source-roster": {
+      "bytes": 9930,
+      "sha256": "2ef194cd6628fa1b9a9be6a0afeea1458a3865b96caffb39cd24a32fb7752e89",
+      "url": "https://api.worldbank.org/v2/sources/2/country?format=json&per_page=300&page=1"
+    }
+  },
+  "last_year_requested": 2026,
+  "metadata": {
+    "EG.ELC.ACCS.ZS": {
+      "attribution": "The World Bank: World Development Indicators, Access to electricity (% of population) (EG.ELC.ACCS.ZS): SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+      "base_year": null,
+      "binding_terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "code": "EG.ELC.ACCS.ZS",
+      "comparability": "SDG 7.1.1 access estimate, not generation, grid reliability, installed capacity or uptime.",
+      "definition": "Access to electricity is the percentage of population with access to electricity. Electrification data are collected from industry, national surveys and international sources.",
+      "glossary_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.ELC.ACCS.ZS",
+      "hint": "Access to electricity",
+      "indicator_url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "published_api_unit": "",
+      "reuse_scope": "Exact WDI indicator marked CC BY 4.0, World Bank supplemental terms and third-party exceptions apply; never infer rights to external/direct source.",
+      "source_providers": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+      "title": "Access to electricity (% of population)",
+      "unit": "percent_of_population"
+    },
+    "IT.NET.USER.ZS": {
+      "attribution": "The World Bank: World Development Indicators, Individuals using the Internet (% of population) (IT.NET.USER.ZS): World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "base_year": null,
+      "binding_terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "code": "IT.NET.USER.ZS",
+      "comparability": "Individuals who used Internet in the previous 3 months, not subscriptions/network reach; cite ITU. Direct ITU terms are separate.",
+      "definition": "Internet users are individuals who have used the Internet (from any location) in the last 3 months. The Internet can be used via a computer, mobile phone, personal digital assistant, games machine, digital TV etc.",
+      "glossary_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/IT.NET.USER.ZS",
+      "hint": "Individuals using the Internet",
+      "indicator_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "published_api_unit": "",
+      "reuse_scope": "Exact WDI indicator marked CC BY 4.0, World Bank supplemental terms and third-party exceptions apply; never infer rights to external/direct source.",
+      "source_providers": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "title": "Individuals using the Internet (% of population)",
+      "unit": "percent_of_in_scope_individuals"
+    },
+    "NY.GDP.MKTP.CD": {
+      "attribution": "The World Bank: World Development Indicators, GDP (current US$) (NY.GDP.MKTP.CD): Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "base_year": null,
+      "binding_terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "code": "NY.GDP.MKTP.CD",
+      "comparability": "Nominal USD converted at period exchange rates; price and exchange-rate shifts are not real growth.",
+      "definition": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+      "glossary_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.CD",
+      "hint": "GDP (current US$)",
+      "indicator_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "published_api_unit": "",
+      "reuse_scope": "Exact WDI indicator marked CC BY 4.0, World Bank supplemental terms and third-party exceptions apply; never infer rights to external/direct source.",
+      "source_providers": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "title": "GDP (current US$)",
+      "unit": "USD_current"
+    },
+    "NY.GDP.PCAP.PP.KD": {
+      "attribution": "The World Bank: World Development Indicators, GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD): International Comparison Program (ICP), World Bank (WB), uri: https://www.worldbank.org/en/programs/icp/data, note: This information is for ICP’s PPPs utilized in WDI, publisher: International Comparison Program (ICP), date accessed: May 30, 2024, date published: May 30, 2024;\nThe Eurostat PPP Programme, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/databrowser/explore/all/all_themes, publisher: Eurostat;\nThe OECD PPP Programme, Organisation for Economic Co-operation and Development (OECD), uri: https://data-explorer.oecd.org/, publisher: OECD;\nStaff estimates, World Bank (WB);\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nWorld Economic Outlook database, International Monetary Fund (IMF)",
+      "base_year": 2021,
+      "binding_terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "code": "NY.GDP.PCAP.PP.KD",
+      "comparability": "Real per-person PPP at 2021 international-dollar base; not nominal USD, total output, or market exchange rate.",
+      "definition": "This indicator provides values for gross domestic product (GDP) per person expressed in constant international dollars, converted by purchasing power parities (PPPs). PPPs account for the different price levels across countries and thus PPP-based comparisons of economic output are more appropriate for comparing the output of economies and the average material well-being of their inhabitants than exchange-rate based comparisons. \n\nGross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate. This indicator is expressed in constant prices, meaning the series has been adjusted to account for price changes over time. The reference year for this adjustment is 2021. The PPP conversion factor is a currency conversion factor and a spatial price deflator. PPPs convert different currencies to a common currency and, in the process of conversion, equalize their purchasing power by eliminating the differences in price levels between countries, thereby allowing volume or output comparisons of GDP and its expenditure components.",
+      "glossary_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.PCAP.PP.KD",
+      "hint": "constant 2021 international $",
+      "indicator_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "published_api_unit": "",
+      "reuse_scope": "Exact WDI indicator marked CC BY 4.0, World Bank supplemental terms and third-party exceptions apply; never infer rights to external/direct source.",
+      "source_providers": "International Comparison Program (ICP), World Bank (WB), uri: https://www.worldbank.org/en/programs/icp/data, note: This information is for ICP’s PPPs utilized in WDI, publisher: International Comparison Program (ICP), date accessed: May 30, 2024, date published: May 30, 2024;\nThe Eurostat PPP Programme, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/databrowser/explore/all/all_themes, publisher: Eurostat;\nThe OECD PPP Programme, Organisation for Economic Co-operation and Development (OECD), uri: https://data-explorer.oecd.org/, publisher: OECD;\nStaff estimates, World Bank (WB);\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nWorld Economic Outlook database, International Monetary Fund (IMF)",
+      "title": "GDP per capita, PPP (constant 2021 international $)",
+      "unit": "international_dollar_constant_2021_per_person"
+    },
+    "SP.DYN.LE00.IN": {
+      "attribution": "The World Bank: World Development Indicators, Life expectancy at birth, total (years) (SP.DYN.LE00.IN): World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+      "base_year": null,
+      "binding_terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "code": "SP.DYN.LE00.IN",
+      "comparability": "Period life expectancy at birth at prevailing mortality patterns, not a forecast of the actual lifespan of a birth cohort.",
+      "definition": "Life expectancy at birth indicates the number of years a newborn infant would live if prevailing patterns of mortality at the time of its birth were to stay the same throughout its life.",
+      "glossary_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.DYN.LE00.IN",
+      "hint": "Life expectancy at birth",
+      "indicator_url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "published_api_unit": "",
+      "reuse_scope": "Exact WDI indicator marked CC BY 4.0, World Bank supplemental terms and third-party exceptions apply; never infer rights to external/direct source.",
+      "source_providers": "World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+      "title": "Life expectancy at birth, total (years)",
+      "unit": "years"
+    },
+    "SP.URB.TOTL.IN.ZS": {
+      "attribution": "The World Bank: World Development Indicators, Urban population (% of total population) (SP.URB.TOTL.IN.ZS): World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+      "base_year": null,
+      "binding_terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "code": "SP.URB.TOTL.IN.ZS",
+      "comparability": "Persons in urban areas under national definitions, not built-up area or standardized DEGURBA; national definitions change.",
+      "definition": "Urban population refers to people living in urban areas as defined by national statistical offices. The data are collected and smoothed by United Nations Population Division.",
+      "glossary_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.URB.TOTL.IN.ZS",
+      "hint": "Urban population",
+      "indicator_url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "published_api_unit": "",
+      "reuse_scope": "Exact WDI indicator marked CC BY 4.0, World Bank supplemental terms and third-party exceptions apply; never infer rights to external/direct source.",
+      "source_providers": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+      "title": "Urban population (% of total population)",
+      "unit": "percent_of_total_population"
+    }
+  },
+  "normalized_bytes": 1664833,
+  "normalized_sha256": "19971f1d49bd1c885b8545e0a9716734e5e519c6953b4d041983652be0b46ea3",
+  "reported_release_vintage": "2026-11-11",
+  "retrieved_at_utc": "2026-12-06T16:43:08.509078+00:00",
+  "revision_evidence_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/114939-how-are-revisions-managed",
+  "rows": 3168,
+  "sample_only": true,
+  "sample_roster": {
+    "BRA": {
+      "kind": "publisher_economy",
+      "publisher_code": "BRA",
+      "publisher_code_2": "BR",
+      "publisher_country_label": "Brazil",
+      "publisher_region_id": "LCN",
+      "publisher_region_label": "Latin America & Caribbean",
+      "source_2_label": "Brazil"
+    },
+    "ESP": {
+      "kind": "publisher_economy",
+      "publisher_code": "ESP",
+      "publisher_code_2": "ES",
+      "publisher_country_label": "Spain",
+      "publisher_region_id": "ECS",
+      "publisher_region_label": "Europe & Central Asia",
+      "source_2_label": "Spain"
+    },
+    "IND": {
+      "kind": "publisher_economy",
+      "publisher_code": "IND",
+      "publisher_code_2": "IN",
+      "publisher_country_label": "India",
+      "publisher_region_id": "SAS",
+      "publisher_region_label": "South Asia",
+      "source_2_label": "India"
+    },
+    "KIR": {
+      "kind": "publisher_economy",
+      "publisher_code": "KIR",
+      "publisher_code_2": "KI",
+      "publisher_country_label": "Kiribati",
+      "publisher_region_id": "EAS",
+      "publisher_region_label": "East Asia & Pacific",
+      "source_2_label": "Kiribati"
+    },
+    "NOR": {
+      "kind": "publisher_economy",
+      "publisher_code": "NOR",
+      "publisher_code_2": "NO",
+      "publisher_country_label": "Norway",
+      "publisher_region_id": "ECS",
+      "publisher_region_label": "Europe & Central Asia",
+      "source_2_label": "Norway"
+    },
+    "PSE": {
+      "kind": "publisher_economy",
+      "publisher_code": "PSE",
+      "publisher_code_2": "PS",
+      "publisher_country_label": "West Bank and Gaza",
+      "publisher_region_id": "MEA",
+      "publisher_region_label": "Middle East, North Africa, Afghanistan & Pakistan",
+      "source_2_label": "West Bank and Gaza"
+    },
+    "XKX": {
+      "kind": "publisher_economy",
+      "publisher_code": "XKX",
+      "publisher_code_2": "XK",
+      "publisher_country_label": "Kosovo",
+      "publisher_region_id": "ECS",
+      "publisher_region_label": "Europe & Central Asia",
+      "source_2_label": "Kosovo"
+    },
+    "ZAF": {
+      "kind": "publisher_economy",
+      "publisher_code": "ZAF",
+      "publisher_code_2": "ZA",
+      "publisher_country_label": "South Africa",
+      "publisher_region_id": "SSF",
+      "publisher_region_label": "Sub-Saharan Africa",
+      "source_2_label": "South Africa"
+    }
+  },
+  "schema": "civilization_os_wdi_multi_indicator_verification_v1",
+  "source2_roster_size": 266,
+  "source_id": "2",
+  "source_selection_evidence": "Explicit source=2 query and exact per-indicator source=2 metadata; combined API may report null sourceid."
+}
