@@ -24,7 +24,7 @@ export class GlobeView {
       fragmentShader:'varying vec3 n; varying vec3 v; void main(){float a=pow(1.-max(dot(normalize(n),normalize(v)),0.),3.);gl_FragColor=vec4(.25,.68,.85,a*.52);}',
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
     }));this.scene.add(rim);
-    this.points=new THREE.Group();this.scene.add(this.points);
+    this.points=new THREE.Group();this.scene.add(this.points);this.links=new THREE.Group();this.scene.add(this.links);
     this.ray=new THREE.Raycaster();
     this.bind();this.setWorld([],new Map(),null,false,[]);this.render();
   }
@@ -40,7 +40,7 @@ export class GlobeView {
     this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(c);
   }
   reset(){this.lon=12;this.lat=22;this.distance=3.1;this.schedule();}
-  setWorld(features,energy,selected,energyMode,overlays){
+  setWorld(features,energy,selected,energyMode,overlays,flow=null){
     this.features=features;
     const c=this.textureCanvas,g=c.getContext('2d'),w=c.width,h=c.height;
     g.fillStyle='#15394b';g.fillRect(0,0,w,h);
@@ -64,7 +64,21 @@ export class GlobeView {
       const material=new THREE.PointsMaterial({color:{airports:0x83d8ff,earthquakes:0xff9d71,history:0xf5d58c}[key],size:key==='history'?.009:.016,transparent:true,opacity:.85,sizeAttenuation:true,depthWrite:false});
       this.points.add(new THREE.Points(geometry,material));
     }
-    this.schedule();
+    this.setFlow(flow);this.schedule();
+  }
+  setFlow(flow){
+    for(const obj of [...this.links.children]){this.links.remove(obj);obj.geometry.dispose();obj.material.dispose();}
+    if(!flow)return;
+    const start=new THREE.Vector3(...lonLatVector(...flow.start)),end=new THREE.Vector3(...lonLatVector(...flow.end));
+    const points=[];
+    for(let i=0;i<=48;i++){const t=i/48;points.push(start.clone().lerp(end,t).normalize().multiplyScalar(1.015+.11*Math.sin(Math.PI*t)));}
+    const color=flow.mode==='cbpf'?0xffd18a:0x91e2ee;
+    const tube=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),48,.005,6,false);
+    this.links.add(new THREE.Mesh(tube,new THREE.MeshBasicMaterial({color})));
+    const tip=new THREE.Mesh(new THREE.ConeGeometry(.016,.047,12),new THREE.MeshBasicMaterial({color}));
+    const target=points.at(-1),tangent=target.clone().sub(points.at(-3)).normalize();
+    tip.position.copy(target.clone().addScaledVector(tangent,-.012));
+    tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tangent);this.links.add(tip);
   }
   schedule(){if(!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.render();});}
   render(){
