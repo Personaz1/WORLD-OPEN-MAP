@@ -16,3 +16,5 @@
 Локальная проверка контрактов: `python3 research/dot/scripts/audit_contracts.py`.
 
 [Воспроизводимый пилот пяти слоёв](pilot/README.md): холодная загрузка, кэш, сопоставление и локальный экспорт.
+
+[Issue #3: crosswalk](standards/crosswalk.md) · [annual WDI series](history/annual-series.md) · [pilot release review](reports/pilot-release-review.md).
