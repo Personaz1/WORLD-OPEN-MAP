@@ -20,3 +20,5 @@
 [Issue #3: crosswalk](standards/crosswalk.md) · [annual WDI series](history/annual-series.md) · [pilot release review](reports/pilot-release-review.md).
 
 [Issue #4: global demography](history/global-demography.md) · [Pleiades preferred JSON and credits](history/pleiades-attribution.md) · [private atlas handoff](reports/atlas-handoff.md).
+
+[Issue #5: six comparable WDI indicators](history/wdi-indicators.md) · [bounded Pleiades ZIP reader](history/pleiades-zip-reader.md).

@@ -1,0 +1,99 @@
+{
+  "completed_input_scan": {
+    "archive_bytes": 36723,
+    "archive_sha256": "369c5c205b27fdec786f365367c85660fbdcc99c169f40047d96d00fd10a865f",
+    "attempted_members": 6,
+    "bbox_wsen": [
+      5.0,
+      35.0,
+      30.0,
+      51.0
+    ],
+    "budget": {
+      "archive_bytes": 402653184,
+      "central_bytes": 25165824,
+      "central_entries": 55000,
+      "expanded_bytes": 67108864,
+      "json_members": 1000,
+      "member_bytes": 8388608
+    },
+    "candidate_json_members": 6,
+    "central_bytes": 516,
+    "central_entries": 6,
+    "charged_expanded_bytes": 265847,
+    "corrupt_or_invalid_members": 0,
+    "credit_guidance": "https://pleiades.stoa.org/help/how-to-cite-pleiades",
+    "elapsed_seconds": 0.007,
+    "format_scope": "Local classic ZIP; present membership must separately be verified against a publisher release.",
+    "license_reference": "https://creativecommons.org/licenses/by/3.0/",
+    "member_errors": [],
+    "observed_at_utc": "2026-12-06T16:43:54.414555+00:00",
+    "projector_reference_commit": "b6a6790f71c45e4a4ef60fce296c506f28f458bf",
+    "projector_reference_doi": "https://doi.org/10.5281/zenodo.15540082",
+    "region_completeness_claim": false,
+    "region_semantics": "Source bbox intersection or representative point; not exact geometry, coverage of world or census. Unlocated retained.",
+    "result_counts": {
+      "bbox_candidate": 4,
+      "unlocated": 2
+    },
+    "schema": "civilization_os_pleiades_zip_projection_v1",
+    "stops": [],
+    "validated_members": 6,
+    "whole_input_scan_completed": true
+  },
+  "fixture_bytes": 36723,
+  "fixture_kind": "local classic ZIP assembled from six real preferred JSON records of pinned Pleiades v4.1; not publisher archive",
+  "fixture_sha256": "369c5c205b27fdec786f365367c85660fbdcc99c169f40047d96d00fd10a865f",
+  "no_public_release_approval": true,
+  "observed_cli_partial_exit_code": 2,
+  "output_ndjson_checksums": {
+    "regional-full": "f5ba77b3f96318c870900a46ab967ad3f753459c309fd2279749e109dc55aa8f",
+    "regional-partial": "dcde4bcdbd48e7df5409c9ca0bd269543f9ae6d9bea43966fd7e50a557a1aa7f"
+  },
+  "partial_budget_scan": {
+    "archive_bytes": 36723,
+    "archive_sha256": "369c5c205b27fdec786f365367c85660fbdcc99c169f40047d96d00fd10a865f",
+    "attempted_members": 2,
+    "bbox_wsen": [
+      5.0,
+      35.0,
+      30.0,
+      51.0
+    ],
+    "budget": {
+      "archive_bytes": 402653184,
+      "central_bytes": 25165824,
+      "central_entries": 55000,
+      "expanded_bytes": 67108864,
+      "json_members": 2,
+      "member_bytes": 8388608
+    },
+    "candidate_json_members": 6,
+    "central_bytes": 516,
+    "central_entries": 6,
+    "charged_expanded_bytes": 26386,
+    "corrupt_or_invalid_members": 0,
+    "credit_guidance": "https://pleiades.stoa.org/help/how-to-cite-pleiades",
+    "elapsed_seconds": 0.002,
+    "format_scope": "Local classic ZIP; present membership must separately be verified against a publisher release.",
+    "license_reference": "https://creativecommons.org/licenses/by/3.0/",
+    "member_errors": [],
+    "observed_at_utc": "2026-12-06T16:43:54.490698+00:00",
+    "projector_reference_commit": "b6a6790f71c45e4a4ef60fce296c506f28f458bf",
+    "projector_reference_doi": "https://doi.org/10.5281/zenodo.15540082",
+    "region_completeness_claim": false,
+    "region_semantics": "Source bbox intersection or representative point; not exact geometry, coverage of world or census. Unlocated retained.",
+    "result_counts": {
+      "bbox_candidate": 1,
+      "unlocated": 1
+    },
+    "schema": "civilization_os_pleiades_zip_projection_v1",
+    "stops": [
+      "json_member_budget"
+    ],
+    "validated_members": 2,
+    "whole_input_scan_completed": false
+  },
+  "pinned_release_inputs": "pleiades-results.json from Issue #4; same raw bytes by SHA-256",
+  "whole_archive_downloaded": false
+}
