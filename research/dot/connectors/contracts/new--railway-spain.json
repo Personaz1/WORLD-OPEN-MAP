@@ -1,0 +1,109 @@
+{
+  "id": "new:railway-spain",
+  "rank": 94,
+  "dataset_title": "GIS Database of Spanish Railways",
+  "provider": "CSUC Dataverse",
+  "independent_provider_family": "CSUC Dataverse",
+  "theme": "Историческая инфраструктура",
+  "data": "Исторические линии и станции, типы колеи",
+  "source_urls": {
+    "official": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi%3A10.34810%2Fdata917",
+    "api_documentation": "https://guides.dataverse.org/en/latest/api/native-api.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested catalog-only",
+      "url": "https://dataverse.csuc.cat/api/datasets/:persistentId/?persistentId=doi%3A10.34810%2Fdata917",
+      "base_url": "https://dataverse.csuc.cat/api/datasets/:persistentId/",
+      "parameters": {
+        "persistentId": "doi:10.34810/data917"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "Dataverse JSON metadata; actual resource format depends on file",
+    "transport_mime": "application/json;charset=UTF-8",
+    "observed_top_level": [
+      "status",
+      "data"
+    ],
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "Проверенный путь доступен без оплаты. Фиксированная квота или SLA не подтверждены; смотреть правила провайдера.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версионная выгрузка",
+    "proposed_cache_ttl_seconds": 2592000,
+    "incremental_strategy": "ETL по версии Dataverse и зафиксированному file ID; сначала подтвердить доступ и scope.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Испания 1848–2023",
+    "temporal": "1848–2023.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 20047,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 16,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0",
+    "terms_url": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi%3A10.34810%2Fdata917",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "CSUC Dataverse; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверена выдача индекса, не полная полезная нагрузка; нужен asset probe перед production."
+  },
+  "keys": {
+    "provider_dataset_key": "railway-spain",
+    "entity_or_observation_key": "Dataverse DOI+version+native geometry ID"
+  },
+  "normalization": "Год открытия/закрытия, тип колеи и функция слоя отдельно.",
+  "limitations": [
+    "Проба каталога комплекта; далее проверять файл и исторический охват отдельных слоёв.",
+    "Проба каталога комплекта; далее проверять файл и исторический охват отдельных слоёв.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://dataverse.csuc.cat/api/datasets/:persistentId/?persistentId=doi%3A10.34810%2Fdata917",
+    "checked_at_utc": "2026-12-06T15:55:10.482810+00:00",
+    "http": 200,
+    "observed_bytes": 20047,
+    "content_type": "application/json;charset=UTF-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "catalog-only",
+    "success": true,
+    "response_top_level": [
+      "status",
+      "data"
+    ],
+    "records_or_count": 16
+  },
+  "publisher_group": "CSUC Dataverse"
+}

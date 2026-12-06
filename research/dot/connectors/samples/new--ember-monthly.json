@@ -1,0 +1,13 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "new:ember-monthly",
+  "probe_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv",
+  "checked_at_utc": "2026-12-06T15:59:31.595709+00:00",
+  "license": "CC BY 4.0",
+  "license_url": "https://ember-energy.org/creative-commons/",
+  "attribution": "Ember",
+  "data": {
+    "Area": "ASEAN",
+    "Date": "2019-01-01"
+  }
+}

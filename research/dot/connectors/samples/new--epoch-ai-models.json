@@ -1,0 +1,14 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "new:epoch-ai-models",
+  "probe_url": "https://epoch.ai/data/all_ai_models.csv",
+  "checked_at_utc": "2026-12-06T15:55:06.328708+00:00",
+  "license": "CC BY 4.0",
+  "license_url": "https://epoch.ai/data/ai-models",
+  "attribution": "Epoch AI and authors",
+  "data": {
+    "Model": "Amazon Ergo",
+    "Domain": "Language",
+    "Publication date": "2026-12-01"
+  }
+}

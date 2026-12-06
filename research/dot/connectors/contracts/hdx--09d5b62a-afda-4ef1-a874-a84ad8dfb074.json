@@ -1,0 +1,100 @@
+{
+  "id": "hdx:09d5b62a-afda-4ef1-a874-a84ad8dfb074",
+  "rank": 81,
+  "dataset_title": "Burnt Areas (MODIS)",
+  "provider": "HDX",
+  "independent_provider_family": "HDX",
+  "theme": "Гуманитарные данные",
+  "data": "Global burned area polygons derived from MODIS satellite imagery, providing information on spatial and temporal attributes of areas affected by fires. Fires are mapped using a semi-automatic procedure. Provided as GeoJSON. Note: the dates reported as Start date and Last update may not correspond to the date of ignition and extinction of the fire.",
+  "source_urls": {
+    "official": "https://data.humdata.org/dataset/copernicus-burnt-areas",
+    "api_documentation": "https://centre.humdata.org/ufaqs/about-the-humanitarian-data-exchange-api/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://data.humdata.org/dataset/09d5b62a-afda-4ef1-a874-a84ad8dfb074/resource/84f93aa1-2a9e-4aac-861f-e739ab6876bb/download/copernicus_burnt_areas_modis_last_1d.geojson",
+      "base_url": "https://data.humdata.org/dataset/09d5b62a-afda-4ef1-a874-a84ad8dfb074/resource/84f93aa1-2a9e-4aac-861f-e739ab6876bb/download/copernicus_burnt_areas_modis_last_1d.geojson",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "Файл ресурса HDX; спецификация и тип в CKAN metadata",
+    "transport_mime": "application/vnd.geo+json",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для пробы"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатный публичный файл; объем и формат по ресурсу",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Ежедневно по метке издателя",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "CKAN package_show по UUID; сверять metadata_modified, ресурс и ETag; если ресурс меняется, пересобирать по версии.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "World",
+    "temporal": "[2026-11-06T00:00:00 TO 2026-12-06T23:59:59]; climate hazards, damage assessment, hazards and risk",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 75,
+    "content_range": "bytes 0-74/75",
+    "file_total_bytes_if_disclosed": 75,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Creative Commons Attribution International (CC BY)",
+    "terms_url": "http://www.opendefinition.org/licenses/cc-by",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "HDX; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Издательская метка CC BY ещё требует сверки первичного происхождения файла и исключений."
+  },
+  "keys": {
+    "provider_dataset_key": "09d5b62a-afda-4ef1-a874-a84ad8dfb074",
+    "entity_or_observation_key": "package UUID+resource UUID+ключ строк издателя"
+  },
+  "normalization": "Кодировать XLSX/CSV/GeoJSON по карточке; фиксировать методологию, период, P-code и лицензию конкретного ресурса.",
+  "limitations": [
+    "Кредит автору набора; проверить чувствительные данные, ресурсы и исключения",
+    "Только публичные агрегаты; хранить publisher и лицензию, не публиковать микроданные по умолчанию.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://data.humdata.org/dataset/09d5b62a-afda-4ef1-a874-a84ad8dfb074/resource/84f93aa1-2a9e-4aac-861f-e739ab6876bb/download/copernicus_burnt_areas_modis_last_1d.geojson",
+    "checked_at_utc": "2026-12-06T15:55:01.559958+00:00",
+    "http": 206,
+    "observed_bytes": 75,
+    "content_type": "application/vnd.geo+json",
+    "content_range": "bytes 0-74/75",
+    "etag": "\"dac011131bb2a6c11031e05176f78704\"",
+    "last_modified": "Sun, 06 Dec 2026 10:18:10 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none"
+  },
+  "publisher_group": "HDX"
+}

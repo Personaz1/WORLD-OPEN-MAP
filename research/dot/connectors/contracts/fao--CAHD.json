@@ -1,0 +1,100 @@
+{
+  "id": "fao:CAHD",
+  "rank": 39,
+  "dataset_title": "Cost and Affordability of a Healthy Diet: Cost and Affordability of a Healthy Diet (CoAHD)",
+  "provider": "FAOSTAT",
+  "independent_provider_family": "FAOSTAT",
+  "theme": "Продовольствие, сельское хозяйство и ресурсы",
+  "data": "Indicators on the cost and affordability of a healthy diet (CoAHD) are estimated in each country and show the population’s physical and economic access to least expensive locally available foods to meet requirements for a healthy diet, as defined in food-based dietary guidelines (FBDGs). The indicators use observed retail food consumer prices and income distributions to provide an operational measure of people’s access to locally available foods in the proportions needed for health. These indicators support efforts within the framework of the Sustainable Development Goals (SDGs) to end hunger, achieve food security and improved nutrition, and promote sustainable agriculture by 2030 (SDG 2).…",
+  "source_urls": {
+    "official": "https://www.fao.org/faostat/en/#data/CAHD",
+    "api_documentation": "https://bulks-faostat.fao.org/production/datasets_E.json"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://bulks-faostat.fao.org/production/Cost_Affordability_Healthy_Diet_(CoAHD)_E_All_Data_(Normalized).zip",
+      "base_url": "https://bulks-faostat.fao.org/production/Cost_Affordability_Healthy_Diet_(CoAHD)_E_All_Data_(Normalized).zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP с нормализованным CSV; колонки и период уточнить в файле",
+    "transport_mime": "application/x-zip-compressed",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Прямая бесплатная ZIP-выгрузка; квота не заявлена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Частота выпуска не указана в bulk index; период наблюдения см. домен",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Опрос bulk index по DateUpdate; при изменении скачать ZIP, проверить архив и заменить версию после полного импорта.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "The dataset contains indicators relative to the cost of a healty diet, the cost disaggregated by the six major food groups, the prevalence of unaffordability and the number of people unable to afford a healthy diet. Data is provided at the…",
+    "temporal": "Годы находятся в измерении Year; полный временной диапазон не прочитан из ZIP. Cost and Affordability of a Healthy Diet: Cost and Affordability of a Healthy Diet (CoAHD)",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/88131",
+    "file_total_bytes_if_disclosed": 88131,
+    "provider_dataset_rows": 10320,
+    "provider_size_label": "87KB",
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 + условия FAO, если в наборе не указано иное",
+    "terms_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "FAOSTAT; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Рабочая лицензия семейства с оговорками; сверить исключения набора перед выпуском слоя."
+  },
+  "keys": {
+    "provider_dataset_key": "CAHD",
+    "entity_or_observation_key": "dataset_code+Area Code+Item Code+Element Code+Year Code+Unit"
+  },
+  "normalization": "Сохранять флаг, quality, единицы и кодировку; area не всегда ISO; отличать товарные балансировки и физическое производство.",
+  "limitations": [
+    "Кредит FAO/база/набор; не подразумевать одобрение FAO; отметить преобразования и проверить исключения.",
+    "Загружать снапшот; сводить элементы/единицы и флаги качества; кэшировать по версии.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://bulks-faostat.fao.org/production/Cost_Affordability_Healthy_Diet_(CoAHD)_E_All_Data_(Normalized).zip",
+    "checked_at_utc": "2026-12-06T15:54:46.087796+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/x-zip-compressed",
+    "content_range": "bytes 0-65535/88131",
+    "etag": "\"de892696f8ac449d0f0c2af3172a8430\"",
+    "last_modified": "Tue, 21 Jul 2026 09:54:45 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "FAOSTAT"
+}

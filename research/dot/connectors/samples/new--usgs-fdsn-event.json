@@ -1,0 +1,15 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "new:usgs-fdsn-event",
+  "probe_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01&endtime=2024-01-02&limit=2",
+  "checked_at_utc": "2026-12-06T15:59:34.328617+00:00",
+  "license": "U.S. public domain unless otherwise indicated",
+  "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "attribution": "USGS",
+  "data": {
+    "mag": 0.65,
+    "magType": "ml",
+    "time": 1704153354690,
+    "status": "reviewed"
+  }
+}

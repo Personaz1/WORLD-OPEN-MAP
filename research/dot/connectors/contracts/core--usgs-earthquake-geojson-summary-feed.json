@@ -1,0 +1,124 @@
+{
+  "id": "core:usgs-earthquake-geojson-summary-feed",
+  "rank": 9,
+  "dataset_title": "USGS Earthquake GeoJSON Summary Feed",
+  "provider": "USGS / ComCat",
+  "independent_provider_family": "USGS / ComCat",
+  "theme": "Катастрофы",
+  "data": "Эпицентры, магнитуда, время и статус",
+  "source_urls": {
+    "official": "https://earthquake.usgs.gov/",
+    "api_documentation": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+      "base_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "GeoJSON FeatureCollection",
+    "transport_mime": "application/json; charset=utf-8",
+    "observed_top_level": [
+      "type",
+      "metadata",
+      "features",
+      "bbox"
+    ],
+    "observed_fields": [
+      "type",
+      "properties",
+      "geometry",
+      "id"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный фид; использовать вместо запросов FDSN для live",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "RSS/GeoJSON обновляются примерно каждую минуту",
+    "proposed_cache_ttl_seconds": 180,
+    "incremental_strategy": "Один опрос сервера; upsert по feature.id и properties.updated; хранить пересмотры; stale на сбое.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; полнота зависит от региона/магнитуды",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 170044,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 238,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "USGS public domain, если не помечено иначе",
+    "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "USGS / ComCat; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:usgs-earthquake-geojson-summary-feed",
+    "entity_or_observation_key": "USGS feature.id"
+  },
+  "normalization": "lon/lat/depth; depth km, magType и статус preliminary/reviewed не терять.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Кэш 1–5 мин; отмечать пересмотр магнитуд",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+    "checked_at_utc": "2026-12-06T15:54:37.744898+00:00",
+    "http": 200,
+    "observed_bytes": 170044,
+    "content_type": "application/json; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": "Sun, 06 Dec 2026 15:54:20 GMT",
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "type",
+      "metadata",
+      "features",
+      "bbox"
+    ],
+    "item_fields": [
+      "type",
+      "properties",
+      "geometry",
+      "id"
+    ],
+    "records_or_count": 238,
+    "fixture": "core--usgs-earthquake-geojson-summary-feed.json"
+  },
+  "publisher_group": "U.S. Geological Survey",
+  "sample_path": "../samples/core--usgs-earthquake-geojson-summary-feed.json"
+}

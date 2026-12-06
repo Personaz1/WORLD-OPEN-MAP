@@ -1,0 +1,100 @@
+{
+  "id": "core:un-world-population-prospects-2024-bulk",
+  "rank": 5,
+  "dataset_title": "UN World Population Prospects 2024 bulk",
+  "provider": "UN DESA",
+  "independent_provider_family": "UN DESA",
+  "theme": "Демография",
+  "data": "Население, рождаемость, смертность, миграция, сценарии до 2100",
+  "source_urls": {
+    "official": "https://population.un.org/wpp",
+    "api_documentation": "https://population.un.org/dataportalapi/index.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip",
+      "base_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP, CSV files",
+    "transport_mime": "application/x-zip-compressed",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Дамп без аккаунта; API по политике UN"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатный bulk; у API отдельная политика токенов",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версионные релизы; годовые оценки и проекции",
+    "proposed_cache_ttl_seconds": 604800,
+    "incremental_strategy": "Выбирать ревизию и обновления UN WPP по release note; сохранять отдельные vintages.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; 237 стран и территорий в ревизии",
+    "temporal": "Ревизия 2024: оценки 1950–2023; далее сценарии до 2100.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/943827",
+    "file_total_bytes_if_disclosed": 943827,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Проверить метку выпущенного набора UN и обязательную атрибуцию",
+    "terms_url": "https://population.un.org/wpp",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "UN DESA; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Сверить лицензию конкретной версии bulk и форму атрибуции ООН."
+  },
+  "keys": {
+    "provider_dataset_key": "core:un-world-population-prospects-2024-bulk",
+    "entity_or_observation_key": "LocID/M49+Time+Variant+Sex/Age"
+  },
+  "normalization": "Различать оценки и варианты прогноза; значения в тысячах переводить только после проверки словаря.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Хранить отдельно оценки / прогнозы; отображать сценарий и ревизию",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip",
+    "checked_at_utc": "2026-12-06T15:54:32.550192+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/x-zip-compressed",
+    "content_range": "bytes 0-65535/943827",
+    "etag": "\"0x8DE59DE03E038BF\"",
+    "last_modified": "Thu, 22 Jan 2026 17:45:21 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "UN DESA"
+}

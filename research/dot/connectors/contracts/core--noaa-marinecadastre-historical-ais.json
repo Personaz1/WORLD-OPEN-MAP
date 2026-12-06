@@ -1,0 +1,100 @@
+{
+  "id": "core:noaa-marinecadastre-historical-ais",
+  "rank": 19,
+  "dataset_title": "NOAA MarineCadastre Historical AIS",
+  "provider": "NOAA / MarineCadastre",
+  "independent_provider_family": "NOAA / MarineCadastre",
+  "theme": "Судоходство",
+  "data": "Исторические гражданские AIS-точки",
+  "source_urls": {
+    "official": "https://hub.marinecadastre.gov/pages/vesseltraffic",
+    "api_documentation": "https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_01_01.zip",
+      "base_url": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_01_01.zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP с CSV",
+    "transport_mime": "application/zip",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатные файлы",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Исторические публикации; не live",
+    "proposed_cache_ttl_seconds": 604800,
+    "incremental_strategy": "Архив по годам/дням; ingest только выбранные диапазоны, хранить контрольную сумму.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Воды США; зависит от года",
+    "temporal": "В пробе 2023-01-01. Отдельные годовые архивы по издателю.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/319037508",
+    "file_total_bytes_if_disclosed": 319037508,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "По FAQ free for public use; не считать глобальным live AIS",
+    "terms_url": "https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "NOAA / MarineCadastre; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Только исторические агрегаты; не публиковать реальные траектории отдельных судов."
+  },
+  "keys": {
+    "provider_dataset_key": "core:noaa-marinecadastre-historical-ais",
+    "entity_or_observation_key": "year/day+cell+time bin in output"
+  },
+  "normalization": "Агрегировать историю по ячейке и периоду; оригинальные MMSI не распространять. Нет глобального live AIS.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Хостить только агрегации полос и плотности",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_01_01.zip",
+    "checked_at_utc": "2026-12-06T15:54:37.142790+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/zip",
+    "content_range": "bytes 0-65535/319037508",
+    "etag": "\"13042044-5fcec051b7ff8\"",
+    "last_modified": "Tue, 30 May 2023 16:51:51 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "NOAA"
+}

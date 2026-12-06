@@ -1,0 +1,171 @@
+{
+  "id": "gbif:9f0e1ca6-fb08-4c72-9a4a-1e3b7a528c10",
+  "rank": 86,
+  "dataset_title": "Global soil organisms",
+  "provider": "GBIF",
+  "independent_provider_family": "GBIF",
+  "theme": "Биоразнообразие",
+  "data": "Global distribution of soil organisms. Data deposited in this project represent unique (non-clustered) sequences. These sequences are members of the curated OTU list (tag-jump filtered and chimera-free, clustered at 98% similarity threshold) from the GSMc dataset (Tedersoo et al., Fungal Diversity, 2021, https://doi.org/10.1007/s13225-021-00493-7). For each OTU in each sample, within-OTU sequences were dereplicated ignoring terminal gaps; in the presence of sequence variants differing only in the length of homopolymeric regions, only the most abundant variant was preserved. Taxonomic annotation was transferred from the representative sequence of each OTU to all unique sequences clustered in…",
+  "source_urls": {
+    "official": "https://www.gbif.org/dataset/9f0e1ca6-fb08-4c72-9a4a-1e3b7a528c10",
+    "api_documentation": "https://techdocs.gbif.org/en/openapi/v1/occurrence"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://api.gbif.org/v1/occurrence/search?limit=1&dataset_key=9f0e1ca6-fb08-4c72-9a4a-1e3b7a528c10",
+      "base_url": "https://api.gbif.org/v1/occurrence/search",
+      "parameters": {
+        "limit": "1",
+        "dataset_key": "9f0e1ca6-fb08-4c72-9a4a-1e3b7a528c10"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON occurrence search; Darwin Core Archive для больших запросов",
+    "transport_mime": "application/json",
+    "observed_top_level": [
+      "offset",
+      "limit",
+      "endOfRecords",
+      "count",
+      "results",
+      "facets"
+    ],
+    "observed_fields": [
+      "key",
+      "datasetKey",
+      "publishingOrgKey",
+      "installationKey",
+      "hostingOrganizationKey",
+      "publishingCountry",
+      "protocol",
+      "lastCrawled",
+      "lastParsed",
+      "crawlId",
+      "extensions",
+      "basisOfRecord",
+      "occurrenceStatus",
+      "classifications",
+      "taxonKey",
+      "kingdomKey",
+      "phylumKey",
+      "classKey",
+      "orderKey",
+      "familyKey",
+      "acceptedTaxonKey",
+      "scientificName",
+      "acceptedScientificName",
+      "kingdom",
+      "phylum"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Поиск без аккаунта; bulk download требует бесплатную учетную запись"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный Search API; пагинация и throttling; для больших массивов Occurrence Download",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Индекс меняется с вкладом издателя; rescan не равен новому наблюдению",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "В малом объёме query; для больших селекций asynchronous Occurrence Download по точному dataset_key; фиксировать DOI выборки и дату.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "География не заявлена в registry; не считать глобальной",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 7352,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 7064657,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC0 1.0 по фильтру GBIF и метаданным выборки",
+    "terms_url": "https://www.gbif.org/terms",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "GBIF; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "CC0 на набор не отменяет скрытие чувствительных мест и ограничения на изображения; только безопасные агрегаты."
+  },
+  "keys": {
+    "provider_dataset_key": "9f0e1ca6-fb08-4c72-9a4a-1e3b7a528c10",
+    "entity_or_observation_key": "dataset_key+GBIF key; сохранять occurrenceID как внешний"
+  },
+  "normalization": "Darwin Core: eventDate/occurrenceStatus/basisOfRecord/taxonKey; отдельно неопределённость координат, не снимать обобщение.",
+  "limitations": [
+    "Сохранить citation/dataset DOI; не публиковать чувствительные координаты и личные данные; права на изображения отдельно.",
+    "Для карты публиковать H3/административные агрегаты, а не все точки.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://api.gbif.org/v1/occurrence/search?limit=1&dataset_key=9f0e1ca6-fb08-4c72-9a4a-1e3b7a528c10",
+    "checked_at_utc": "2026-12-06T15:55:03.457909+00:00",
+    "http": 200,
+    "observed_bytes": 7352,
+    "content_type": "application/json",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "offset",
+      "limit",
+      "endOfRecords",
+      "count",
+      "results",
+      "facets"
+    ],
+    "item_fields": [
+      "key",
+      "datasetKey",
+      "publishingOrgKey",
+      "installationKey",
+      "hostingOrganizationKey",
+      "publishingCountry",
+      "protocol",
+      "lastCrawled",
+      "lastParsed",
+      "crawlId",
+      "extensions",
+      "basisOfRecord",
+      "occurrenceStatus",
+      "classifications",
+      "taxonKey",
+      "kingdomKey",
+      "phylumKey",
+      "classKey",
+      "orderKey",
+      "familyKey",
+      "acceptedTaxonKey",
+      "scientificName",
+      "acceptedScientificName",
+      "kingdom",
+      "phylum"
+    ],
+    "records_or_count": 7064657
+  },
+  "publisher_group": "GBIF"
+}

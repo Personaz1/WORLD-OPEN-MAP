@@ -1,0 +1,100 @@
+{
+  "id": "core:hydrosheds-hydrobasins",
+  "rank": 30,
+  "dataset_title": "HydroSHEDS HydroBASINS",
+  "provider": "HydroSHEDS HydroBASINS",
+  "independent_provider_family": "HydroSHEDS HydroBASINS",
+  "theme": "Дополнительно: вода",
+  "data": "Водосборы и иерархия гидрологических бассейнов; проверена региональная выгрузка Europe",
+  "source_urls": {
+    "official": "https://www.hydrosheds.org/products/hydrobasins",
+    "api_documentation": "https://www.hydrosheds.org/products/hydrobasins"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_eu_lev01-12_v1c.zip",
+      "base_url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_eu_lev01-12_v1c.zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP Shapefile",
+    "transport_mime": "application/zip",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для стандартных файлов"
+  },
+  "free_quota": {
+    "provider_rule": "Публичные скачивания",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версионный снимок",
+    "proposed_cache_ttl_seconds": 2592000,
+    "incremental_strategy": "Версионированный региональный ZIP; сравнивать релиз, не опрашивать на каждом запросе.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; ограничения пространственного разрешения",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/360873795",
+    "file_total_bytes_if_disclosed": 360873795,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Условия HydroSHEDS, атрибуция и оговорки",
+    "terms_url": "https://www.hydrosheds.org/page/license",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "HydroSHEDS HydroBASINS; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверить форму атрибуции и ограничения распространения конкретной выгрузки."
+  },
+  "keys": {
+    "provider_dataset_key": "core:hydrosheds-hydrobasins",
+    "entity_or_observation_key": "HYBAS_ID+level+version"
+  },
+  "normalization": "Вложенность бассейнов, routing NEXT_DOWN и разные уровни; площадь считать в корректной CRS.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Предобработать бассейны и показывать уровни",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_eu_lev01-12_v1c.zip",
+    "checked_at_utc": "2026-12-06T15:54:37.442784+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/zip",
+    "content_range": "bytes 0-65535/360873795",
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "HydroSHEDS HydroBASINS"
+}

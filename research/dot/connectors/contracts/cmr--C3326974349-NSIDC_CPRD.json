@@ -1,0 +1,119 @@
+{
+  "id": "cmr:C3326974349-NSIDC_CPRD",
+  "rank": 58,
+  "dataset_title": "ATLAS/ICESat-2 L2A Global Geolocated Photon Data V007",
+  "provider": "NASA Earthdata / CMR",
+  "independent_provider_family": "NASA Earthdata / CMR",
+  "theme": "Спутники и науки о Земле",
+  "data": "ATL03 contains height above the WGS 84 ellipsoid, latitude, longitude, and time for each photon downlinked by the Advanced Topographic Laser Altimeter System (ATLAS) instrument on board ICESat-2. This product was designed to be a single source for all photon data and ancillary information needed by higher-level ATLAS/ICESat-2 products.",
+  "source_urls": {
+    "official": "https://doi.org/10.5067/ATLAS/ATL03.007",
+    "api_documentation": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested granule-index",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?page_size=1&collection_concept_id=C3326974349-NSIDC_CPRD",
+      "base_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json",
+      "parameters": {
+        "page_size": "1",
+        "collection_concept_id": "C3326974349-NSIDC_CPRD"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "CMR UMM JSON; бинарный формат определяется collection/asset metadata",
+    "transport_mime": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8",
+    "observed_top_level": [
+      "hits",
+      "took",
+      "items"
+    ],
+    "observed_fields": [
+      "meta",
+      "umm"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "CMR search без логина; для скачивания обычно бесплатный Earthdata Login"
+  },
+  "free_quota": {
+    "provider_rule": "CMR бесплатно; размер страницы и допустимые запросы см. CMR; скачивание на свой компьютер из DAAC бесплатно в рамках условий; обработка в облаке отдельно",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Разрешение: 91 Day; публикация по продукту; статус ACTIVE",
+    "proposed_cache_ttl_seconds": 21600,
+    "incremental_strategy": "CMR updated_since и Search-After по документации; дедупликация по granule concept+revision; отдельно проверять бинарные assets.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "W/E/S/N -180.0,180.0,-88.0,88.0",
+    "temporal": "W/E/S/N -180.0,180.0,-88.0,88.0; 2018-10-13T00:00:00.000Z / ongoing",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 13651,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 597432,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Политика NASA ESDIS; CC0 по умолчанию для данных миссий NASA при отсутствии иных условий",
+    "terms_url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "NASA Earthdata / CMR; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Сверять коллекционную лицензию, проверять бесплатный Earthdata Login и загрузку бинарных гранул."
+  },
+  "keys": {
+    "provider_dataset_key": "C3326974349-NSIDC_CPRD / ATL03 v007",
+    "entity_or_observation_key": "collection_concept_id+granule_concept_id+revision"
+  },
+  "normalization": "Использовать UMM TemporalExtent/SpatialExtent; сохранять проекцию, resolution, scale/offset, fill values и флаги QA по продукту.",
+  "limitations": [
+    "Ограничения доступа: These data are freely, openly, and fully accessible, provided that you are logged into your NASA Earthdata profile (https://urs.earthdata.nasa.gov/).. Цитировать DOI; проверить исключения и партнёрские данные.",
+    "ETL на сервере; хранить DOI, версию и маски QA; не объявлять бинарный файл проверенным без загрузки.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?page_size=1&collection_concept_id=C3326974349-NSIDC_CPRD",
+    "checked_at_utc": "2026-12-06T15:54:53.007786+00:00",
+    "http": 200,
+    "observed_bytes": 13651,
+    "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "granule-index",
+    "success": true,
+    "response_top_level": [
+      "hits",
+      "took",
+      "items"
+    ],
+    "item_fields": [
+      "meta",
+      "umm"
+    ],
+    "records_or_count": 597432
+  },
+  "publisher_group": "NASA"
+}

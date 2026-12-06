@@ -1,0 +1,15 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "new:geonames-admin1",
+  "probe_url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+  "checked_at_utc": "2026-12-06T15:59:32.008509+00:00",
+  "license": "CC BY 4.0",
+  "license_url": "https://www.geonames.org/export/",
+  "attribution": "GeoNames",
+  "data": {
+    "geonames_admin1_code": "ES.31",
+    "name": "Murcia",
+    "ascii_name": "Murcia",
+    "geonameid": "2513413"
+  }
+}

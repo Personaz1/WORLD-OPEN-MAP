@@ -1,0 +1,14 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "core:wikidata-rest-entitydata",
+  "probe_url": "https://www.wikidata.org/wiki/Special:EntityData/Q29.json",
+  "checked_at_utc": "2026-12-06T15:54:39.885872+00:00",
+  "license": "CC0",
+  "license_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "attribution": "core:wikidata-rest-entitydata",
+  "data": {
+    "id": "Q29",
+    "type": "item",
+    "label_en": "Spain"
+  }
+}

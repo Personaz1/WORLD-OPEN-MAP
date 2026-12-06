@@ -1,0 +1,15 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "new:usgs-water",
+  "probe_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?parameter_code=00060&limit=2&f=json",
+  "checked_at_utc": "2026-12-06T15:59:34.621294+00:00",
+  "license": "U.S. public domain unless otherwise indicated",
+  "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "attribution": "USGS",
+  "data": {
+    "parameter_code": "00060",
+    "time": "2026-12-06T15:00:00+00:00",
+    "unit_of_measure": "ft^3/s",
+    "approval_status": "Provisional"
+  }
+}

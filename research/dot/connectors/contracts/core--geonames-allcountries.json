@@ -1,0 +1,100 @@
+{
+  "id": "core:geonames-allcountries",
+  "rank": 4,
+  "dataset_title": "GeoNames allCountries",
+  "provider": "GeoNames",
+  "independent_provider_family": "GeoNames",
+  "theme": "География",
+  "data": "Географические названия, координаты, классификация",
+  "source_urls": {
+    "official": "https://www.geonames.org/",
+    "api_documentation": "https://download.geonames.org/export/dump/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://download.geonames.org/export/dump/allCountries.zip",
+      "base_url": "https://download.geonames.org/export/dump/allCountries.zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP TSV, без header",
+    "transport_mime": "application/zip",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатный дамп",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Ежедневные выгрузки; проверить дату файла",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Снимок либо документированные modifications/deletes; сверять timestamp и deletions.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/422591025",
+    "file_total_bytes_if_disclosed": 422591025,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0",
+    "terms_url": "https://www.geonames.org/export/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "GeoNames; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:geonames-allcountries",
+    "entity_or_observation_key": "geonameid"
+  },
+  "normalization": "Страна/адм. коды не всегда полные, feature class/code обязательны.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Импорт в PostGIS или локальный поиск",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://download.geonames.org/export/dump/allCountries.zip",
+    "checked_at_utc": "2026-12-06T15:54:32.546106+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/zip",
+    "content_range": "bytes 0-65535/422591025",
+    "etag": "\"19303a31-661ef00991727\"",
+    "last_modified": "Sun, 06 Dec 2026 03:49:55 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "GeoNames"
+}

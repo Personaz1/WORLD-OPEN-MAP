@@ -1,0 +1,119 @@
+{
+  "id": "cmr:C2617126679-POCLOUD",
+  "rank": 61,
+  "dataset_title": "OPERA Dynamic Surface Water Extent from Harmonized Landsat Sentinel-2 product (Version 1)",
+  "provider": "NASA Earthdata / CMR",
+  "independent_provider_family": "NASA Earthdata / CMR",
+  "theme": "Спутники и науки о Земле",
+  "data": "This dataset contains Level-3 Dynamic OPERA surface water extent product version 1. The data are validated surface water extent observations beginning April 2023. Known issues and caveats on usage are described under Documentation. The input dataset for generating each product is the Harmonized Landsat-8 and Sentinel-2A/B/C (HLS) product version 2.0. HLS products provide surface reflectance (SR) data from the Operational Land Imager (OLI) aboard the Landsat 8 satellite and the MultiSpectral Instrument (MSI) aboard the Sentinel-2A/B/C satellite. The surface water extent products are distributed over projected map coordinates using the Universal Transverse Mercator (UTM) projection. Each UTM…",
+  "source_urls": {
+    "official": "https://doi.org/10.5067/OPDSW-PL3V1",
+    "api_documentation": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested granule-index",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?page_size=1&collection_concept_id=C2617126679-POCLOUD",
+      "base_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json",
+      "parameters": {
+        "page_size": "1",
+        "collection_concept_id": "C2617126679-POCLOUD"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "CMR UMM JSON; бинарный формат определяется collection/asset metadata",
+    "transport_mime": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8",
+    "observed_top_level": [
+      "hits",
+      "took",
+      "items"
+    ],
+    "observed_fields": [
+      "meta",
+      "umm"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "CMR search без логина; для скачивания обычно бесплатный Earthdata Login"
+  },
+  "free_quota": {
+    "provider_rule": "CMR бесплатно; размер страницы и допустимые запросы см. CMR; скачивание на свой компьютер из DAAC бесплатно в рамках условий; обработка в облаке отдельно",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "публикация по продукту; статус ACTIVE",
+    "proposed_cache_ttl_seconds": 21600,
+    "incremental_strategy": "CMR updated_since и Search-After по документации; дедупликация по granule concept+revision; отдельно проверять бинарные assets.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "W/E/S/N -180,180,-84,84",
+    "temporal": "W/E/S/N -180,180,-84,84; 2016-01-01T00:00:00Z / ongoing",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 21950,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 27195581,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Политика NASA ESDIS; CC0 по умолчанию для данных миссий NASA при отсутствии иных условий",
+    "terms_url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "NASA Earthdata / CMR; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Сверять коллекционную лицензию, проверять бесплатный Earthdata Login и загрузку бинарных гранул."
+  },
+  "keys": {
+    "provider_dataset_key": "C2617126679-POCLOUD / OPERA_L3_DSWX-HLS_V1 v1.0",
+    "entity_or_observation_key": "collection_concept_id+granule_concept_id+revision"
+  },
+  "normalization": "Использовать UMM TemporalExtent/SpatialExtent; сохранять проекцию, resolution, scale/offset, fill values и флаги QA по продукту.",
+  "limitations": [
+    "Цитировать DOI; проверить исключения и партнёрские данные.",
+    "ETL на сервере; хранить DOI, версию и маски QA; не объявлять бинарный файл проверенным без загрузки.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?page_size=1&collection_concept_id=C2617126679-POCLOUD",
+    "checked_at_utc": "2026-12-06T15:54:55.083948+00:00",
+    "http": 200,
+    "observed_bytes": 21950,
+    "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "granule-index",
+    "success": true,
+    "response_top_level": [
+      "hits",
+      "took",
+      "items"
+    ],
+    "item_fields": [
+      "meta",
+      "umm"
+    ],
+    "records_or_count": 27195581
+  },
+  "publisher_group": "NASA"
+}

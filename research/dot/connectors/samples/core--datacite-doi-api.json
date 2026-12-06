@@ -1,0 +1,14 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "core:datacite-doi-api",
+  "probe_url": "https://api.datacite.org/dois?page%5Bsize%5D=1",
+  "checked_at_utc": "2026-12-06T15:59:34.287774+00:00",
+  "license": "CC0 (public metadata)",
+  "license_url": "https://support.datacite.org/docs/datacite-public-data-file",
+  "attribution": "DataCite",
+  "data": {
+    "metadata_type": "dois",
+    "doi": "10.5281/zenodo.24896481",
+    "publicationYear": 2026
+  }
+}

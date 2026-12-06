@@ -206,5 +206,117 @@
       "url": "https://www.wri.org/data/global-power-plant-database",
       "error": "HTTP Error 404: Not Found"
     }
+  ],
+  "shortlist_failed_attempts": [
+    {
+      "id": "new:noaa-tides-water-level",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=hourly_height&application=CivilizationOS&begin_date=20240101&end_date=20240101&datum=MLLW&station=9414290&time_zone=gmt&units=metric&format=json",
+      "checked_at_utc": "2026-12-06T15:55:09.563377+00:00",
+      "http": 200,
+      "observed_bytes": 115,
+      "content_type": "application/json;charset=UTF-8",
+      "content_range": null,
+      "etag": null,
+      "last_modified": null,
+      "rate_limit": null,
+      "kind": "new",
+      "success": false,
+      "response_top_level": [
+        "error"
+      ],
+      "error": "API returned error JSON"
+    },
+    {
+      "id": "new:unhcr-population",
+      "url": "https://api.unhcr.org/population/v1/population/?limit=5&page=1&yearFrom=2023&yearTo=2023&coo=ESP",
+      "checked_at_utc": "2026-12-06T15:55:09.571453+00:00",
+      "http": 200,
+      "observed_bytes": 66,
+      "content_type": "application/json",
+      "content_range": null,
+      "etag": null,
+      "last_modified": null,
+      "rate_limit": null,
+      "kind": "data",
+      "success": false,
+      "response_top_level": [
+        "page",
+        "short-url",
+        "maxPages",
+        "total",
+        "items"
+      ],
+      "records_or_count": 0
+    },
+    {
+      "id": "new:openhistoricalmap",
+      "url": "https://planet.openhistoricalmap.org/",
+      "checked_at_utc": "2026-12-06T15:55:10.377859+00:00",
+      "http": 200,
+      "observed_bytes": 2330,
+      "content_type": "text/html",
+      "content_range": null,
+      "etag": null,
+      "last_modified": "Tue, 06 Oct 2026 03:20:04 GMT",
+      "rate_limit": null,
+      "kind": "documentation",
+      "success": false,
+      "detail": "HTML, no payload sample"
+    },
+    {
+      "id": "new:maddison-2023",
+      "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/data/mpd2023_web.xlsx",
+      "checked_at_utc": "2026-12-06T15:55:09.614745+00:00",
+      "success": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "new:un-sdg-indicators",
+      "url": "https://unstats.un.org/SDGAPI/v1/sdg/Series/SL_TLF_UEM/Data?page=1&pageSize=3",
+      "checked_at_utc": "2026-12-06T15:55:10.436034+00:00",
+      "success": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "new:usgs-water",
+      "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060&period=P1D",
+      "checked_at_utc": "2026-12-06T15:55:10.482380+00:00",
+      "success": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "new:noaa-tides-water-level",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=hourly_height&application=CivilizationOS&begin_date=20240101&end_date=20240102&datum=MLLW&station=9414290&time_zone=gmt&units=metric&format=json",
+      "checked_at_utc": "2026-12-06T15:56:18.660502+00:00",
+      "http": 200,
+      "observed_bytes": 115,
+      "content_type": "application/json;charset=UTF-8",
+      "content_range": null,
+      "etag": null,
+      "last_modified": null,
+      "rate_limit": null,
+      "kind": "new",
+      "success": false,
+      "response_top_level": [
+        "error"
+      ],
+      "error": "API returned error JSON"
+    }
+  ],
+  "shortlist_asset_failed_attempts": [
+    {
+      "id": "mpc:deltares-floods",
+      "checked_at_utc": "2026-12-06T15:58:40.584696+00:00",
+      "index_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/deltares-floods/items?limit=1",
+      "success": false,
+      "error": "no TIFF asset in sampled Item"
+    },
+    {
+      "id": "mpc:deltares-water-availability",
+      "checked_at_utc": "2026-12-06T15:58:40.585133+00:00",
+      "index_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/deltares-water-availability/items?limit=1",
+      "success": false,
+      "error": "no TIFF asset in sampled Item"
+    }
   ]
 }

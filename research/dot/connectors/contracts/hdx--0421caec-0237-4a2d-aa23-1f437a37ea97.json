@@ -1,0 +1,175 @@
+{
+  "id": "hdx:0421caec-0237-4a2d-aa23-1f437a37ea97",
+  "rank": 84,
+  "dataset_title": "FAO EVE Flood Exposure",
+  "provider": "HDX",
+  "independent_provider_family": "HDX",
+  "theme": "Катастрофы",
+  "data": "This dataset contains flood exposure estimates from the FAO Data in Emergencies (DIEM) Events Visualization in Emergencies (EVE) system for each dekad (10-day period). It is updated after each dekad (1st, 11th and 21st of each month). For each country, first-level (ADM1) and second-level (ADM2) administrative unit, it gives the flooded area, flooded cropland, population and livestock (buffalo, cattle, chicken, goats, pigs and sheep) in flooded areas, as absolute values and percentages, split into exceptional flooding, seasonal flooding (flooding normally expected at that time of year) and total. EVE products are preliminary analyses that have not undergone field validation. Explore the data…",
+  "source_urls": {
+    "official": "https://data.humdata.org/dataset/fao-eve-flood-exposure",
+    "api_documentation": "https://centre.humdata.org/ufaqs/about-the-humanitarian-data-exchange-api/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://data.humdata.org/dataset/0421caec-0237-4a2d-aa23-1f437a37ea97/resource/9b1e7233-3410-4dfe-b7bf-0afe458b16ce/download/global_fao_eve_flood_exposure_adm0.csv",
+      "base_url": "https://data.humdata.org/dataset/0421caec-0237-4a2d-aa23-1f437a37ea97/resource/9b1e7233-3410-4dfe-b7bf-0afe458b16ce/download/global_fao_eve_flood_exposure_adm0.csv",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "Файл ресурса HDX; спецификация и тип в CKAN metadata",
+    "transport_mime": "text/csv",
+    "observed_top_level": null,
+    "observed_fields": [
+      "gaul0_code",
+      "gaul0_name",
+      "iso3_code",
+      "dekad_year",
+      "dekad_month",
+      "dekad_number",
+      "dekad_start",
+      "dekad_end",
+      "cloud_area_sqkm",
+      "cloud_area_perc",
+      "flooded_area_sqkm_exceptional",
+      "flooded_area_sqkm_seasonal",
+      "flooded_area_sqkm_total",
+      "flooded_cropland_sqkm_exceptional",
+      "flooded_cropland_sqkm_seasonal",
+      "flooded_cropland_sqkm_total",
+      "flooded_pop_n_exceptional",
+      "flooded_pop_n_seasonal",
+      "flooded_pop_n_total",
+      "flooded_buffalo_n_exceptional",
+      "flooded_buffalo_n_seasonal",
+      "flooded_buffalo_n_total",
+      "flooded_cattle_n_exceptional",
+      "flooded_cattle_n_seasonal",
+      "flooded_cattle_n_total",
+      "flooded_chicken_n_exceptional",
+      "flooded_chicken_n_seasonal",
+      "flooded_chicken_n_total",
+      "flooded_goats_n_exceptional",
+      "flooded_goats_n_seasonal",
+      "flooded_goats_n_total",
+      "flooded_pigs_n_exceptional",
+      "flooded_pigs_n_seasonal",
+      "flooded_pigs_n_total",
+      "flooded_sheep_n_exceptional",
+      "flooded_sheep_n_seasonal"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для пробы"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатный публичный файл; объем и формат по ресурсу",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "HDX data_update_frequency=14; сверить в карточке",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "CKAN package_show по UUID; сверять metadata_modified, ресурс и ETag; если ресурс меняется, пересобирать по версии.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Afghanistan, Angola, Bangladesh, Burkina Faso, Burundi, Cambodia, Cameroon, Central African Republic, Chad, Colombia, Democratic People's Republic of Korea, Democratic Republic of the Congo, Haiti, Honduras, Iraq, Lao People's Democratic Republic, Madagascar, Malawi, Mali, Mozambique, Myanmar, Namibia, Nepal, Niger, Nigeria, Pakistan, Philippines, Somalia, South Sudan, Sri Lanka, Sudan, Thailand, United Republic of Tanzania, Venezuela (Bolivarian Republic of), Viet Nam, Yemen, Zambia, Zimbabwe",
+    "temporal": "[2025-08-21T00:00:00 TO 2026-11-30T23:59:59]; affected area, affected population, agriculture-livestock, climate hazards, flooding",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/621959",
+    "file_total_bytes_if_disclosed": 621959,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Creative Commons Attribution International (CC BY)",
+    "terms_url": "http://www.opendefinition.org/licenses/cc-by",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "HDX; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Издательская метка CC BY ещё требует сверки первичного происхождения файла и исключений."
+  },
+  "keys": {
+    "provider_dataset_key": "0421caec-0237-4a2d-aa23-1f437a37ea97",
+    "entity_or_observation_key": "package UUID+resource UUID+ключ строк издателя"
+  },
+  "normalization": "Кодировать XLSX/CSV/GeoJSON по карточке; фиксировать методологию, период, P-code и лицензию конкретного ресурса.",
+  "limitations": [
+    "Кредит автору набора; проверить чувствительные данные, ресурсы и исключения",
+    "Только публичные агрегаты; хранить publisher и лицензию, не публиковать микроданные по умолчанию.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://data.humdata.org/dataset/0421caec-0237-4a2d-aa23-1f437a37ea97/resource/9b1e7233-3410-4dfe-b7bf-0afe458b16ce/download/global_fao_eve_flood_exposure_adm0.csv",
+    "checked_at_utc": "2026-12-06T15:55:01.900233+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "text/csv",
+    "content_range": "bytes 0-65535/621959",
+    "etag": "\"57fd712f58e4d14c604d874d67cc6348\"",
+    "last_modified": "Tue, 01 Dec 2026 13:18:24 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none",
+    "observed_columns": [
+      "gaul0_code",
+      "gaul0_name",
+      "iso3_code",
+      "dekad_year",
+      "dekad_month",
+      "dekad_number",
+      "dekad_start",
+      "dekad_end",
+      "cloud_area_sqkm",
+      "cloud_area_perc",
+      "flooded_area_sqkm_exceptional",
+      "flooded_area_sqkm_seasonal",
+      "flooded_area_sqkm_total",
+      "flooded_cropland_sqkm_exceptional",
+      "flooded_cropland_sqkm_seasonal",
+      "flooded_cropland_sqkm_total",
+      "flooded_pop_n_exceptional",
+      "flooded_pop_n_seasonal",
+      "flooded_pop_n_total",
+      "flooded_buffalo_n_exceptional",
+      "flooded_buffalo_n_seasonal",
+      "flooded_buffalo_n_total",
+      "flooded_cattle_n_exceptional",
+      "flooded_cattle_n_seasonal",
+      "flooded_cattle_n_total",
+      "flooded_chicken_n_exceptional",
+      "flooded_chicken_n_seasonal",
+      "flooded_chicken_n_total",
+      "flooded_goats_n_exceptional",
+      "flooded_goats_n_seasonal",
+      "flooded_goats_n_total",
+      "flooded_pigs_n_exceptional",
+      "flooded_pigs_n_seasonal",
+      "flooded_pigs_n_total",
+      "flooded_sheep_n_exceptional",
+      "flooded_sheep_n_seasonal"
+    ]
+  },
+  "publisher_group": "HDX"
+}

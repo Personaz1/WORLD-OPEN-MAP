@@ -1,0 +1,100 @@
+{
+  "id": "core:openstreetmap-planet",
+  "rank": 25,
+  "dataset_title": "OpenStreetMap Planet",
+  "provider": "OpenStreetMap",
+  "independent_provider_family": "OpenStreetMap",
+  "theme": "География",
+  "data": "Дороги, здания, POI, геометрии",
+  "source_urls": {
+    "official": "https://www.openstreetmap.org/",
+    "api_documentation": "https://wiki.openstreetmap.org/wiki/Planet.osm"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf",
+      "base_url": "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "OSM PBF",
+    "transport_mime": "binary/octet-stream",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Дамп бесплатно; сервер тайлов не для массовой выгрузки",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Еженедельный planet; диффы чаще",
+    "proposed_cache_ttl_seconds": 604800,
+    "incremental_strategy": "Начать с регионального извлечения; планета и replication diff только при необходимости и хранении sequence.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; полнота неравномерна",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/96205223744",
+    "file_total_bytes_if_disclosed": 96205223744,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "ODbL 1.0; отдельные условия тайлов",
+    "terms_url": "https://www.openstreetmap.org/copyright",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "OpenStreetMap; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Нужна реализация атрибуции и ODbL share-alike для производной базы."
+  },
+  "keys": {
+    "provider_dataset_key": "core:openstreetmap-planet",
+    "entity_or_observation_key": "object_type+OSM numeric id+version"
+  },
+  "normalization": "Сохранять теги и source date; не публиковать пользовательские данные; соблюдать ODbL.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Свои тайлы; атрибуция; соблюдать share-alike для производной БД",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf",
+    "checked_at_utc": "2026-12-06T15:54:32.545595+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "binary/octet-stream",
+    "content_range": "bytes 0-65535/96205223744",
+    "etag": "\"8a8455a3aec0d97ae21d5037c6b5e481-5735\"",
+    "last_modified": "Thu, 03 Dec 2026 21:59:41 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none"
+  },
+  "publisher_group": "OpenStreetMap"
+}

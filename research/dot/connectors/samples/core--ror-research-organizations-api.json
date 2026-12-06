@@ -1,0 +1,17 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "core:ror-research-organizations-api",
+  "probe_url": "https://api.ror.org/v2/organizations?query=CSIC",
+  "checked_at_utc": "2026-12-06T15:59:34.313870+00:00",
+  "license": "CC0",
+  "license_url": "https://ror.org/terms/",
+  "attribution": "ROR",
+  "data": {
+    "id": "https://ror.org/02trn6p95",
+    "types": [
+      "funder",
+      "government"
+    ],
+    "status": "active"
+  }
+}

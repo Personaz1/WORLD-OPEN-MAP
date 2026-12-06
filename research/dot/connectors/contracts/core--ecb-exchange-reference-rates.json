@@ -1,0 +1,170 @@
+{
+  "id": "core:ecb-exchange-reference-rates",
+  "rank": 28,
+  "dataset_title": "ECB exchange reference rates",
+  "provider": "ECB",
+  "independent_provider_family": "ECB",
+  "theme": "Экономика",
+  "data": "Справочные обменные курсы",
+  "source_urls": {
+    "official": "https://data.ecb.europa.eu/",
+    "api_documentation": "https://data.ecb.europa.eu/help/api/overview"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=2&format=csvdata",
+      "base_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A",
+      "parameters": {
+        "lastNObservations": "2",
+        "format": "csvdata"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "SDMX CSV",
+    "transport_mime": "text/csv",
+    "observed_top_level": null,
+    "observed_fields": [
+      "KEY",
+      "FREQ",
+      "CURRENCY",
+      "CURRENCY_DENOM",
+      "EXR_TYPE",
+      "EXR_SUFFIX",
+      "TIME_PERIOD",
+      "OBS_VALUE",
+      "OBS_STATUS",
+      "OBS_CONF",
+      "OBS_PRE_BREAK",
+      "OBS_COM",
+      "TIME_FORMAT",
+      "BREAKS",
+      "COLLECTION",
+      "COMPILING_ORG",
+      "DISS_ORG",
+      "DOM_SER_IDS",
+      "PUBL_ECB",
+      "PUBL_MU",
+      "PUBL_PUBLIC",
+      "UNIT_INDEX_BASE",
+      "COMPILATION",
+      "COVERAGE",
+      "DECIMALS",
+      "NAT_TITLE",
+      "SOURCE_AGENCY",
+      "SOURCE_PUB",
+      "TITLE",
+      "TITLE_COMPL",
+      "UNIT",
+      "UNIT_MULT"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный API; числовая квота не подтверждена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "По рабочим дням TARGET",
+    "proposed_cache_ttl_seconds": 3600,
+    "incremental_strategy": "Последние наблюдения и дата публикации; skip выходных, не заполнять пропуски нулём.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Евро и публикуемые валюты",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 742,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "ECB copyright/reuse; атрибуция, оригинальные серии",
+    "terms_url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "ECB; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверить условия ECB для извлечённой серии; справочный курс, не котировка."
+  },
+  "keys": {
+    "provider_dataset_key": "core:ecb-exchange-reference-rates",
+    "entity_or_observation_key": "series key + observation period"
+  },
+  "normalization": "Направление EUR/base, designation и reference rate, фиксировать источник.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Серверный кэш; показывать справочный характер",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=2&format=csvdata",
+    "checked_at_utc": "2026-12-06T15:54:35.845146+00:00",
+    "http": 200,
+    "observed_bytes": 742,
+    "content_type": "text/csv",
+    "content_range": null,
+    "etag": "\"myra-5be25dc6\"",
+    "last_modified": "Fri, 4 Dec 2026 14:57:16 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none",
+    "observed_columns": [
+      "KEY",
+      "FREQ",
+      "CURRENCY",
+      "CURRENCY_DENOM",
+      "EXR_TYPE",
+      "EXR_SUFFIX",
+      "TIME_PERIOD",
+      "OBS_VALUE",
+      "OBS_STATUS",
+      "OBS_CONF",
+      "OBS_PRE_BREAK",
+      "OBS_COM",
+      "TIME_FORMAT",
+      "BREAKS",
+      "COLLECTION",
+      "COMPILING_ORG",
+      "DISS_ORG",
+      "DOM_SER_IDS",
+      "PUBL_ECB",
+      "PUBL_MU",
+      "PUBL_PUBLIC",
+      "UNIT_INDEX_BASE",
+      "COMPILATION",
+      "COVERAGE",
+      "DECIMALS",
+      "NAT_TITLE",
+      "SOURCE_AGENCY",
+      "SOURCE_PUB",
+      "TITLE",
+      "TITLE_COMPL",
+      "UNIT",
+      "UNIT_MULT"
+    ]
+  },
+  "publisher_group": "ECB"
+}

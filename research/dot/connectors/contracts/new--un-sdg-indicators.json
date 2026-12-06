@@ -1,0 +1,167 @@
+{
+  "id": "new:un-sdg-indicators",
+  "rank": 92,
+  "dataset_title": "UNSD SDG Series and Observations",
+  "provider": "UN Statistics Division",
+  "independent_provider_family": "UN Statistics Division",
+  "theme": "Развитие",
+  "data": "Официальные ряды индикаторов, проба одной серии",
+  "source_urls": {
+    "official": "https://unstats.un.org/sdgs/dataportal",
+    "api_documentation": "https://unstats.un.org/SDGAPI/swagger/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SL_TLF_UEM&areaCode=724&page=1&pageSize=3",
+      "base_url": "https://unstats.un.org/SDGAPI/v1/sdg/Series/Data",
+      "parameters": {
+        "seriesCode": "SL_TLF_UEM",
+        "areaCode": "724",
+        "page": "1",
+        "pageSize": "3"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON records / paginated",
+    "transport_mime": "application/json; charset=utf-8",
+    "observed_top_level": [
+      "size",
+      "totalElements",
+      "totalPages",
+      "pageNumber",
+      "attributes",
+      "dimensions",
+      "data"
+    ],
+    "observed_fields": [
+      "goal",
+      "target",
+      "indicator",
+      "series",
+      "seriesDescription",
+      "seriesCount",
+      "geoAreaCode",
+      "geoAreaName",
+      "timePeriodStart",
+      "value",
+      "valueType",
+      "time_detail",
+      "timeCoverage",
+      "upperBound",
+      "lowerBound",
+      "basePeriod",
+      "source",
+      "geoInfoUrl",
+      "footnotes",
+      "attributes",
+      "dimensions"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "Проверенный путь доступен без оплаты. Фиксированная квота или SLA не подтверждены; смотреть правила провайдера.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Релизы по custodial agencies",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Повторять выборку периода по серии и сверять пересмотры; соблюдать параметры page/pageSize.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мировой охват, доступность по стране и году",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 11820,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 3,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Зависит от агентства и серии",
+    "terms_url": "https://unstats.un.org/sdgs/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "UN Statistics Division; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверить условия конкретной серии и агентства-куратора."
+  },
+  "keys": {
+    "provider_dataset_key": "un-sdg-indicators",
+    "entity_or_observation_key": "series+area M49+time period+dimensions"
+  },
+  "normalization": "SDG observation attributes, units, reporting type, nature и методологию не терять.",
+  "limitations": [
+    "Проверить право конкретной серии перед показом; source, units и nature сохранять.",
+    "Проверить право конкретной серии перед показом; source, units и nature сохранять.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SL_TLF_UEM&areaCode=724&page=1&pageSize=3",
+    "checked_at_utc": "2026-12-06T15:56:18.662179+00:00",
+    "http": 200,
+    "observed_bytes": 11820,
+    "content_type": "application/json; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "size",
+      "totalElements",
+      "totalPages",
+      "pageNumber",
+      "attributes",
+      "dimensions",
+      "data"
+    ],
+    "item_fields": [
+      "goal",
+      "target",
+      "indicator",
+      "series",
+      "seriesDescription",
+      "seriesCount",
+      "geoAreaCode",
+      "geoAreaName",
+      "timePeriodStart",
+      "value",
+      "valueType",
+      "time_detail",
+      "timeCoverage",
+      "upperBound",
+      "lowerBound",
+      "basePeriod",
+      "source",
+      "geoInfoUrl",
+      "footnotes",
+      "attributes",
+      "dimensions"
+    ],
+    "records_or_count": 3
+  },
+  "publisher_group": "UN Statistics Division"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "hdx:aba543c2-86e4-42e4-a191-ef5d4cb19e7c",
+  "rank": 83,
+  "dataset_title": "Significant Flood Events",
+  "provider": "HDX",
+  "independent_provider_family": "HDX",
+  "theme": "Гуманитарные данные",
+  "data": "Significant flood events are areas at high risk of major flood events based on early forecasts developed by Google Research, using the Global Hydrological Model. The system uses gauge based discharge predictions, which are then clustered for basins which exceed danger level thresholds. It also incorporates the area of impact and the population within that area. These clusters indicate areas with a high risk of potential flooding. Significant events are predicted flood events with high probability and high impact. They also cover places where we don't have quality-verified gauges. Flood conditions are approximate and are for informational purposes only. Check official sources for more…",
+  "source_urls": {
+    "official": "https://data.humdata.org/dataset/google-floods-significant-events",
+    "api_documentation": "https://centre.humdata.org/ufaqs/about-the-humanitarian-data-exchange-api/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://data.humdata.org/dataset/aba543c2-86e4-42e4-a191-ef5d4cb19e7c/resource/bb0e0b69-0ba9-4dae-a7da-75e30b5a6553/download/significant_flood_events.csv",
+      "base_url": "https://data.humdata.org/dataset/aba543c2-86e4-42e4-a191-ef5d4cb19e7c/resource/bb0e0b69-0ba9-4dae-a7da-75e30b5a6553/download/significant_flood_events.csv",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "Файл ресурса HDX; спецификация и тип в CKAN metadata",
+    "transport_mime": "text/csv",
+    "observed_top_level": null,
+    "observed_fields": [
+      "startTime",
+      "minimumEndTime",
+      "endTime",
+      "affectedCountryCodes",
+      "affectedCountryISO3s",
+      "affectedPopulation",
+      "areaKm2",
+      "gaugeIds",
+      "eventPolygonId",
+      "eventTrackingIds",
+      "dateRetrieved"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для пробы"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатный публичный файл; объем и формат по ресурсу",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Ежедневно по метке издателя",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "CKAN package_show по UUID; сверять metadata_modified, ресурс и ETag; если ресурс меняется, пересобирать по версии.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "World",
+    "temporal": "[2026-09-24T00:00:00 TO 2026-12-06T23:59:59]; flooding, natural disasters",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/143970",
+    "file_total_bytes_if_disclosed": 143970,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Creative Commons Attribution International (CC BY)",
+    "terms_url": "http://www.opendefinition.org/licenses/cc-by",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "HDX; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Издательская метка CC BY ещё требует сверки первичного происхождения файла и исключений."
+  },
+  "keys": {
+    "provider_dataset_key": "aba543c2-86e4-42e4-a191-ef5d4cb19e7c",
+    "entity_or_observation_key": "package UUID+resource UUID+ключ строк издателя"
+  },
+  "normalization": "Кодировать XLSX/CSV/GeoJSON по карточке; фиксировать методологию, период, P-code и лицензию конкретного ресурса.",
+  "limitations": [
+    "Кредит автору набора; проверить чувствительные данные, ресурсы и исключения",
+    "Только публичные агрегаты; хранить publisher и лицензию, не публиковать микроданные по умолчанию.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://data.humdata.org/dataset/aba543c2-86e4-42e4-a191-ef5d4cb19e7c/resource/bb0e0b69-0ba9-4dae-a7da-75e30b5a6553/download/significant_flood_events.csv",
+    "checked_at_utc": "2026-12-06T15:55:01.857396+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "text/csv",
+    "content_range": "bytes 0-65535/143970",
+    "etag": "\"e87d77174e9c2b9dcfd83a6588923847\"",
+    "last_modified": "Sun, 06 Dec 2026 12:18:48 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none",
+    "observed_columns": [
+      "startTime",
+      "minimumEndTime",
+      "endTime",
+      "affectedCountryCodes",
+      "affectedCountryISO3s",
+      "affectedPopulation",
+      "areaKm2",
+      "gaugeIds",
+      "eventPolygonId",
+      "eventTrackingIds",
+      "dateRetrieved"
+    ]
+  },
+  "publisher_group": "HDX"
+}

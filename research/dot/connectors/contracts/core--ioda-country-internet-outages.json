@@ -1,0 +1,122 @@
+{
+  "id": "core:ioda-country-internet-outages",
+  "rank": 18,
+  "dataset_title": "IODA country Internet outages",
+  "provider": "IODA country Internet outages",
+  "independent_provider_family": "IODA country Internet outages",
+  "theme": "Интернет",
+  "data": "Сигналы отключений интернета",
+  "source_urls": {
+    "official": "https://ioda.inetintel.cc.gatech.edu/",
+    "api_documentation": "https://ioda.inetintel.cc.gatech.edu/ioda-api-documentation"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts?entityType=country&entityCode=ES&from=1767225600&until=1769904000",
+      "base_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts",
+      "parameters": {
+        "entityType": "country",
+        "entityCode": "ES",
+        "from": "1767225600",
+        "until": "1769904000"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON data records",
+    "transport_mime": "application/json",
+    "observed_top_level": [
+      "type",
+      "metadata",
+      "requestParameters",
+      "error",
+      "perf",
+      "data",
+      "copyright"
+    ],
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для пробы"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный API; числовой лимит не подтверждён",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Сигналы регулярно; по методу",
+    "proposed_cache_ttl_seconds": 900,
+    "incremental_strategy": "Запрос по стране и окну; выравнивать интервалы; источник block для публикации до лицензии.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир, страны/регионы по доступности сигналов",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 1420,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 4,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Цитирование IODA; проверить условия сырых сигналов",
+    "terms_url": "https://ioda.inetintel.cc.gatech.edu/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "IODA country Internet outages; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Не найдено недвусмысленное право на массовую публичную переотдачу сигнала."
+  },
+  "keys": {
+    "provider_dataset_key": "core:ioda-country-internet-outages",
+    "entity_or_observation_key": "entityType+entityCode+datasource+time"
+  },
+  "normalization": "Сигнал/порог не равен числу людей без сети; UTC timestamps, confidence/source сохранять.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Кэшировать агрегаты; разные источники обнаружения",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts?entityType=country&entityCode=ES&from=1767225600&until=1769904000",
+    "checked_at_utc": "2026-12-06T15:54:38.724576+00:00",
+    "http": 200,
+    "observed_bytes": 1420,
+    "content_type": "application/json",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "type",
+      "metadata",
+      "requestParameters",
+      "error",
+      "perf",
+      "data",
+      "copyright"
+    ],
+    "records_or_count": 4
+  },
+  "publisher_group": "IODA country Internet outages"
+}

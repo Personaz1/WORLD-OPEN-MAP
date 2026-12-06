@@ -1,0 +1,15 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "core:usgs-earthquake-geojson-summary-feed",
+  "probe_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+  "checked_at_utc": "2026-12-06T15:54:37.744898+00:00",
+  "license": "U.S. public domain unless noted",
+  "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "attribution": "core:usgs-earthquake-geojson-summary-feed",
+  "data": {
+    "mag": 1.9,
+    "magType": "ml",
+    "time": 1796572189174,
+    "status": "automatic"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "core:wikidata-rest-entitydata",
+  "rank": 32,
+  "dataset_title": "Wikidata REST EntityData",
+  "provider": "Wikimedia",
+  "independent_provider_family": "Wikimedia",
+  "theme": "Дополнительно: знания",
+  "data": "Многоязычные идентификаторы, государства и связи",
+  "source_urls": {
+    "official": "https://www.wikidata.org/",
+    "api_documentation": "https://www.wikidata.org/wiki/Wikidata:Data_access"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q29.json",
+      "base_url": "https://www.wikidata.org/wiki/Special:EntityData/Q29.json",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "Wikibase EntityData JSON, entities keyed by QID",
+    "transport_mime": "application/json; charset=UTF-8",
+    "observed_top_level": [
+      "entities"
+    ],
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для EntityData"
+  },
+  "free_quota": {
+    "provider_rule": "Публичные запросы; тяжелый импорт через dumps; ограничения WDQS",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Непрерывно; dumps отдельно",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "ETag по QID; для массового сбора snapshot, не WDQS из интерфейса.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; вклад сообщества",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 863081,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 1,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC0 для структурированных данных; Wikimedia media отдельно",
+    "terms_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Wikimedia; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:wikidata-rest-entitydata",
+    "entity_or_observation_key": "QID+revision; claims GUID"
+  },
+  "normalization": "Использовать словари ISO/QID, сохранять redirects/qualifiers, ссылки и временные ограничения.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Использовать QID как слой связности; не делать WDQS критической зависимостью",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://www.wikidata.org/wiki/Special:EntityData/Q29.json",
+    "checked_at_utc": "2026-12-06T15:54:39.885872+00:00",
+    "http": 200,
+    "observed_bytes": 863081,
+    "content_type": "application/json; charset=UTF-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": "Fri, 04 Dec 2026 19:24:12 GMT",
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "entities"
+    ],
+    "records_or_count": 1,
+    "fixture": "core--wikidata-rest-entitydata.json"
+  },
+  "publisher_group": "Wikimedia",
+  "sample_path": "../samples/core--wikidata-rest-entitydata.json"
+}

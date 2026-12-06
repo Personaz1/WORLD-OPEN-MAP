@@ -1,0 +1,119 @@
+{
+  "id": "cmr:C3380709133-OB_CLOUD",
+  "rank": 59,
+  "dataset_title": "Aqua MODIS Level-3 Global Mapped Chlorophyll (CHL) Data, version 2022.0",
+  "provider": "NASA Earthdata / CMR",
+  "independent_provider_family": "NASA Earthdata / CMR",
+  "theme": "Спутники и науки о Земле",
+  "data": "The Chlorophyll-a data suite provides global, gridded composites of surface chlorophyll-a concentration (a proxy for phytoplankton biomass). CHL supports time-series and climatologies, anomaly detection, ecosystem and fisheries applications, and teaching/training, and pairs well with AVW, PAR, Kd(490), SST, and winds for environmental context. Note: retrievals in optically complex coastal/inland waters may carry higher uncertainty—refer to the mission/algorithm documentation (e.g., OCx/OCI) for details. Geophysical variables in this suite include: - chlor_a — Chlorophyll-a concentration (mg m⁻³)",
+  "source_urls": {
+    "official": "https://doi.org/10.5067/AQUA/MODIS/L3M/CHL/2022.0",
+    "api_documentation": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested granule-index",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?page_size=1&collection_concept_id=C3380709133-OB_CLOUD",
+      "base_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json",
+      "parameters": {
+        "page_size": "1",
+        "collection_concept_id": "C3380709133-OB_CLOUD"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "CMR UMM JSON; бинарный формат определяется collection/asset metadata",
+    "transport_mime": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8",
+    "observed_top_level": [
+      "hits",
+      "took",
+      "items"
+    ],
+    "observed_fields": [
+      "meta",
+      "umm"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "CMR search без логина; для скачивания обычно бесплатный Earthdata Login"
+  },
+  "free_quota": {
+    "provider_rule": "CMR бесплатно; размер страницы и допустимые запросы см. CMR; скачивание на свой компьютер из DAAC бесплатно в рамках условий; обработка в облаке отдельно",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "публикация по продукту; статус ACTIVE",
+    "proposed_cache_ttl_seconds": 21600,
+    "incremental_strategy": "CMR updated_since и Search-After по документации; дедупликация по granule concept+revision; отдельно проверять бинарные assets.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Глобальный bounding box; не означает сплошную сетку",
+    "temporal": "W/E/S/N -180,180,-90,90; 2002-07-04T00:00:00Z / ongoing",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 2458,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 27028,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Политика NASA ESDIS; CC0 по умолчанию для данных миссий NASA при отсутствии иных условий",
+    "terms_url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "NASA Earthdata / CMR; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Сверять коллекционную лицензию, проверять бесплатный Earthdata Login и загрузку бинарных гранул."
+  },
+  "keys": {
+    "provider_dataset_key": "C3380709133-OB_CLOUD / MODISA_L3m_CHL v2022.0",
+    "entity_or_observation_key": "collection_concept_id+granule_concept_id+revision"
+  },
+  "normalization": "Использовать UMM TemporalExtent/SpatialExtent; сохранять проекцию, resolution, scale/offset, fill values и флаги QA по продукту.",
+  "limitations": [
+    "Цитировать DOI; проверить исключения и партнёрские данные.",
+    "ETL на сервере; хранить DOI, версию и маски QA; не объявлять бинарный файл проверенным без загрузки.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?page_size=1&collection_concept_id=C3380709133-OB_CLOUD",
+    "checked_at_utc": "2026-12-06T15:54:53.016049+00:00",
+    "http": 200,
+    "observed_bytes": 2458,
+    "content_type": "application/vnd.nasa.cmr.umm_results+json;version=1.6.7; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "granule-index",
+    "success": true,
+    "response_top_level": [
+      "hits",
+      "took",
+      "items"
+    ],
+    "item_fields": [
+      "meta",
+      "umm"
+    ],
+    "records_or_count": 27028
+  },
+  "publisher_group": "NASA"
+}

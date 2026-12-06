@@ -1,0 +1,174 @@
+{
+  "id": "core:geoboundaries-gbopen-adm0",
+  "rank": 2,
+  "dataset_title": "geoBoundaries gbOpen ADM0",
+  "provider": "geoBoundaries",
+  "independent_provider_family": "geoBoundaries",
+  "theme": "География",
+  "data": "Административные границы; gbOpen, не gbAuthoritative; проверена выдача метаданных по Испании, геометрия загружается по отдельной ссылке; проверена выдача метаданных по Испании, геометрия загружается по отдельной ссылке",
+  "source_urls": {
+    "official": "https://www.geoboundaries.org/",
+    "api_documentation": "https://www.geoboundaries.org/api.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested catalog-only",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/ESP/ADM0/",
+      "base_url": "https://www.geoboundaries.org/api/current/gbOpen/ESP/ADM0/",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    },
+    {
+      "method": "GET",
+      "role": "tested asset prefix; unsigned locator; signing if required",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ESP/ADM0/geoBoundaries-ESP-ADM0.geojson",
+      "parameters": {},
+      "profile": "asset selected from tested index; do not persist signed query"
+    }
+  ],
+  "formats": {
+    "contract": "JSON metadata, связанные GeoJSON/архив",
+    "transport_mime": "application/json; charset=utf-8",
+    "observed_top_level": [
+      "Continent",
+      "UNSDG-region",
+      "UNSDG-subregion",
+      "admUnitCount",
+      "boundaryCanonical",
+      "boundaryID",
+      "boundaryISO",
+      "boundaryLicense",
+      "boundaryName",
+      "boundarySource",
+      "boundarySourceURL",
+      "boundaryType",
+      "boundaryYear",
+      "boundaryYearRepresented",
+      "buildDate",
+      "gjDownloadURL",
+      "imagePreview",
+      "licenseDetail",
+      "licenseSource",
+      "maxAreaSqKM",
+      "maxPerimeterLengthKM",
+      "maxVertices",
+      "meanAreaSqKM",
+      "meanPerimeterLengthKM",
+      "meanVertices"
+    ],
+    "observed_fields": [],
+    "observed_dimensions": [],
+    "asset_prefix_format": "GeoJSON feature collection"
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный API; квота не заявлена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версии",
+    "proposed_cache_ttl_seconds": 604800,
+    "incremental_strategy": "Проверять boundaryID и версию API, затем получать gjDownloadURL из allowlist; получать геометрию, не только карточку.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; наборы по странам",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 2088,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 33,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 gbOpen; см. метаданные",
+    "terms_url": "https://www.geoboundaries.org/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "geoBoundaries; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверена выдача индекса, не полная полезная нагрузка; нужен asset probe перед production."
+  },
+  "keys": {
+    "provider_dataset_key": "core:geoboundaries-gbopen-adm0",
+    "entity_or_observation_key": "boundaryID+shapeID и source ISO3"
+  },
+  "normalization": "Выделить gbOpen; boundaryType/Year и лицензию по стране.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Импортировать границы с атрибуцией",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/ESP/ADM0/",
+    "checked_at_utc": "2026-12-06T15:54:32.545015+00:00",
+    "http": 200,
+    "observed_bytes": 2088,
+    "content_type": "application/json; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "catalog-only",
+    "success": true,
+    "response_top_level": [
+      "Continent",
+      "UNSDG-region",
+      "UNSDG-subregion",
+      "admUnitCount",
+      "boundaryCanonical",
+      "boundaryID",
+      "boundaryISO",
+      "boundaryLicense",
+      "boundaryName",
+      "boundarySource",
+      "boundarySourceURL",
+      "boundaryType",
+      "boundaryYear",
+      "boundaryYearRepresented",
+      "buildDate",
+      "gjDownloadURL",
+      "imagePreview",
+      "licenseDetail",
+      "licenseSource",
+      "maxAreaSqKM",
+      "maxPerimeterLengthKM",
+      "maxVertices",
+      "meanAreaSqKM",
+      "meanPerimeterLengthKM",
+      "meanVertices"
+    ],
+    "records_or_count": 33,
+    "asset_probe": {
+      "id": "core:geoboundaries-gbopen-adm0",
+      "checked_at_utc": "2026-12-06T15:58:40.583583+00:00",
+      "index_url": "https://www.geoboundaries.org/api/current/gbOpen/ESP/ADM0/",
+      "success": true,
+      "kind": "asset-prefix",
+      "http": 206,
+      "observed_bytes": 65536,
+      "asset_url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ESP/ADM0/geoBoundaries-ESP-ADM0.geojson",
+      "asset_host": "www.geoboundaries.org",
+      "content_range": "bytes 0-65535/25573992",
+      "format": "GeoJSON feature collection"
+    }
+  },
+  "publisher_group": "geoBoundaries"
+}
