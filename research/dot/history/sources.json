@@ -1,0 +1,119 @@
+[
+  {
+    "id": "openhistoricalmap",
+    "theme": "границы/объекты",
+    "official_url": "https://www.openhistoricalmap.org/copyright",
+    "docs_url": "https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Reuse",
+    "coverage": "Мир, неравномерно по эпохам",
+    "license": "CC0 по умолчанию, исключения license=*",
+    "limitations": "Проверять объект и происхождение, не авторитетное определение суверенитета."
+  },
+  {
+    "id": "pleiades",
+    "theme": "топонимы",
+    "official_url": "https://pleiades.stoa.org/downloads",
+    "docs_url": "https://pleiades.stoa.org/help/using-pleiades-data",
+    "coverage": "Античный мир, особенно Средиземноморье",
+    "license": "CC BY 3.0",
+    "limitations": "Топонимы, связи и координаты, не полигоны государств."
+  },
+  {
+    "id": "whg",
+    "theme": "топонимы",
+    "official_url": "https://whgazetteer.org/",
+    "docs_url": "https://docs.whgazetteer.org/content/technical/apis.html",
+    "coverage": "Мир, неодинаковые периоды по authority",
+    "license": "Курация CC BY 4.0, условия источника сохраняются",
+    "limitations": "Разрешительный список коллекций. https://docs.whgazetteer.org/content/license.html"
+  },
+  {
+    "id": "cshapes",
+    "theme": "современные исторические границы",
+    "official_url": "https://icr.ethz.ch/data/cshapes/beta.html",
+    "docs_url": "https://icr.ethz.ch/data/cshapes/",
+    "coverage": "Мир 1886–2023 в 2.1 beta; 2.0 заканчивается в 2019",
+    "license": "CC BY-NC-SA 4.0; условно",
+    "limitations": "Не в базовый дистрибутив; разные определения GW и COW."
+  },
+  {
+    "id": "seshat",
+    "theme": "цивилизации",
+    "official_url": "https://seshat-db.com/methods/",
+    "docs_url": "https://github.com/seshatdb/Equinox_Data",
+    "coverage": "Стратифицированные 30 областей, 10 регионов, часть до 10 тыс. лет",
+    "license": "В Equinox заявлены NC/SA; точный релиз требует сверки",
+    "limitations": "Не перепись цивилизаций и не система непрерывных полигонов."
+  },
+  {
+    "id": "maddison",
+    "theme": "демография/экономика",
+    "official_url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023",
+    "docs_url": "https://research.rug.nl/en/datasets/maddison-project-database-2023/",
+    "coverage": "169 стран, неравномерная ранняя глубина",
+    "license": "CC BY 4.0; специальные ссылки на источники",
+    "limitations": "Исторические оценки; не сшивать с номинальным ВВП."
+  },
+  {
+    "id": "un-wpp",
+    "theme": "демография",
+    "official_url": "https://population.un.org/wpp",
+    "docs_url": "https://population.un.org/wpp/downloads",
+    "coverage": "237 стран и территорий; оценки 1950–2023, прогнозы до 2100",
+    "license": "Профили UN: CC BY 3.0 IGO, проверить файл",
+    "limitations": "Отдельные vintages, оценки и варианты прогноза."
+  },
+  {
+    "id": "ghs-pop",
+    "theme": "демография/сетка",
+    "official_url": "https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE",
+    "docs_url": "https://ghsl.jrc.ec.europa.eu/documents/GHSL_data_access.pdf",
+    "coverage": "Мир, 1975–2030 по пять лет",
+    "license": "Открытые условия JRC; проверять конкретный выпуск",
+    "limitations": "2025/2030 прогнозы; модель пространственного распределения, не перепись пикселя."
+  },
+  {
+    "id": "hyde",
+    "theme": "демография/землепользование",
+    "official_url": "https://www.pbl.nl/en/publications/new-anthropogenic-land-use-estimates-for-the-holocene-hyde-32",
+    "docs_url": "https://www.pbl.nl/en/publications/new-anthropogenic-land-use-estimates-for-the-holocene-hyde-32",
+    "coverage": "Мировые исторические реконструкции",
+    "license": "Файл и права релиза не подтверждены",
+    "limitations": "Входы и распределение населения модельные, не наблюдения."
+  },
+  {
+    "id": "railways-spain",
+    "theme": "инфраструктура",
+    "official_url": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi%3A10.34810%2Fdata917",
+    "docs_url": "https://guides.dataverse.org/en/latest/api/native-api.html",
+    "coverage": "Испания 1848–2023",
+    "license": "CC BY 4.0",
+    "limitations": "Линии, станции и колея; полезный локальный пилот, не глобальная модель."
+  },
+  {
+    "id": "rshapes",
+    "theme": "инфраструктура",
+    "official_url": "https://icr.ethz.ch/data/rshapes/",
+    "docs_url": "https://icr.ethz.ch/data/rshapes/",
+    "coverage": "Континентальная Европа 1834–1922, без Британских островов и Ирландии",
+    "license": "CC BY-NC-SA 4.0; условно",
+    "limitations": "Историческая реконструкция сети, не базовый слой."
+  },
+  {
+    "id": "epoch-ai-models",
+    "theme": "технологии/ИИ",
+    "official_url": "https://epoch.ai/data/ai-models",
+    "docs_url": "https://epoch.ai/data/ai-models-documentation/downloads",
+    "coverage": "Глобальный, не исчерпывающий реестр",
+    "license": "CC BY 4.0, кредит авторов",
+    "limitations": "Некоторые параметры вычислений и обучения оценочные."
+  },
+  {
+    "id": "ucdp-ged",
+    "theme": "геополитические события",
+    "official_url": "https://ucdp.uu.se/downloads/",
+    "docs_url": "https://ucdp.uu.se/downloads/ged/ged261.pdf",
+    "coverage": "1989–2025 в 26.1, мировой отбор по критериям UCDP",
+    "license": "CC BY 4.0, требуемые ссылки",
+    "limitations": "Годовые/региональные агрегаты, не оперативный поток."
+  }
+]
