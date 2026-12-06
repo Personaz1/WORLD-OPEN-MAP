@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),{webcrypto,createHash}=require('node:crypto');
 const src=fs.readFileSync(__dirname+'/atlas.js','utf8');
 const context=vm.createContext({document:{getElementById:()=>({getContext:()=>({})})},crypto:webcrypto,TextDecoder,console});
-vm.runInContext(src.slice(0,src.indexOf('function draw()'))+'\nglobalThis.test={load,uniqueIndex};',context);
+vm.runInContext(src.slice(0,src.indexOf('function draw()')).replace(/^import[^\n]*\n/,'')+'\nglobalThis.test={load,uniqueIndex};',context);
 const {load,uniqueIndex}=context.test;
 const id='a'.repeat(22), base=`snapshots/${id}/`,files=[];
 function add(path,obj){const b=Buffer.from(JSON.stringify(obj));files.push({webkitRelativePath:'bundle/'+path,size:b.length,arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)});return {path,sha256:createHash('sha256').update(b).digest('hex'),bytes:b.length,records:(obj.features||obj.records||[]).length};}
