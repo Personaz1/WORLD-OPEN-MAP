@@ -31,3 +31,13 @@ Local verification on 2026-12-06:
 - Browser rendering, performance, actual interaction and real bundle import are still unverified. No public release or full live source import was performed.
 
 Next: WDI population series reader, review-bound crosswalk consumer, and comparative renderer smoke test. Pleiades public display remains blocked pending contributor attribution restoration and review.
+
+## World Command — integrated observation and scenario view
+
+The existing atlas now has a strategy-inspired three-panel interface with simultaneously enabled civil aviation, seismic and historical overlays, source chronology, a recorded-event feed and a selected-territory dossier. Load the private five-layer bundle and the global WDI export separately in the toolbar. All reads are local. Selecting a boundary opens its dossier; the research-only 2024 generation-per-person calculation requires a unique Ember overview match and a matching WDI publisher economy with a positive midyear estimate. Known geographic holds remain excluded. Matching provider codes alone does not certify equivalent statistical footprints. This is electricity generation per person, not consumption.
+
+The scenario sliders vary generation and population independently: TWh × 10^9 / persons. Values are hypothetical, not causal forecasts or changes to the underlying observations. No synthetic world health or stability index is presented. Point overlays do not imply causal or transport links. The event feed ranks recorded magnitudes, not expected future risk.
+
+Verification: seven Node tests in `node --test atlas/test_systems.mjs` passed on synthetic inputs; both committed module/test blobs matched the local hashes. The committed HTML/JS was inspected for missing DOM IDs, parsed (imports removed), and executed against a mock DOM and Canvas: empty state, country dossier, baseline ratio, scenario slider updates, combined overlays with chronology and recorded event feed all passed. This is not a real browser rendering or performance test. Actual private bundles remain untested together; visual layout, panning performance, real-data coverage and licensing remain release gates. MapLibre migration is not part of this iteration; the Canvas renderer is retained as a baseline.
+
+Dot Issue #7 researches documented cross-system relationships and flow datasets. Do not invent trade or transport links from points or infer causal effects from correlations.
