@@ -1,10 +1,10 @@
-import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs';
+import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs'; import {sampleFlow} from './flow-sample.mjs';
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 const kinds = {boundaries:'geojson', energy:'json', airports:'geojson', earthquakes:'geojson', history:'geojson'};
 const limit = 32 * 1024 * 1024;
 let data = null, manifest = null, scale = 1, pan = [0,0], hits = [], drag = null, generation = 0;
-let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false;
+let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, flowDoc=null;
 const status = s => $('status').textContent = s;
 async function read(file, max, hash) {
   if (!file || file.size > max) throw Error('Missing or oversized artifact');
@@ -66,6 +66,7 @@ function updateWorld(history){
   if(data)for(const feature of eventFeed(data.earthquakes)){const p=feature.properties,li=textNode('li','');li.append(textNode('strong','M'+fmt(p.magnitude)),textNode('div',p.event_at_utc||'Event time unknown'));li.append(textNode('small','Source: USGS · recorded event'));$('feed').append(li);}
   updateDossier();
 }
+function updateFlow(){const mode=$('flowMode').value;if(!flowDoc){return null;}const flow=sampleFlow(flowDoc,mode);$('flowInfo').textContent=flow?'FR → ES · '+fmt(flow.gwh)+' GWh · '+(mode==='cbpf'?'physical net-positive component':'scheduled net-positive component')+' · 15 Jan 2025, 00:00–02:00 UTC · 8/8 intervals · rectangle integral · Energy-Charts.info / Fraunhofer ISE · CC BY 4.0'+($('cameraMode').value==='flat'?' · switch to 3D globe to see link.':''):'Pinned historical example available; choose a mode.';return flow;}
 function draw() {
   const rect=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(rect.width));canvas.height=Math.max(1,Math.round(rect.height));hits=[];
   ctx.fillStyle='#132434';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -79,9 +80,10 @@ function draw() {
   const history=overlays.has('history')?historyAt(data.history,year,$('unknownDates').checked):null;
   $('yearValue').textContent=year===null?'All':String(year);
   updateWorld(history);
+  const flow=updateFlow();
   let matched=joined.matched.size;
   const useGlobe=globe&&$('cameraMode').value==='globe';
-  if(useGlobe){globe.setWorld(data.boundaries,joined.matched,selected,key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})));}
+  if(useGlobe){globe.setWorld(data.boundaries,joined.matched,selected,key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
   else {
   matched=0;
   for(const f of data.boundaries){const p=f.properties, path=polygon(f), row=joined.matched.get(p.iso3);const v=row?.value;
@@ -132,4 +134,12 @@ async function loadLocalOverview(){
     $('layer').disabled=false;status('Local reference map · '+boundaries.length+' features · select bundle for observations.');draw();
   }catch(err){if(token===generation&&!data)status('Select a local world bundle. Reference map unavailable.');}
 }
-new ResizeObserver(draw).observe(canvas);draw();initCamera();loadLocalOverview();
+$('flowMode').onchange=draw;
+async function loadFlowSample(){
+  try{
+    const response=await fetch('./samples/electricity-integral-minimal.json');if(!response.ok)throw Error('Sample unavailable');
+    const doc=await response.json();sampleFlow(doc,'cbpf');sampleFlow(doc,'cbet');
+    flowDoc=doc;$('flowMode').disabled=false;updateFlow();draw();
+  }catch(err){$('flowInfo').textContent='Historical sample unavailable or rejected.';}
+}
+new ResizeObserver(draw).observe(canvas);draw();initCamera();loadLocalOverview();loadFlowSample();
