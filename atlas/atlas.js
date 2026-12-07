@@ -140,7 +140,7 @@ function draw() {
   syncAnnualLayers();
   const key=$('layer').value, overlays=new Set();
   if(!['boundaries','energy','population','gdp','real-gdp'].includes(key)&&!isElectricityView(key)&&!isTradeView(key))overlays.add(key);
-  const popYear=Number($('worldYear').value),gdpYear=popYear;$('worldYearValue').textContent=String(popYear);$('annualPairs').href='electricity-pairs.html?year='+popYear;
+  const popYear=Number($('worldYear').value),gdpYear=popYear;$('worldYearValue').textContent=String(popYear);$('annualPairs').href='electricity-pairs.html?year='+popYear;$('merchandisePairs').href='merchandise-pairs.html?year='+popYear;
   const state=annualSnapshot(data?.boundaries||[],annualCatalogs(),popYear);
   populationMatches=state.population;gdpMatches=state.nominalGdp;realGdpMatches=state.realGdp;electricityMatches=state.electricity;conditionalElectricityIntensity=state.conditionalDemandPerRealGdp;tradeMatches=state.trade;
   for(const [id,k] of [['showAirports','airports'],['showQuakes','earthquakes'],['showHistory','history']])if($(id).checked)overlays.add(k);

@@ -75,6 +75,7 @@ def run(root, chrome):
                 choose_year('#worldYear', 1960)
                 assert '56/177 features' in page.locator('#legend').inner_text()
                 assert page.locator('#annualPairs').get_attribute('href') == 'electricity-pairs.html?year=1960'
+                assert page.locator('#merchandisePairs').get_attribute('href') == 'merchandise-pairs.html?year=1960'
                 choose_year('#worldYear', 2025)
                 page.select_option('#layer', 'gdp')
                 print('PASS historical trade totals, signed balance and year selection', flush=True)
@@ -222,6 +223,26 @@ def run(root, chrome):
                 assert 'France (FR)' in page.locator('#summary').inner_text()
                 assert page.locator('#rows tr').count() == 52
                 print('PASS HTTP bilateral electricity: year handoff, two independent directions and reports, zero pairs', flush=True)
+                page.goto(url+'merchandise-pairs.html?year=2025', wait_until='load')
+                page.wait_for_function("document.querySelector('#status').textContent.includes('30,121')", timeout=15000)
+                assert page.locator('#year').input_value() == '2025'
+                assert 'No observations' in page.locator('#summary').inner_text()
+                assert page.locator('#rows tr').count() == 0
+                page.select_option('#year','2023')
+                assert '225 observed incoming' in page.locator('#summary').inner_text()
+                assert '220 observed outgoing' in page.locator('#summary').inner_text()
+                assert page.locator('#rows tr').count() == 40
+                page.locator('#all').check()
+                assert page.locator('#rows tr').count() == 445
+                row=page.locator('#rows tr').filter(has_text='France (251) → Spain (724)')
+                assert row.count() == 1
+                assert row.locator('td').all_inner_texts()[1:] == ['46,781,298,006','5,215']
+                row=page.locator('#rows tr').filter(has_text='Spain (724) → France (251)')
+                assert row.count() == 1
+                assert row.locator('td').all_inner_texts()[1:] == ['61,929,517,467','5,130']
+                page.select_option('#area','251')
+                assert 'France (251)' in page.locator('#summary').inner_text()
+                print('PASS HTTP merchandise pairs: year handoff, source codes, directed values and complete observed-area view', flush=True)
                 print('Page errors:', json.dumps(errors), 'HTTP errors excluding favicon:', json.dumps(bad_responses), flush=True)
                 assert not errors and not bad_responses, (errors, bad_responses)
                 context.close()
