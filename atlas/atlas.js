@@ -2,6 +2,7 @@ import {createScenarioMapControl,scenarioMapRows,scenarioMapColor,SCENARIO_METRI
 import {createTerritoryScenarioPanel} from './territory-scenario-ui.mjs';
 import {createHistoryPanel} from './territory-history-ui.mjs';
 import {createWorkspace} from './workspace.mjs';
+import {createAdvisorPanel} from './advisor-panel.mjs';
 import {loadTrade,TRADE_VIEWS,isTradeView,tradeView,tradeColor} from './wdi-trade.mjs';
 import {loadEmberYearly,ELECTRICITY_VIEWS,isElectricityView,electricityView,electricityViewColor} from './ember-yearly.mjs';
 import {loadGdpReference,gdpColor} from './gdp-reference.mjs';
@@ -146,6 +147,7 @@ function updateWorld(history){
   for(const [name,value] of values){const card=textNode('div','','metric');card.append(textNode('small',name),textNode('strong',typeof value==='number'?fmt(value):value??'—'));$('planetMetrics').append(card);}
   if(data)for(const feature of eventFeed(data.earthquakes)){const p=feature.properties,li=textNode('li','');li.append(textNode('strong','M'+fmt(p.magnitude)),textNode('div',p.event_at_utc||'Event time unknown'));li.append(textNode('small','Source: USGS · recorded event'));$('feed').append(li);}
   updateDossier();workspace.sync({boundaries:data?.boundaries??null,selected});
+  advisorPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value)});
   historyPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value),first:Number($('worldYear').min),last:Number($('worldYear').max)});
   return scenarioMapControl.sync(territoryScenarioPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value)}));
 }
@@ -266,5 +268,5 @@ async function initCompute(){
   updateComputeDossier();
 }
 const workspace=createWorkspace({document,onSelect:p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();}});
-const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document),territoryScenarioPanel=createTerritoryScenarioPanel(document,draw),scenarioMapControl=createScenarioMapControl(document,draw);
+const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document),advisorPanel=createAdvisorPanel(document),territoryScenarioPanel=createTerritoryScenarioPanel(document,draw),scenarioMapControl=createScenarioMapControl(document,draw);
 new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();
