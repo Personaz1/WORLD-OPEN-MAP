@@ -26,17 +26,24 @@ function renderSensitivity(input,link){
     for(const c of r.comparisons){const row=document.createElement('tr');for(const v of [parameterLabels[c.key]||c.key,inputFmt(c.low,c.inputUnit),inputFmt(c.base,c.inputUnit),inputFmt(c.high,c.inputUnit),fmt.format(c.deltaLow),fmt.format(c.deltaHigh),fmt.format(c.spread)])cell(row,v);$('sensitivityRows').append(row);}
   }catch(e){$('sensitivitySummary').textContent='Sensitivity unavailable: '+e.message;}
 }
-function run(){
+let dirty=true;
+function clearResults(){
   $('results').replaceChildren();$('error').textContent='';$('summary').textContent='';$('sensitivityRows').replaceChildren();$('sensitivitySummary').textContent='';
+}
+function markDirty(){
+  dirty=true;clearResults();$('summary').textContent='Assumptions changed. Run scenario to calculate results.';
+}
+function run(){
+  dirty=true;clearResults();
   try{
     const num=name=>{const el=form.elements.namedItem(name);if(!el||el.value.trim()===''||!el.validity.valid)throw Error('Invalid '+name);return Number(el.value);};
     const base={},growth={};for(const [key] of fields){base[key]=num('base.'+key);growth[key]=key==='otherDemandTWh'&&$('demandModel').value==='linked'?0:num('growth.'+key)/100;}
     const input={startYear:num('startYear'),years:num('years'),base,growth,utilization:num('utilization')/100,pue:num('pue')};
     const link=$('demandModel').value==='linked'?{incomeElasticity:num('incomeElasticity'),annualIntensityReduction:num('intensityReduction')/100}:null;
     const result=link?simulateLinked(input,link):simulate(input);
-    for(const r of result.rows){const row=document.createElement('tr');for(const v of [r.year,r.populationPersons,r.realGdpIndex,r.realGdpPerPersonIndex,r.itCapacityMW,r.computeDemandTWh,r.otherDemandTWh,r.totalDemandTWh,r.generationTWh,r.annualDifferenceTWh])cell(row,fmt.format(v));$('results').append(row);}
+    for(const r of result.rows){const row=document.createElement('tr');cell(row,String(r.year));for(const v of [r.populationPersons,r.realGdpIndex,r.realGdpPerPersonIndex,r.itCapacityMW,r.computeDemandTWh,r.otherDemandTWh,r.totalDemandTWh,r.generationTWh,r.annualDifferenceTWh])cell(row,fmt.format(v));$('results').append(row);}
     const last=result.rows.at(-1);$('summary').textContent=result.model+' · Final scenario year '+last.year+': compute demand '+fmt.format(last.computeDemandTWh)+' TWh; annual difference '+fmt.format(last.annualDifferenceTWh)+' TWh.';
-    renderSensitivity(input,link);
+    dirty=false;renderSensitivity(input,link);
   }catch(e){$('error').textContent=e.message;}
 }
 function syncMode(){
@@ -45,6 +52,8 @@ function syncMode(){
   for(const name of ['incomeElasticity','intensityReduction'])form.elements.namedItem(name).disabled=!linked;
   form.elements.namedItem('growth.otherDemandTWh').disabled=linked;
 }
-$('sensitivityMetric').addEventListener('change',()=>{if(form.reportValidity())run();});
+$('sensitivityMetric').addEventListener('change',()=>{if(!dirty)run();});
+form.addEventListener('input',markDirty);
+form.addEventListener('invalid',event=>{markDirty();$('error').textContent='Invalid '+event.target.name;},true);
 $('demandModel').addEventListener('change',()=>{syncMode();run();});
 form.addEventListener('submit',event=>{event.preventDefault();run();});syncMode();run();
