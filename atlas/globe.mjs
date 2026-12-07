@@ -1,3 +1,4 @@
+import {electricityColor} from './ember-yearly.mjs';
 import {realGdpColor} from './real-gdp-reference.mjs';
 import {gdpColor} from './gdp-reference.mjs';
 import {populationColor} from './population-map.mjs';
@@ -60,7 +61,7 @@ export class GlobeView {
     for(let lat=-60;lat<=60;lat+=30){const [,y]=textureXY(0,lat,w,h);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
     for(const f of features){
       const p=f.properties,r=energy.get(p.iso3),v=r?.value;
-      g.fillStyle=selected===p?'#d9b879':energyMode==='real-gdp'?realGdpColor(v):energyMode==='gdp'?gdpColor(v):energyMode==='population'?populationColor(v):energyMode?(Number.isFinite(v)?'hsl(165 52% '+(26+Math.min(45,Math.log10(1+v)*12))+'%)':'#53636a'):'#527e70';
+      g.fillStyle=selected===p?'#d9b879':energyMode==='electricity'?electricityColor(v):energyMode==='real-gdp'?realGdpColor(v):energyMode==='gdp'?gdpColor(v):energyMode==='population'?populationColor(v):energyMode?(Number.isFinite(v)?'hsl(165 52% '+(26+Math.min(45,Math.log10(1+v)*12))+'%)':'#53636a'):'#527e70';
       g.strokeStyle=selected===p?'#ffe9b0':'#a0bcb2';g.lineWidth=selected===p?3:1.05;
       g.beginPath();
       for(const poly of polygons(f))for(const ring of poly){ring.forEach(([lon,lat],i)=>{const [x,y]=textureXY(lon,lat,w,h);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();}

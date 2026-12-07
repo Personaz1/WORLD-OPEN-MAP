@@ -31,7 +31,7 @@ def run(root, chrome):
                 page.on('response', lambda r: bad_responses.append((r.status, r.url))
                         if r.status >= 400 and not r.url.endswith('/favicon.ico') else None)
                 page.goto(url, wait_until='load')
-                page.wait_for_function("document.querySelector('#wdiStatus').textContent.includes('17,460') && !document.querySelector('#worldYearPanel').hidden && !document.querySelector('#layer option[value=real-gdp]').disabled", timeout=30000)
+                page.wait_for_function("document.querySelector('#wdiStatus').textContent.includes('17,460') && !document.querySelector('#worldYearPanel').hidden && !document.querySelector('#layer option[value=real-gdp]').disabled && !document.querySelector('#layer option[value=electricity]').disabled", timeout=30000)
                 page.wait_for_function("!document.querySelector('#layer').disabled", timeout=10000)
                 page.wait_for_function("!document.querySelector('#cameraStatus').textContent.includes('Checking')", timeout=15000)
                 print('MAP camera:', page.locator('#cameraStatus').inner_text(), flush=True)
@@ -65,6 +65,21 @@ def run(root, chrome):
                 choose_year('#worldYear', 2025)
                 page.select_option('#layer', 'gdp')
                 print('PASS HTTP flat map and shared historical population/nominal/real GDP year', flush=True)
+                page.select_option('#layer', 'electricity')
+                assert '288.315 TWh' in page.locator('#electricityMix').inner_text()
+                assert '275.525 TWh' in page.locator('#electricityMix').inner_text()
+                assert '-12.79 TWh' in page.locator('#electricityMix').inner_text()
+                assert '90/177 features' in page.locator('#legend').inner_text()
+                page.select_option('#layer', 'electricity-demand')
+                assert 'Historical electricity demand 2025' in page.locator('#legend').inner_text()
+                choose_year('#worldYear', 1960)
+                assert 'No eligible matched observation' in page.locator('#electricityDossier').inner_text()
+                assert page.locator('#electricityMix .readout').count() == 0
+                assert '0/177 features' in page.locator('#legend').inner_text()
+                assert '30,455,000' in page.locator('#populationDossier').inner_text()
+                choose_year('#worldYear', 2025)
+                page.select_option('#layer', 'gdp')
+                print('PASS historical electricity generation, demand, signed imports and missing years', flush=True)
 
                 # Start from a different selected country: a missed 3D click cannot pass.
                 pick_flat(77.2, 28.6)
@@ -88,6 +103,15 @@ def run(root, chrome):
                 page.mouse.click(cx, cy)
                 assert page.locator('#countryName').inner_text() == 'Spain', 'Globe did not change selection to Spain'
                 print('PASS native globe drag and India-to-Spain selection', flush=True)
+                page.select_option('#layer', 'electricity')
+                page.wait_for_timeout(300)
+                generation_frame = hashlib.sha256(canvas.screenshot()).hexdigest()
+                page.select_option('#layer', 'electricity-demand')
+                page.wait_for_timeout(300)
+                demand_frame = hashlib.sha256(canvas.screenshot()).hexdigest()
+                assert generation_frame != demand_frame
+                assert 'Historical electricity demand 2025' in page.locator('#legend').inner_text()
+                print('PASS native WebGL generation and demand render different frames', flush=True)
 
                 page.select_option('#layer', 'real-gdp')
                 assert '1,468,952,188,359.1' in page.locator('#realGdpDossier').inner_text()

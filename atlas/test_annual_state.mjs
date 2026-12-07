@@ -1,3 +1,4 @@
+import {decodeEmberYearly} from './ember-yearly.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -26,4 +27,15 @@ test('union extent and missing catalogs or years never imputed',()=>{
   assert.equal(state.realGdp.matched.size,0);assert.equal(state.population.matched.get('ESP').value,30455000);
   assert.equal(annualSnapshot(geo,catalogs,1959).population.matched.size,0);
   assert.throws(()=>annualSnapshot(geo,catalogs,2024.5));
+});
+
+test('electricity shares the calendar year but not the source vintage',async()=>{
+  const electricity=decodeEmberYearly(await read('./samples/ember-yearly.json'));
+  const all={...catalogs,electricity},state=annualSnapshot(geo,all,2025);
+  assert.equal(state.electricity.matched.get('ESP').value,288.315);
+  assert.equal(state.electricity.matched.get('ESP').demand,275.525);
+  assert.equal(state.electricity.matched.get('ESP').netImports,-12.79);
+  assert.equal(state.electricity.matched.size,90);
+  assert.equal(annualSnapshot(geo,all,1960).electricity.matched.size,0);
+  assert.equal(annualSnapshot(geo,all,1960).population.matched.get('ESP').value,30455000);
 });
