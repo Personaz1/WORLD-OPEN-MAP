@@ -34,3 +34,19 @@ The convention above is illustrative, not a confirmed API setting. Select hour_s
 Verification: actual local Python unittest execution, 10/10 synthetic tests passed (python -m unittest -v in the isolated test directory). Reproduce with python3 -m unittest discover -s core -p test_eia_archive.py -v. Git blobs matched tested copies: eia_archive.py b7fd3471a94efdd13200871d70eebf2a35ec8b1e, test_eia_archive.py 4480eb6d19b3aa02187d3c3329ab8645696c42e9. No actual historical data capture, browser integration, full regression suite, public publication or upstream API call was performed. No paid APIs or main/research branch changes.
 
 Next gate: independently validate the saved official aggregate response, confirm semantics, and compare daily totals with the published EIA aggregate before admitting a historical dataset. Keep the candidate output out of the atlas until this gate passes.
+
+## Offline real-browser energy forms — 2026-12-07
+
+Executed the energy page in Chromium 144.0.7559.96 via Playwright in an offline about:blank document. The original HTML was used with the external script tag removed; the unchanged energy model and grid balance modules were supplied as data URLs, and the actual UI module's two imports were adapted to those URLs. No HTTP navigation or full atlas integration was tested.
+
+The original UI failed the malformed-input case: a number input can have an empty value while validity.badInput is true. Both optional reference generation and balance components previously checked empty value before checking validity, classifying malformed input as absent. The new optional helper validates the native input first and maps only a valid blank field to null. Zero remains distinct. No mathematical formula changed.
+
+Actual rerun after fix: 5/5 browser cases passed: default annual accounting; leap-year and reference denominator handling; invalid and zero IT capacity; blank, zero and negative balance inputs; malformed keyboard input and recovery in both optional field classes. No page errors. Default facility energy 0.84096 TWh, leap year 0.843264 TWh; annual supply and uses each 112 TWh. These are hypothetical examples.
+
+Exact Git blobs of locally tested files: energy.html b43baa729b85e7791b2aff9fba709c63bf7a02f9, energy-model.mjs 5550d3699219b0ef84176933955454931c742da0, grid-balance.mjs 65f770db9d689e1cdac744054dc4842483b31fcd, fixed energy-ui.mjs cd9c3898b8dc5058ffa526025b90556f3cace9e3, smoke script 92577b20865376cbd438b31c43602a071a6f6ace.
+
+Optional developer-only reproduction with Python Playwright and installed Chromium:
+
+    python3 scripts/browser_smoke_energy.py --chromium /usr/bin/chromium
+
+This iteration did not execute Scenario Lab, demographic or globe browser checks, full regression suite, real HTTP navigation or actual EIA import. No changes to main/research/dot or paid API usage.
