@@ -1,3 +1,4 @@
+import {annualBalance} from './grid-balance.mjs';
 import {annualDemand, generationShare} from './energy-model.mjs';
 const $ = id => document.getElementById(id);
 const fmt = new Intl.NumberFormat('en', {maximumSignificantDigits: 8});
@@ -32,3 +33,19 @@ function update() {
 }
 for (const id of ['capacity','util','pue','hours','reference']) $(id).addEventListener('input',update);
 update();
+
+const balanceKeys=["generationTWh","importsTWh","exportsTWh","finalDemandTWh","lossesTWh","storageChargeTWh","storageDischargeTWh"];
+function updateBalance(){
+  $('balanceResult').replaceChildren();$('balanceStatus').textContent='';
+  try {
+    const input=Object.fromEntries(balanceKeys.map(key=>{
+      const id='balance-'+key;
+      return [key,$(id).value.trim()===''?null:required(id)];
+    }));
+    const r=annualBalance(input);
+    $('balanceResult').append(row('Supply',r.supplyTWh,'TWh'),row('Uses',r.usesTWh,'TWh'),row('Accounting residual',r.residualTWh,'TWh'));
+    $('balanceStatus').textContent=r.status==='incomplete'?'Incomplete: '+r.missing.join(', ') : 'Complete hypothetical inputs. No grid feasibility or forecast implied.';
+  }catch(error){$('balanceStatus').textContent='Calculation rejected: '+error.message;}
+}
+for(const key of balanceKeys)$('balance-'+key).addEventListener('input',updateBalance);
+updateBalance();
