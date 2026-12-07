@@ -1,3 +1,4 @@
+import {createCameraController} from './camera-controller.mjs';
 import {loadPopulationReference} from './population-reference.mjs';
 import {populationJoin,populationColor} from './population-map.mjs';
 import {loadComputeCatalog,territoryCompute} from './compute-catalog.mjs';
@@ -127,20 +128,14 @@ $('supply').oninput=updateDossier;$('population').oninput=updateDossier;
 $('layer').onchange=()=>{$('detail').textContent='Click a map object to inspect it.';draw();};$('reset').onclick=()=>{scale=1;pan=[0,0];globe?.reset();draw();};
 canvas.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(1,Math.min(40,scale*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
 canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(dx||dy){drag.moved=true;pan[0]+=dx;pan[1]+=dy;drag.x=e.clientX;drag.y=e.clientY;draw();}};canvas.onpointercancel=()=>{drag=null;};canvas.onpointerup=e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const hit=hits.slice().reverse().find(h=>ctx.isPointInPath(h.path,x,y,'evenodd'));$('detail').textContent=hit?JSON.stringify(hit.detail,null,2):'No object selected.';if(hit?.country){selected=hit.country;$('supply').value=0;$('population').value=0;draw();}}drag=null;};
-function setCamera(){
-  const enabled=!!globe&&$('cameraMode').value==='globe';
-  canvas.hidden=enabled;$('globeCanvas').hidden=!enabled;draw();if(enabled)globe.schedule();
-}
-$('cameraMode').onchange=setCamera;
-async function initCamera(){
-  try{
+const cameraController=createCameraController({
+  flatCanvas:canvas,globeCanvas:$('globeCanvas'),mode:$('cameraMode'),status:$('cameraStatus'),
+  redraw:draw,onGlobe:view=>{globe=view;},
+  createGlobe:async()=>{
     const {GlobeView}=await import('./globe.mjs');
-    globe=new GlobeView($('globeCanvas'),p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();});
-    $('cameraMode').value='globe';$('cameraStatus').textContent='Local WebGL · drag to rotate';setCamera();
-  }catch(err){
-    $('cameraMode').options[1].disabled=true;$('cameraMode').value='flat';$('cameraStatus').textContent='WebGL unavailable; flat map remains available.';setCamera();
+    return new GlobeView($('globeCanvas'),p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();});
   }
-}
+});
 async function loadLocalOverview(){
   const token=generation;
   try{
@@ -165,4 +160,4 @@ async function initCompute(){
   catch(err){computeCatalog=null;computeState='failed';}
   updateComputeDossier();
 }
-new ResizeObserver(draw).observe(canvas);draw();initCamera();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();
+new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();
