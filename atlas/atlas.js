@@ -1,3 +1,4 @@
+import {createPresentation} from './presentation.mjs';
 import {createScenarioMapControl,scenarioMapRows,scenarioMapColor,SCENARIO_METRICS} from './scenario-map.mjs';
 import {createTerritoryScenarioPanel} from './territory-scenario-ui.mjs';
 import {createHistoryPanel} from './territory-history-ui.mjs';
@@ -192,6 +193,7 @@ function draw() {
   if(!['boundaries','energy','population','gdp','real-gdp'].includes(key)&&!isElectricityView(key)&&!isTradeView(key)&&!isResourceView(key)&&key!=='minerals')overlays.add(key);
   const popYear=Number($('worldYear').value),gdpYear=popYear;$('worldYearValue').textContent=String(popYear);$('annualPairs').href='electricity-pairs.html?year='+popYear;$('merchandisePairs').href='merchandise-pairs.html?year='+popYear;$('civilGraph').href='civil-graph.html?year='+popYear;
   const state=annualSnapshot(data?.boundaries||[],annualCatalogs(),popYear);
+  presentation?.sync({state,selected,boundaries:data?.boundaries});
   populationMatches=state.population;gdpMatches=state.nominalGdp;realGdpMatches=state.realGdp;electricityMatches=state.electricity;conditionalElectricityIntensity=state.conditionalDemandPerRealGdp;tradeMatches=state.trade;
   for(const [id,k] of [['showAirports','airports'],['showQuakes','earthquakes'],['showHistory','history']])if($(id).checked)overlays.add(k);
   $('timeline').hidden=!data||!overlays.has('history');
@@ -323,5 +325,6 @@ const mineralPanel=createMineralPanel(document,{
 const workspace=createWorkspace({document,onSelect:p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();}});
 const strategyWorld=createStrategyWorld(document,{redraw:draw,zoomTo:([lon,lat],target)=>{scale=Math.min(120,target??Math.max(2,scale*2.5));const unit=Math.min(canvas.width/360,canvas.height/180)*scale;pan=[-lon*unit,lat*unit];draw();}});
 const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document),advisorPanel=createAdvisorPanel(document),territoryScenarioPanel=createTerritoryScenarioPanel(document,draw),scenarioMapControl=createScenarioMapControl(document,draw);
+const presentation=createPresentation();
 new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();initResources();
 document.querySelector('[data-dossier-tab=resources]').addEventListener('click',updateResourceDossier);

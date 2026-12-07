@@ -35,6 +35,11 @@ export class GlobeView {
     this.points=new THREE.Group();this.scene.add(this.points);this.links=new THREE.Group();this.scene.add(this.links);
     this.ray=new THREE.Raycaster();
     this.bind();this.setWorld([],new Map(),null,false,[]);this.render();
+    // Optional presentation imagery: the already bundled reference image, no network source.
+    if(document.documentElement.dataset.presentation){
+      const image=new Image();image.onload=()=>{if(!this.stopped){this.referenceImage=image;if(this.lastWorld)this.setWorld(...this.lastWorld);}};
+      image.src=new URL('../vendor/earth.jpg',import.meta.url).href;
+    }
   }
   bind(){
     const c=this.canvas,listen=(type,fn,options={})=>c.addEventListener(type,fn,{...options,signal:this.events.signal});
@@ -58,8 +63,11 @@ export class GlobeView {
   setWorld(features,energy,selected,energyMode,overlays,flow=null){
     if(this.stopped)return;
     this.features=features;
+    if(document.documentElement.dataset.presentation)this.lastWorld=[features,energy,selected,energyMode,overlays,flow];
     const c=this.textureCanvas,g=c.getContext('2d'),w=c.width,h=c.height;
     g.fillStyle='#15394b';g.fillRect(0,0,w,h);
+    const imagery=!energyMode&&this.referenceImage;
+    if(imagery){g.drawImage(imagery,0,0,w,h);g.fillStyle='rgba(10,31,43,.13)';g.fillRect(0,0,w,h);}
     g.strokeStyle='#234d5d';g.lineWidth=.8;
     for(let lon=-150;lon<180;lon+=30){const [x]=textureXY(lon,0,w,h);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
     for(let lat=-60;lat<=60;lat+=30){const [,y]=textureXY(0,lat,w,h);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
@@ -70,7 +78,8 @@ export class GlobeView {
       g.strokeStyle=selected===p?'#ffe9b0':'#a0bcb2';g.lineWidth=selected===p?3:1.05;
       g.beginPath();
       for(const poly of polygons(f))for(const ring of poly){ring.forEach(([lon,lat],i)=>{const [x,y]=textureXY(lon,lat,w,h);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();}
-      g.fill('evenodd');g.stroke();
+      if(imagery)g.globalAlpha=selected===p?.68:.18;
+      g.fill('evenodd');g.globalAlpha=1;g.stroke();
     }
     this.texture.needsUpdate=true;
     for(const obj of [...this.points.children]){this.points.remove(obj);obj.geometry.dispose();obj.material.dispose();}
