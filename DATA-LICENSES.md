@@ -33,3 +33,4 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 ## A note on "open"
 
 "Open" in this project means publicly accessible with a described method and, where known, a license. It does not automatically mean free of restrictions, free of charge, or free to redistribute. The openness scale in `docs/theory.md` distinguishes these cases; the registry's `access`, `license`, `cost` and `auth_required` fields carry the specifics.
+- **Natural resource rents** — World Bank WDI / Changing Wealth of Nations staff estimates, six pinned indicators, release 2026-11-11, public data license link https://datacatalog.worldbank.org/public-licenses#cc-by. Resource estimates as percent of GDP, not physical reserves or production. See docs/resource-economy.md.

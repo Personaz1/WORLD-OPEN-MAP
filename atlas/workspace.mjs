@@ -1,10 +1,12 @@
+import {RESOURCE_VIEWS} from "./resources.mjs";
 // Presentation-only command shell. Existing validated renderers and catalogs remain authoritative.
 export const MODES=Object.freeze({
   geography:Object.freeze({layers:['boundaries','airports','earthquakes','history'],preferred:'boundaries',dossier:'overview'}),
   population:Object.freeze({layers:['population'],preferred:'population',dossier:'population'}),
   economy:Object.freeze({layers:['real-gdp','gdp'],preferred:'real-gdp',dossier:'economy'}),
   energy:Object.freeze({layers:['electricity','electricity-demand','electricity-capacity','electricity-emissions','electricity-intensity','energy'],preferred:'electricity',dossier:'energy'}),
-  trade:Object.freeze({layers:['trade-exports','trade-imports','trade-balance'],preferred:'trade-balance',dossier:'trade'})
+  trade:Object.freeze({layers:['trade-exports','trade-imports','trade-balance'],preferred:'trade-balance',dossier:'trade'}),
+  resources:Object.freeze({layers:Object.keys(RESOURCE_VIEWS),preferred:'rent-total',dossier:'resources'})
 });
 const TOOLS=Object.freeze({
   'demography.html':{title:'Population Intelligence',year:false},
