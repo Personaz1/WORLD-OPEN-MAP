@@ -62,7 +62,15 @@ def handler(root):
                 self.send_error(404)
                 return
             path = urlsplit(self.path).path
-            if path in ('/', '/atlas', '/atlas/'):
+            if path in ('/', '/atlas'):
+                # Relative module URLs must resolve below /atlas/.
+                self.send_response(308)
+                self.send_header('Location', '/atlas/')
+                self.send_header('Content-Length', '0')
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                return
+            if path == '/atlas/':
                 path = '/atlas/index.html'
             name = path[1:]
             if name not in ASSETS:
