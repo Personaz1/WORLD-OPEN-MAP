@@ -13,8 +13,8 @@ scenario-engine.mjs scenario-ui.mjs scenario.html sensitivity.mjs systems.mjs
 temporal.mjs world-graph-ui.mjs world-graph.html world-graph.mjs
 samples/cbs-datacenter-annual.json samples/cso-datacenter-selected.json
 samples/electricity-integral-minimal.json samples/energy-per-person-minimal.json
-samples/urban-internet-minimal.json population-reference.mjs population-map.mjs
-samples/population-reference.json'''.split()
+samples/urban-internet-minimal.json population-reference.mjs population-map.mjs gdp-reference.mjs
+samples/population-reference.json samples/gdp-reference.json'''.split()
 ASSETS = frozenset(['atlas/' + name for name in ATLAS] + [
     'index.html', 'app.js', 'data/ne110.countries.json', 'data/map.json',
     'data/sources.json', 'vendor/three.module.js', 'vendor/earth.jpg',
