@@ -37,3 +37,31 @@ Optional reproduction with installed Python Playwright, Node.js 22+ and Chromium
     python3 scripts/browser_smoke_population.py --chromium /usr/bin/chromium
 
 No empirical forecast accuracy claim, full regression suite, public deployment, paid calls or modifications to main/research/dot.
+
+## Real built-in population archive — 2026-12-07
+
+Population Intelligence now automatically loads atlas/samples/population-reference.json, a separate historical WDI-derived mirror, instead of requiring a local folder before displaying data. The user can replace it with a validated direct WDI export and restore the built-in archive; the two snapshots are never merged. The local server allowlist includes the new module and JSON. No runtime upstream requests or API key.
+
+Source: World Bank, WDI SP.POP.TOTL, original indicator https://data.worldbank.org/indicator/SP.POP.TOTL (CC BY 4.0, applicable World Bank dataset terms https://www.worldbank.org/ext/en/legal/terms-conditions/datasets and attribution to the named source agencies). DataHub package https://datahub.io/core/population, ODC-PDDL-1.0 packaging, pinned https://github.com/datasets/population/blob/89691a9bf36a2fb049eecedd6414d6324413d4c9/data/population.csv, CSV Git blob 32f35b9041c6394e1a3630aa1c895ab98616b690. The exact CSV was retrieved via GitHub on 2026-12-07. The package metadata does not reliably establish the upstream WDI release date; do not substitute the package commit date for that date. FRED is not used as a dataset source. The direct World Bank API was unreachable from this runtime.
+
+Transformation: parsed the full CSV, rejected duplicates/invalid values/inconsistent labels, retained all 17,460 numeric values from 1960–2025; stored explicit null slots for years omitted by the mirror. Classification by exact WDI provider code, using Dot's independently verified roster at research commit 8f27cd54c1abfc88f759e76dd22d65c414aea7ec (global-demography-results.json blob 979c4ee832e2c0503f8e6d2769e1f6700e44c511). 265 entries = 217 economies + 48 aggregates; 30 omitted year slots within these entries; INX omitted entirely, no fabricated series. Do not sum overlapping aggregates. Original WDI observation flags and explicit reported-null metadata are unavailable in this mirror; numerical rows use the publisher's population-estimate definition and carry api_obs_status=null and source_status=not_provided_by_mirror. The missing flag is not an assertion that the provider reported a nonforecast status. The direct WDI export remains preferable for source-status-aware research.
+
+Pinned JSON: Git blob 96e9860ef2d3094365f0297f430c108e47f14661; 167454 bytes; SHA-256 f6c1176b6f60eb7eed1a7e38c3afeca4b02c928e8b0055a769477d40d2df3a48. Hash calculated from exact fetched bytes in JS isolate and SHA-256 implementation checked against the standard abc test vector. The loader bounds the response, checks the digest and source identity, validates all values, coverage, unique codes and classifications. The pinned hash is an integrity check, not independent evidence of source authenticity. Private research use; publication review remains separate.
+
+Actual calculation on the entire committed JSON in a JavaScript isolate, using the exact fetched decodePopulationReference, timeline, backtest and rollingBacktest functions with module syntax adapted: full coverage and endpoint checks passed; five altered-structure cases rejected; all five selected real series produced five eligible holdout values and 56 eligible five-year rolling windows. Fit 2015–2020, holdout 2021–2025. MAPE percent:
+
+| Series | Persistence | Compound | Rolling compound at horizon 5 (1965–2020 cutoffs) |
+| --- | ---: | ---: | ---: |
+| ESP | 2.043456 | 0.956923 | 2.107803 |
+| WLD | 2.607071 | 0.591156 | 0.530906 |
+| USA | 1.576590 | 0.263409 | 0.664512 |
+| IND | 2.479708 | 0.763778 | 0.751665 |
+| CHN | 0.132958 | 1.423024 | 1.524562 |
+
+These are retrospective errors on revised, same-snapshot historical estimates, not out-of-vintage forecasting skill. The observed preference for persistence for China in this selected window does not justify a general model selection claim. Code and UI syntax checked locally against exact Git blobs. Added test_population_reference.mjs (mandatory checker suite), and extended the optional browser smoke harness to start with the actual archive, compare Spain and World, evaluate a real holdout, import synthetic edge-case fixtures, and restore the real archive. The full new Node suite and full-archive Chromium run have not been executed in this environment because the complete private checkout is not available in the local container. Full source and data were read through the GitHub connector, and actual numerical calculations were performed in its JS isolate. No browser-origin checksum or live API validation, no paid calls, no main/research branch modification.
+
+Reproduce in full checkout:
+
+    node --test atlas/test_population_reference.mjs
+    python3 scripts/browser_smoke_population.py --chromium /usr/bin/chromium
+    python3 scripts/serve_atlas.py
