@@ -1,0 +1,19 @@
+# Compute Intelligence — private historical energy view
+
+The page atlas/compute.html is available from World Command. It loads two small same-origin JSON files, with no upstream API call, and displays the national series separately with their own axes, annual values, source credits, definition and release status. No cross-country ranking, sum, extrapolation or conversion from electricity to computing throughput is performed.
+
+## Provenance
+Research revision: 8f27cd54c1abfc88f759e76dd22d65c414aea7ec (PR #2).
+- CBS: atlas/samples/cbs-datacenter-annual.json is byte-for-byte identical to research/dot/verification/cbs-datacenter-annual.json (blob 7420c0ec86a4e6c0fd150e8c1a0f03c67734a93d). Statistics Netherlands, nine annual observations, 2017–2025; grid electricity delivered to enterprises whose principal activity is data centres. 2025 is provisional. The source spreadsheet is not copied.
+- CSO: atlas/samples/cso-datacenter-selected.json (blob 4d5315a9842f8e681f478817de6cd5e5ee473a0f) selects only two annual totals, 2024 and 2025, explicitly reported in research/dot/reports/compute-electricity-followup.md (blob d3d008dd59386ab65cc4906f66cd7506d09a6eb1). Central Statistics Office Ireland, metered electricity of classified data centres. This is not the complete 2015–2025 annual table. Release date and flags are unspecified in this selected sample; no inference that the values are final. Use published annual values rather than summing rounded quarters.
+
+Both samples preserve attribution, license and source links based on Dot's documented research. They are private research fixtures, not a publication approval. No independently repeated upstream retrieval or source-license review was performed here. The scopes differ and cannot be treated as a single comparable global metric. IEA restricted Annex rows and TOP500 figures are not imported.
+
+## Checks
+Run node --test atlas/test_compute.mjs. Actual local Node.js 22.16.0 execution passed 10/10 (8 synthetic checks and 2 exact pinned research fixture checks). Local hashes matched GitHub for both fixtures, compute.mjs (854384fde2377d4528f8d26df2772922a21b065c), test_compute.mjs (2bf690c4a714f2b181d0e14597145bed6ac063ae), compute.html (c99eba3aba81eea11193f39428fdb25720899f66) and compute-ui.mjs (874f9ff8477ebb4b0305adbb59806040af18655f). UI module passed node --check; actual browser execution not tested. No main modifications, paid APIs, public deployment or full regression suite execution.
+
+The model rejects unsupported geography/scope-kind combinations, invalid numeric values, duplicate years and missing required attribution. It retains zero, null and provisional markers, breaks chart lines at missing or omitted years, and computes endpoint change only within each source series. This is an allowlisted sample consumer, not a general-purpose connector or authenticated source validator.
+
+Observed endpoint arithmetic on the copied fixtures: CBS 2017–2025 +242.8571% (includes provisional 2025); CSO 2024–2025 +9.8953% (release flags unspecified). Different periods and definitions; do not compare growth as a country ranking.
+
+Next: validate additional national annual sources with comparable scope tags; build a versioned aggregate manifest, integrate it into the atlas as an independent optional layer, and run browser verification on the local deployment. Preserve distinct source definitions and explicit missingness.
