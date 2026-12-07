@@ -11,7 +11,7 @@ export function symbolHeight(value,scale){
  if(typeof value!=='number'||!Number.isFinite(value)||value<0)return null;
  return value===0?.004:.012+.028*Math.min(6,Math.log10(1+value/scale));
 }
-export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=false,places=[],allSymbols=false,objectId=null,mineralReference=null}={}){
+export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=false,places=[],allSymbols=false,objectId=null,mineralReference=null,geologyCode=null}={}){
  const symbols=[],counts={};
  for(const [key,spec] of Object.entries(WORLD_SYMBOLS)){
   if(!metrics.includes(key))continue;
@@ -28,7 +28,8 @@ export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=fal
   const rendered=allSymbols?rows:rows.slice(0,32);counts.minerals={eligible:rows.length,rendered:rendered.length};
   for(const t of rendered)symbols.push({id:t.id+':minerals',territory:t.id,key:'minerals',anchor:t.anchor,color:0xda9ce8,offset:2,height:.018,value:records(t).length,unit:'source records',year:mineralReference?.year??world.year});
  }
- const objects=[...world.topology.objects.values()].filter(p=>places.includes(p.kind));
+ const objects=[...world.topology.objects.values()].filter(p=>places.includes(p.kind)&&
+  (p.kind!=='deposit'||!geologyCode||p.attributes.codes.includes(geologyCode))).map(p=>p.kind==='deposit'&&(p.territory===selectedId||geologyCode)?{...p,tier:1}:p);
  // Retain full catalog; renderer chooses view-dependent visibility. No extra identity joins.
  return {symbols,counts,objects,objectId:objects.some(p=>p.id===objectId)?objectId:null};
 }

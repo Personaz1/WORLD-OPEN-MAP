@@ -137,11 +137,11 @@ export class GlobeView {
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
       this.connected.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x9fded6,transparent:true,opacity:.23,depthWrite:false})));
     }
-    for(const kind of ['city','airport','port'])for(let tier=0;tier<=2;tier++){
+    for(const kind of ['city','airport','port','deposit'])for(let tier=0;tier<=2;tier++){
       const rows=scene.objects.filter(p=>p.kind===kind&&p.tier===tier&&p.id!==scene.objectId);
       const coords=rows.flatMap(p=>lonLatVector(p.lon,p.lat,1.012));
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
-      const points=new THREE.Points(g,new THREE.PointsMaterial({color:{city:0xffe6b1,airport:0x8bcfff,port:0x69e1c4}[kind],size:tier===0?.011:.006,transparent:true,opacity:tier===0?.9:.7,depthWrite:false}));
+      const points=new THREE.Points(g,new THREE.PointsMaterial({color:{city:0xffe6b1,airport:0x8bcfff,port:0x69e1c4,deposit:0xd6a5ff}[kind],size:tier===0?.011:.006,transparent:true,opacity:tier===0?.9:.7,depthWrite:false}));
       this.connected.add(points);this.placeGroups.push({points,tier,kind});
     }
     // Radial bars encode territory totals independently of every other layer.

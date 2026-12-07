@@ -1,3 +1,4 @@
+import {loadGeology,geologicalContext,GEOLOGY_MEANING} from './geology.mjs';
 import {territoryStories} from './world-meaning.mjs';
 import {DEVELOPMENT,loadDevelopment,attachDevelopment} from './development.mjs';
 import {createInventoryPanel} from './inventory-ui.mjs';
@@ -21,18 +22,18 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  let archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null,referenceMinerals=null,referenceTopology=null;
  function tab(){$('connectedTab').click();}
  function invalidate(){lastKey='';redraw();}
- for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban'])$(id).addEventListener('change',invalidate);
+ for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban','connectedGeology','connectedGeologyCode'])$(id).addEventListener('change',invalidate);
  $('connectedShock').addEventListener('input',()=>{shockTarget=context?.boundaries?.find(f=>f.properties===context.selected)?.id;shockYear=world?.year;invalidate();});
  $('connectedReset').onclick=()=>{$('connectedShock').value='0';shockTarget=null;shockYear=null;invalidate();};
  $('connectedBaseline').onclick=()=>{$('worldYear').value='2023';$('worldYear').dispatchEvent(new Event('input'));};
  $('connectedExit').onclick=()=>{location.href=location.pathname+'?presentation=1';};
- function pick(id){const p=topology?.objects.get(id);if(!p)return;objectId=id;lastKey='';tab();focus([p.lon,p.lat]);const f=topology.features.get(p.territory);if(f)select(f.properties);else redraw();}
+ function pick(id){const p=topology?.objects.get(id)??topology?.unlocated.get(id);if(!p)return;if(p.kind==='deposit'&&p.lon!==null){$('connectedGeology').checked=true;if($('connectedGeologyCode').value&&!p.attributes.codes.includes($('connectedGeologyCode').value))$('connectedGeologyCode').value='';}if(p.lon!==null)focus([p.lon,p.lat]);const f=topology.features.get(p.territory);if(f)select(f.properties);objectId=id;lastKey='';tab();redraw();}
  $('connectedSearch').oninput=()=>{
   const target=$('connectedResults');target.replaceChildren();const q=$('connectedSearch').value.trim().toLowerCase();
   if(!q||!topology)return;
-  const matches=[...topology.objects.values()].filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>Number(b.name.toLowerCase()===q)-Number(a.name.toLowerCase()===q)||a.tier-b.tier||a.name.localeCompare(b.name));
+  const matches=[...topology.objects.values(),...topology.unlocated.values()].filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>Number(b.name.toLowerCase()===q)-Number(a.name.toLowerCase()===q)||a.tier-b.tier||a.name.localeCompare(b.name));
   target.append(node('small',matches.length+' matches'));
-  for(const p of matches.slice(0,12)){const b=node('button',p.name+' · '+p.kind);b.onclick=()=>pick(p.id);target.append(b);}
+  for(const p of matches.slice(0,12)){const b=node('button',p.name+' · '+p.kind+(p.lon===null?' · no coordinates':''));b.onclick=()=>pick(p.id);target.append(b);}
  };
  function row(target,label,value){const r=node('div');r.className='readout';r.append(node('span',label),node('strong',value));target.append(r);}
  function sync(next){
@@ -40,8 +41,8 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   if(!initialized&&next.annual.population?.matched.size&&next.annual.realGdp?.matched.size){
    initialized=true;queueMicrotask(()=>{$('worldYear').value='2023';$('worldYear').dispatchEvent(new Event('input'));const f=context.boundaries.find(f=>f.properties.iso3==='ESP');if(f)select(f.properties);tab();});
   }
-  const tk=[next.boundaries,archives.places,archives.registry];
-  if(tk.some((v,i)=>v!==lastTopo[i])){topology=buildWorldTopology(next.boundaries,archives.places,archives.registry);lastTopo=tk;lastState=[];objectId=null;}
+  const tk=[next.boundaries,archives.places,archives.registry,archives.geology];
+  if(tk.some((v,i)=>v!==lastTopo[i])){topology=buildWorldTopology(next.boundaries,archives.places,archives.registry,archives.geology);lastTopo=tk;lastState=[];objectId=null;}
   const sk=[topology,next.annual.year,...Object.values(next.catalogs),archives.trade,archives.electricity,next.resourceCatalog,archives.minerals,archives.development];
   if(sk.some((v,i)=>v!==lastState[i])){world=buildWorldState(topology,next.annual,{trade:archives.trade,electricity:archives.electricity,resources:next.resourceRows});
    if(archives.minerals){
@@ -66,8 +67,9 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   const fraction=Number($('connectedShock').value)/100;
   const target=shockTarget??id;
   const metricsEnabled=[['population','connectedPopulation'],['realGdp','connectedEconomy'],['generation','connectedEnergy'],['electricityAccess','connectedAccess'],['internet','connectedInternet'],['ppp','connectedPPP'],['longevity','connectedLongevity'],['urban','connectedUrban']].filter(([,key])=>$(key).checked).map(([key])=>key);
-  const placesEnabled=[['city','connectedObjects'],['airport','connectedAirports'],['port','connectedPorts']].filter(([,key])=>$(key).checked).map(([key])=>key);
-  const k=JSON.stringify([metricsEnabled,placesEnabled,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
+  const placesEnabled=[['city','connectedObjects'],['airport','connectedAirports'],['port','connectedPorts'],['deposit','connectedGeology']].filter(([,key])=>$(key).checked).map(([key])=>key);
+  const geologyCode=$('connectedGeologyCode').value||null;
+  const k=JSON.stringify([metricsEnabled,placesEnabled,geologyCode,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
   if(k===lastKey)return scene;lastKey=k;
   const scenario=target&&world.territories.has(target)?shockImports(world,target,fraction):null;
   const edges=selectWorldEdges(world,id,$('connectedFlows').value,5);
@@ -78,12 +80,12 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
    const major=world.edges.filter(e=>e.kind===kind&&edgeValue(e)>0).sort((a,b)=>edgeValue(b)-edgeValue(a)||a.id.localeCompare(b.id)).slice(0,18);
    for(const e of major)if(!edges.some(x=>x.id===e.id))edges.push(e);
   }
-  const layers=composeWorldLayers(world,{selectedId:id,metrics:metricsEnabled,mineral:$('connectedMineralLayer').checked,places:placesEnabled,allSymbols:$('connectedAllSymbols').checked,objectId,mineralReference});
+  const layers=composeWorldLayers(world,{selectedId:id,metrics:metricsEnabled,mineral:$('connectedMineralLayer').checked,places:placesEnabled,allSymbols:$('connectedAllSymbols').checked,objectId,mineralReference,geologyCode});
   scene={...layers,surface:$('connectedSurface').value,terrain:archives.terrain??null,edges:edges.map(e=>({...e,start:world.territories.get(e.source).anchor,end:world.territories.get(e.target).anchor,modeled:scenario?.affected.get(e.id)??null})),grid:$('connectedGrid').checked,motion:$('connectedMotion').checked,selectedId:id,world};
   const t=world.territories.get(id),c=world.coverage;
   const counts=Object.entries(layers.counts).map(([key,v])=>key+': '+v.rendered+'/'+v.eligible);
-  $('connectedLayerStatus').textContent=layers.objects.length.toLocaleString('en')+' enabled place records · '+scene.edges.length+' displayed links · '+(counts.join(' · ')||'no territory symbols')+($('connectedMineralLayer').checked?' · USGS '+(mineralReference?.year??world.year)+' reference marks':'')+(scene.surface!=='reference'&&!scene.terrain?' · surface unavailable':'');
-  $('connectedStatus').textContent=(loaded?'Archives checked':'Loading archives')+' · '+world.territories.size+' territories · '+topology.objects.size.toLocaleString('en')+' places · '+world.edges.length.toLocaleString('en')+' links';
+  $('connectedLayerStatus').textContent=layers.objects.filter(p=>p.kind!=='deposit').length.toLocaleString('en')+' enabled place records · '+layers.objects.filter(p=>p.kind==='deposit').length.toLocaleString('en')+' enabled geological points · '+scene.edges.length+' displayed links · '+(counts.join(' · ')||'no territory symbols')+($('connectedMineralLayer').checked?' · USGS '+(mineralReference?.year??world.year)+' reference marks':'')+(scene.surface!=='reference'&&!scene.terrain?' · surface unavailable':'');
+  $('connectedStatus').textContent=(loaded?'Archives checked':'Loading archives')+' · '+world.territories.size+' territories · '+topology.placeCount.toLocaleString('en')+' places · '+(topology.geology?topology.geology.records.length+topology.geology.unlocated.length:0).toLocaleString('en')+' geological records · '+world.edges.length.toLocaleString('en')+' links';
   $('connectedCaption').textContent='WORLD STATE / '+world.year+(scenario?.fraction?' / HYPOTHETICAL EXPOSURE':' / OBSERVATIONS');
   $('connectedName').textContent=t?.name??'Select a territory';
   $('connectedShockValue').textContent=Math.round(fraction*100)+'%';
@@ -112,11 +114,23 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
    for(const [commodity,records] of groups){const d=node('details');d.append(node('summary',commodity+' · '+records.length));for(const r of records){d.append(node('p',r.detail+' · '+r.raw+' '+r.unit+(r.estimate?' (estimated)':'')+' · '+r.status));if(r.notes)d.append(node('small',r.notes));}mineral.append(d);}
    const a=node('a','USGS MCS 2026 source');a.href='https://doi.org/10.5066/P1WKQ63T';a.target='_blank';a.rel='noopener noreferrer';mineral.append(a);
   }else if(t){mineral.append(node('h3','Physical resources'),node('p',archives.minerals?'No eligible USGS record in '+mineralYear+'.':'Checking USGS archive…'));}
-  const obj=$('connectedObject');obj.replaceChildren();const p=topology.objects.get(objectId);
-  if(p){const cell=inspectWorldCell(world,p.cell);obj.append(node('h3',p.name+' · '+p.kind),node('p',p.association.replaceAll('_',' ')+' · H3 '+p.cell),node('p',n(cell.area_km2,'km²')+' · '+cell.records.length+' reference places'));if(archives.terrain)for(const sample of Object.values(describeTerrainCell(archives.terrain,p.cell)))if(sample)obj.append(node('p',sample.key+' · '+sample.label+' · '+sample.step+'° source context, not hex average'));const a=node('a','Natural Earth source');a.href=p.source.url;a.target='_blank';a.rel='noopener noreferrer';obj.append(a,node('small',topology.placeScope));}
-  else if(t){obj.append(node('h3','Reference places · '+t.placeIds.length),node('small','Reference geometry, not historical presence.'));for(const p of t.placeIds.map(k=>topology.objects.get(k)).sort((a,b)=>a.tier-b.tier||a.name.localeCompare(b.name)).slice(0,8)){const b=node('button',p.name+' · '+p.kind);b.onclick=()=>pick(p.id);obj.append(b);}}
+  const obj=$('connectedObject');obj.replaceChildren();const p=topology.objects.get(objectId)??topology.unlocated.get(objectId);
+  if(p?.kind==='deposit'){
+   const a=p.attributes,tid=p.territory,records=mineralReference?mineralReference.records.get(tid):world.territories.get(tid)?.mineralRecords;
+   const g=geologicalContext(topology,p,records??[]);obj.append(node('h3',p.name+' · geological occurrence'),node('p',a.publisher_area+' · '+a.label+' · '+a.class),node('p','Source commodity codes: '+a.codes.join(' · ')),node('p',p.locationStatus.replaceAll('_',' ')),node('p',GEOLOGY_MEANING.story),node('p',p.source.scope));
+   if(a.detail)obj.append(node('p','Geological setting: '+a.detail));if(a.modelName)obj.append(node('p','Deposit model: '+a.modelName));
+   if(g.cell){obj.append(node('p','Approximate H3 R4 context: '+g.cell),node('p',Object.entries(g.counts).map(([k,v])=>k+': '+v).join(' · ')),node('small',g.scope));}
+   else obj.append(node('p','Source coordinates missing; retained in catalog, not placed on globe.'));
+   if(g.concepts.length)obj.append(node('p','Reviewed commodity context: '+g.concepts.join(', ')));
+   if(g.national.length){const d=node('details');d.append(node('summary','Related national statistics · '+(mineralReference?.year??world.year)));for(const r of g.national)d.append(node('p',r.commodity+' · '+r.detail+' · '+r.raw+' '+r.unit));d.append(node('small','Conditional polygon association only. These national records do not describe this deposit.'));obj.append(d);}
+   const aLink=node('a','USGS source and metadata');aLink.href=p.source.url;aLink.target='_blank';aLink.rel='noopener noreferrer';obj.append(aLink,node('p','Source citation: '+a.citation));
+   if(a.references.length){const d=node('details');d.append(node('summary','Bibliographic references'));for(const ref of a.references)d.append(node('p',ref));obj.append(d);}
+  }else if(p){const cell=inspectWorldCell(world,p.cell);obj.append(node('h3',p.name+' · '+p.kind),node('p',p.association.replaceAll('_',' ')+' · H3 '+p.cell),node('p',n(cell.area_km2,'km²')+' · '+cell.records.length+' reference places'));if(archives.terrain)for(const sample of Object.values(describeTerrainCell(archives.terrain,p.cell)))if(sample)obj.append(node('p',sample.key+' · '+sample.label+' · '+sample.step+'° source context, not hex average'));const a=node('a','Natural Earth source');a.href=p.source.url;a.target='_blank';a.rel='noopener noreferrer';obj.append(a,node('small',topology.placeScope));}
+  else if(t){obj.append(node('h3','Reference places · '+t.placeIds.filter(k=>topology.objects.get(k).kind!=='deposit').length),node('small','Reference geometry, not historical presence.'));for(const p of t.placeIds.map(k=>topology.objects.get(k)).filter(p=>p.kind!=='deposit').sort((a,b)=>a.tier-b.tier||a.name.localeCompare(b.name)).slice(0,8)){const b=node('button',p.name+' · '+p.kind);b.onclick=()=>pick(p.id);obj.append(b);}}
+  const geo=$('connectedGeologyStatus');geo.textContent=topology.geology?'USGS historical compilation · 3,161 approximate points · 7 without coordinates · 120 source commodity codes. Filter a commodity or zoom.':'Geology archive unavailable or loading.';
+  if(t&&!p&&topology.geology){const deposits=t.placeIds.map(k=>topology.objects.get(k)).filter(p=>p.kind==='deposit');const d=node('details');d.append(node('summary','Geological reference occurrences · '+deposits.length),node('p',GEOLOGY_MEANING.story));for(const p of deposits.slice(0,20)){const b=node('button',p.name+' · '+p.attributes.label);b.onclick=()=>pick(p.id);d.append(b);}if(deposits.length>20)d.append(node('small','First 20; use global search or commodity filter.'));obj.append(d);}
   return scene;
  }
- Promise.allSettled(Object.entries({places:loadStrategyPlaces,registry:loadIdentityRegistry,trade:loadBaciPairs,electricity:loadElectricityPairs,minerals:loadMinerals,terrain:loadStrategyTerrain,development:loadDevelopment}).map(async ([key,load])=>{archives[key]=await load();})).then(()=>{loaded=true;invalidate();});
+ Promise.allSettled(Object.entries({places:loadStrategyPlaces,registry:loadIdentityRegistry,trade:loadBaciPairs,electricity:loadElectricityPairs,minerals:loadMinerals,terrain:loadStrategyTerrain,development:loadDevelopment,geology:loadGeology}).map(async ([key,load])=>{archives[key]=await load();if(key==='geology'){for(const code of archives.geology.codes){const o=node('option',code);o.value=code;$('connectedGeologyCode').append(o);}}})).then(()=>{loaded=true;invalidate();});
  return {sync,pick,caption:()=>('WORLD STATE / '+(world?.year??'—')+(Number($('connectedShock').value)>0?' / HYPOTHETICAL EXPOSURE':' / OBSERVATIONS'))};
 }

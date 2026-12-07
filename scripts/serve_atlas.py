@@ -7,13 +7,13 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 # No directory listing, wildcard directory rules, or arbitrary local file reads.
-ATLAS = '''index.html atlas.js presentation.css presentation.mjs connected-world.mjs connected-ui.mjs world-layers.mjs development.mjs world-meaning.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
+ATLAS = '''index.html atlas.js presentation.css presentation.mjs connected-world.mjs connected-ui.mjs world-layers.mjs development.mjs world-meaning.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
 compute-ui.mjs compute.html compute.mjs demography-ui.mjs demography.html
 demography.mjs energy-model.mjs energy-ui.mjs energy.html flow-sample.mjs
 globe-geo.mjs globe.mjs grid-balance.mjs linked-scenario.mjs rolling-backtest.mjs
 scenario-engine.mjs scenario-ui.mjs scenario.html sensitivity.mjs systems.mjs
 temporal.mjs world-graph-ui.mjs world-graph.html world-graph.mjs
-samples/source-inventory.json samples/development.json samples/strategy-places.json samples/strategy-terrain.json samples/resource-rents.json samples/usgs-minerals.json samples/cbs-datacenter-annual.json samples/cso-datacenter-selected.json
+samples/source-inventory.json samples/development.json samples/geology.json samples/strategy-places.json samples/strategy-terrain.json samples/resource-rents.json samples/usgs-minerals.json samples/cbs-datacenter-annual.json samples/cso-datacenter-selected.json
 samples/electricity-integral-minimal.json samples/energy-per-person-minimal.json
 samples/urban-internet-minimal.json population-reference.mjs population-map.mjs gdp-reference.mjs
 samples/population-reference.json samples/gdp-reference.json samples/real-gdp-reference.json annual-state.mjs real-gdp-reference.mjs ember-yearly.mjs samples/ember-yearly.json wdi-trade.mjs samples/wdi-trade.json eurostat-pairs.mjs electricity-pairs-ui.mjs electricity-pairs.html samples/eurostat-electricity-pairs.json baci-pairs.mjs merchandise-pairs-ui.mjs merchandise-pairs.html samples/baci-pairs-2023.json civil-graph.mjs civil-graph-ui.mjs civil-graph.html identity-registry.mjs identity-registry-ui.mjs identity-registry.html samples/identity-registry.json'''.split()

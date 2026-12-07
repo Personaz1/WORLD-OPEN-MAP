@@ -36,3 +36,5 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 - **Natural resource rents** — World Bank WDI / Changing Wealth of Nations staff estimates, six pinned indicators, release 2026-11-11, public data license link https://datacatalog.worldbank.org/public-licenses#cc-by. Resource estimates as percent of GDP, not physical reserves or production. See docs/resource-economy.md.
 
 - **Mineral Commodity Summaries 2026** — USGS National Minerals Information Center, DOI 10.5066/P1WKQ63T, CC0-1.0; source-native world production, reserves and capacity tables. See docs/mineral-economy.md.
+
+- **Historical geology** — USGS OFR 2005-1294 Major mineral deposits of the world; source metadata currentness 2009, no access/use constraints stated. Attribution and bibliography retained; mirror ZIP checksum pinned. See docs/geology-world.md.

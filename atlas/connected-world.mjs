@@ -8,7 +8,7 @@ const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const val=(r,k='value')=>finite(r?.[k])?r[k]:null;
 const difference=(a,b)=>a!==null&&b!==null?a-b:null;
 const SOURCE_SCOPE='Conditional visual reference association; publisher footprint and historical validity unverified. Not an identity merge or physical route.';
-export function buildWorldTopology(boundaries,places,registry){
+export function buildWorldTopology(boundaries,places,registry,geology=null){
  const territories=new Map(),features=new Map(),byCode=new Map(),duplicates=new Set();
  for(const f of boundaries){
   if(typeof f.id!=='string'||features.has(f.id))throw Error('Missing or duplicate reference feature ID');
@@ -23,7 +23,7 @@ export function buildWorldTopology(boundaries,places,registry){
   const lons=p[0].map(v=>v[0]),lats=p[0].map(v=>v[1]);
   return [Math.min(...lons),Math.min(...lats),Math.max(...lons),Math.max(...lats)];
  })}));
- for(const p of places?.records??[]){
+ for(const p of [...places?.records??[],...geology?.records??[]]){
   const eligible=candidates.filter(({boxes})=>boxes.some(([w,s,e,n])=>p.lon>=w&&p.lon<=e&&p.lat>=s&&p.lat<=n)).map(x=>x.f);
   const feature=pickCountry(eligible,p.lon,p.lat),territory=feature?.id??null,cell=cellAt(p.lon,p.lat,6);
   const obj=Object.freeze({...p,territory,cell,association:territory?'point_in_reference_polygon':'unassigned_reference_geometry'});
@@ -43,7 +43,7 @@ export function buildWorldTopology(boundaries,places,registry){
    associations.set(n.id,id);
   }
  }
- return {territories,features,byCode,objects,cells,inside,associations,placeScope:places?.scope??null};
+ return {territories,features,byCode,objects,cells,inside,associations,placeScope:places?.scope??null,geology,placeCount:places?.records.length??0,unlocated:new Map((geology?.unlocated??[]).map(p=>[p.id,p]))};
 }
 export function buildWorldState(topology,annual,{trade=null,electricity=null,resources=null,mineral=null}={}){
  const year=annual.year,territories=new Map();
@@ -98,5 +98,5 @@ export function shockImports(world,id,fraction){
 export function inspectWorldCell(world,id,terrain=null){
  const d=describeCell(id,null),res=d.res;
  const objects=[...world.topology.objects.values()].filter(p=>h3.cellToParent(p.cell,res)===id);
- return {...d,records:objects,counts:{city:objects.filter(p=>p.kind==='city').length,airport:objects.filter(p=>p.kind==='airport').length,port:objects.filter(p=>p.kind==='port').length},scope:world.topology.placeScope,terrain};
+ return {...d,records:objects,counts:{city:objects.filter(p=>p.kind==='city').length,airport:objects.filter(p=>p.kind==='airport').length,port:objects.filter(p=>p.kind==='port').length,deposit:objects.filter(p=>p.kind==='deposit').length},scope:world.topology.placeScope,terrain};
 }
