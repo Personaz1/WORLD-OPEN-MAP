@@ -147,3 +147,23 @@ Actual JS isolate checks on exact fetched repository module (module syntax adapt
 
     node --test atlas/test_gdp_reference.mjs
     python3 scripts/serve_atlas.py
+
+## Full native acceptance on macOS — 2026-12-07
+
+Using the owner's authorized Desktop Commander connection, cloned foundation commit 4f36bd4bdf379d2118bdaa98bc416a25d78d4597 into a private, isolated temporary checkout on the MacBook Pro. Existing project working directory, main, Dot branch, other projects and running agents were not modified. Python 3.12.16 and Node.js 25.8.2. The actual unified checker passed 54/54 stages: 47 allowlisted assets, 65 Python core tests, 13 Python script tests, 156 Node module tests, 20 legacy Node tests and all JavaScript syntax stages. Total 254 test cases (78 Python and 176 JavaScript).
+
+Installed Playwright 1.65.3 only into the temporary checkout's virtual environment; used already installed Google Chrome 158.0.8127.108 in a separate headless browser profile. No browser binary download. Started the actual restricted server at an OS-assigned loopback port, then navigated actual HTTP pages without injected fetch, substituted modules or fixtures. Closed the isolated browser and terminated the test server after the run. The stronger repeat run passed:
+- Flat map selecting Spain and historical population (1960 30,455,000; 2025 49,355,143), actual 2025 nominal GDP.
+- Actual WebGL 2.0 context (OpenGL ES 3.0 Chromium); country selection changed from India to Spain after globe drag and click.
+- Actual globe canvas screenshot bytes changed when switching nominal GDP from 2025 to 1960; matched historical value checked.
+- Actual context loss via WEBGL_lose_context, followed by visible flat map, disabled globe option and preserved Spain, GDP layer, 1960 and dossier value.
+- Demography page with all 265 publisher series and full pinned 17,460 values; actual default backtest MAPE 0.96% for compound baseline.
+- Compute Intelligence, Energy scenarios, Scenario Lab and World Graph via actual HTTP; checked expected content and commercial flow switch.
+- Zero page errors and zero HTTP responses >=400 excluding automatic favicon requests. An absent favicon was observed on the first run.
+
+The exact successful acceptance script is scripts/browser_acceptance_http.py, Git blob 5b39013c080fa688cb5d83c9cba108b888ce3a92. Actual repeat completed exit code 0 in 8.49 seconds. The repository code under test is the pinned base revision above; the additional script and this documentation do not change production code. This supersedes prior isolated-environment WebGL/HTTP blockers for these tested paths, not all browser/hardware configurations or every optional import. The direct-source full WDI/world bundles and upstream refresh remain separate acceptance gates. No paid API, Work, Codex or public deployment. Reproduce in a complete checkout with Python 3.11+, Node 22+, Playwright and installed compatible browser:
+
+    python3 scripts/check_atlas.py
+    python3 scripts/browser_acceptance_http.py --chromium "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+The native acceptance script intentionally fails if WebGL or the loss-context extension is unavailable; this is a capability requirement of this acceptance run, not a requirement for using the flat-map fallback.
