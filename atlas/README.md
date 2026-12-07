@@ -73,3 +73,24 @@ The supported launch command now uses scripts/serve_atlas.py (Python standard li
 Actual Python 3.13.5 execution: `python3 -m unittest discover -s scripts -p test_serve_atlas.py -v` passed 8/8 on a synthetic fixture directory using real loopback HTTP connections. Tested GET/HEAD, all allowlisted resource paths, MIME type, query string, private path denial, symlink rejection, missing assets, Host validation and rejection of POST. Exact tested Git blobs: serve_atlas.py 60ea2e491cd723de8fb0949e13384a2e297a5b88, test_serve_atlas.py 087fc90573776d9b039a8e0642bf6ef7dcb65640. The seven legacy assets were individually located via GitHub in the development branch, and current atlas paths were reviewed against the PR file list. No full checkout preflight, actual browser rendering, real private bundle import or complete regression suite was run in this iteration. No main modifications, external data calls or paid APIs.
 
 Research update: the natural daily TTL check referenced above was subsequently completed by Dot on 2026-12-07 (research revision 8f27cd54c1abfc88f759e76dd22d65c414aea7ec; research/dot/verification/issue3-post-ttl.json). Earlier pending statements above are historical iteration records.
+
+## Consolidated local verification — 2026-12-07
+
+From a complete foundation checkout, use Python 3.11+ and Node.js 22+:
+
+    python3 scripts/check_atlas.py
+    python3 scripts/serve_atlas.py
+
+The checker requires the current baseline test inventory, runs asset preflight, Python core and scripts discovery, Node module tests, the separate legacy CommonJS test, and JavaScript syntax checks. It attempts all planned stages and exits nonzero on any failure. A partial checkout is rejected rather than silently skipping missing baseline suites. This is a local development gate, not a release certification.
+
+Corrected a routing defect in the loopback server: / and /atlas now redirect with HTTP 308 to /atlas/, so relative module URLs resolve below the atlas directory. /index.html remains the explicit legacy entry point. The new route and relative module resolution were verified by real loopback HTTP tests.
+
+Actual verification in the isolated runtime, Python 3.13.5 and Node.js 22.16.0:
+- 36/36 Node tests across grid balance, compute series, compute catalog and rolling population backtest, using retained local copies whose 11 module/test/sample Git blobs matched the current foundation branch.
+- 10/10 Python EIA candidate archive tests, both module/test blobs verified against the branch.
+- 9/9 real HTTP server tests, including the corrected redirect and module path.
+- 4/4 checker unit tests (synthetic directory and subprocess adapter); the actual checker CLI rejected an incomplete checkout with exit status 2.
+
+Total: 59 tests executed successfully across these selected suites; not a full repository regression run. New exact tested blobs: scripts/serve_atlas.py e9e39d943757213079d666a53435ed86812b2598; scripts/test_serve_atlas.py f2f77e7a32af5ec3da2e560ea498fb71797446ac; scripts/check_atlas.py b2b0673d5c3a10e85497896b1572419be25afd36; scripts/test_check_atlas.py 76677f6d2895f3abecec6fe6a2ecda9bb487d72f.
+
+Actual Chromium smoke attempt for Compute Intelligence used exact matching compute.html and compute-ui.mjs blobs c99eba3aba81eea11193f39428fdb25720899f66 and 08f050349d42c16d3a15519e8bf799eb0f16c38c with the pinned national samples. Chromium launched, but navigation to the local loopback server was rejected by the execution environment with ERR_BLOCKED_BY_ADMINISTRATOR. No browser assertion executed; do not mark browser or WebGL verification passed. Full checkout, complete real bundles, and historical source validation remain separate outstanding gates. No paid API, Work, Codex, public deployment or changes to main/research/dot.
