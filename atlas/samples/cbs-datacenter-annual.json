@@ -1,0 +1,69 @@
+{
+  "source": "https://www.cbs.nl/nl-nl/maatwerk/2026/47/levering-van-elektriciteit-aan-datacenters",
+  "url": "https://www.cbs.nl/-/media/_excel/2026/47/datacenters_elektriciteit_2017_2025.xlsx",
+  "license": "CC-BY-4.0",
+  "attribution": "Statistics Netherlands (CBS)",
+  "license_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+  "release": "2026-11-18",
+  "sha256": "a0838e77d090b8a992c791998f5acb8709090152ba23e0c25ead544aa470fa6e",
+  "body_bytes": 36180,
+  "sheet": "Tabel 1",
+  "cells": {
+    "metric_label": "A12:C12",
+    "years": "D5:L5",
+    "values": "D12:L12"
+  },
+  "modified": "Selected national totals; normalized years and provisional flag.",
+  "geography_scheme": "ISO3",
+  "geography_id": "NLD",
+  "unit": "GWh",
+  "statistic_kind": "grid_delivery",
+  "scope": "grid electricity supplied to Netherlands facilities whose principal activity is data centres",
+  "observations": [
+    {
+      "year": 2017,
+      "value": 1652,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2018,
+      "value": 2367,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2019,
+      "value": 2747,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2020,
+      "value": 3184,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2021,
+      "value": 3730,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2022,
+      "value": 4306,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2023,
+      "value": 4489,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2024,
+      "value": 5060,
+      "release_status": "not_marked_provisional"
+    },
+    {
+      "year": 2025,
+      "value": 5664,
+      "release_status": "provisional"
+    }
+  ]
+}
