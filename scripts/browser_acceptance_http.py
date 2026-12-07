@@ -74,6 +74,7 @@ def run(root, chrome):
                 assert 'Green = surplus; red = deficit' in page.locator('#legend').inner_text()
                 choose_year('#worldYear', 1960)
                 assert '56/177 features' in page.locator('#legend').inner_text()
+                assert page.locator('#annualPairs').get_attribute('href') == 'electricity-pairs.html?year=1960'
                 choose_year('#worldYear', 2025)
                 page.select_option('#layer', 'gdp')
                 print('PASS historical trade totals, signed balance and year selection', flush=True)
@@ -202,6 +203,25 @@ def run(root, chrome):
                         page.select_option('#mode', 'cbet')
                         assert '3.753 GWh' in page.locator('#detail').inner_text()
                     print('PASS HTTP', file, flush=True)
+                page.goto(url+'electricity-pairs.html?year=2025', wait_until='load')
+                page.wait_for_function("document.querySelector('#status').textContent.includes('21,060')", timeout=15000)
+                assert page.locator('#year').input_value() == '2025'
+                assert 'No observations' in page.locator('#summary').inner_text()
+                assert page.locator('#rows tr').count() == 0
+                page.select_option('#year','2024')
+                assert '4 active directions of 52' in page.locator('#summary').inner_text()
+                assert page.locator('#rows tr').count() == 4
+                assert page.locator('#incoming .edge').count() == 2
+                assert page.locator('#outgoing .edge').count() == 2
+                row=page.locator('#rows tr').filter(has_text='France (FR) → Spain (ES)')
+                assert row.count() == 1
+                assert row.locator('td').all_inner_texts()[1:] == ['10,085.534','10,106.359','-20.825']
+                page.locator('#zeros').check()
+                assert page.locator('#rows tr').count() == 52
+                page.select_option('#area','FR')
+                assert 'France (FR)' in page.locator('#summary').inner_text()
+                assert page.locator('#rows tr').count() == 52
+                print('PASS HTTP bilateral electricity: year handoff, two independent directions and reports, zero pairs', flush=True)
                 print('Page errors:', json.dumps(errors), 'HTTP errors excluding favicon:', json.dumps(bad_responses), flush=True)
                 assert not errors and not bad_responses, (errors, bad_responses)
                 context.close()
