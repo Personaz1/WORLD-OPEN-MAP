@@ -1,0 +1,146 @@
+"""Real loopback HTTP and WebGL acceptance, using a complete private checkout."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import select
+import subprocess
+import sys
+from playwright.sync_api import sync_playwright
+
+
+def run(root, chrome):
+    server = subprocess.Popen([sys.executable, str(root / 'scripts/serve_atlas.py'), '--port', '0'],
+                              cwd=root, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    try:
+        if not select.select([server.stdout], [], [], 15)[0]:
+            raise RuntimeError('Local server startup timed out')
+        line = server.stdout.readline().strip()
+        url = line.removeprefix('Private atlas: ')
+        assert url.startswith('http://127.0.0.1:') and url.endswith('/atlas/'), line
+        with sync_playwright() as p:
+            options = {'headless': True, 'args': ['--enable-webgl', '--enable-unsafe-swiftshader']}
+            if chrome:
+                options['executable_path'] = chrome
+            browser = p.chromium.launch(**options)
+            try:
+                context = browser.new_context(viewport={'width': 1500, 'height': 1000})
+                page = context.new_page()
+                errors, bad_responses = [], []
+                page.on('pageerror', lambda e: errors.append(str(e)))
+                page.on('response', lambda r: bad_responses.append((r.status, r.url))
+                        if r.status >= 400 and not r.url.endswith('/favicon.ico') else None)
+                page.goto(url, wait_until='load')
+                page.wait_for_function("document.querySelector('#wdiStatus').textContent.includes('17,460') && !document.querySelector('#gdpYearPanel').hidden", timeout=30000)
+                page.wait_for_function("!document.querySelector('#layer').disabled", timeout=10000)
+                page.wait_for_function("!document.querySelector('#cameraStatus').textContent.includes('Checking')", timeout=15000)
+                print('MAP camera:', page.locator('#cameraStatus').inner_text(), flush=True)
+
+                def choose_year(id_, year):
+                    page.locator(id_).evaluate("(e,y)=>{e.value=String(y);e.dispatchEvent(new Event('input'))}", year)
+
+                def pick_flat(lon, lat):
+                    box = page.locator('#canvas').bounding_box()
+                    scale = min(box['width']/360, box['height']/180)
+                    page.mouse.click(box['x']+box['width']/2+lon*scale, box['y']+box['height']/2-lat*scale)
+
+                page.select_option('#cameraMode', 'flat')
+                page.select_option('#layer', 'population')
+                choose_year('#populationYear', 1960)
+                pick_flat(-3.7, 40.4)
+                assert page.locator('#countryName').inner_text() == 'Spain'
+                assert '30,455,000' in page.locator('#populationDossier').inner_text()
+                choose_year('#populationYear', 2025)
+                assert '49,355,143' in page.locator('#populationDossier').inner_text()
+                page.select_option('#layer', 'gdp')
+                assert '1,906,453,309,985.9' in page.locator('#gdpDossier').inner_text()
+                print('PASS HTTP flat map and real historical population/GDP', flush=True)
+
+                # Start from a different selected country: a missed 3D click cannot pass.
+                pick_flat(77.2, 28.6)
+                assert page.locator('#countryName').inner_text() == 'India'
+                assert not page.locator('#cameraMode option[value=globe]').is_disabled(), 'Native WebGL unavailable'
+                page.select_option('#cameraMode', 'globe')
+                canvas = page.locator('#globeCanvas')
+                canvas.wait_for(state='visible')
+                page.locator('#reset').click()
+                page.wait_for_timeout(500)
+                version = canvas.evaluate("(c)=>{const gl=c.getContext('webgl2')||c.getContext('webgl');return gl&&gl.getParameter(gl.VERSION)}")
+                assert version, 'No actual graphics context'
+                print('Native context:', version, flush=True)
+                b = canvas.bounding_box()
+                cx, cy = b['x']+b['width']/2, b['y']+b['height']/2
+                page.mouse.move(cx, cy)
+                page.mouse.down()
+                page.mouse.move(cx+44.86, cy+52.57, steps=8)
+                page.mouse.up()
+                page.wait_for_timeout(500)
+                page.mouse.click(cx, cy)
+                assert page.locator('#countryName').inner_text() == 'Spain', 'Globe did not change selection to Spain'
+                print('PASS native globe drag and India-to-Spain selection', flush=True)
+
+                page.wait_for_timeout(300)
+                before = hashlib.sha256(canvas.screenshot()).hexdigest()
+                choose_year('#gdpYear', 1960)
+                page.wait_for_timeout(400)
+                after = hashlib.sha256(canvas.screenshot()).hexdigest()
+                assert before != after, 'Globe frame did not change with year'
+                doc = json.loads((root / 'atlas/samples/gdp-reference.json').read_text())
+                value = next(s['values'][0] for s in doc['series'] if s['code'] == 'ESP')
+                expected = page.evaluate("(v)=>new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(v)", value)
+                assert expected in page.locator('#gdpDossier').inner_text()
+                print('PASS actual globe frame changes with historical GDP year', flush=True)
+
+                lost = canvas.evaluate("(c)=>{const gl=c.getContext('webgl2')||c.getContext('webgl');const ext=gl.getExtension('WEBGL_lose_context');if(!ext)return false;ext.loseContext();return true}")
+                assert lost, 'WEBGL_lose_context unavailable'
+                page.wait_for_function("document.querySelector('#cameraStatus').textContent.includes('context lost')", timeout=10000)
+                assert page.locator('#canvas').is_visible()
+                assert canvas.is_hidden()
+                assert page.locator('#cameraMode option[value=globe]').is_disabled()
+                assert page.locator('#countryName').inner_text() == 'Spain'
+                assert page.locator('#layer').input_value() == 'gdp'
+                assert page.locator('#gdpYear').input_value() == '1960'
+                assert expected in page.locator('#gdpDossier').inner_text()
+                print('PASS native context loss and state-preserving flat fallback', flush=True)
+
+                for file in ['demography.html', 'compute.html', 'energy.html', 'scenario.html', 'world-graph.html']:
+                    page.goto(url+file, wait_until='load')
+                    if file == 'demography.html':
+                        page.wait_for_function("document.querySelector('#status').textContent.includes('17,460')", timeout=15000)
+                        assert page.locator('#a option').count() == 265
+                        assert '49,355,143' in page.locator('#summary').inner_text()
+                        page.locator('#btRun').click()
+                        assert 'MAPE 0.96%' in page.locator('#btSummary').inner_text()
+                    elif file == 'compute.html':
+                        page.locator('#series .panel .metric').last.wait_for(timeout=15000)
+                        assert '5,664 GWh' in page.locator('#series').inner_text()
+                        assert '7,663 GWh' in page.locator('#series').inner_text()
+                    elif file == 'energy.html':
+                        page.locator('#result .readout').last.wait_for(timeout=15000)
+                        assert '0.84096 TWh' in page.locator('#result').inner_text()
+                        assert '112 TWh' in page.locator('#balanceResult').inner_text()
+                    elif file == 'scenario.html':
+                        page.wait_for_function("document.querySelector('#results').children.length>0", timeout=15000)
+                        assert page.locator('#results tr').count()>0
+                    elif file == 'world-graph.html':
+                        page.wait_for_function("document.querySelector('#status').textContent.includes('7 evidence nodes')", timeout=15000)
+                        assert page.locator('#graph rect').count()==7
+                        page.select_option('#group', 'flow')
+                        page.select_option('#mode', 'cbet')
+                        assert '3.753 GWh' in page.locator('#detail').inner_text()
+                    print('PASS HTTP', file, flush=True)
+                print('Page errors:', json.dumps(errors), 'HTTP errors excluding favicon:', json.dumps(bad_responses), flush=True)
+                assert not errors and not bad_responses, (errors, bad_responses)
+                context.close()
+            finally:
+                browser.close()
+    finally:
+        server.terminate()
+        server.wait(timeout=10)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--chromium', help='Path to installed Chrome/Chromium executable')
+    args = parser.parse_args()
+    run(Path(__file__).resolve().parents[1], args.chromium)
