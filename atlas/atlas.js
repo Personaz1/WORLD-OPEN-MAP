@@ -1,3 +1,4 @@
+import {createWorkspace} from './workspace.mjs';
 import {loadTrade,TRADE_VIEWS,isTradeView,tradeView,tradeColor} from './wdi-trade.mjs';
 import {loadEmberYearly,ELECTRICITY_VIEWS,isElectricityView,electricityView,electricityViewColor} from './ember-yearly.mjs';
 import {loadGdpReference,gdpColor} from './gdp-reference.mjs';
@@ -109,7 +110,16 @@ async function loadReferencePopulation(){
     draw();
   }catch(err){if(token===wdiGeneration){$('wdiStatus').textContent='Historical archive rejected: '+err.message;draw();}}
 }
+function updateOverview(){
+  $('territoryYear').textContent='World year '+$('worldYear').value;
+  const panel=$('territoryOverview');panel.replaceChildren();
+  if(!selected){panel.append(textNode('p','Choose a territory on the map or in the command bar.','muted'));return;}
+  const code=selected.iso3,p=populationMatches?.matched.get(code),g=gdpMatches?.matched.get(code),r=realGdpMatches?.matched.get(code),e=electricityMatches?.matched.get(code),t=tradeMatches?.matched.get(code);
+  const measures=[['Population',p?.value,'persons'],['Nominal GDP',g?.value,'current USD'],['Real GDP',r?.value,'constant 2015 USD'],['Real annual growth',r?.growthPercent,'%'],['Generation',e?.value,'TWh'],['Electricity demand',e?.demand,'TWh'],['Trade balance',t?.balance,'current USD']];
+  for(const [name,value,unit] of measures){const row=textNode('div','','readout');row.append(textNode('span',name),textNode('strong',value==null?'Unavailable':fmt(value)+' '+unit));panel.append(row);}
+}
 function updateDossier(){
+  updateOverview();
   updateComputeDossier();updatePopulationDossier();updateGdpDossier();updateRealGdpDossier();updateElectricityDossier();updateTradeDossier();
   $('countryName').textContent=selected?.name||'Select a territory';
   $('dossier').replaceChildren();$('scenarioPanel').hidden=true;
@@ -128,10 +138,11 @@ function updateDossier(){
 }
 function updateWorld(history){
   $('planetMetrics').replaceChildren();$('feed').replaceChildren();
-  const values=[['Territories',data?.boundaries.length],['Electricity matches',mapElectricity&&data?electricityMatches.matched.size+'/'+electricityMatches.total:null],['Civil airports',preview?null:data?.airports.length],['Recorded quakes',preview?null:data?.earthquakes.length],['Historic places',preview?null:history?history.visible.length:data?.history.length]];
+  const coverage=(catalog,m)=>catalog&&data?m.matched.size+'/'+m.total:null;
+  const values=[['Map territories',data?.boundaries.length],['Population coverage',coverage(mapPopulation,populationMatches)],['Real GDP coverage',coverage(mapRealGdp,realGdpMatches)],['Electricity coverage',coverage(mapElectricity,electricityMatches)],['Trade coverage',coverage(mapTrade,tradeMatches)]];
   for(const [name,value] of values){const card=textNode('div','','metric');card.append(textNode('small',name),textNode('strong',typeof value==='number'?fmt(value):value??'—'));$('planetMetrics').append(card);}
   if(data)for(const feature of eventFeed(data.earthquakes)){const p=feature.properties,li=textNode('li','');li.append(textNode('strong','M'+fmt(p.magnitude)),textNode('div',p.event_at_utc||'Event time unknown'));li.append(textNode('small','Source: USGS · recorded event'));$('feed').append(li);}
-  updateDossier();
+  updateDossier();workspace.sync({boundaries:data?.boundaries??null,selected});
 }
 function updateFlow(){const mode=$('flowMode').value;if(!flowDoc){return null;}const flow=sampleFlow(flowDoc,mode);$('flowInfo').textContent=flow?'FR → ES · '+fmt(flow.gwh)+' GWh · '+(mode==='cbpf'?'physical net-positive component':'scheduled net-positive component')+' · 15 Jan 2025, 00:00–02:00 UTC · 8/8 intervals · rectangle integral · Energy-Charts.info / Fraunhofer ISE · CC BY 4.0'+($('cameraMode').value==='flat'?' · switch to 3D globe to see link.':''):'Pinned historical example available; choose a mode.';return flow;}
 function draw() {
@@ -235,4 +246,5 @@ async function initCompute(){
   catch(err){computeCatalog=null;computeState='failed';}
   updateComputeDossier();
 }
+const workspace=createWorkspace({document,onSelect:p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();}});
 new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();

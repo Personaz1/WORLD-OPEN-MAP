@@ -35,6 +35,64 @@ def run(root, chrome):
                 page.wait_for_function("!document.querySelector('#layer').disabled", timeout=10000)
                 page.wait_for_function("!document.querySelector('#cameraStatus').textContent.includes('Checking')", timeout=15000)
                 print('MAP camera:', page.locator('#cameraStatus').inner_text(), flush=True)
+                # Native command shell controls, not simulated DOM events.
+                page.select_option('#cameraMode', 'flat')
+                page.locator('[data-world-mode=population]').click()
+                assert page.locator('#layer').input_value() == 'population'
+                assert page.locator('[data-dossier-panel=population]').is_visible()
+                spain=page.locator('#territoryPicker option').filter(has_text='Spain · ESP')
+                assert spain.count() == 1
+                page.select_option('#territoryPicker',spain.get_attribute('value'))
+                assert page.locator('#countryName').inner_text() == 'Spain'
+                page.locator('#previousYear').click()
+                assert page.locator('#worldYear').input_value() == '2024'
+                page.locator('[data-world-mode=economy]').click()
+                assert page.locator('#layer').input_value() == 'real-gdp'
+                assert page.locator('[data-dossier-panel=economy]').first.is_visible()
+                assert page.locator('#countryName').inner_text() == 'Spain'
+                page.locator('[data-dossier-tab=overview]').click()
+                assert page.locator('#territoryOverview').is_visible()
+                assert 'Real GDP' in page.locator('#territoryOverview').inner_text()
+                page.locator('.tool-menu summary').click()
+                page.locator('#annualPairs').click()
+                assert page.locator('#analysisDock').is_visible()
+                assert page.locator('#canvas').is_visible()
+                embedded=page.frame_locator('#analysisFrame')
+                embedded.locator('#status').wait_for()
+                embedded.locator('#year').wait_for()
+                page.wait_for_function("document.getElementById('analysisFrame').contentDocument.getElementById('status')?.textContent.includes('21,060')",timeout=15000)
+                assert embedded.locator('#year').input_value() == '2024'
+                assert 'Spain (ES)' in embedded.locator('#summary').inner_text()
+                page.locator('#previousYear').click()
+                assert page.locator('#dockSync').is_visible()
+                assert embedded.locator('#year').input_value() == '2024'
+                page.locator('#dockSync').click()
+                page.wait_for_function("document.getElementById('analysisFrame').contentDocument.getElementById('status')?.textContent.includes('21,060') && document.getElementById('analysisFrame').contentDocument.getElementById('year')?.value==='2023'",timeout=15000)
+                assert embedded.locator('#year').input_value() == '2023'
+                assert not page.locator('#dockSync').is_visible()
+                page.locator('#dockClose').click()
+                assert page.locator('#analysisDock').is_hidden()
+                assert page.locator('#countryName').inner_text() == 'Spain'
+                assert page.locator('#worldYear').input_value() == '2023'
+                assert page.locator('#layer').input_value() == 'real-gdp'
+                page.locator('#nextYear').click()
+                page.locator('#nextYear').click()
+                assert page.locator('#worldYear').input_value() == '2025'
+                assert page.locator('#nextYear').is_disabled()
+                page.locator('.tool-menu summary').click()
+                page.locator('#civilGraph').click()
+                embedded=page.frame_locator('#analysisFrame')
+                page.wait_for_function("document.getElementById('analysisFrame').contentDocument.getElementById('status')?.textContent.includes('226 identities')",timeout=15000)
+                embedded.locator('#identityReview').click()
+                page.wait_for_function("document.getElementById('analysisFrame').contentDocument.getElementById('status')?.textContent.includes('743 source identities')",timeout=15000)
+                assert embedded.locator('#identity').input_value() == 'eurostat:ES'
+                assert page.locator('#dockTitle').text_content() == 'Identity review', page.locator('#dockTitle').text_content()
+                assert page.locator('#analysisFrame').get_attribute('src') == 'identity-registry.html?node=eurostat%3AES'
+                embedded.get_by_role('link',name='World Command').click()
+                page.locator('#analysisDock').wait_for(state='hidden',timeout=10000)
+                assert page.locator('#countryName').inner_text() == 'Spain'
+                assert page.locator('#worldYear').input_value() == '2025'
+                print('PASS native command workspace: map modes, year, territory, dossier, embedded analysis and context sync',flush=True)
 
                 def choose_year(id_, year):
                     page.locator(id_).evaluate("(e,y)=>{e.value=String(y);e.dispatchEvent(new Event('input'))}", year)
@@ -309,6 +367,25 @@ def run(root, chrome):
                 assert page.locator('#identity').is_disabled()
                 assert 'No identity in this selection' in page.locator('#decision').inner_text()
                 print('PASS HTTP identity registry: graph handoff, peer candidates, unknown validity, aggregate and scope holds',flush=True)
+                for width,height in [(900,800),(390,844)]:
+                    compact=context.new_page()
+                    compact.set_viewport_size({'width':width,'height':height})
+                    compact.on('pageerror',lambda e: errors.append(str(e)))
+                    compact.goto(url,wait_until='load')
+                    compact.wait_for_function("!document.querySelector('#layer option[value=trade-exports]').disabled",timeout=15000)
+                    compact.select_option('#cameraMode','flat')
+                    compact.locator('[data-world-mode=energy]').click()
+                    compact.locator('.tool-menu summary').click()
+                    assert compact.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    compact.locator('#civilGraph').click()
+                    compact.wait_for_function("document.getElementById('analysisFrame').contentDocument.getElementById('status')?.textContent.includes('226 identities')",timeout=15000)
+                    assert compact.locator('#map').is_visible()
+                    assert compact.locator('#analysisDock').is_visible()
+                    assert compact.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    compact.locator('#dockClose').click()
+                    assert compact.locator('#analysisDock').is_hidden()
+                    compact.close()
+                print('PASS compact command workspace at 900px and 390px, no horizontal overflow',flush=True)
                 print('Page errors:', json.dumps(errors), 'HTTP errors excluding favicon:', json.dumps(bad_responses), flush=True)
                 assert not errors and not bad_responses, (errors, bad_responses)
                 context.close()
