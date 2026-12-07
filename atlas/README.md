@@ -1,10 +1,12 @@
 # Civilization OS — private atlas baseline
 
-Serve the repository locally (not on a public host):
+Serve only the allowlisted atlas assets locally (not on a public host):
 
-    python3 -m http.server 8123 --bind 127.0.0.1
+    python3 scripts/serve_atlas.py --check
 
-Open http://127.0.0.1:8123/atlas/ and select the directory exported by Dot's research pilot. Run `python3 core/pilot_bundle.py /path/to/private/bundle` first. The bundle stays outside the web root, is read through the browser file picker and is not uploaded. No remote API, CDN or tile service is used by this prototype.
+    python3 scripts/serve_atlas.py
+
+Open http://127.0.0.1:8123/atlas/ and select the directory exported by Dot's research pilot. Run `python3 core/bundle_v2.py verify /path/to/private/bundle` first. The bundle stays outside the web root, is read through the browser file picker and is not uploaded. No remote API, CDN or tile service is used by this prototype.
 
 The five modes consume the v1 research-only bundle: country polygons, 2024 total electricity generation (TWh), scheduled-service airports, rolling earthquake events, and ancient place points. Energy uses exact unique ISO3 equality; unresolved data is not zero. Point layers use screen-space aggregation. Source and freshness information appears in the footer.
 
@@ -63,3 +65,11 @@ The energy/person calculation in World Command now limits cross-source ratios to
 Verification: 9 systems cases (7 previous, 2 new scope tests) and 6 new graph cases passed in a JavaScript isolate, running exact fetched source with imports and Node test/assert/file-reading adapted to injected equivalents. Graph cases used the exact three committed fixtures. Five additional checks passed using a mock DOM and sample-fetch adapter: initial graph, flow-only filtering, physical inspector, separate commercial mode and descriptive relation selection. Literal DOM IDs matched and UI syntax parsed. Reproduce the module tests locally with `node --test atlas/test_systems.mjs atlas/test_world_graph.mjs`. Node itself and actual browser/WebGL rendering were not run in this iteration. Graph UI has a fixed layout for these sample relations, not a general graph layout engine. No full private bundle or upstream call was run; no public release authorized.
 
 Dot's latest PR #2 HEAD remained at 9a49001d52b7b1691a7ea087138e4bac4d7631ef when reviewed. The reported 58 tests and live data capture were not independently reproduced. Natural day-TTL check remains pending in STATUS.md. Research contracts accepted for private integration, not broad data publication.
+
+## Local launch hardening — 2026-12-07
+
+The supported launch command now uses scripts/serve_atlas.py (Python standard library only) instead of a repository-wide HTTP directory server. The server binds to 127.0.0.1, requires a loopback Host, maps / and /atlas/ to World Command, and serves only exact allowlisted files, including the seven existing legacy page assets. Private research exports remain outside the web root and are imported through file pickers. No directory listing, writes, arbitrary paths or symlinked assets. Use `--check` to validate presence and safe paths; `--port 8124` if 8123 is occupied. Explicitly review the allowlist when adding modules or datasets. Keep this server private; it is not a production security boundary and assumes a trusted, nonconcurrently modified checkout. File size is bounded at request time (32 MiB); this is not a content integrity or license check. No authentication or hostile local filesystem race protection is provided.
+
+Actual Python 3.13.5 execution: `python3 -m unittest discover -s scripts -p test_serve_atlas.py -v` passed 8/8 on a synthetic fixture directory using real loopback HTTP connections. Tested GET/HEAD, all allowlisted resource paths, MIME type, query string, private path denial, symlink rejection, missing assets, Host validation and rejection of POST. Exact tested Git blobs: serve_atlas.py 60ea2e491cd723de8fb0949e13384a2e297a5b88, test_serve_atlas.py 087fc90573776d9b039a8e0642bf6ef7dcb65640. The seven legacy assets were individually located via GitHub in the development branch, and current atlas paths were reviewed against the PR file list. No full checkout preflight, actual browser rendering, real private bundle import or complete regression suite was run in this iteration. No main modifications, external data calls or paid APIs.
+
+Research update: the natural daily TTL check referenced above was subsequently completed by Dot on 2026-12-07 (research revision 8f27cd54c1abfc88f759e76dd22d65c414aea7ec; research/dot/verification/issue3-post-ttl.json). Earlier pending statements above are historical iteration records.
