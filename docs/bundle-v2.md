@@ -10,7 +10,7 @@ From a foundation checkout:
     python3 core/bundle_v2.py verify /path/to/private/new-bundle-v2
     python3 -m unittest discover -s core -p 'test_bundle_v2.py' -v
 
-Destination must not exist, must be outside the input bundle, and must have an existing parent directory. No source or output data are committed. The v2 result retains not_public_install=true. Until the atlas gains a verified v2 reader, keep loading v1 in the browser.
+Destination must not exist, must be outside the input bundle, and must have an existing parent directory. No source or output data are committed. The v2 result retains not_public_install=true. The atlas now uses a shared v1/v2 client reader. Its logic has been unit-tested; actual browser execution remains a release gate.
 
 ## Content contract
 
@@ -29,3 +29,36 @@ Fixtures are synthetic. Real Dot full bundle, actual browser v2 loading, geometr
 ## Next gate
 
 Add a v2-aware client reader with matching canonical descriptor checks and real browser smoke tests. Run a private integration replay with pinned research and foundation revisions. Do not silently reinterpret v1 or replace its crosswalk with another geometry scope.
+
+## Client integration — 2026-12-07
+
+`atlas/bundle.mjs` verifies both formats, exact paths, unique directory entries, bounded bytes, SHA-256, record counts, the v1 layer-only identity, and the v2 descriptor including both encodings and crosswalk. v2 requires all gzip files but only parses the plain files; gzip/plain decompression equivalence is checked by Python, not the browser reader. Browser JSON.parse does not reject duplicate JSON object keys as Python does; use the Python verifier first. Web Crypto requires a secure context, including supported loopback origins. Integrity checks do not prove source authenticity, semantic accuracy or publication rights. The private-only flag remains mandatory. No remote API calls are added.
+
+Actual Node.js 22.16.0 execution: 11/11 synthetic tests passed with `node --test atlas/test_bundle.mjs`. Committed blobs match the locally tested module and suite. An additional independently assembled Python 3.13.5 synthetic v2 fixture passed the JavaScript reader with identical descriptor ID fd45c184e6df6f28803d87cf2152eb2a8ba35290867a240b524c239c8cf40092. This checks cross-language canonicalization, not a full live exporter run. The old test_logic.cjs entry point delegates to the new bundle and temporal module suites; that combined wrapper was not independently run this iteration. No real browser or full Dot bundle has been tested. 
+
+## Reproducible private integration run (Hermes / local operator)
+
+From an existing repository checkout, with a clean private working area and no merge required:
+
+```sh
+umask 077
+git fetch origin civilization-os/foundation research/dot
+base=$(mktemp -d)
+git worktree add --detach "$base/platform" origin/civilization-os/foundation
+git worktree add --detach "$base/research" 9a49001d52b7b1691a7ea087138e4bac4d7631ef
+mkdir "$base/private"
+git -C "$base/platform" rev-parse HEAD
+git -C "$base/research" rev-parse HEAD
+cd "$base/research"
+python3 research/dot/scripts/ingest_pilot.py --cache "$base/private/cache" --report "$base/private/report.json"
+python3 research/dot/scripts/export_pilot.py --cache "$base/private/cache" --report "$base/private/report.json" --out "$base/private/v1"
+python3 research/dot/scripts/verify_private_atlas.py --bundle "$base/private/v1"
+cd "$base/platform"
+python3 core/bundle_v2.py migrate "$base/private/v1" "$base/private/v2"
+python3 core/bundle_v2.py verify "$base/private/v2"
+python3 -m unittest discover -s core -v
+node --test atlas/test_*.mjs
+python3 -m http.server 8123 --bind 127.0.0.1
+```
+
+This recipe has not been executed end-to-end in this chat. The initial fetch and pilot download use the network; reuse an already validated private cache and offline report if available. Do not copy private files into either worktree. Navigate to http://127.0.0.1:8123/atlas/ and select the v1 then v2 directory. Record both snapshot IDs and counts, screenshot flat/globe modes, verify switching overlays and selecting territories, check browser console and missing-data behavior, and ensure the import of deliberately corrupted copies is rejected. Capture timing, memory and browser/version; do not claim a public deployment. No paid endpoints, no main modifications, and no credentials required for the pilot. Review port conflicts and worktree cleanup locally.
