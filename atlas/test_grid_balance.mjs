@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {annualBalance,historicalBalance} from './grid-balance.mjs';
+const annual=()=>({generationTWh:100,importsTWh:10,exportsTWh:5,finalDemandTWh:96,lossesTWh:6,storageChargeTWh:5,storageDischargeTWh:2});
+const opts={start:'2024-01-01T00:00:00Z',end:'2024-01-02T00:00:00Z',region:'synthetic region',variant:'raw'};
+const hourly=()=>Array.from({length:24},(_,i)=>({periodEnd:new Date(Date.parse(opts.start)+(i+1)*3600000).toISOString().replace('.000Z','Z'),region:opts.region,variant:'raw',generationMW:100,demandMW:110,totalInterchangeMW:-10}));
+test('annual balanced accounting with storage',()=>{const r=annualBalance(annual());assert.equal(r.supplyTWh,112);assert.equal(r.usesTWh,112);assert.equal(r.residualTWh,0);});
+test('missing losses not silently zero',()=>{const r=annualBalance({...annual(),lossesTWh:null});assert.equal(r.residualTWh,null);assert.deepEqual(r.missing,['lossesTWh']);});
+test('explicit zero and signed residual',()=>{assert.equal(annualBalance({...annual(),importsTWh:0}).residualTWh,-10);});
+test('wrong fields, negatives and overflow rejected',()=>{for(const x of [{...annual(),extra:1},{...annual(),importsTWh:-1},{...annual(),lossesTWh:undefined},{...annual(),generationTWh:Number.MAX_VALUE,importsTWh:Number.MAX_VALUE}])assert.throws(()=>annualBalance(x));});
+test('EIA imports sign inverted and full day integral',()=>{const r=historicalBalance(hourly(),opts);assert.equal(r.coverage,1);assert.deepEqual(r.totals,{generationMWh:2400,demandMWh:2640,netImportMWh:240,residualMWh:0});});
+test('EIA exports retained as negative net imports',()=>{const r=historicalBalance(hourly().map(x=>({...x,demandMW:90,totalInterchangeMW:10})),opts);assert.equal(r.totals.netImportMWh,-240);assert.equal(r.totals.residualMWh,0);});
+test('partial interval and omitted hour distinct, no complete total',()=>{const rows=hourly().slice(1);rows[0].demandMW=null;const r=historicalBalance(rows,opts);assert.equal(r.missingHours,1);assert.equal(r.incompleteHours,1);assert.equal(r.completeHours,22);assert.equal(r.totals,null);assert.equal(r.partial.demandMWh,2420);});
+test('empty input returns no measured partial',()=>{const r=historicalBalance([],opts);assert.equal(r.partial,null);assert.equal(r.totals,null);assert.equal(r.missingHours,24);});
+test('duplicate and mixed series rejected',()=>{const r=hourly();for(const x of [[r[0],r[0]],[{...r[0],region:'other'}],[{...r[0],variant:'adjusted'}],[{...r[0],periodEnd:opts.start}],[{...r[0],demandMW:undefined}]])assert.throws(()=>historicalBalance(x,opts));});
+test('reject invalid UTC and non-day windows',()=>{for(const start of ['2024-02-30T00:00:00Z','2024-01-01T01:00:00Z','2024-01-01T00:00:00+00:00'])assert.throws(()=>historicalBalance([],{...opts,start}));});
+test('overflow rejected',()=>assert.throws(()=>historicalBalance(hourly().map(r=>({...r,generationMW:Number.MAX_VALUE})),opts)));
