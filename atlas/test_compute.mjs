@@ -10,3 +10,11 @@ test('zero retained; zero denominator has no change',()=>{const f=fixture();f.ob
 test('no interpolation through missing or omitted years',()=>{const f=fixture();f.observations[2]={year:2024,value:null,release_status:'missing'};const s=validateComputeSeries(f);assert.equal(computeSegments(s).length,2);assert.equal(historicalChange(s,2024,2025),null);f.observations.pop();assert.equal(computeSegments(validateComputeSeries(f)).length,2);});
 test('invalid comparison years rejected',()=>assert.throws(()=>historicalChange(validateComputeSeries(fixture()),2025,2023)));
 test('Ireland retains different definition and unknown status',()=>{const f=fixture();Object.assign(f,{geography_id:'IRL',statistic_kind:'metered_consumption',attribution:'Central Statistics Office Ireland (CSO)'});f.observations[0].release_status='unspecified';const s=validateComputeSeries(f);assert.equal(s.kind,'metered_consumption');assert.equal(s.rows.at(-1).release_status,'unspecified');});
+// Real, pinned research samples; this checks the consumer, not upstream authenticity.
+for(const [file,count,first,last,end,kind] of [['cbs-datacenter-annual.json',9,2017,2025,5664,'grid_delivery'],['cso-datacenter-selected.json',2,2024,2025,7663,'metered_consumption']]){
+  test('pinned sample: '+file,async()=>{
+    const {readFile}=await import('node:fs/promises');
+    const s=validateComputeSeries(JSON.parse(await readFile(new URL('./samples/'+file,import.meta.url),'utf8')));
+    assert.equal(s.rows.length,count);assert.equal(s.rows[0].year,first);assert.equal(s.rows.at(-1).year,last);assert.equal(s.rows.at(-1).value,end);assert.equal(s.kind,kind);assert.equal(computeSegments(s).length,1);assert.ok(historicalChange(s,first,last).percent>0);
+  });
+}
