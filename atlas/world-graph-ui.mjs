@@ -56,8 +56,10 @@ async function load(){
   try{
     const names=['energy-per-person-minimal','urban-internet-minimal','electricity-integral-minimal'];
     const values=await Promise.all(names.map(async name=>{const r=await fetch('./samples/'+name+'.json');if(!r.ok)throw Error('Local sample unavailable: '+name);return r.json();}));
-    docs={ratioDoc:values[0],urbanDoc:values[1],flowDoc:values[2]};
-    redraw();
-  }catch(e){docs=null;$('status').textContent='Sample rejected: '+e.message;}
+    const candidate={ratioDoc:values[0],urbanDoc:values[1],flowDoc:values[2]};
+    // Validate both exchange alternatives before publishing the shared graph state.
+    buildGraph(candidate,'cbpf');buildGraph(candidate,'cbet');
+    docs=candidate;redraw();
+  }catch(e){docs=null;selected=null;svg.replaceChildren();$('relations').replaceChildren();$('detail').textContent='No validated relations available.';$('status').textContent='Sample rejected: '+e.message;}
 }
 $('mode').onchange=redraw;$('group').onchange=redraw;load();
