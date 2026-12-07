@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 # No directory listing, wildcard directory rules, or arbitrary local file reads.
-ATLAS = '''index.html atlas.js workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
+ATLAS = '''index.html atlas.js workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
 compute-ui.mjs compute.html compute.mjs demography-ui.mjs demography.html
 demography.mjs energy-model.mjs energy-ui.mjs energy.html flow-sample.mjs
 globe-geo.mjs globe.mjs grid-balance.mjs linked-scenario.mjs rolling-backtest.mjs

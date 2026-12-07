@@ -123,6 +123,34 @@ def run(root, chrome):
                 assert page.locator('#historyPanel').is_hidden()
                 assert page.locator('#countryName').inner_text()=='Spain'
                 print('PASS native historical comparison: 11 metrics, two countries, common year and explicit gaps',flush=True)
+                page.locator('[data-dossier-tab=scenario]').click()
+                assert 'Spain' in page.locator('#territoryScenarioBase').inner_text()
+                assert '288.315 TWh' in page.locator('#territoryScenarioBase').inner_text()
+                assert '275.525 TWh' in page.locator('#territoryScenarioBase').inner_text()
+                page.locator('#territoryScenarioForm input[name=newItMW]').fill('100')
+                page.locator('#territoryScenarioRun').click()
+                assert page.locator('#territoryScenarioRows tr').count()==11
+                assert 'Hypothetical · 2035' in page.locator('#territoryScenarioResult').inner_text()
+                initial=page.locator('#territoryScenarioRows tr').first.locator('td').all_inner_texts()
+                assert initial==['2025','100','288.315','275.525','0','12.79'],initial
+                last=page.locator('#territoryScenarioRows tr').last.locator('td').all_inner_texts()
+                assert last[4]=='0.841',last
+                page.locator('#territoryScenarioLinked').check()
+                assert page.locator('#territoryScenarioRows tr').count()==0
+                assert page.locator('#territoryScenarioForm input[name=demandGrowth]').is_disabled()
+                page.locator('#territoryScenarioRun').click()
+                assert page.locator('#territoryScenarioRows tr').count()==11
+                choose_year('#worldYear',1960)
+                assert page.locator('#territoryScenarioRun').is_disabled()
+                assert 'Baseline unavailable' in page.locator('#territoryScenarioBase').inner_text()
+                assert page.locator('#territoryScenarioRows tr').count()==0
+                choose_year('#worldYear',2025)
+                assert page.locator('#territoryScenarioRun').is_enabled()
+                page.locator('[data-dossier-tab=energy]').click()
+                assert '275.525 TWh' in page.locator('#electricityMix').inner_text()
+                assert page.locator('#worldYear').input_value()=='2025'
+                assert page.locator('#countryName').inner_text()=='Spain'
+                print('PASS native territorial scenario: observed baseline, new compute, linked demand, invalidation and historical isolation',flush=True)
 
 
                 def pick_flat(lon, lat):

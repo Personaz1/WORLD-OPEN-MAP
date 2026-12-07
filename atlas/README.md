@@ -251,3 +251,7 @@ Changed product priority from isolated analytical pages to an integrated map-cen
 ## Native historical comparison — 2026-12-07
 
 Added a native History dossier tab with 11 separate metric options and optional second territory. Uses the existing exact-year geographic admission functions, shared zero-inclusive linear scale, explicit missing intervals and active world-year markers. See [workspace design](../docs/world-command-workspace.md). Full checker 80/80 stages, 302/302 cases, 73 assets; actual Chrome HTTP/WebGL2 acceptance exit 0 including compact widths. No new datasets or inferred identity equivalence.
+
+## Native territorial scenario — 2026-12-07
+
+Added Scenario to the native map dossier. Exact-year population, real GDP, generation and demand baseline; independent or linked hypothetical paths; optional new IT load from the following year, without double-counting existing demand. Scenario output remains separate from historical observations. See [workspace design](../docs/world-command-workspace.md). Full checker 83/83 stages, 306/306 tests, 75 assets; full real Chrome HTTP/WebGL2 acceptance exit 0.
