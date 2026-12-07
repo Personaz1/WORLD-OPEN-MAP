@@ -105,3 +105,17 @@ Actual checks: Node.js 22.16.0 ran 5/5 synthetic population-map tests, covering 
 
     node --test atlas/test_population_map.mjs
     python3 scripts/serve_atlas.py
+
+## World Graph browser regression — 2026-12-07
+
+Executed the actual World Graph HTML, UI, graph model and flow sample module in Chromium via Python Playwright, using an offline document and data-module imports. The fetch adapter returned the exact three committed historical JSON fixtures; missing-file and corrupted-commercial-series cases were deliberately injected for negative testing. No HTTP navigation or fresh upstream data retrieval.
+
+The initial run passed five cases and failed the corrupted-commercial-series case: validation previously covered only the currently selected physical mode. A malformed alternative could be accepted at startup and cause an uncaught error when the user selected the commercial mode. Both alternatives now validate before publishing graph state. On rejection the UI clears SVG, relations and inspector, and reports the failure. No numerical formulas or observed values changed.
+
+Actual rerun: 6/6 passed: real seven-node/four-relation graph and withheld inputs; physical net component; separate commercial schedule; descriptive pairing and formula inspector; missing-file rejection; invalid commercial-series rejection. No page errors in the passing run. Exact Git blobs of all local source inputs matched the branch: world-graph.html 9da7ee15f32a548c02ea4b06c6f9030dfe439e40, world-graph.mjs d9ea828b461ff0e1952784a001af365cf603dfbc, flow-sample.mjs a0c894c7416edd27952b73f5c205caa80ffcfe63, fixed world-graph-ui.mjs e594bda738910b32fcc1dd70299c601b84d46d79, three data fixtures b527faa48d839d06395d82858e4d21a6800fe00a, e28f3671698b99b6ebc5074fc25e66583112652c, 374476452da049f3359f76cdf94fa6035db37663. Smoke script blob 69ea28190434cc3f07fce7e7a89993cf5e6b0300.
+
+Optional local reproduction with Python Playwright and installed Chromium:
+
+    python3 scripts/browser_smoke_graph.py --chromium /usr/bin/chromium
+
+This checks DOM/SVG interaction with attributed real samples, not their independent upstream measurement validity or a full world graph. The 3D globe, live HTTP navigation and complete real population archive in Chromium remain separate verification gates. No paid API, main/research branch modification or deployment.
