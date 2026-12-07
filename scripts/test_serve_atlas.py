@@ -44,8 +44,22 @@ class ServerTest(unittest.TestCase):
             preflight(self.root)
 
     def test_default_routes(self):
-        for path in ('/', '/atlas', '/atlas/'):
-            self.assertEqual(self.request(path)[2], b'atlas/index.html')
+        for path in ('/', '/atlas'):
+            for method in ('GET', 'HEAD'):
+                status, headers, body = self.request(path, method)
+                self.assertEqual(status, 308)
+                self.assertEqual(headers['Location'], '/atlas/')
+                self.assertEqual(body, b'')
+        self.assertEqual(self.request('/atlas/')[2], b'atlas/index.html')
+        self.assertEqual(self.request('/index.html')[2], b'index.html')
+
+    def test_relative_module_after_redirect(self):
+        from urllib.parse import urljoin
+        status, headers, _ = self.request('/atlas')
+        self.assertEqual(status, 308)
+        module = urljoin(headers['Location'], 'atlas.js')
+        self.assertEqual(module, '/atlas/atlas.js')
+        self.assertEqual(self.request(module)[2], b'atlas/atlas.js')
 
     def test_all_assets_and_mime(self):
         for name in ASSETS:
