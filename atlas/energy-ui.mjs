@@ -7,6 +7,11 @@ function required(id) {
   if (input.value.trim() === '' || !input.validity.valid) throw new RangeError('Check ' + id);
   return Number(input.value);
 }
+function optional(id) {
+  const input = $(id);
+  if (!input.validity.valid) throw new RangeError('Check ' + id);
+  return input.value.trim() === '' ? null : required(id);
+}
 function row(name, value, unit) {
   const el = document.createElement('div');
   el.className = 'readout';
@@ -22,7 +27,7 @@ function update() {
   try {
     const r = annualDemand({itCapacityMW:required('capacity'), utilization:required('util')/100,
       pue:required('pue'), hours:required('hours')});
-    const reference = $('reference').value.trim() === '' ? null : required('reference');
+    const reference = optional('reference');
     const share = generationShare(r.facilityTWh, reference);
     $('result').append(row('Mean IT load',r.averageITMW,'MW'),row('Mean facility load',r.averageFacilityMW,'MW'),
       row('IT energy',r.itTWh,'TWh'),row('Facility energy',r.facilityTWh,'TWh'),
@@ -40,7 +45,7 @@ function updateBalance(){
   try {
     const input=Object.fromEntries(balanceKeys.map(key=>{
       const id='balance-'+key;
-      return [key,$(id).value.trim()===''?null:required(id)];
+      return [key,optional(id)];
     }));
     const r=annualBalance(input);
     $('balanceResult').append(row('Supply',r.supplyTWh,'TWh'),row('Uses',r.usesTWh,'TWh'),row('Accounting residual',r.residualTWh,'TWh'));
