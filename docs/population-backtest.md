@@ -23,3 +23,17 @@ The rolling-backtest.mjs module calls the existing population baseline evaluator
 Actual Node.js 22.16.0 execution: `node --test test_rolling_backtest.mjs` in the isolated local directory, 8/8 new synthetic tests passed. The existing backtest.mjs matched Git blob 2317a4583845e99ca588e459b7d999c71f512999. Committed new module and test blobs matched tested copies: eed97a2d94590e6f2e05f5b8dbac8da2c71a918b and 8427076baafe1cefe4b487f1e4ed42303594f163. From repository root run `node --test atlas/test_rolling_backtest.mjs`.
 
 Population intelligence now provides the rolling evaluation controls and horizon-specific table, including skipped cutoffs and reasons. Literal DOM ID references checked statically; no real browser execution, full regression suite, or actual WDI backtest was run this iteration. Dot's new energy aggregate research and successful post-TTL check are documented in PR #2 at 8f27cd54c1abfc88f759e76dd22d65c414aea7ec; the new CBS series contains 9 real annual observations (2017–2025) under a specific grid-delivery scope, 2025 provisional. Not yet imported into the atlas. Do not treat those values as population observations, national total compute power or a globally comparable energy metric. No changes to main/research/dot or paid API calls.
+
+## Offline real-browser population evaluation
+
+Actual Chromium 144.0.7559.96 run on 2026-12-07 exposed a default-window defect: the fixed five training intervals and five holdout years do not fit shorter imported ranges. The corrected default uses training=min(5,max(2,floor(span/2))) and horizon=max(1,min(5,span-training)), where span=last-first. For fewer than four calendar states, evaluation controls are disabled with an explanation, while observation tables and charts remain available. Eligibility and model calculations are unchanged; the date range alone does not guarantee eligible observations.
+
+Six browser cases passed after the fix: comparison with explicit nulls, omitted years and dashed forecast line; fixed and rolling evaluation; ineligible training and selection reset; feasible four-state defaults; two-state view-only mode; injected rejection and recovery. No page errors. Three synthetic WDI-shaped directories were generated and passed the actual unmodified loadGlobal checksum and schema reader in Node.js 22.16.0. Chromium used the exact HTML and UI with adapted data-module imports and a test-only loadGlobal adapter selecting those previously validated synthetic fixtures from a real file-picker selection; the rejection was deliberately injected, not an actual in-browser checksum failure. Browser about:blank does not provide crypto.subtle, so browser-side cryptographic loading, HTTP navigation, and the complete real WDI bundle were not tested.
+
+Exact tested Git blobs: demography.html e08289ea368e6c6891301320792e11d04bf52312, demography.mjs 83af2ee16fa86ff534f2e3a5f4d6e81a4d0049cb, backtest.mjs 2317a4583845e99ca588e459b7d999c71f512999, rolling-backtest.mjs eed97a2d94590e6f2e05f5b8dbac8da2c71a918b, corrected demography-ui.mjs 68a8b032706c99667946ee68e980aa9616f30a56, smoke script ec6e8412d292593a0daf58d045826100b44cd20e.
+
+Optional reproduction with installed Python Playwright, Node.js 22+ and Chromium:
+
+    python3 scripts/browser_smoke_population.py --chromium /usr/bin/chromium
+
+No empirical forecast accuracy claim, full regression suite, public deployment, paid calls or modifications to main/research/dot.
