@@ -8,7 +8,7 @@ import sys
 CORE = '''admission bundle_v2 canonical eia_archive ingestion pilot_bundle
 wdi_global wdi_series'''.split()
 ATLAS = '''backtest bundle compute compute_catalog demography energy_model
-flow_sample globe_geo grid_balance linked_scenario rolling_backtest scenario_engine
+flow_sample globe_geo grid_balance linked_scenario population_reference rolling_backtest scenario_engine
 sensitivity systems temporal world_graph'''.split()
 REQUIRED = tuple(sorted(
     ['core/test_' + name + '.py' for name in CORE]
