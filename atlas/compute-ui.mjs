@@ -1,5 +1,5 @@
-import {validateComputeSeries,historicalChange,computeSegments} from './compute.mjs';
-const entries=[['Netherlands','cbs-datacenter-annual.json','NLD'],['Ireland','cso-datacenter-selected.json','IRL']];
+import {historicalChange,computeSegments} from './compute.mjs';
+import {CATALOG,loadComputeCatalog} from './compute-catalog.mjs';
 const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2});
 function el(tag,content,parent,cls){const node=document.createElement(tag);node.textContent=content;if(cls)node.className=cls;parent.append(node);return node;}
 function link(parent,label,url){const a=el('a',label,parent);a.href=url;}
@@ -15,9 +15,8 @@ function chart(parent,series){
     for(const r of seg)draw('circle',{cx:x(r.year),cy:y(r.value),r:3.5,stroke:'#7bd3d2',fill:r.release_status==='provisional'?'#101f2a':'#7bd3d2'});
   }
 }
-async function render(panel,filename,code){
+function render(panel,s){
   try{
-    const response=await fetch('./samples/'+filename);if(!response.ok)throw Error('Local sample unavailable');const s=validateComputeSeries(await response.json());if(s.code!==code)throw Error('Unexpected geography');
     el('p',s.scope,panel);const last=s.rows.at(-1),first=s.rows[0];el('div',last.value===null?'Unavailable':fmt.format(last.value)+' GWh',panel,'metric');el('small',last.year+' · '+last.release_status.replaceAll('_',' '),panel);
     chart(panel,s);const change=first.year===last.year?null:historicalChange(s,first.year,last.year);if(change)el('p',first.year+'–'+last.year+' change within this series: '+fmt.format(change.percent)+'%'+(change.provisional?' (includes provisional value)':''),panel);
     const table=el('table','',panel),head=el('thead','',table),hr=el('tr','',head);for(const label of ['Year','GWh','Release status'])el('th',label,hr);const body=el('tbody','',table);
@@ -26,4 +25,10 @@ async function render(panel,filename,code){
   }catch(e){el('p','Series unavailable: '+e.message,panel,'error');}
 }
 const root=document.getElementById('series');
-for(const [name,file,code] of entries){const panel=el('section','',root,'panel');el('h2',name,panel);render(panel,file,code);}
+async function init(){
+  try{
+    const catalog=await loadComputeCatalog();
+    for(const entry of CATALOG.entries){const panel=el('section','',root,'panel');el('h2',entry.name,panel);render(panel,catalog.series.get(entry.code));}
+  }catch(e){el('p','Pinned catalog unavailable: '+e.message,root,'error');}
+}
+init();
