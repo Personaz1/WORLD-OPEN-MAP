@@ -7,7 +7,7 @@ import {lonLatVector, vectorLonLat, textureXY, polygons, pickCountry} from './gl
 export class GlobeView {
   constructor(canvas,onCountry) {
     this.canvas=canvas;this.onCountry=onCountry;this.lon=12;this.lat=22;this.distance=3.1;
-    this.features=[];this.drag=null;this.frame=0;this.overlays=[];
+    this.features=[];this.drag=null;this.frame=0;this.overlays=[];this.stopped=false;this.events=new AbortController();
     this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x07121d);
@@ -30,18 +30,26 @@ export class GlobeView {
     this.bind();this.setWorld([],new Map(),null,false,[]);this.render();
   }
   bind(){
-    const c=this.canvas;
-    c.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,moved:0};c.setPointerCapture(e.pointerId);});
-    c.addEventListener('pointermove',e=>{if(!this.drag)return;const d=this.drag,dx=e.clientX-d.x,dy=e.clientY-d.y;
+    const c=this.canvas,listen=(type,fn,options={})=>c.addEventListener(type,fn,{...options,signal:this.events.signal});
+    listen('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,moved:0};c.setPointerCapture(e.pointerId);});
+    listen('pointermove',e=>{if(!this.drag)return;const d=this.drag,dx=e.clientX-d.x,dy=e.clientY-d.y;
       d.x=e.clientX;d.y=e.clientY;d.moved+=Math.abs(dx)+Math.abs(dy);
       this.lon=((this.lon-dx*.35+180)%360+360)%360-180;this.lat=Math.max(-85,Math.min(85,this.lat+dy*.35));this.schedule();});
-    c.addEventListener('pointerup',e=>{const d=this.drag;this.drag=null;if(d&&d.moved<5)this.pick(e);});
-    c.addEventListener('pointercancel',()=>{this.drag=null;});
-    c.addEventListener('wheel',e=>{e.preventDefault();this.distance=Math.max(1.35,Math.min(7,this.distance*Math.exp(e.deltaY*.001)));this.schedule();},{passive:false});
+    listen('pointerup',e=>{const d=this.drag;this.drag=null;if(d&&d.moved<5)this.pick(e);});
+    listen('pointercancel',()=>{this.drag=null;});
+    listen('wheel',e=>{e.preventDefault();this.distance=Math.max(1.35,Math.min(7,this.distance*Math.exp(e.deltaY*.001)));this.schedule();},{passive:false});
     this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(c);
   }
-  reset(){this.lon=12;this.lat=22;this.distance=3.1;this.schedule();}
+  stop(){
+    if(this.stopped)return;this.stopped=true;this.drag=null;
+    if(this.frame)cancelAnimationFrame(this.frame);this.frame=0;
+    this.events.abort();this.resize.disconnect();
+    this.scene.traverse(obj=>{obj.geometry?.dispose();if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose());else obj.material?.dispose();});
+    this.texture.dispose();this.renderer.dispose();
+  }
+  reset(){if(this.stopped)return;this.lon=12;this.lat=22;this.distance=3.1;this.schedule();}
   setWorld(features,energy,selected,energyMode,overlays,flow=null){
+    if(this.stopped)return;
     this.features=features;
     const c=this.textureCanvas,g=c.getContext('2d'),w=c.width,h=c.height;
     g.fillStyle='#15394b';g.fillRect(0,0,w,h);
@@ -68,6 +76,7 @@ export class GlobeView {
     this.setFlow(flow);this.schedule();
   }
   setFlow(flow){
+    if(this.stopped)return;
     for(const obj of [...this.links.children]){this.links.remove(obj);obj.geometry.dispose();obj.material.dispose();}
     if(!flow)return;
     const start=new THREE.Vector3(...lonLatVector(...flow.start)),end=new THREE.Vector3(...lonLatVector(...flow.end));
@@ -81,13 +90,15 @@ export class GlobeView {
     tip.position.copy(target.clone().addScaledVector(tangent,-.012));
     tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tangent);this.links.add(tip);
   }
-  schedule(){if(!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.render();});}
+  schedule(){if(!this.stopped&&!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.render();});}
   render(){
+    if(this.stopped)return;
     const c=this.canvas,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
     this.renderer.setSize(w,h,false);this.camera.aspect=w/h;
     this.camera.position.set(...lonLatVector(this.lon,this.lat,this.distance));this.camera.lookAt(0,0,0);this.camera.updateProjectionMatrix();this.renderer.render(this.scene,this.camera);
   }
   pick(event){
+    if(this.stopped)return;
     const rect=this.canvas.getBoundingClientRect();
     this.ray.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1),this.camera);
     const hit=this.ray.intersectObject(this.earth,false)[0];if(!hit)return;
