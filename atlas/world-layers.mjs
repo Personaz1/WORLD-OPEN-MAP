@@ -1,0 +1,31 @@
+// Composition of independent presentation channels from the same world snapshot.
+// Symbol height is a fixed visual transform; not local production or physical height.
+export const WORLD_SYMBOLS=Object.freeze({
+ population:{label:'Population',unit:'people',color:0x9bd6ff,scale:1e6,offset:-1},
+ realGdp:{label:'Real GDP',unit:'constant 2015 USD',color:0xe9c17b,scale:1e9,offset:0},
+ generation:{label:'Electricity generation',unit:'TWh/year',color:0x81edaf,scale:1,offset:1}
+});
+export function symbolHeight(value,scale){
+ if(typeof value!=='number'||!Number.isFinite(value)||value<0)return null;
+ return value===0?.004:.012+.028*Math.min(6,Math.log10(1+value/scale));
+}
+export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=false,places=[],allSymbols=false,objectId=null,mineralReference=null}={}){
+ const symbols=[],counts={};
+ for(const [key,spec] of Object.entries(WORLD_SYMBOLS)){
+  if(!metrics.includes(key))continue;
+  const rows=[...world.territories.values()].filter(t=>t.anchor&&symbolHeight(t.metrics[key],spec.scale)!==null)
+   .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||b.metrics[key]-a.metrics[key]||a.id.localeCompare(b.id));
+  const rendered=allSymbols?rows:rows.slice(0,32);
+  counts[key]={eligible:rows.length,rendered:rendered.length};
+  for(const t of rendered)symbols.push({id:t.id+':'+key,territory:t.id,key,anchor:t.anchor,value:t.metrics[key],unit:spec.unit,color:spec.color,offset:spec.offset,height:symbolHeight(t.metrics[key],spec.scale),year:world.year});
+ }
+ if(mineral){
+  const records=t=>mineralReference?mineralReference.records.get(t.id):t.mineralRecords;
+  const rows=[...world.territories.values()].filter(t=>t.anchor&&records(t)?.length).sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||records(b).length-records(a).length||a.id.localeCompare(b.id));
+  const rendered=allSymbols?rows:rows.slice(0,32);counts.minerals={eligible:rows.length,rendered:rendered.length};
+  for(const t of rendered)symbols.push({id:t.id+':minerals',territory:t.id,key:'minerals',anchor:t.anchor,color:0xda9ce8,offset:2,height:.018,value:records(t).length,unit:'source records',year:mineralReference?.year??world.year});
+ }
+ const objects=[...world.topology.objects.values()].filter(p=>places.includes(p.kind));
+ // Retain full catalog; renderer chooses view-dependent visibility. No extra identity joins.
+ return {symbols,counts,objects,objectId:objects.some(p=>p.id===objectId)?objectId:null};
+}

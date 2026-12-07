@@ -1,3 +1,4 @@
+import {createTerrainRaster} from './strategy-terrain.mjs';
 import {visibleCells,cellEdges} from './strategy-world.mjs';
 import {mineralColor} from './mineral-map.mjs';
 import {isResourceView,resourceColor} from './resources.mjs';
@@ -34,7 +35,7 @@ export class GlobeView {
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
     }));this.scene.add(rim);
     this.points=new THREE.Group();this.scene.add(this.points);this.links=new THREE.Group();this.scene.add(this.links);
-    this.connected=new THREE.Group();this.scene.add(this.connected);this.connectedScene=null;this.pulses=[];
+    this.connected=new THREE.Group();this.scene.add(this.connected);this.connectedScene=null;this.pulses=[];this.placeGroups=[];this.surfaceCache=new Map();
     this.ray=new THREE.Raycaster();
     this.bind();this.setWorld([],new Map(),null,false,[]);this.render();
     // Optional presentation imagery: the already bundled reference image, no network source.
@@ -63,14 +64,22 @@ export class GlobeView {
     this.texture.dispose();this.renderer.dispose();
   }
   reset(){if(this.stopped)return;this.lon=12;this.lat=22;this.distance=3.1;this.schedule();}
-  setWorld(features,energy,selected,energyMode,overlays,flow=null){
+  setWorld(features,energy,selected,energyMode,overlays,flow=null,connected=null){
     if(this.stopped)return;
     this.features=features;
-    if(document.documentElement.dataset.presentation)this.lastWorld=[features,energy,selected,energyMode,overlays,flow];
+    if(document.documentElement.dataset.presentation)this.lastWorld=[features,energy,selected,energyMode,overlays,flow,connected];
     const c=this.textureCanvas,g=c.getContext('2d'),w=c.width,h=c.height;
     g.fillStyle='#15394b';g.fillRect(0,0,w,h);
+    const physical=connected?.terrain&&connected.surface!=='reference'&&connected.terrain[connected.surface];
     const imagery=!energyMode&&this.referenceImage;
-    if(imagery){g.drawImage(imagery,0,0,w,h);g.fillStyle='rgba(10,31,43,.13)';g.fillRect(0,0,w,h);}
+    if(physical){
+      const key=connected.surface;if(!this.surfaceCache.has(key))this.surfaceCache.set(key,createTerrainRaster(document,connected.terrain,key));
+      const r=this.surfaceCache.get(key),src=r.canvas;
+      g.save();g.imageSmoothingEnabled=false;
+      g.drawImage(src,(-180-r.west)/r.step,(r.north-90)/r.step,360/r.step,180/r.step,0,0,w,h);
+      g.restore();
+    }
+    if(imagery&&!physical){g.drawImage(imagery,0,0,w,h);g.fillStyle='rgba(10,31,43,.13)';g.fillRect(0,0,w,h);}
     g.strokeStyle='#234d5d';g.lineWidth=.8;
     for(let lon=-150;lon<180;lon+=30){const [x]=textureXY(lon,0,w,h);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
     for(let lat=-60;lat<=60;lat+=30){const [,y]=textureXY(0,lat,w,h);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
@@ -81,7 +90,7 @@ export class GlobeView {
       g.strokeStyle=selected===p?'#ffe9b0':'#a0bcb2';g.lineWidth=selected===p?3:1.05;
       g.beginPath();
       for(const poly of polygons(f))for(const ring of poly){ring.forEach(([lon,lat],i)=>{const [x,y]=textureXY(lon,lat,w,h);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();}
-      if(imagery)g.globalAlpha=selected===p?.68:.18;
+      if(imagery||physical)g.globalAlpha=selected===p?.52:physical?.06:.18;
       g.fill('evenodd');g.globalAlpha=1;g.stroke();
     }
     this.texture.needsUpdate=true;
@@ -115,7 +124,7 @@ export class GlobeView {
     if(this.stopped||this.connectedScene===scene)return;
     this.connectedScene=scene;this.onPlace=onPlace;
     for(const obj of [...this.connected.children]){this.connected.remove(obj);obj.geometry.dispose();obj.material.dispose();}
-    this.pulses=[];
+    this.pulses=[];this.placeGroups=[];
     if(!scene){this.schedule();return;}
     if(scene.grid){
       const coords=[];
@@ -128,10 +137,30 @@ export class GlobeView {
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
       this.connected.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x9fded6,transparent:true,opacity:.23,depthWrite:false})));
     }
-    for(const kind of ['city','airport','port']){
-      const rows=scene.objects.filter(p=>p.kind===kind),coords=rows.flatMap(p=>lonLatVector(p.lon,p.lat,1.012));
+    for(const kind of ['city','airport','port'])for(let tier=0;tier<=2;tier++){
+      const rows=scene.objects.filter(p=>p.kind===kind&&p.tier===tier&&p.id!==scene.objectId);
+      const coords=rows.flatMap(p=>lonLatVector(p.lon,p.lat,1.012));
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
-      this.connected.add(new THREE.Points(g,new THREE.PointsMaterial({color:{city:0xffe6b1,airport:0x8bcfff,port:0x69e1c4}[kind],size:kind==='city'?.012:.016,transparent:true,opacity:.9,depthWrite:false})));
+      const points=new THREE.Points(g,new THREE.PointsMaterial({color:{city:0xffe6b1,airport:0x8bcfff,port:0x69e1c4}[kind],size:tier===0?.011:.006,transparent:true,opacity:tier===0?.9:.7,depthWrite:false}));
+      this.connected.add(points);this.placeGroups.push({points,tier,kind});
+    }
+    // Radial bars encode territory totals independently of every other layer.
+    // Small angular offsets are cartographic symbol placement, not local observations.
+    const symbols=scene.symbols??[];
+    for(const key of ['population','realGdp','generation','minerals']){
+      const rows=symbols.filter(s=>s.key===key);if(!rows.length)continue;
+      const mineral=key==='minerals',geometry=mineral?new THREE.OctahedronGeometry(.012):new THREE.BoxGeometry(1,1,1);
+      const meshes=new THREE.InstancedMesh(geometry,new THREE.MeshBasicMaterial({color:rows[0].color,transparent:true,opacity:.85}),rows.length);
+      const temp=new THREE.Object3D();
+      rows.forEach((s,i)=>{
+        const [lon,lat]=s.anchor,shift=s.offset*.75/Math.max(.35,Math.cos(lat*Math.PI/180));
+        const normal=new THREE.Vector3(...lonLatVector(lon+shift,lat));
+        temp.position.copy(normal).multiplyScalar(1.02+s.height/2);
+        temp.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),normal);
+        temp.scale.set(mineral?1:.008,mineral?1:s.height,mineral?1:.008);
+        temp.updateMatrix();meshes.setMatrixAt(i,temp.matrix);
+      });
+      meshes.instanceMatrix.needsUpdate=true;meshes.computeBoundingSphere();this.connected.add(meshes);
     }
     for(const e of scene.edges){
       const value=e.modeled?.modeled??(e.kind==='merchandise'?e.measures.value:e.measures.exporter);
@@ -159,7 +188,8 @@ export class GlobeView {
     if(this.stopped)return;
     const c=this.canvas,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
     if(this.connectedScene?.motion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)for(const p of this.pulses)p.dot.position.copy(p.curve.getPoint((now/4200+p.offset)%1));
-    this.renderer.setSize(w,h,false);this.camera.aspect=w/h;
+    for(const g of this.placeGroups)g.points.visible=g.tier<= (this.distance<1.8?2:this.distance<2.8||g.kind!=='city'?1:0);
+    if(this.lastWidth!==w||this.lastHeight!==h){this.renderer.setSize(w,h,false);this.lastWidth=w;this.lastHeight=h;}this.camera.aspect=w/h;
     this.camera.position.set(...lonLatVector(this.lon,this.lat,this.distance));this.camera.lookAt(0,0,0);this.camera.updateProjectionMatrix();this.renderer.render(this.scene,this.camera);
     if(this.connectedScene?.motion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&this.pulses.length&&!document.hidden&&!this.canvas.hidden)this.schedule();
   }
@@ -172,7 +202,7 @@ export class GlobeView {
     if(this.connectedScene&&this.onPlace){
       const v=hit.point.clone().normalize(),threshold=.016*this.distance;
       let best=null,dist=threshold;
-      for(const p of this.connectedScene.objects){const d=v.distanceTo(new THREE.Vector3(...lonLatVector(p.lon,p.lat)));if(d<dist){best=p;dist=d;}}
+      for(const p of this.connectedScene.objects){if(p.id!==this.connectedScene.objectId&&p.tier>(this.distance<1.8?2:this.distance<2.8||p.kind!=='city'?1:0))continue;const d=v.distanceTo(new THREE.Vector3(...lonLatVector(p.lon,p.lat)));if(d<dist){best=p;dist=d;}}
       if(best){this.onPlace(best.id);return;}
     }
     const f=pickCountry(this.features,lon,lat);if(f)this.onCountry(f.properties);

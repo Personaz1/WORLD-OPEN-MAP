@@ -84,3 +84,5 @@ html[data-connected] .layer-panel #connectedControls~section{display:none}
 html[data-connected] .map-bottom{max-height:72px}
 
 #connectedMinerals details{border-bottom:1px solid #334956;padding:7px 0}#connectedMinerals summary{cursor:pointer;color:#dbc696;font-size:12px}#connectedMinerals a{font-size:11px}html[data-connected] .mode-bar [data-world-mode],html[data-connected] #strategyWorldToggle{display:none}
+
+#connectedLayers{border:1px solid #40565a;border-radius:6px;margin:9px 0;padding:7px}#connectedLayers legend{color:#e9c994;font-size:11px;letter-spacing:.08em;text-transform:uppercase}#connectedLayers label{font-size:12px;margin:5px 0}#connectedLayers .layer-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 3px}#connectedLayers small{display:block;color:#a6bbc5;font-size:10px;line-height:1.45}#connectedLayerStatus{font-size:10px!important;line-height:1.4}

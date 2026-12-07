@@ -1,3 +1,4 @@
+import {composeWorldLayers} from './world-layers.mjs';
 import {loadMinerals} from './minerals.mjs';
 import {mineralMap} from './mineral-map.mjs';
 import {loadStrategyTerrain,describeTerrainCell} from './strategy-terrain.mjs';
@@ -13,10 +14,10 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  doc.documentElement.dataset.connected='true';doc.documentElement.dataset.presentation='true';
  const $=id=>doc.getElementById(id),node=(tag,t='')=>{const el=doc.createElement(tag);el.textContent=t;return el;};
  for(const id of ['connectedControls','connectedBanner','connectedTab'])$(id).hidden=false;
- let archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null;
+ let archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null,referenceMinerals=null,referenceTopology=null;
  function tab(){$('connectedTab').click();}
  function invalidate(){lastKey='';redraw();}
- for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal'])$(id).addEventListener('change',invalidate);
+ for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear'])$(id).addEventListener('change',invalidate);
  $('connectedShock').addEventListener('input',()=>{shockTarget=context?.boundaries?.find(f=>f.properties===context.selected)?.id;shockYear=world?.year;invalidate();});
  $('connectedReset').onclick=()=>{$('connectedShock').value='0';shockTarget=null;shockYear=null;invalidate();};
  $('connectedBaseline').onclick=()=>{$('worldYear').value='2023';$('worldYear').dispatchEvent(new Event('input'));};
@@ -46,24 +47,37 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
     }
    }
    lastState=sk;lastKey='';}
+  if(archives.minerals&&referenceTopology!==topology){
+   const records=new Map();
+   for(const g of archives.minerals.groups.values())for(const [code,r] of mineralMap({catalog:archives.minerals,id:g.id,year:2025,boundaries:next.boundaries}).rows){
+    const tid=topology.byCode.get(code);if(!tid)continue;if(!records.has(tid))records.set(tid,[]);records.get(tid).push(r);
+   }
+   referenceMinerals={year:2025,records};referenceTopology=topology;
+  }
+  const mineralReference=$('connectedMineralYear').value==='2025'?referenceMinerals:null;
   const id=next.boundaries.find(f=>f.properties===next.selected)?.id;
   if(objectId&&topology.objects.get(objectId)?.territory&&topology.objects.get(objectId).territory!==id)objectId=null;
   if(shockYear!==null&&shockYear!==world.year){shockTarget=null;shockYear=null;$('connectedShock').value='0';}
   const fraction=Number($('connectedShock').value)/100;
   const target=shockTarget??id;
-  const k=JSON.stringify([id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
+  const metricsEnabled=[['population','connectedPopulation'],['realGdp','connectedEconomy'],['generation','connectedEnergy']].filter(([,key])=>$(key).checked).map(([key])=>key);
+  const placesEnabled=[['city','connectedObjects'],['airport','connectedAirports'],['port','connectedPorts']].filter(([,key])=>$(key).checked).map(([key])=>key);
+  const k=JSON.stringify([metricsEnabled,placesEnabled,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
   if(k===lastKey)return scene;lastKey=k;
   const scenario=target&&world.territories.has(target)?shockImports(world,target,fraction):null;
   const edges=selectWorldEdges(world,id,$('connectedFlows').value,5);
-  const extra=fraction&&scenario?[...world.incident.get(id)??[]].filter(e=>scenario.affected.has(e.id)&&!edges.some(x=>x.id===e.id)):[];
+  const extra=fraction&&scenario?[...world.incident.get(id)??[]].filter(e=>['both','merchandise'].includes($('connectedFlows').value)&&scenario.affected.has(e.id)&&!edges.some(x=>x.id===e.id)):[];
   edges.push(...extra.slice(0,8));
   if($('connectedGlobal').checked)for(const kind of ['merchandise','electricity']){
    if($('connectedFlows').value!=='both'&&$('connectedFlows').value!==kind)continue;
    const major=world.edges.filter(e=>e.kind===kind&&edgeValue(e)>0).sort((a,b)=>edgeValue(b)-edgeValue(a)||a.id.localeCompare(b.id)).slice(0,18);
    for(const e of major)if(!edges.some(x=>x.id===e.id))edges.push(e);
   }
-  scene={objects:$('connectedObjects').checked?[...topology.objects.values()].filter(p=>p.tier===0||p.id===objectId||p.territory===id&&p.tier<=1):[],edges:edges.map(e=>({...e,start:world.territories.get(e.source).anchor,end:world.territories.get(e.target).anchor,modeled:scenario?.affected.get(e.id)??null})),grid:$('connectedGrid').checked,motion:$('connectedMotion').checked,objectId,selectedId:id,world};
+  const layers=composeWorldLayers(world,{selectedId:id,metrics:metricsEnabled,mineral:$('connectedMineralLayer').checked,places:placesEnabled,allSymbols:$('connectedAllSymbols').checked,objectId,mineralReference});
+  scene={...layers,surface:$('connectedSurface').value,terrain:archives.terrain??null,edges:edges.map(e=>({...e,start:world.territories.get(e.source).anchor,end:world.territories.get(e.target).anchor,modeled:scenario?.affected.get(e.id)??null})),grid:$('connectedGrid').checked,motion:$('connectedMotion').checked,selectedId:id,world};
   const t=world.territories.get(id),c=world.coverage;
+  const counts=Object.entries(layers.counts).map(([key,v])=>key+': '+v.rendered+'/'+v.eligible);
+  $('connectedLayerStatus').textContent=layers.objects.length.toLocaleString('en')+' enabled place records · '+scene.edges.length+' displayed links · '+(counts.join(' · ')||'no territory symbols')+($('connectedMineralLayer').checked?' · USGS '+(mineralReference?.year??world.year)+' reference marks':'')+(scene.surface!=='reference'&&!scene.terrain?' · surface unavailable':'');
   $('connectedStatus').textContent=(loaded?'Archives checked':'Loading archives')+' · '+world.territories.size+' territories · '+topology.objects.size.toLocaleString('en')+' places · '+world.edges.length.toLocaleString('en')+' links';
   $('connectedCaption').textContent='WORLD STATE / '+world.year+(scenario?.fraction?' / HYPOTHETICAL EXPOSURE':' / OBSERVATIONS');
   $('connectedName').textContent=t?.name??'Select a territory';
@@ -79,13 +93,16 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
    b.append(node('strong',(e.target===id?'← ':'→ ')+peer.name),node('small',e.kind==='merchandise'?'BACI · '+n(e.modeled?.modeled??edgeValue(e),'USD FOB')+(e.modeled&&fraction?' · modeled':''):'Eurostat · '+n(e.measures.exporter,'GWh')+' exporter / '+n(e.measures.importer,'GWh')+' importer'));
    b.onclick=()=>{objectId=null;focus(peer.anchor);select(peer.feature.properties);};links.append(b);
   }
+  if(t?.energyMix){const mix=node('details');mix.append(node('summary','Electricity mix · TWh'));for(const [fuel,v] of Object.entries(t.energyMix))row(mix,fuel,n(v,'TWh'));metrics.append(mix);}
   const mineral=$('connectedMinerals');mineral.replaceChildren();
-  if(t?.mineralRecords?.length){
-   mineral.append(node('h3','Physical resources · '+t.mineralRecords.length+' source records'));
-   const groups=new Map();for(const r of t.mineralRecords){if(!groups.has(r.commodity))groups.set(r.commodity,[]);groups.get(r.commodity).push(r);}
+  const mineralRecords=mineralReference?mineralReference.records.get(id):t?.mineralRecords,mineralYear=mineralReference?.year??world.year;
+  if(mineralRecords?.length){
+   mineral.append(node('h3','Physical resources · '+mineralYear+' · '+mineralRecords.length+' source records'));
+   if(mineralYear!==world.year)mineral.append(node('p','Separate reference vintage; excluded from '+world.year+' scenario calculations.'));
+   const groups=new Map();for(const r of mineralRecords){if(!groups.has(r.commodity))groups.set(r.commodity,[]);groups.get(r.commodity).push(r);}
    for(const [commodity,records] of groups){const d=node('details');d.append(node('summary',commodity+' · '+records.length));for(const r of records){d.append(node('p',r.detail+' · '+r.raw+' '+r.unit+(r.estimate?' (estimated)':'')+' · '+r.status));if(r.notes)d.append(node('small',r.notes));}mineral.append(d);}
    const a=node('a','USGS MCS 2026 source');a.href='https://doi.org/10.5066/P1WKQ63T';a.target='_blank';a.rel='noopener noreferrer';mineral.append(a);
-  }else if(t){mineral.append(node('h3','Physical resources'),node('p',archives.minerals?'No eligible USGS record in '+world.year+'.':'Checking USGS archive…'));}
+  }else if(t){mineral.append(node('h3','Physical resources'),node('p',archives.minerals?'No eligible USGS record in '+mineralYear+'.':'Checking USGS archive…'));}
   const obj=$('connectedObject');obj.replaceChildren();const p=topology.objects.get(objectId);
   if(p){const cell=inspectWorldCell(world,p.cell);obj.append(node('h3',p.name+' · '+p.kind),node('p',p.association.replaceAll('_',' ')+' · H3 '+p.cell),node('p',n(cell.area_km2,'km²')+' · '+cell.records.length+' reference places'));if(archives.terrain)for(const sample of Object.values(describeTerrainCell(archives.terrain,p.cell)))if(sample)obj.append(node('p',sample.key+' · '+sample.label+' · '+sample.step+'° source context, not hex average'));const a=node('a','Natural Earth source');a.href=p.source.url;a.target='_blank';a.rel='noopener noreferrer';obj.append(a,node('small',topology.placeScope));}
   else if(t){obj.append(node('h3','Reference places · '+t.placeIds.length),node('small','Reference geometry, not historical presence.'));for(const p of t.placeIds.map(k=>topology.objects.get(k)).sort((a,b)=>a.tier-b.tier||a.name.localeCompare(b.name)).slice(0,8)){const b=node('button',p.name+' · '+p.kind);b.onclick=()=>pick(p.id);obj.append(b);}}
