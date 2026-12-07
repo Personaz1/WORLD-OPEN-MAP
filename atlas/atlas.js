@@ -1,9 +1,10 @@
+import {loadComputeCatalog,territoryCompute} from './compute-catalog.mjs';
 import {loadBundle as load} from './bundle.mjs';
 import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs'; import {sampleFlow} from './flow-sample.mjs';
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 let data = null, manifest = null, scale = 1, pan = [0,0], hits = [], drag = null, generation = 0;
-let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, flowDoc=null;
+let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, flowDoc=null,computeCatalog=null,computeState="loading";
 const status = s => $('status').textContent = s;
 function project([lon,lat]) {const unit=Math.min(canvas.width/360,canvas.height/180)*scale;return [canvas.width/2+lon*unit+pan[0],canvas.height/2-lat*unit+pan[1]];}
 function polygon(feature) {
@@ -15,7 +16,20 @@ function polygon(feature) {
 function uniqueIndex(rows,key) {const map=new Map(), duplicate=new Set();for(const row of rows){const id=row[key];if(!id)continue;if(map.has(id))duplicate.add(id);map.set(id,row);}for(const id of duplicate)map.delete(id);return map;}
 const fmt = value => value == null ? '—' : new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(value);
 function textNode(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;}
+function updateComputeDossier(){
+  const target=$('computeDossier');
+  if(computeState==='loading'){target.textContent='Checking pinned national samples…';return;}
+  if(computeState==='failed'){target.textContent='National compute samples unavailable or rejected.';return;}
+  const r=territoryCompute(computeCatalog,selected,data?.boundaries);
+  if(r.status!=='code_match_only'){
+    target.textContent=({no_selection:'Select a territory.',no_sample:'No national sample for this code; not zero.',ambiguous_geography:'Association withheld: ambiguous or stale map code.',unavailable:'National samples unavailable.'})[r.status];
+    return;
+  }
+  const {series:s,latest:v}=r;
+  target.textContent=(v.value===null?'Unavailable':fmt(v.value)+' GWh')+' · '+v.year+' · '+v.release_status.replaceAll('_',' ')+' · '+s.attribution+' · '+s.license+'. '+s.scope+'. Unique ISO3 code match only; geographic footprint equivalence not established.';
+}
 function updateDossier(){
+  updateComputeDossier();
   $('countryName').textContent=selected?.name||'Select a territory';
   $('dossier').replaceChildren();$('scenarioPanel').hidden=true;
   $('scope').textContent=selected?'No matched data.':'No territory selected.';
@@ -114,4 +128,9 @@ async function loadFlowSample(){
     flowDoc=doc;$('flowMode').disabled=false;updateFlow();draw();
   }catch(err){$('flowInfo').textContent='Historical sample unavailable or rejected.';}
 }
-new ResizeObserver(draw).observe(canvas);draw();initCamera();loadLocalOverview();loadFlowSample();
+async function initCompute(){
+  try{computeCatalog=await loadComputeCatalog();computeState='ready';}
+  catch(err){computeCatalog=null;computeState='failed';}
+  updateComputeDossier();
+}
+new ResizeObserver(draw).observe(canvas);draw();initCamera();loadLocalOverview();loadFlowSample();initCompute();
