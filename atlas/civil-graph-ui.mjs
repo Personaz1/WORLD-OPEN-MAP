@@ -29,6 +29,7 @@ function render(){
   if(!graph||!$('node').value)return;
   const request={layer:$('layer').value,node:$('node').value,year:Number($('year').value),direction:$('direction').value,measure:$('measure').value,includeZero:$('zeros').checked,offset,limit:pageSize};
   $('query').textContent=JSON.stringify(request,null,2);
+  $('identityReview').href='identity-registry.html?node='+encodeURIComponent(request.node);
   try{
     const r=graph.query(request);
     if(r.status!=='ok'){$('summary').textContent=r.status+' · No available observations, not zero.';return;}

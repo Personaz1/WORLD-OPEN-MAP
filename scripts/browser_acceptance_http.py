@@ -281,6 +281,34 @@ def run(root, chrome):
                 assert evidence['edge']['unit'] == 'current_USD_FOB'
                 assert list(evidence['edge']['measures']) == ['harmonized_value']
                 print('PASS HTTP federated graph: namespace, exact year, direction, measure, pagination and provenance', flush=True)
+                assert page.locator('#identityReview').get_attribute('href') == 'identity-registry.html?node=baci%3A724'
+                page.locator('#identityReview').click()
+                page.wait_for_function("document.querySelector('#status').textContent.includes('743 source identities')",timeout=15000)
+                assert page.locator('#identity').input_value() == 'baci:724'
+                assert 'candidate · Join prohibited' in page.locator('#decision').inner_text()
+                assert 'unknown, not unbounded' in page.locator('#validity').inner_text()
+                assert 'ne:1159320587' in page.locator('#anchors').inner_text()
+                for expected in ['wdi:ESP','ember:ESP','eurostat:ES']:
+                    assert page.locator('#peers tr').filter(has_text=expected).count() == 1
+                assert page.locator('#peers tr').count() == 3
+                assert all('Prohibited' in x for x in page.locator('#peers tr').all_inner_texts())
+                page.select_option('#namespace','wdi')
+                page.select_option('#reviewStatus','aggregate')
+                assert page.locator('#identity option').count() == 49
+                page.select_option('#identity','wdi:WLD')
+                assert 'aggregate · Join prohibited' in page.locator('#decision').inner_text()
+                assert 'No geographic candidate' in page.locator('#anchors').inner_text()
+                page.select_option('#namespace','eurostat')
+                page.select_option('#reviewStatus','scope_mismatch')
+                assert page.locator('#identity').input_value() == 'eurostat:FR'
+                assert 'scope_mismatch · Join prohibited' in page.locator('#decision').inner_text()
+                page.select_option('#reviewStatus','unresolved')
+                assert page.locator('#identity').input_value() == 'eurostat:EL'
+                assert 'No geographic candidate' in page.locator('#anchors').inner_text()
+                page.select_option('#reviewStatus','ambiguous')
+                assert page.locator('#identity').is_disabled()
+                assert 'No identity in this selection' in page.locator('#decision').inner_text()
+                print('PASS HTTP identity registry: graph handoff, peer candidates, unknown validity, aggregate and scope holds',flush=True)
                 print('Page errors:', json.dumps(errors), 'HTTP errors excluding favicon:', json.dumps(bad_responses), flush=True)
                 assert not errors and not bad_responses, (errors, bad_responses)
                 context.close()
