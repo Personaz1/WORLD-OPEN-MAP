@@ -1,38 +1,10 @@
+import {loadBundle as load} from './bundle.mjs';
 import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs'; import {sampleFlow} from './flow-sample.mjs';
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
-const kinds = {boundaries:'geojson', energy:'json', airports:'geojson', earthquakes:'geojson', history:'geojson'};
-const limit = 32 * 1024 * 1024;
 let data = null, manifest = null, scale = 1, pan = [0,0], hits = [], drag = null, generation = 0;
 let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, flowDoc=null;
 const status = s => $('status').textContent = s;
-async function read(file, max, hash) {
-  if (!file || file.size > max) throw Error('Missing or oversized artifact');
-  const bytes = await file.arrayBuffer();
-  if (hash) {
-    const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), b=>b.toString(16).padStart(2,'0')).join('');
-    if (digest !== hash) throw Error('Checksum mismatch');
-  }
-  return JSON.parse(new TextDecoder().decode(bytes));
-}
-async function load(files) {
-  const paths = new Map(Array.from(files, f => [f.webkitRelativePath.split('/').slice(1).join('/'), f]));
-  const m = await read(paths.get('manifest.json'), 1024*1024);
-  if (m.format !== 'civilization-os-research-static-v1' || m.not_public_install !== true || !/^[a-f0-9]{22}$/.test(m.snapshot) || Object.keys(m.layers||{}).sort().join() !== Object.keys(kinds).sort().join()) throw Error('Unsupported research manifest');
-  const out = {};
-  for (const [key,ext] of Object.entries(kinds)) {
-    const entry = m.layers[key], path = `snapshots/${m.snapshot}/${key}.${ext}`, file = paths.get(path);
-    if (entry.path !== path || !/^[a-f0-9]{64}$/.test(entry.sha256) || file?.size !== entry.bytes) throw Error(`Invalid artifact: ${key}`);
-    const parsed = await read(file,limit,entry.sha256);
-    const records = ext==='geojson' ? parsed.features : parsed.records;
-    if ((ext==='geojson' && parsed.type!=='FeatureCollection') || !Array.isArray(records) || records.length!==entry.records) throw Error(`Invalid records: ${key}`);
-    out[key] = records;
-  }
-  const path = `snapshots/${m.snapshot}/crosswalk.json`;
-  if (m.crosswalk?.path!==path || !/^[a-f0-9]{64}$/.test(m.crosswalk.sha256)) throw Error('Invalid crosswalk reference');
-  out.crosswalk = await read(paths.get(path),limit,m.crosswalk.sha256);
-  return [m,out];
-}
 function project([lon,lat]) {const unit=Math.min(canvas.width/360,canvas.height/180)*scale;return [canvas.width/2+lon*unit+pan[0],canvas.height/2-lat*unit+pan[1]];}
 function polygon(feature) {
   const g=feature.geometry, polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
