@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {decodeGdpReference,loadGdpReference,gdpJoin,gdpColor} from './gdp-reference.mjs';
+import {normalizeLegacyBoundaries} from './globe-geo.mjs';
+const body=await readFile(new URL('./samples/gdp-reference.json',import.meta.url)),doc=JSON.parse(body);
+const geometry=normalizeLegacyBoundaries(JSON.parse(await readFile(new URL('../data/ne110.countries.json',import.meta.url))));
+test('pinned real archive and exact values',async()=>{const d=await loadGdpReference(async()=>new Response(body));assert.equal(d.observationCount,14811);assert.equal(d.index.size,262);assert.equal(d.index.get('WLD').get(2025).value,118350166039396);assert.equal(d.index.get('ESP').get(2025).value,1906453309985.88);assert.equal(d.index.has('PRK'),false);});
+test('real geography and years',()=>{const d=decodeGdpReference(doc),a=gdpJoin(geometry,d,1960),b=gdpJoin(geometry,d,2025);assert.equal(a.total,177);assert.equal(b.matched.get('ESP').value,1906453309985.88);assert.ok(a.matched.size<b.matched.size);assert.equal(b.matched.has('WLD'),false);});
+test('duplicate geography and aggregates withheld',()=>{const d=decodeGdpReference(doc),f=iso3=>({properties:{iso3}}),j=gdpJoin([f('ESP'),f('ESP'),f('WLD'),f('PRK'),f('NOR')],d,2025);assert.equal(j.matched.size,0);assert.equal(j.held.get('ESP'),'ambiguous_code');assert.equal(j.held.get('WLD'),'not_matched_economy');assert.equal(j.held.get('NOR'),'research_hold');});
+test('invalid archive rejected',()=>{for(const mutate of [x=>x.unit='constant_USD',x=>x.series[0].values[26]=-1,x=>x.series[1].code=x.series[0].code,x=>x.observation_count--]){const d=structuredClone(doc);mutate(d);assert.throws(()=>decodeGdpReference(d));}});
+test('checksum and size guard',async()=>{const b=Buffer.from(body);b[0]=32;await assert.rejects(loadGdpReference(async()=>new Response(b)),/checksum/);await assert.rejects(loadGdpReference(async()=>new Response(body.subarray(1))),/size mismatch/);});
+test('zero distinct from missing',()=>{assert.equal(gdpColor(null),'#53636a');assert.notEqual(gdpColor(0),gdpColor(null));assert.notEqual(gdpColor(1e9),gdpColor(1e12));});
