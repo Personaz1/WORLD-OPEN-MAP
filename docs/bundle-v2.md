@@ -58,7 +58,7 @@ python3 core/bundle_v2.py migrate "$base/private/v1" "$base/private/v2"
 python3 core/bundle_v2.py verify "$base/private/v2"
 python3 -m unittest discover -s core -v
 node --test atlas/test_*.mjs
-python3 -m http.server 8123 --bind 127.0.0.1
+python3 scripts/serve_atlas.py
 ```
 
 This recipe has not been executed end-to-end in this chat. The initial fetch and pilot download use the network; reuse an already validated private cache and offline report if available. Do not copy private files into either worktree. Navigate to http://127.0.0.1:8123/atlas/ and select the v1 then v2 directory. Record both snapshot IDs and counts, screenshot flat/globe modes, verify switching overlays and selecting territories, check browser console and missing-data behavior, and ensure the import of deliberately corrupted copies is rejected. Capture timing, memory and browser/version; do not claim a public deployment. No paid endpoints, no main modifications, and no credentials required for the pilot. Review port conflicts and worktree cleanup locally.
