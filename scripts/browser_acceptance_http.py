@@ -34,6 +34,9 @@ def run(root, chrome):
                 page.wait_for_function("document.querySelector('#wdiStatus').textContent.includes('17,460') && !document.querySelector('#worldYearPanel').hidden && !document.querySelector('#layer option[value=real-gdp]').disabled && !document.querySelector('#layer option[value=electricity]').disabled && !document.querySelector('#layer option[value=trade-exports]').disabled", timeout=30000)
                 page.wait_for_function("!document.querySelector('#layer').disabled", timeout=10000)
                 page.wait_for_function("!document.querySelector('#cameraStatus').textContent.includes('Checking')", timeout=15000)
+                def choose_year(id_, year):
+                    page.locator(id_).evaluate("(e,y)=>{e.value=String(y);e.dispatchEvent(new Event('input'))}", year)
+
                 print('MAP camera:', page.locator('#cameraStatus').inner_text(), flush=True)
                 # Native command shell controls, not simulated DOM events.
                 page.select_option('#cameraMode', 'flat')
@@ -93,9 +96,34 @@ def run(root, chrome):
                 assert page.locator('#countryName').inner_text() == 'Spain'
                 assert page.locator('#worldYear').input_value() == '2025'
                 print('PASS native command workspace: map modes, year, territory, dossier, embedded analysis and context sync',flush=True)
+                page.locator('[data-dossier-tab=history]').click()
+                assert page.locator('#historyPanel').is_visible()
+                assert '1,468,952,188,359.05' in page.locator('#historyValues').inner_text()
+                india=page.locator('#historyComparison option').filter(has_text='India · IND')
+                assert india.count()==1
+                page.select_option('#historyComparison',india.get_attribute('value'))
+                page.select_option('#historyMetric','population')
+                assert '49,355,143 persons' in page.locator('#historyValues').inner_text()
+                assert '1,463,865,525 persons' in page.locator('#historyValues').inner_text()
+                assert page.locator('#historyChart [data-current-series]').count()==2
+                assert page.locator('#historyChart [data-year-marker="2025"]').count()==1
+                choose_year('#worldYear',1960)
+                assert '30,455,000 persons' in page.locator('#historyValues').inner_text()
+                assert page.locator('#historyChart [data-year-marker="1960"]').count()==1
+                page.select_option('#historyMetric','generation')
+                assert page.locator('#historyValues .history-value').count()==2
+                assert page.locator('#historyValues').inner_text().count('Unavailable')==2
+                assert page.locator('#historyChart [data-current-series]').count()==0
+                assert page.locator('#historyChart [data-series]').count()>0
+                choose_year('#worldYear',2025)
+                assert '288.315 TWh' in page.locator('#historyValues').inner_text()
+                page.select_option('#historyComparison','')
+                assert page.locator('#historyValues .history-value').count()==1
+                page.locator('[data-dossier-tab=economy]').click()
+                assert page.locator('#historyPanel').is_hidden()
+                assert page.locator('#countryName').inner_text()=='Spain'
+                print('PASS native historical comparison: 11 metrics, two countries, common year and explicit gaps',flush=True)
 
-                def choose_year(id_, year):
-                    page.locator(id_).evaluate("(e,y)=>{e.value=String(y);e.dispatchEvent(new Event('input'))}", year)
 
                 def pick_flat(lon, lat):
                     box = page.locator('#canvas').bounding_box()
@@ -374,6 +402,11 @@ def run(root, chrome):
                     compact.goto(url,wait_until='load')
                     compact.wait_for_function("!document.querySelector('#layer option[value=trade-exports]').disabled",timeout=15000)
                     compact.select_option('#cameraMode','flat')
+                    spain=compact.locator('#territoryPicker option').filter(has_text='Spain · ESP')
+                    compact.select_option('#territoryPicker',spain.get_attribute('value'))
+                    compact.locator('[data-dossier-tab=history]').click()
+                    compact.locator('#historyChart svg').wait_for()
+                    assert compact.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     compact.locator('[data-world-mode=energy]').click()
                     compact.locator('.tool-menu summary').click()
                     assert compact.evaluate('document.documentElement.scrollWidth <= innerWidth')

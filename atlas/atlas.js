@@ -1,3 +1,4 @@
+import {createHistoryPanel} from './territory-history-ui.mjs';
 import {createWorkspace} from './workspace.mjs';
 import {loadTrade,TRADE_VIEWS,isTradeView,tradeView,tradeColor} from './wdi-trade.mjs';
 import {loadEmberYearly,ELECTRICITY_VIEWS,isElectricityView,electricityView,electricityViewColor} from './ember-yearly.mjs';
@@ -143,6 +144,7 @@ function updateWorld(history){
   for(const [name,value] of values){const card=textNode('div','','metric');card.append(textNode('small',name),textNode('strong',typeof value==='number'?fmt(value):value??'—'));$('planetMetrics').append(card);}
   if(data)for(const feature of eventFeed(data.earthquakes)){const p=feature.properties,li=textNode('li','');li.append(textNode('strong','M'+fmt(p.magnitude)),textNode('div',p.event_at_utc||'Event time unknown'));li.append(textNode('small','Source: USGS · recorded event'));$('feed').append(li);}
   updateDossier();workspace.sync({boundaries:data?.boundaries??null,selected});
+  historyPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value),first:Number($('worldYear').min),last:Number($('worldYear').max)});
 }
 function updateFlow(){const mode=$('flowMode').value;if(!flowDoc){return null;}const flow=sampleFlow(flowDoc,mode);$('flowInfo').textContent=flow?'FR → ES · '+fmt(flow.gwh)+' GWh · '+(mode==='cbpf'?'physical net-positive component':'scheduled net-positive component')+' · 15 Jan 2025, 00:00–02:00 UTC · 8/8 intervals · rectangle integral · Energy-Charts.info / Fraunhofer ISE · CC BY 4.0'+($('cameraMode').value==='flat'?' · switch to 3D globe to see link.':''):'Pinned historical example available; choose a mode.';return flow;}
 function draw() {
@@ -247,4 +249,5 @@ async function initCompute(){
   updateComputeDossier();
 }
 const workspace=createWorkspace({document,onSelect:p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();}});
+const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document);
 new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();

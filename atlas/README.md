@@ -247,3 +247,7 @@ Added a versioned review-only registry built from the pinned Dot crosswalk, WDI 
 ## Integrated World Command workspace — 2026-12-07
 
 Changed product priority from isolated analytical pages to an integrated map-centered workspace. Native domain modes, top calendar and year steps, territory picker, grouped dossier and current-year coverage; existing analytical pages open in a local split dock with explicit year handoff/sync where supported. Same-origin child navigation preserves the parent map rather than nesting it. See [workspace design and limitations](../docs/world-command-workspace.md). Full checker 77/77 stages, 297/297 cases, 71 assets; full real Chrome HTTP/WebGL2 acceptance exit 0, including 900/390px compact layouts. No new source observations or computational model changes.
+
+## Native historical comparison — 2026-12-07
+
+Added a native History dossier tab with 11 separate metric options and optional second territory. Uses the existing exact-year geographic admission functions, shared zero-inclusive linear scale, explicit missing intervals and active world-year markers. See [workspace design](../docs/world-command-workspace.md). Full checker 80/80 stages, 302/302 cases, 73 assets; actual Chrome HTTP/WebGL2 acceptance exit 0 including compact widths. No new datasets or inferred identity equivalence.
