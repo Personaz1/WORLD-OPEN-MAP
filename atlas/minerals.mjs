@@ -8,8 +8,18 @@ export function parseMineralValue(raw){
   const value=Number(raw.replaceAll(',',''));
   if(Number.isFinite(value))return {status:'numeric',value};
  }
- // Preserve publisher notation; nonnumeric values never participate in arithmetic.
- const status=raw==='W'?'withheld':raw==='NA'?'not_available':raw==='—'?'source_dash':raw==='XX'?'not_applicable':raw==='s'?'source_symbol':/^[<>]/.test(raw)?'bound':raw.includes(' - ')?'range':'qualitative';
+ // The pinned USGS FGDC metadata explicitly defines the em dash as zero.
+ if(raw==='—')return {status:'source_zero',value:0};
+ if(/^[<>]/.test(raw)&&NUMBER.test(raw.slice(1))){
+  const n=Number(raw.slice(1).replaceAll(',',''));
+  return {status:'bound',value:null,interval:raw[0]==='>'?{lower:n,upper:null,lowerInclusive:false,upperInclusive:false}:{lower:0,upper:n,lowerInclusive:true,upperInclusive:false}};
+ }
+ const pair=raw.split(' - ');
+ if(pair.length===2&&pair.every(s=>NUMBER.test(s))){
+  const [lower,upper]=pair.map(s=>Number(s.replaceAll(',','')));
+  if(lower<=upper)return {status:'range',value:null,interval:{lower,upper,lowerInclusive:true,upperInclusive:true}};
+ }
+ const status=raw==='W'?'withheld':raw==='NA'?'not_available':raw==='XX'?'inconsistent_aggregate':raw==='s'?'source_symbol':'qualitative';
  return {status,value:null};
 }
 export function decodeMinerals(doc){
@@ -22,7 +32,7 @@ export function decodeMinerals(doc){
    check(Array.isArray(r)&&r.length===7&&typeof r[0]==='string'&&r[0].trim()&&[2023,2024,2025].includes(r[1])&&r.slice(2,5).every(v=>typeof v==='string')&&Number.isInteger(r[5])&&typeof doc.other_notes[r[5]]==='string'&&Number.isInteger(r[6])&&r[6]>=2&&r[6]<=8887&&!records.has(r[6])&&!seen.has(r[0]+':'+r[1]),'Invalid mineral record');
    records.add(r[6]);seen.add(r[0]+':'+r[1]);count++;
    const [country,year,raw,notes,critical,other,sourceRecord]=r;
-   rows.push(Object.freeze({country,year,raw,...parseMineralValue(raw),notes,critical,otherNotes:doc.other_notes[other],sourceRecord,aggregate:['Other countries','World total'].includes(country),estimate:/\bEstimated\./i.test(notes)}));
+   rows.push(Object.freeze({country,year,raw,...parseMineralValue(raw),...(raw==='s'&&/Less than ½ unit\./i.test(notes)?{interval:{lower:0,upper:0.5,lowerInclusive:true,upperInclusive:false}}:{}),notes,critical,otherNotes:doc.other_notes[other],sourceRecord,aggregate:['Other countries','World total'].includes(country),estimate:/\bEstimated\./i.test(notes)}));
   }
   const [chapter,section,commodity,statistic,detail,unit]=g.key;
   groups.set(i,Object.freeze({id:i,chapter,section,commodity,statistic,detail,unit,rows:Object.freeze(rows)}));
@@ -41,8 +51,8 @@ export async function loadMinerals(fetcher=fetch){
 export function mineralSlice(catalog,id,year){
  check(Number.isInteger(id)&&catalog?.groups.has(id)&&Number.isInteger(year),'Invalid mineral query');
  const group=catalog.groups.get(id),rows=group.rows.filter(r=>r.year===year);
- const ranked=rows.filter(r=>!r.aggregate&&r.status==='numeric').sort((a,b)=>b.value-a.value||a.country.localeCompare(b.country));
- const other=rows.filter(r=>!r.aggregate&&r.status!=='numeric').sort((a,b)=>a.country.localeCompare(b.country));
+ const ranked=rows.filter(r=>!r.aggregate&&r.value!==null).sort((a,b)=>b.value-a.value||a.country.localeCompare(b.country));
+ const other=rows.filter(r=>!r.aggregate&&r.value===null).sort((a,b)=>a.country.localeCompare(b.country));
  const roundedGroup=[...catalog.groups.values()].find(g=>g.chapter===group.chapter&&g.section===group.section&&g.commodity===group.commodity&&g.statistic===group.statistic&&g.unit===group.unit&&g.detail===group.detail+': rounded');
  const rounded=roundedGroup?{group:roundedGroup,rows:roundedGroup.rows.filter(r=>r.year===year&&r.aggregate)}:null;
  return {group,year,ranked,other,aggregates:rows.filter(r=>r.aggregate),rounded,count:rows.length};

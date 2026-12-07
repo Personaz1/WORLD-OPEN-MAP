@@ -1,3 +1,4 @@
+import {mineralColor} from './mineral-map.mjs';
 import {isResourceView,resourceColor} from './resources.mjs';
 import {scenarioMapColor} from './scenario-map.mjs';
 import {isTradeView,tradeColor} from './wdi-trade.mjs';
@@ -62,9 +63,10 @@ export class GlobeView {
     g.strokeStyle='#234d5d';g.lineWidth=.8;
     for(let lon=-150;lon<180;lon+=30){const [x]=textureXY(lon,0,w,h);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
     for(let lat=-60;lat<=60;lat+=30){const [,y]=textureXY(0,lat,w,h);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+    const mineralMode=energyMode?.kind==='minerals',mineralMax=mineralMode?energyMode.max:0;
     for(const f of features){
       const p=f.properties,r=energy.get(p.iso3),v=r?.value;
-      g.fillStyle=typeof energyMode==='string'&&energyMode.startsWith('scenario:')?scenarioMapColor(v,energyMode.slice(9)):selected===p?'#d9b879':isResourceView(energyMode)?resourceColor(v,energyMode):isTradeView(energyMode)?tradeColor(v,energyMode):isElectricityView(energyMode)?electricityViewColor(v,energyMode):energyMode==='real-gdp'?realGdpColor(v):energyMode==='gdp'?gdpColor(v):energyMode==='population'?populationColor(v):energyMode?(Number.isFinite(v)?'hsl(165 52% '+(26+Math.min(45,Math.log10(1+v)*12))+'%)':'#53636a'):'#527e70';
+      g.fillStyle=typeof energyMode==='string'&&energyMode.startsWith('scenario:')?scenarioMapColor(v,energyMode.slice(9)):mineralMode?mineralColor(r,mineralMax):selected===p?'#d9b879':isResourceView(energyMode)?resourceColor(v,energyMode):isTradeView(energyMode)?tradeColor(v,energyMode):isElectricityView(energyMode)?electricityViewColor(v,energyMode):energyMode==='real-gdp'?realGdpColor(v):energyMode==='gdp'?gdpColor(v):energyMode==='population'?populationColor(v):energyMode?(Number.isFinite(v)?'hsl(165 52% '+(26+Math.min(45,Math.log10(1+v)*12))+'%)':'#53636a'):'#527e70';
       g.strokeStyle=selected===p?'#ffe9b0':'#a0bcb2';g.lineWidth=selected===p?3:1.05;
       g.beginPath();
       for(const poly of polygons(f))for(const ring of poly){ring.forEach(([lon,lat],i)=>{const [x,y]=textureXY(lon,lat,w,h);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();}

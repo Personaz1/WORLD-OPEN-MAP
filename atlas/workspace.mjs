@@ -6,7 +6,7 @@ export const MODES=Object.freeze({
   economy:Object.freeze({layers:['real-gdp','gdp'],preferred:'real-gdp',dossier:'economy'}),
   energy:Object.freeze({layers:['electricity','electricity-demand','electricity-capacity','electricity-emissions','electricity-intensity','energy'],preferred:'electricity',dossier:'energy'}),
   trade:Object.freeze({layers:['trade-exports','trade-imports','trade-balance'],preferred:'trade-balance',dossier:'trade'}),
-  resources:Object.freeze({layers:Object.keys(RESOURCE_VIEWS),preferred:'rent-total',dossier:'resources'})
+  resources:Object.freeze({layers:[...Object.keys(RESOURCE_VIEWS),'minerals'],preferred:'rent-total',dossier:'resources'})
 });
 const TOOLS=Object.freeze({
   'demography.html':{title:'Population Intelligence',year:false},

@@ -24,8 +24,12 @@ test('lithium 2025 ranks exact source series, estimates and exclusions',()=>{
 });
 test('bounds, ranges, symbols and exact zeros cannot mix',()=>{
  assert.deepEqual(parseMineralValue('0'),{status:'numeric',value:0});
+ assert.deepEqual(parseMineralValue('—'),{status:'source_zero',value:0});
+ assert.deepEqual(parseMineralValue('>540,000'),{status:'bound',value:null,interval:{lower:540000,upper:null,lowerInclusive:false,upperInclusive:false}});
+ assert.deepEqual(parseMineralValue('<200,000'),{status:'bound',value:null,interval:{lower:0,upper:200000,lowerInclusive:true,upperInclusive:false}});
+ assert.deepEqual(parseMineralValue('330 - 390'),{status:'range',value:null,interval:{lower:330,upper:390,lowerInclusive:true,upperInclusive:true}});
  assert.deepEqual(parseMineralValue('12,345.6'),{status:'numeric',value:12345.6});
- for(const [raw,status] of [['>540,000','bound'],['<200,000','bound'],['330 - 390','range'],['Large','qualitative'],['s','source_symbol'],['—','source_dash'],['NA','not_available'],['W','withheld'],['XX','not_applicable']]){
+ for(const [raw,status] of [['Large','qualitative'],['s','source_symbol'],['NA','not_available'],['W','withheld'],['XX','inconsistent_aggregate']]){
   assert.deepEqual(parseMineralValue(raw),{status,value:null});
  }
 });

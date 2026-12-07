@@ -48,6 +48,30 @@ def run(chrome):
                 page.select_option("#mineralSeries", label="Lithium · Reserves · metric tons")
                 assert page.locator("#mineralYear").input_value() == "2025"
                 assert "37,000,000 metric tons" in page.locator("#mineralRows").inner_text()
+                page.select_option("#mineralSeries", label="Lithium · Mine production · metric tons")
+                page.select_option("#mineralYear", "2025")
+                page.locator("#mineralShowMap").click()
+                assert page.locator("#layer").input_value() == "minerals"
+                assert page.locator("#worldYear").input_value() == "2025"
+                assert "Lithium" in page.locator("#legend").inner_text()
+                assert "purple = withheld" in page.locator("#legend").inner_text()
+                page.select_option("#territoryPicker", label="Australia · AUS")
+                assert "92,000 metric tons" in page.locator("#mineralTerritory").inner_text()
+                page.select_option("#territoryPicker", label="United States of America · USA")
+                assert "United States · W" in page.locator("#mineralTerritory").inner_text()
+                page.locator("#worldYear").evaluate("(e)=>{e.value='1960';e.dispatchEvent(new Event('input'))}")
+                assert page.locator("#mineralYear").input_value() == "1960"
+                assert "not zero" in page.locator("#mineralTerritory").inner_text()
+                page.select_option("#mineralYear","2025")
+                assert page.locator("#worldYear").input_value() == "2025"
+                if not page.locator('#cameraMode option[value=globe]').is_disabled():
+                    page.select_option("#cameraMode", "globe")
+                    page.wait_for_function("!document.querySelector('#globeCanvas').hidden")
+                    page.wait_for_timeout(250)
+                    page.select_option("#mineralSeries",label="Lithium · Reserves · metric tons")
+                    assert "Reserves" in page.locator("#legend").inner_text()
+                    page.select_option("#cameraMode", "flat")
+                page.select_option("#layer","rent-total")
                 page.locator("#mineralExplorer > summary").click()
                 print("PASS USGS mineral explorer: exact source series, estimates, qualifiers, year and filter")
                 page.locator("#worldYear").evaluate("(e)=>{e.value='2021';e.dispatchEvent(new Event('input'))}")
