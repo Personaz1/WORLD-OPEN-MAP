@@ -1,9 +1,11 @@
+import {DEVELOPMENT} from './development.mjs';
 // Composition of independent presentation channels from the same world snapshot.
 // Symbol height is a fixed visual transform; not local production or physical height.
 export const WORLD_SYMBOLS=Object.freeze({
  population:{label:'Population',unit:'people',color:0x9bd6ff,scale:1e6,offset:-1},
  realGdp:{label:'Real GDP',unit:'constant 2015 USD',color:0xe9c17b,scale:1e9,offset:0},
- generation:{label:'Electricity generation',unit:'TWh/year',color:0x81edaf,scale:1,offset:1}
+ generation:{label:'Electricity generation',unit:'TWh/year',color:0x81edaf,scale:1,offset:1},
+ ...Object.fromEntries(Object.entries(DEVELOPMENT).map(([k,s],i)=>[k,{label:s.label,unit:s.unit,color:s.color,scale:k==='ppp'?1000:10,offset:i+3,development:true}]))
 });
 export function symbolHeight(value,scale){
  if(typeof value!=='number'||!Number.isFinite(value)||value<0)return null;
@@ -13,11 +15,12 @@ export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=fal
  const symbols=[],counts={};
  for(const [key,spec] of Object.entries(WORLD_SYMBOLS)){
   if(!metrics.includes(key))continue;
-  const rows=[...world.territories.values()].filter(t=>t.anchor&&symbolHeight(t.metrics[key],spec.scale)!==null)
-   .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||b.metrics[key]-a.metrics[key]||a.id.localeCompare(b.id));
+  const value=t=>spec.development?t.development?.[key]?.value:t.metrics[key];
+  const rows=[...world.territories.values()].filter(t=>t.anchor&&symbolHeight(value(t),spec.scale)!==null)
+   .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||value(b)-value(a)||a.id.localeCompare(b.id));
   const rendered=allSymbols?rows:rows.slice(0,32);
   counts[key]={eligible:rows.length,rendered:rendered.length};
-  for(const t of rendered)symbols.push({id:t.id+':'+key,territory:t.id,key,anchor:t.anchor,value:t.metrics[key],unit:spec.unit,color:spec.color,offset:spec.offset,height:symbolHeight(t.metrics[key],spec.scale),year:world.year});
+  for(const t of rendered)symbols.push({id:t.id+':'+key,territory:t.id,key,anchor:t.anchor,value:value(t),unit:spec.unit,color:spec.color,offset:spec.offset,height:symbolHeight(value(t),spec.scale),year:world.year});
  }
  if(mineral){
   const records=t=>mineralReference?mineralReference.records.get(t.id):t.mineralRecords;

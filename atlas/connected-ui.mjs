@@ -1,3 +1,6 @@
+import {territoryStories} from './world-meaning.mjs';
+import {DEVELOPMENT,loadDevelopment,attachDevelopment} from './development.mjs';
+import {createInventoryPanel} from './inventory-ui.mjs';
 import {composeWorldLayers} from './world-layers.mjs';
 import {loadMinerals} from './minerals.mjs';
 import {mineralMap} from './mineral-map.mjs';
@@ -14,10 +17,11 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  doc.documentElement.dataset.connected='true';doc.documentElement.dataset.presentation='true';
  const $=id=>doc.getElementById(id),node=(tag,t='')=>{const el=doc.createElement(tag);el.textContent=t;return el;};
  for(const id of ['connectedControls','connectedBanner','connectedTab'])$(id).hidden=false;
+ createInventoryPanel(doc);
  let archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null,referenceMinerals=null,referenceTopology=null;
  function tab(){$('connectedTab').click();}
  function invalidate(){lastKey='';redraw();}
- for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear'])$(id).addEventListener('change',invalidate);
+ for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban'])$(id).addEventListener('change',invalidate);
  $('connectedShock').addEventListener('input',()=>{shockTarget=context?.boundaries?.find(f=>f.properties===context.selected)?.id;shockYear=world?.year;invalidate();});
  $('connectedReset').onclick=()=>{$('connectedShock').value='0';shockTarget=null;shockYear=null;invalidate();};
  $('connectedBaseline').onclick=()=>{$('worldYear').value='2023';$('worldYear').dispatchEvent(new Event('input'));};
@@ -38,7 +42,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   }
   const tk=[next.boundaries,archives.places,archives.registry];
   if(tk.some((v,i)=>v!==lastTopo[i])){topology=buildWorldTopology(next.boundaries,archives.places,archives.registry);lastTopo=tk;lastState=[];objectId=null;}
-  const sk=[topology,next.annual.year,...Object.values(next.catalogs),archives.trade,archives.electricity,next.resourceCatalog,archives.minerals];
+  const sk=[topology,next.annual.year,...Object.values(next.catalogs),archives.trade,archives.electricity,next.resourceCatalog,archives.minerals,archives.development];
   if(sk.some((v,i)=>v!==lastState[i])){world=buildWorldState(topology,next.annual,{trade:archives.trade,electricity:archives.electricity,resources:next.resourceRows});
    if(archives.minerals){
     for(const g of archives.minerals.groups.values()){
@@ -46,6 +50,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
      for(const [code,r] of m.rows){const t=world.territories.get(topology.byCode.get(code));if(t){if(!t.mineralRecords)t.mineralRecords=[];t.mineralRecords.push(r);}}
     }
    }
+   attachDevelopment(world,archives.development);
    lastState=sk;lastKey='';}
   if(archives.minerals&&referenceTopology!==topology){
    const records=new Map();
@@ -60,7 +65,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   if(shockYear!==null&&shockYear!==world.year){shockTarget=null;shockYear=null;$('connectedShock').value='0';}
   const fraction=Number($('connectedShock').value)/100;
   const target=shockTarget??id;
-  const metricsEnabled=[['population','connectedPopulation'],['realGdp','connectedEconomy'],['generation','connectedEnergy']].filter(([,key])=>$(key).checked).map(([key])=>key);
+  const metricsEnabled=[['population','connectedPopulation'],['realGdp','connectedEconomy'],['generation','connectedEnergy'],['electricityAccess','connectedAccess'],['internet','connectedInternet'],['ppp','connectedPPP'],['longevity','connectedLongevity'],['urban','connectedUrban']].filter(([,key])=>$(key).checked).map(([key])=>key);
   const placesEnabled=[['city','connectedObjects'],['airport','connectedAirports'],['port','connectedPorts']].filter(([,key])=>$(key).checked).map(([key])=>key);
   const k=JSON.stringify([metricsEnabled,placesEnabled,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
   if(k===lastKey)return scene;lastKey=k;
@@ -88,6 +93,10 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   const metrics=$('connectedMetrics');metrics.replaceChildren();
   if(t)for(const [label,value,unit] of [['Population',t.metrics.population,'people'],['Real GDP',t.metrics.realGdp,'2015 USD'],['Generation',t.metrics.generation,'TWh'],['Demand',t.metrics.demand,'TWh'],['Generation − demand',t.derived.annualElectricityDifference,'TWh'],['Exports (goods/services)',t.metrics.exports,'USD'],['Imports (goods/services)',t.metrics.imports,'USD'],['Resource rents',t.resourceRents?.value,'% GDP']])row(metrics,label,n(value,unit));
   if(fraction&&scenario&&id!==target&&scenario.suppliers.has(id))row(metrics,'Modeled supplier export change',n(scenario.suppliers.get(id),'USD FOB'));
+  const dev=$('connectedDevelopment');dev.replaceChildren();
+  if(t)for(const [key,spec] of Object.entries(DEVELOPMENT)){const r=t.development?.[key],card=node('details');card.append(node('summary',spec.label+' · '+n(r?.value,spec.unit)),node('p',world.year+' · '+(r?.status??'source unavailable').replaceAll('_',' ')));if(r?.source){card.append(node('p',r.source.comparability),node('small',r.source.attribution));const a=node('a','WDI indicator and source');a.href=r.source.indicator_url;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}dev.append(card);}
+  const stories=$('connectedStories');stories.replaceChildren();
+  for(const s of territoryStories(world,t)){const c=s.contract,d=node('details');d.append(node('summary',c.question),node('p',c.story),node('p','Evidence: '+n(s.value,c.unit)+' · '+s.year));if(s.derived)d.append(node('p',s.derived.key+' · '+n(s.derived.value,s.derived.unit)+' · '+s.derived.formula));d.append(node('p','Related systems: '+c.dependsOn.join(' · ')),node('p','Scenario design: '+c.scenario),node('small','Limit: '+c.limits));stories.append(d);}
   const links=$('connectedLinks');links.replaceChildren();
   for(const e of scene.edges.filter(e=>e.source===id||e.target===id)){const peer=world.territories.get(e.source===id?e.target:e.source),b=node('button');b.className='connected-link '+e.kind;
    b.append(node('strong',(e.target===id?'← ':'→ ')+peer.name),node('small',e.kind==='merchandise'?'BACI · '+n(e.modeled?.modeled??edgeValue(e),'USD FOB')+(e.modeled&&fraction?' · modeled':''):'Eurostat · '+n(e.measures.exporter,'GWh')+' exporter / '+n(e.measures.importer,'GWh')+' importer'));
@@ -108,6 +117,6 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   else if(t){obj.append(node('h3','Reference places · '+t.placeIds.length),node('small','Reference geometry, not historical presence.'));for(const p of t.placeIds.map(k=>topology.objects.get(k)).sort((a,b)=>a.tier-b.tier||a.name.localeCompare(b.name)).slice(0,8)){const b=node('button',p.name+' · '+p.kind);b.onclick=()=>pick(p.id);obj.append(b);}}
   return scene;
  }
- Promise.allSettled(Object.entries({places:loadStrategyPlaces,registry:loadIdentityRegistry,trade:loadBaciPairs,electricity:loadElectricityPairs,minerals:loadMinerals,terrain:loadStrategyTerrain}).map(async ([key,load])=>{archives[key]=await load();})).then(()=>{loaded=true;invalidate();});
+ Promise.allSettled(Object.entries({places:loadStrategyPlaces,registry:loadIdentityRegistry,trade:loadBaciPairs,electricity:loadElectricityPairs,minerals:loadMinerals,terrain:loadStrategyTerrain,development:loadDevelopment}).map(async ([key,load])=>{archives[key]=await load();})).then(()=>{loaded=true;invalidate();});
  return {sync,pick,caption:()=>('WORLD STATE / '+(world?.year??'—')+(Number($('connectedShock').value)>0?' / HYPOTHETICAL EXPOSURE':' / OBSERVATIONS'))};
 }

@@ -147,7 +147,7 @@ export class GlobeView {
     // Radial bars encode territory totals independently of every other layer.
     // Small angular offsets are cartographic symbol placement, not local observations.
     const symbols=scene.symbols??[];
-    for(const key of ['population','realGdp','generation','minerals']){
+    for(const key of new Set(symbols.map(s=>s.key))){
       const rows=symbols.filter(s=>s.key===key);if(!rows.length)continue;
       const mineral=key==='minerals',geometry=mineral?new THREE.OctahedronGeometry(.012):new THREE.BoxGeometry(1,1,1);
       const meshes=new THREE.InstancedMesh(geometry,new THREE.MeshBasicMaterial({color:rows[0].color,transparent:true,opacity:.85}),rows.length);
