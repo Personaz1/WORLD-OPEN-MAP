@@ -1,5 +1,6 @@
 import {loadGlobal,timeline,segments} from './demography.mjs';
 import {backtest} from './backtest.mjs';
+import {rollingBacktest} from './rolling-backtest.mjs';
 const $=id=>document.getElementById(id), svg=$('chart');
 let data=null,generation=0;
 const number=new Intl.NumberFormat('en');
@@ -28,6 +29,23 @@ function evaluate(){
     for(const entry of r.rows){const tr=document.createElement('tr');for(const v of [entry.year,entry.actual===null?'—':number.format(entry.actual),fmt.format(entry.persistence),fmt.format(entry.compound),entry.status]){const td=document.createElement('td');td.textContent=v;tr.append(td);}$('btRows').append(tr);}
   }catch(e){$('btSummary').textContent='Evaluation unavailable: '+e.message;}
 }
-function populate(){for(const id of ['a','b']){const el=$(id);el.replaceChildren();if(id==='b')el.add(new Option('None',''));for(const [kind,title] of [['publisher_economy','Publisher economies'],['publisher_aggregate','Publisher aggregates'],['unclassified','Unclassified']]){const g=document.createElement('optgroup');g.label=title;Object.keys(data.entries).filter(c=>data.entries[c].kind===kind).sort((a,b)=>label(a).localeCompare(label(b))).forEach(c=>g.append(new Option(label(c),c)));if(g.children.length)el.append(g);}}if(data.index.has('ESP'))$('a').value='ESP';$('b').value='';$('year').min=data.first;$('year').max=data.last;$('year').value=data.last;$('btCutoff').min=data.first;$('btCutoff').max=data.last;$('btCutoff').value=Math.max(data.first,data.last-5);$('btTraining').value=5;$('btHorizon').value=5;clearEvaluation();const p=data.provenance;$('credits').textContent=`${p.attribution||'Attribution missing — do not publish'}. Source: ${p.indicator_glossary_url||'World Bank WDI SP.POP.TOTL'} · Licence: ${p.license_url||'unknown'} · Terms: ${p.binding_terms_url||'unknown'} · Reported revision: ${p.last_updated_as_reported} · Retrieved: ${p.retrieved_at_utc||'unknown'}. Transformation: selected annual series and gap-aware chart. Research only.`;}
+function clearRolling(){
+  $('rollRows').replaceChildren();$('rollSkipped').textContent='';$('rollSummary').textContent='Choose a cutoff range, then evaluate windows.';
+}
+function evaluateRolling(){
+  clearRolling();if(!data)return;
+  try{
+    const num=id=>{const el=$(id);if(!el.value.trim()||!el.validity.valid)throw Error('Invalid '+id);return Number(el.value);};
+    const firstCutoff=num('rollFirst'),lastCutoff=num('rollLast'),trainingYears=num('btTraining'),horizon=num('btHorizon'),step=num('rollStep');
+    if(firstCutoff-trainingYears<data.first||lastCutoff+horizon>data.last)throw Error('All windows must fit the imported series range');
+    const r=rollingBacktest(timeline(data,$('a').value),{firstCutoff,lastCutoff,trainingYears,horizon,step});
+    const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2});
+    const val=(v,unit='')=>v===null?'—':fmt.format(v)+unit;
+    $('rollSummary').textContent=label($('a').value)+' · '+r.windows.length+'/'+r.attempted+' training windows eligible · '+r.skipped.length+' skipped · MAE in persons, MAPE in percent · Same-vintage retrospective only.';
+    for(const entry of r.byHorizon){const tr=document.createElement('tr');for(const v of [entry.horizon,entry.compound.count,val(entry.persistence.mae),val(entry.compound.mae),val(entry.persistence.mapePercent,'%'),val(entry.compound.mapePercent,'%')]){const td=document.createElement('td');td.textContent=v;tr.append(td);}$('rollRows').append(tr);}
+    $('rollSkipped').textContent=r.skipped.length?'Skipped cutoffs (ineligible training years): '+r.skipped.map(w=>w.cutoff+' ('+w.years.join(', ')+')').join('; '):'No training windows skipped.';
+  }catch(e){$('rollSummary').textContent='Evaluation unavailable: '+e.message;}
+}
+function populate(){for(const id of ['a','b']){const el=$(id);el.replaceChildren();if(id==='b')el.add(new Option('None',''));for(const [kind,title] of [['publisher_economy','Publisher economies'],['publisher_aggregate','Publisher aggregates'],['unclassified','Unclassified']]){const g=document.createElement('optgroup');g.label=title;Object.keys(data.entries).filter(c=>data.entries[c].kind===kind).sort((a,b)=>label(a).localeCompare(label(b))).forEach(c=>g.append(new Option(label(c),c)));if(g.children.length)el.append(g);}}if(data.index.has('ESP'))$('a').value='ESP';$('b').value='';$('year').min=data.first;$('year').max=data.last;$('year').value=data.last;$('btCutoff').min=data.first;$('btCutoff').max=data.last;$('btCutoff').value=Math.max(data.first,data.last-5);$('btTraining').value=5;$('btHorizon').value=5;$('rollFirst').min=data.first;$('rollFirst').max=data.last;$('rollLast').min=data.first;$('rollLast').max=data.last;$('rollFirst').value=Math.min(data.last,data.first+5);$('rollLast').value=Math.max(data.first,data.last-5);$('rollStep').value=1;clearRolling();clearEvaluation();const p=data.provenance;$('credits').textContent=`${p.attribution||'Attribution missing — do not publish'}. Source: ${p.indicator_glossary_url||'World Bank WDI SP.POP.TOTL'} · Licence: ${p.license_url||'unknown'} · Terms: ${p.binding_terms_url||'unknown'} · Reported revision: ${p.last_updated_as_reported} · Retrieved: ${p.retrieved_at_utc||'unknown'}. Transformation: selected annual series and gap-aware chart. Research only.`;}
 $('folder').onchange=async e=>{const token=++generation;data=null;$('controls').hidden=true;$('status').textContent='Checking local export…';try{const d=await loadGlobal(e.target.files);if(token!==generation)return;data=d;populate();redraw();$('controls').hidden=false;$('status').textContent=`Local checks passed: ${data.index.size} publisher entries. No upload or API request.`;}catch(err){if(token===generation){data=null;$('status').textContent=`Rejected: ${err.message}`;}}};
-$('a').onchange=()=>{redraw();clearEvaluation();};$('b').onchange=redraw;$('year').oninput=redraw;$('btRun').onclick=evaluate;for(const id of ['btCutoff','btTraining','btHorizon'])$(id).oninput=clearEvaluation;
+$('a').onchange=()=>{redraw();clearEvaluation();clearRolling();};$('b').onchange=redraw;$('year').oninput=redraw;$('btRun').onclick=evaluate;for(const id of ['btCutoff','btTraining','btHorizon'])$(id).oninput=()=>{clearEvaluation();clearRolling();};$('rollRun').onclick=evaluateRolling;for(const id of ['rollFirst','rollLast','rollStep'])$(id).oninput=clearRolling;
