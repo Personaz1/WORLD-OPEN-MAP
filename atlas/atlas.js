@@ -1,3 +1,4 @@
+import {createScenarioMapControl,scenarioMapRows,scenarioMapColor,SCENARIO_METRICS} from './scenario-map.mjs';
 import {createTerritoryScenarioPanel} from './territory-scenario-ui.mjs';
 import {createHistoryPanel} from './territory-history-ui.mjs';
 import {createWorkspace} from './workspace.mjs';
@@ -146,7 +147,7 @@ function updateWorld(history){
   if(data)for(const feature of eventFeed(data.earthquakes)){const p=feature.properties,li=textNode('li','');li.append(textNode('strong','M'+fmt(p.magnitude)),textNode('div',p.event_at_utc||'Event time unknown'));li.append(textNode('small','Source: USGS · recorded event'));$('feed').append(li);}
   updateDossier();workspace.sync({boundaries:data?.boundaries??null,selected});
   historyPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value),first:Number($('worldYear').min),last:Number($('worldYear').max)});
-  territoryScenarioPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value)});
+  return scenarioMapControl.sync(territoryScenarioPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value)}));
 }
 function updateFlow(){const mode=$('flowMode').value;if(!flowDoc){return null;}const flow=sampleFlow(flowDoc,mode);$('flowInfo').textContent=flow?'FR → ES · '+fmt(flow.gwh)+' GWh · '+(mode==='cbpf'?'physical net-positive component':'scheduled net-positive component')+' · 15 Jan 2025, 00:00–02:00 UTC · 8/8 intervals · rectangle integral · Energy-Charts.info / Fraunhofer ISE · CC BY 4.0'+($('cameraMode').value==='flat'?' · switch to 3D globe to see link.':''):'Pinned historical example available; choose a mode.';return flow;}
 function draw() {
@@ -165,7 +166,21 @@ function draw() {
   const year=$('allYears').checked||$('year').disabled?null:Number($('year').value);
   const history=overlays.has('history')?historyAt(data.history,year,$('unknownDates').checked):null;
   $('yearValue').textContent=year===null?'All':String(year);
-  updateWorld(history);
+  const modeled=updateWorld(history);
+  if(modeled){
+    const {result,year,metric}=modeled,rows=scenarioMapRows(result,data.boundaries,selected,year,metric),spec=SCENARIO_METRICS[metric];
+    if(globe&&$('cameraMode').value==='globe')globe.setWorld(data.boundaries,rows,selected,'scenario:'+metric,[],null);
+    else for(const f of data.boundaries){
+      const p=f.properties,path=polygon(f),row=rows.get(p.iso3);
+      ctx.fillStyle=scenarioMapColor(row?.value,metric);ctx.fill(path,'evenodd');
+      ctx.strokeStyle=selected===p?'#ffe9b0':'#71808a';ctx.lineWidth=selected===p?2:.5;ctx.stroke(path);
+      hits.push({path,country:p,detail:{...p,scenario:row??'Unmodeled territory'}});
+    }
+    const value=rows.get(selected?.iso3)?.value;
+    $('legend').textContent='HYPOTHETICAL · '+result.baseline.label+' · '+year+' · '+spec.label+': '+(value==null?'Unavailable':fmt(value)+' '+spec.unit)+'. Gray = unmodeled. No forecast or grid adequacy. Observed base year '+result.baseline.year+'.';
+    $('source').textContent='Hypothetical scenario using conditional publisher-code matches from WDI and Ember. Independent source vintages. Observed overlays hidden; other territories are not simulated.';
+    return;
+  }
   const flow=updateFlow();
   let matched=joined.matched.size;
   const historicalElectricity=isElectricityView(key),electricityRows=historicalElectricity?electricityView(electricityMatches,key):null;
@@ -251,5 +266,5 @@ async function initCompute(){
   updateComputeDossier();
 }
 const workspace=createWorkspace({document,onSelect:p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();}});
-const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document),territoryScenarioPanel=createTerritoryScenarioPanel(document);
+const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document),territoryScenarioPanel=createTerritoryScenarioPanel(document,draw),scenarioMapControl=createScenarioMapControl(document,draw);
 new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();

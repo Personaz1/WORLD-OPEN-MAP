@@ -135,12 +135,48 @@ def run(root, chrome):
                 assert initial==['2025','100','288.315','275.525','0','12.79'],initial
                 last=page.locator('#territoryScenarioRows tr').last.locator('td').all_inner_texts()
                 assert last[4]=='0.841',last
+                # Scenario mode has a separate time axis and preserves the observed layer.
+                observed_layer=page.locator('#layer').input_value()
+                observed_frame=hashlib.sha256(page.locator('#canvas').screenshot()).hexdigest()
+                page.locator('#scenarioMapToggle').click()
+                assert page.locator('#mapModeTitle').text_content()=='EARTH / HYPOTHETICAL SCENARIO'
+                assert page.locator('#scenarioMapYear').input_value()=='2035'
+                assert page.locator('#worldYear').input_value()=='2025'
+                assert 'Gray = unmodeled' in page.locator('#legend').inner_text()
+                assert 'Spain' in page.locator('#legend').inner_text()
+                assert observed_frame!=hashlib.sha256(page.locator('#canvas').screenshot()).hexdigest()
+                page.select_option('#scenarioMapMetric','gdp')
+                assert '121.9' in page.locator('#legend').inner_text()
+                end_frame=hashlib.sha256(page.locator('#canvas').screenshot()).hexdigest()
+                choose_year('#scenarioMapYear',2025)
+                assert '100 base year = 100' in page.locator('#legend').inner_text()
+                assert end_frame!=hashlib.sha256(page.locator('#canvas').screenshot()).hexdigest()
+                page.select_option('#cameraMode','globe')
+                page.wait_for_timeout(250)
+                globe_frame=hashlib.sha256(page.locator('#globeCanvas').screenshot()).hexdigest()
+                choose_year('#scenarioMapYear',2035)
+                page.wait_for_timeout(250)
+                assert globe_frame!=hashlib.sha256(page.locator('#globeCanvas').screenshot()).hexdigest()
+                page.locator('#scenarioMapToggle').click()
+                assert page.locator('#mapModeTitle').text_content()=='EARTH / OBSERVATION MODE'
+                assert page.locator('#layer').input_value()==observed_layer
+                assert page.locator('#worldYear').input_value()=='2025'
+                page.select_option('#cameraMode','flat')
+                page.locator('#scenarioMapToggle').click()
+                assert page.locator('#scenarioMapControls').is_visible()
                 page.locator('#territoryScenarioLinked').check()
                 assert page.locator('#territoryScenarioRows tr').count()==0
+                assert page.locator('#scenarioMapToggle').is_disabled()
+                assert page.locator('#mapModeTitle').text_content()=='EARTH / OBSERVATION MODE'
                 assert page.locator('#territoryScenarioForm input[name=demandGrowth]').is_disabled()
                 page.locator('#territoryScenarioRun').click()
                 assert page.locator('#territoryScenarioRows tr').count()==11
+                page.locator('#scenarioMapToggle').click()
+                page.locator('[data-dossier-tab=overview]').click()
                 choose_year('#worldYear',1960)
+                assert page.locator('#scenarioMapToggle').is_disabled()
+                assert page.locator('#mapModeTitle').text_content()=='EARTH / OBSERVATION MODE'
+                page.locator('[data-dossier-tab=scenario]').click()
                 assert page.locator('#territoryScenarioRun').is_disabled()
                 assert 'Baseline unavailable' in page.locator('#territoryScenarioBase').inner_text()
                 assert page.locator('#territoryScenarioRows tr').count()==0

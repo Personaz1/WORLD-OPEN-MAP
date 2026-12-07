@@ -255,3 +255,7 @@ Added a native History dossier tab with 11 separate metric options and optional 
 ## Native territorial scenario — 2026-12-07
 
 Added Scenario to the native map dossier. Exact-year population, real GDP, generation and demand baseline; independent or linked hypothetical paths; optional new IT load from the following year, without double-counting existing demand. Scenario output remains separate from historical observations. See [workspace design](../docs/world-command-workspace.md). Full checker 83/83 stages, 306/306 tests, 75 assets; full real Chrome HTTP/WebGL2 acceptance exit 0.
+
+## Modeled world view — 2026-12-07
+
+Successful territorial scenarios now enable a separate map mode with six modeled metrics and an independent time slider. Flat and native WebGL views use only modeled values; unmodeled territories are gray, historical overlays hidden, and the historical layer/year remain intact. Returning to observations or changing assumptions/base context is explicit. See [workspace design](../docs/world-command-workspace.md). Full checker 85/85 stages, 309/309 tests, 76 assets; full real Chrome HTTP/WebGL2 acceptance exit 0. One territory only, in-memory scenario, not a global forecast.

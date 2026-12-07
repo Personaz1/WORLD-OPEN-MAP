@@ -1,12 +1,12 @@
 import {scenarioBaseline,runTerritoryScenario} from './territory-scenario.mjs';
-export function createTerritoryScenarioPanel(doc){
+export function createTerritoryScenarioPanel(doc,onChange=()=>{}){
  const $=id=>doc.getElementById(id),form=$('territoryScenarioForm');
- let context=null,key=null,baseline=null;
+ let context=null,key=null,baseline=null,result=null;
  const fmt=v=>new Intl.NumberFormat('en',{maximumFractionDigits:3}).format(v);
  const node=(tag,text='')=>{const n=doc.createElement(tag);n.textContent=text;return n;};
- function clear(message){$('territoryScenarioRows').replaceChildren();$('territoryScenarioResult').textContent=message;}
+ function clear(message){result=null;$('territoryScenarioRows').replaceChildren();$('territoryScenarioResult').textContent=message;}
  function refresh(){
-  if(!context||$('territoryScenarioPanel').hidden)return;
+  if(!context)return;
   const {boundaries,catalogs,selected,year}=context;
   const next=[boundaries,selected,year,catalogs.population,catalogs.realGdp,catalogs.electricity];
   if(key&&next.every((v,i)=>v===key[i]))return;
@@ -20,14 +20,14 @@ export function createTerritoryScenarioPanel(doc){
   form.elements.namedItem('demandGrowth').disabled=linked;
   for(const name of ['elasticity','intensityReduction'])form.elements.namedItem(name).disabled=!linked;
  }
- form.addEventListener('input',()=>{syncMode();clear('Assumptions changed. Run again.');});
+ form.addEventListener('input',()=>{syncMode();clear('Assumptions changed. Run again.');onChange();});
  form.addEventListener('submit',event=>{
   event.preventDefault();clear('');
   try{
    const n=name=>{const el=form.elements.namedItem(name);if(!el||el.value.trim()===''||!el.validity.valid)throw Error('Invalid '+name);return Number(el.value);};
    const linked=$('territoryScenarioLinked').checked;
    const r=runTerritoryScenario(baseline,{horizon:n('horizon'),populationGrowth:n('populationGrowth')/100,gdpGrowth:n('gdpGrowth')/100,generationGrowth:n('generationGrowth')/100,demandGrowth:linked?0:n('demandGrowth')/100,newItMW:n('newItMW'),utilization:n('utilization')/100,pue:n('pue'),linked,elasticity:linked?n('elasticity'):0,intensityReduction:linked?n('intensityReduction')/100:0});
-   const last=r.rows.at(-1);
+   result=r;const last=r.rows.at(-1);
    $('territoryScenarioResult').textContent='Hypothetical · '+last.year+' · GDP index '+fmt(last.realGdpIndex)+' · Demand '+fmt(last.totalDemandTWh)+' TWh · Generation minus demand '+fmt(last.annualDifferenceTWh)+' TWh. Not grid adequacy.';
    for(const v of r.rows){
     const row=node('tr');
@@ -35,8 +35,9 @@ export function createTerritoryScenarioPanel(doc){
     $('territoryScenarioRows').append(row);
    }
   }catch(e){clear('Scenario rejected: '+e.message);}
+  onChange();
  });
  doc.querySelector('[data-dossier-tab="scenario"]').addEventListener('click',refresh);
  syncMode();
- return Object.freeze({sync(next){context=next;refresh();}});
+ return Object.freeze({sync(next){context=next;refresh();return result;}});
 }
