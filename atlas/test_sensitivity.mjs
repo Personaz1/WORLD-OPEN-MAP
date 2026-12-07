@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {sensitivity, illustrativeRanges} from './sensitivity.mjs';
+const input=()=>({startYear:2026,years:10,base:{populationPersons:1e6,realGdpIndex:100,generationTWh:10,otherDemandTWh:8,itCapacityMW:100},growth:{populationPersons:0.01,realGdpIndex:0.02,generationTWh:0.03,otherDemandTWh:0,itCapacityMW:0.1},utilization:0.8,pue:1.2});
+const link={incomeElasticity:1,annualIntensityReduction:0.01};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+test('linked mode retains baseline and final year',()=>{const r=sensitivity(input(),link,[{key:'growth.generationTWh',low:0.02,high:0.04}]);assert.equal(r.year,2035);assert.equal(r.kind,'hypothetical_one_at_a_time');assert.equal(r.model,'linked-demand-v1');assert.equal(r.unit,'TWh/year');near(r.comparisons[0].deltaLow,10*(1.02**9-1.03**9));near(r.comparisons[0].deltaHigh,10*(1.04**9-1.03**9));});
+test('compute growth changes demand in opposite direction',()=>{const r=sensitivity(input(),link,[{key:'growth.itCapacityMW',low:0.09,high:0.11}]);assert.ok(r.comparisons[0].deltaLow>0);assert.ok(r.comparisons[0].deltaHigh<0);});
+test('independent model excludes link assumptions',()=>{const s=input(),ranges=illustrativeRanges(s);assert.equal(ranges.length,7);assert.equal(sensitivity(s,null,ranges).model,'annual-accounting-v1');assert.throws(()=>sensitivity(s,null,[{key:'link.incomeElasticity',low:0,high:2}]));});
+test('linked model excludes independent demand growth',()=>{const s=input(),ranges=illustrativeRanges(s,link);assert.equal(ranges.length,8);assert.ok(!ranges.some(r=>r.key==='growth.otherDemandTWh'));assert.throws(()=>sensitivity(s,link,[{key:'growth.otherDemandTWh',low:0,high:0}]));});
+test('ranked ranges and deterministic ties',()=>{const s=input(),r=sensitivity(s,link,illustrativeRanges(s,link),'computeDemandTWh');assert.ok(r.comparisons.every((x,i,a)=>!i||a[i-1].spread>=x.spread));assert.deepEqual(r,sensitivity(s,link,illustrativeRanges(s,link),'computeDemandTWh'));});
+test('zero width and invariant inputs are retained',()=>{const r=sensitivity(input(),link,[{key:'pue',low:1.2,high:1.2},{key:'growth.generationTWh',low:0.02,high:0.04}],'computeDemandTWh');assert.ok(r.comparisons.every(x=>x.spread===0));});
+test('clipped defaults at valid boundaries',()=>{const s=input();s.utilization=0;s.pue=1;s.growth.populationPersons=-0.9999999;const ranges=illustrativeRanges(s,link);assert.equal(ranges.find(r=>r.key==='utilization').low,0);assert.equal(ranges.find(r=>r.key==='pue').low,1);assert.equal(ranges.find(r=>r.key==='growth.populationPersons').low,s.growth.populationPersons);sensitivity(s,link,ranges);});
+test('invalid ranges and duplicate parameters rejected',()=>{const p={key:'pue',low:1,high:1.3};for(const ranges of [[],[p,p],[{...p,low:1.3}],[{...p,high:1.1}],[{...p,low:0.5}],[{...p,high:Infinity}],[{...p,extra:true}],[{key:'__proto__',low:0,high:1}]])assert.throws(()=>sensitivity(input(),link,ranges));});
+test('invalid output metric rejected',()=>assert.throws(()=>sensitivity(input(),link,illustrativeRanges(input(),link),'unknown')));
+test('input and link assumptions not mutated',()=>{const s=input(),before=JSON.stringify([s,link]);sensitivity(s,link,illustrativeRanges(s,link));assert.equal(JSON.stringify([s,link]),before);});
