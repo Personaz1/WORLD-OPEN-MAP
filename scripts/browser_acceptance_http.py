@@ -69,9 +69,20 @@ def run(root, chrome):
                 assert '288.315 TWh' in page.locator('#electricityMix').inner_text()
                 assert '275.525 TWh' in page.locator('#electricityMix').inner_text()
                 assert '-12.79 TWh' in page.locator('#electricityMix').inner_text()
+                assert '137.73 GW' in page.locator('#electricityMix').inner_text()
+                assert '44.419 MtCO2e' in page.locator('#electricityMix').inner_text()
+                assert '154.064 gCO2e/kWh' in page.locator('#electricityMix').inner_text()
+                assert '0.1876 kWh per constant 2015 USD' in page.locator('#electricityMix').inner_text()
                 assert '90/177 features' in page.locator('#legend').inner_text()
                 page.select_option('#layer', 'electricity-demand')
                 assert 'Historical electricity demand 2025' in page.locator('#legend').inner_text()
+                page.select_option('#layer', 'electricity-capacity')
+                assert 'installed capacity 2025, GW' in page.locator('#legend').inner_text()
+                assert '74/177 features' in page.locator('#legend').inner_text()
+                page.select_option('#layer', 'electricity-emissions')
+                assert 'generation emissions 2025, MtCO2e' in page.locator('#legend').inner_text()
+                page.select_option('#layer', 'electricity-intensity')
+                assert 'generation carbon intensity 2025, gCO2e/kWh' in page.locator('#legend').inner_text()
                 choose_year('#worldYear', 1960)
                 assert 'No eligible matched observation' in page.locator('#electricityDossier').inner_text()
                 assert page.locator('#electricityMix .readout').count() == 0
@@ -112,6 +123,13 @@ def run(root, chrome):
                 assert generation_frame != demand_frame
                 assert 'Historical electricity demand 2025' in page.locator('#legend').inner_text()
                 print('PASS native WebGL generation and demand render different frames', flush=True)
+                frames=set()
+                for metric in ['electricity-capacity','electricity-emissions','electricity-intensity']:
+                    page.select_option('#layer',metric)
+                    page.wait_for_timeout(300)
+                    frames.add(hashlib.sha256(canvas.screenshot()).hexdigest())
+                assert len(frames)==3
+                print('PASS native WebGL capacity, emissions and intensity views', flush=True)
 
                 page.select_option('#layer', 'real-gdp')
                 assert '1,468,952,188,359.1' in page.locator('#realGdpDossier').inner_text()

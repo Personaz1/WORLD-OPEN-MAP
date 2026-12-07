@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {decodePopulationReference} from './population-reference.mjs';
 import {decodeGdpReference} from './gdp-reference.mjs';
 import {decodeRealGdpReference} from './real-gdp-reference.mjs';
-import {annualExtent,annualSnapshot} from './annual-state.mjs';
+import {annualExtent,annualSnapshot,conditionalDemandPerRealGdp} from './annual-state.mjs';
 import {normalizeLegacyBoundaries} from './globe-geo.mjs';
 const read=async p=>JSON.parse(await readFile(new URL(p,import.meta.url)));
 const catalogs={population:decodePopulationReference(await read('./samples/population-reference.json')),nominalGdp:decodeGdpReference(await read('./samples/gdp-reference.json')),realGdp:decodeRealGdpReference(await read('./samples/real-gdp-reference.json'))};
@@ -38,4 +38,17 @@ test('electricity shares the calendar year but not the source vintage',async()=>
   assert.equal(state.electricity.matched.size,90);
   assert.equal(annualSnapshot(geo,all,1960).electricity.matched.size,0);
   assert.equal(annualSnapshot(geo,all,1960).population.matched.get('ESP').value,30455000);
+});
+
+test('conditional demand per real GDP uses same year, positive real denominator and correct units',async()=>{
+  const electricity=decodeEmberYearly(await read('./samples/ember-yearly.json'));
+  const all={...catalogs,electricity},state=annualSnapshot(geo,all,2025),r=state.conditionalDemandPerRealGdp.get('ESP');
+  assert.equal(r.status,'conditional_code_match');
+  assert.equal(r.value,275.525e9/1468952188359.05);
+  assert.equal(r.unit,'kWh/constant_2015_USD');
+  assert.equal(annualSnapshot(geo,all,1960).conditionalDemandPerRealGdp.size,0);
+  const e=state.electricity.matched.get('ESP'),g=state.realGdp.matched.get('ESP');
+  for(const bad of [{...g,value:0},{...g,unit:'current_USD'},{...g,api_obs_status:'F'},{...g,year:2024}])assert.equal(conditionalDemandPerRealGdp(e,bad,2025),null);
+  assert.equal(conditionalDemandPerRealGdp({...e,demand:null},g,2025),null);
+  assert.equal(conditionalDemandPerRealGdp({...e,demand:0},g,2025),0);
 });

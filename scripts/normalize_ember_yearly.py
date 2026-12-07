@@ -13,6 +13,9 @@ SOURCE = 'https://files.ember-energy.org/public-downloads/generation/outputs/rel
 METRICS = ['Total generation', 'Demand', 'Net imports', 'Coal', 'Gas', 'Other fossil', 'Nuclear', 'Hydro', 'Wind', 'Solar', 'Bioenergy', 'Other renewables']
 
 
+EXTRA = ['Capacity (GW)', 'Emissions (MtCO2e)', 'Emissions intensity (gCO2e/kWh)']
+
+
 def normalize(path):
     with Path(path).open('rb') as f:
         raw = f.read(20 * 1024 * 1024 + 1)
@@ -46,6 +49,12 @@ def normalize(path):
             raise ValueError('invalid numerical value')
         values = keys.setdefault((key,year), {})
         values[metric] = value
+        if metric == 'Total generation':
+            for field in EXTRA:
+                v = float(row[field]) if row[field] else None
+                if v is not None and (not math.isfinite(v) or v < 0):
+                    raise ValueError('invalid total-generation metric')
+                values[field] = v
     if count != 104169 or len(areas) != 224 or len(keys) != 6307:
         raise ValueError('unexpected coverage')
     records = []
@@ -53,15 +62,17 @@ def normalize(path):
     for (key,year), values in sorted(keys.items()):
         if values.get(METRICS[0]) is None or values.get(METRICS[1]) is None:
             raise ValueError('missing total or demand in pinned source')
-        nums = [values.get(m) for m in METRICS]
+        nums = [values.get(m) for m in METRICS + EXTRA]
         numeric += sum(v is not None for v in nums)
         records.append([key,year,*nums])
-    return dict(schema='civilization_os_ember_yearly_v1', first=1985,last=2025,unit='TWh',
-        metrics=METRICS, source_url=SOURCE, source_sha256=RAW_SHA, retrieved_date='2026-12-07',
+    if numeric != 90921:
+        raise ValueError('unexpected numerical coverage')
+    return dict(schema='civilization_os_ember_yearly_v2', first=1985,last=2025,unit='TWh',
+        metrics=METRICS + EXTRA, metric_units=["TWh"]*12 + ["GW","MtCO2e","gCO2e/kWh"], source_url=SOURCE, source_sha256=RAW_SHA, retrieved_date='2026-12-07',
         source_http_last_modified='Tue, 01 Dec 2026 19:21:39 GMT',
         attribution='Ember, Yearly Electricity Data', license_url='https://creativecommons.org/licenses/by/4.0/',
         methodology_url='https://ember-energy.org/data/yearly-electricity-data/',
-        notes='Selected electricity metrics in TWh. Publisher demand and signed net imports kept separate from generation; not final end-use consumption or physical bilateral flows. Nine source categories are not added to published totals. Null means missing or unavailable; never zero-filled. Publisher regions overlap. Source may include estimates and revisions, not independent meter readings.',
+        notes='Selected generation, demand and mix metrics in TWh; published total-generation capacity, emissions and intensity retain their own units. No utilization inferred from capacity snapshots. Publisher demand and signed net imports kept separate from generation; not final end-use consumption or physical bilateral flows. Nine source categories are not added to published totals. Null means missing or unavailable; never zero-filled. Publisher regions overlap. Source may include estimates and revisions, not independent meter readings.',
         source_rows=count, row_count=len(records), observation_count=numeric,
         areas=[areas[k] for k in sorted(areas)], rows=records)
 

@@ -1,13 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {decodeEmberYearly,loadEmberYearly,emberJoin,electricityColor} from './ember-yearly.mjs';
+import {decodeEmberYearly,loadEmberYearly,emberJoin,electricityColor,electricityView,electricityViewColor} from './ember-yearly.mjs';
 import {normalizeLegacyBoundaries} from './globe-geo.mjs';
 const body=await readFile(new URL('./samples/ember-yearly.json',import.meta.url)),doc=JSON.parse(body);
 const geo=normalizeLegacyBoundaries(JSON.parse(await readFile(new URL('../data/ne110.countries.json',import.meta.url))));
 test('full pinned archive and independent aggregate namespace',async()=>{
  const d=await loadEmberYearly(async()=>new Response(body));
- assert.equal(d.index.size,224);assert.equal(d.rowCount,6307);assert.equal(d.observationCount,72701);
+ assert.equal(d.index.size,224);assert.equal(d.rowCount,6307);assert.equal(d.observationCount,90921);
  assert.equal(d.index.get('region:World').get(2025).value,31984.537);
  assert.equal(d.index.get('economy:ESP').get(2025).value,288.315);
  assert.equal(d.index.has('economy:World'),false);
@@ -34,4 +34,19 @@ test('size and integrity checks reject modified archive',async()=>{
  const b=Buffer.from(body);b[0]=32;
  await assert.rejects(loadEmberYearly(async()=>new Response(b)),/checksum/);
  await assert.rejects(loadEmberYearly(async()=>new Response(body.subarray(1))),/size mismatch/);
+});
+
+test('distinct units, source values and missing capacity remain intact',()=>{
+  const d=decodeEmberYearly(doc),world=d.index.get('region:World').get(2025),spain=d.index.get('economy:ESP').get(2025);
+  assert.equal(world.capacityGW,10195.119999999999);assert.equal(world.emissionsMtCO2e,14679.525);
+  assert.equal(world.carbonIntensity,458.957);assert.equal(spain.emissionsMtCO2e,44.419);
+  assert.equal(spain.carbonIntensity,154.064);assert.equal(spain.capacityGW,137.73000000000002);
+  const all=[...d.index.values()].flatMap(m=>[...m.values()]);
+  assert.equal(all.filter(r=>r.capacityGW===null).length,701);
+  assert.equal(all.filter(r=>r.capacityGW===0&&r.value>0).length,54);
+  const matches={matched:new Map([['A',{capacityGW:null}],['B',{capacityGW:0}],['C',spain]])};
+  const v=electricityView(matches,'electricity-capacity');
+  assert.equal(v.has('A'),false);assert.equal(v.get('B').value,0);assert.equal(v.get('C').unit,'GW');
+  assert.notEqual(electricityViewColor(0,'electricity-capacity'),electricityViewColor(null,'electricity-capacity'));
+  assert.throws(()=>electricityView(matches,'invalid'));
 });
