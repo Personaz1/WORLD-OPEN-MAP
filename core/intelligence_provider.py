@@ -1,4 +1,6 @@
 """Shared OpenAI-compatible protocol. Inject transport; no implicit network calls."""
+from __future__ import annotations
+
 import json
 from dataclasses import dataclass
 from math import isfinite
