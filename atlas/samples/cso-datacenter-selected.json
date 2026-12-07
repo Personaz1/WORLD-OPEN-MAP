@@ -1,0 +1,28 @@
+{
+  "geography_id": "IRL",
+  "geography_scheme": "ISO3",
+  "statistic_kind": "metered_consumption",
+  "unit": "GWh",
+  "license": "CC-BY-4.0",
+  "attribution": "Central Statistics Office Ireland (CSO)",
+  "source": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/",
+  "license_url": "https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/",
+  "scope": "National metered electricity consumption of classified data centres; source annual Table 1 totals, not sums of rounded quarters.",
+  "modified": "Two annual totals selected from Dot's research report, not a full source table; release flags not stated in report.",
+  "release": null,
+  "research_ref": "8f27cd54c1abfc88f759e76dd22d65c414aea7ec",
+  "research_path": "research/dot/reports/compute-electricity-followup.md",
+  "research_blob": "d3d008dd59386ab65cc4906f66cd7506d09a6eb1",
+  "observations": [
+    {
+      "year": 2024,
+      "value": 6973,
+      "release_status": "unspecified"
+    },
+    {
+      "year": 2025,
+      "value": 7663,
+      "release_status": "unspecified"
+    }
+  ]
+}
