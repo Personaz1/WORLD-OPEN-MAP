@@ -76,6 +76,7 @@ def run(root, chrome):
                 assert '56/177 features' in page.locator('#legend').inner_text()
                 assert page.locator('#annualPairs').get_attribute('href') == 'electricity-pairs.html?year=1960'
                 assert page.locator('#merchandisePairs').get_attribute('href') == 'merchandise-pairs.html?year=1960'
+                assert page.locator('#civilGraph').get_attribute('href') == 'civil-graph.html?year=1960'
                 choose_year('#worldYear', 2025)
                 page.select_option('#layer', 'gdp')
                 print('PASS historical trade totals, signed balance and year selection', flush=True)
@@ -243,6 +244,43 @@ def run(root, chrome):
                 page.select_option('#area','251')
                 assert 'France (251)' in page.locator('#summary').inner_text()
                 print('PASS HTTP merchandise pairs: year handoff, source codes, directed values and complete observed-area view', flush=True)
+                page.goto(url+'civil-graph.html?year=2025', wait_until='load')
+                page.wait_for_function("document.querySelector('#status').textContent.includes('226 identities')", timeout=15000)
+                assert page.locator('#year').input_value() == '2025'
+                assert 'year_unavailable' in page.locator('#summary').inner_text()
+                page.select_option('#year','2024')
+                assert page.locator('#node').input_value() == 'eurostat:ES'
+                assert '4 matching directions of 52 observed' in page.locator('#summary').inner_text()
+                row=page.locator('#rows tr').filter(has_text='France (FR) → Spain (ES)')
+                assert row.locator('td').all_inner_texts()[1:4] == ['10,085.534','10,106.359','-20.825']
+                row.get_by_role('button',name='Inspect').click()
+                evidence=json.loads(page.locator('#evidence').inner_text())
+                assert evidence['edge']['source'] == 'eurostat:FR'
+                assert evidence['edge']['target'] == 'eurostat:ES'
+                assert evidence['edge']['measures']['importer_report'] == 10106.359
+                page.select_option('#measure','importer_report')
+                assert json.loads(page.locator('#query').inner_text())['measure'] == 'importer_report'
+                page.locator('#zeros').check()
+                assert '52 matching directions of 52 observed' in page.locator('#summary').inner_text()
+                page.locator('#next').click()
+                assert page.locator('#rows tr').count() == 12
+                page.select_option('#layer','merchandise')
+                assert page.locator('#node').input_value() == 'baci:724'
+                assert 'year_unavailable' in page.locator('#summary').inner_text()
+                page.select_option('#year','2023')
+                page.select_option('#direction','incoming')
+                assert '225 matching directions of 225 observed' in page.locator('#summary').inner_text()
+                assert page.locator('#rows tr').count() == 40
+                page.locator('#next').click()
+                assert page.locator('#page').inner_text() == '41–80 / 225'
+                page.locator('#prev').click()
+                assert page.locator('#page').inner_text() == '1–40 / 225'
+                page.locator('#rows tr').first.get_by_role('button',name='Inspect').click()
+                evidence=json.loads(page.locator('#evidence').inner_text())
+                assert evidence['edge']['target'] == 'baci:724'
+                assert evidence['edge']['unit'] == 'current_USD_FOB'
+                assert list(evidence['edge']['measures']) == ['harmonized_value']
+                print('PASS HTTP federated graph: namespace, exact year, direction, measure, pagination and provenance', flush=True)
                 print('Page errors:', json.dumps(errors), 'HTTP errors excluding favicon:', json.dumps(bad_responses), flush=True)
                 assert not errors and not bad_responses, (errors, bad_responses)
                 context.close()
