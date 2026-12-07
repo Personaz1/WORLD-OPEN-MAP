@@ -47,3 +47,17 @@ The UI uses explicit illustrative perturbations: annual growth and intensity red
 For the existing linked 2026–2035 example, generation less modeled demand at the baseline is +2.330891 TWh/year in 2035. Actual local calculation gave these sampled spreads (TWh/year): generation growth 2.282192, intensity reduction 1.589495, GDP growth 1.542660, income elasticity 0.387252, PUE 0.330490, IT capacity growth 0.324731, utilization 0.247867, population growth 0. At elasticity 1 and fixed aggregate GDP, the population and per-capita income factors cancel in non-compute demand; this is a property of the assumed equation, not an empirical finding.
 
 Verification: actual Node.js 22.16.0 execution of test_sensitivity.mjs, test_linked_scenario.mjs and test_scenario_engine.mjs passed all 29 tests (10 new, 19 regression). New module and test blobs d7da6923af7ca92814e4320aad1d17a00ce9d413 and 6bcfb88d880b42b94fe20d0b44e10107129caa2f match the locally tested files. UI module syntax checked with node --check; all literal DOM IDs resolved against HTML; committed HTML and UI blobs 9617efc927d85828f024de830321054504a2e4c2 and 96fbeccc4873c576d69b90efc68c5d7595cf1ba4 match local copies. Browser execution, multivariate interactions, data calibration, backtesting and probabilistic uncertainty remain unverified/unimplemented. No network data requests, paid APIs or main/research branch changes in this iteration.
+
+## Offline real-browser Scenario Lab — 2026-12-07
+
+Executed the actual scenario HTML and UI with the four underlying math modules in an offline Chromium document via Python Playwright, replacing the HTML entry script with a data module and adapting relative module imports to data URLs. Initial run detected a calendar-year formatting defect (2026 shown as 2,026); after correcting that, the next run detected stale result rows after assumptions were edited. Both were fixed. Native invalid form submissions now clear results and show the invalid field; editing input clears old tables and requires a new run. Sensitivity output selection cannot submit pending edits. Switching demand model still explicitly recalculates as before. No mathematics changed.
+
+Actual final Chromium run: 5/5 cases passed, including independent baseline, linked model and sensitivity selection, pending changes and explicit submission, invalid inputs and recovery, and switching back to independent mode. No page errors. Verified the linked 2035 difference 2.3309 TWh, compute sensitivity baseline 1.9829 TWh/year, and the edited three-state 2028 generation baseline 10.609 TWh/year; these are hypothetical results, not empirical forecasts.
+
+Git blobs checked against local files: scenario.html 9617efc927d85828f024de830321054504a2e4c2, scenario-engine.mjs 66ef0a74b3f1f57e07da4f8a5b0677b8240d6d7b, linked-scenario.mjs 98829790b71c05f3eb99ae37c265790f1e1ca38d, sensitivity.mjs d7da6923af7ca92814e4320aad1d17a00ce9d413, energy-model.mjs 5550d3699219b0ef84176933955454931c742da0, fixed scenario-ui.mjs 636431f80c8261ea727da2337811b145d9306f1b, smoke harness f9b12bc17ffbf21e872b15a07f0399b7c0761847.
+
+Optional reproduction with installed Python Playwright and Chromium:
+
+    python3 scripts/browser_smoke_scenario.py --chromium /usr/bin/chromium
+
+No HTTP navigation, real datasets, full regression suite, population UI or globe verification in this iteration. No main/research branch changes or paid API usage.
