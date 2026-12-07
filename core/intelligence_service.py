@@ -59,16 +59,23 @@ def configured_service(env=None):
             raise ValueError("invalid or absent " + name)
         return int(raw)
 
-    if not flag("CIV_LLM_ALLOW_PAID") or not flag("CIV_LLM_CEILINGS_VERIFIED"):
-        raise ValueError("explicit inference and verified ceiling authorization required")
+    if not flag("CIV_LLM_CEILINGS_VERIFIED"):
+        raise ValueError("verified ceiling authorization required")
     provider = env.get("CIV_LLM_PROVIDER", "")
-    route = Route(provider, env.get("CIV_LLM_MODEL", ""), True, True, "paid")
+    model_id = env.get("CIV_LLM_MODEL", "")
+    free = provider == "openrouter" and (model_id == "openrouter/free" or model_id.endswith(":free"))
+    allow_paid = flag("CIV_LLM_ALLOW_PAID")
+    if not free and not allow_paid:
+        raise ValueError("explicit paid or subscription inference authorization required")
+    route = Route(provider, model_id, True, True, "free" if free else "paid")
     key = env.get("OPENROUTER_API_KEY") if provider == "openrouter" else None
     if provider == "openrouter" and (not key or not key.strip()):
         raise ValueError("OpenRouter key required")
     # Subscription-covered usage can be zero marginal cost only if operator confirms it.
     cap = Ceiling(number("CIV_LLM_REQUEST_TOKENS"), number("CIV_LLM_REQUEST_MICROS"),
                   flag("CIV_LLM_VERIFIED_ZERO_MARGINAL"))
+    if free and not cap.verified_zero_marginal:
+        raise ValueError("free route requires verified zero marginal cost")
     limits = Limits(number("CIV_LLM_DAILY_REQUEST_LIMIT"), number("CIV_LLM_MONTHLY_TOKEN_LIMIT"),
                     number("CIV_LLM_MONTHLY_MICROS"), 1)
     if limits.daily_requests < 1 or limits.monthly_tokens < cap.tokens or limits.monthly_micros < cap.micros:
@@ -81,7 +88,7 @@ def configured_service(env=None):
         raise ValueError("absolute private ledger path required")
     # Single configured route for the first UI release; fallback remains supported in runtime.
     ledger = Ledger(path, limits)
-    model = runtime_model(Policy(True, True), route, None, ledger=ledger,
+    model = runtime_model(Policy(True, allow_paid), route, None, ledger=ledger,
                           ceilings={(provider, route.model): cap}, api_key=key,
                           max_tokens=max_tokens, timeout=20)
     return AdvisorService(model, provider)
