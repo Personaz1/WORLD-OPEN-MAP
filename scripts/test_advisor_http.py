@@ -82,6 +82,26 @@ class AdvisorHTTP(unittest.TestCase):
         with self.assertRaises(ValueError):
             configured_service({"CIV_LLM_ENABLED": "true"})
 
+    def test_free_only_config(self):
+        env = {
+            "CIV_LLM_ENABLED": "true", "CIV_LLM_CEILINGS_VERIFIED": "true",
+            "CIV_LLM_PROVIDER": "openrouter", "CIV_LLM_MODEL": "openrouter/free",
+            "OPENROUTER_API_KEY": "mock-not-a-real-key",
+            "CIV_LLM_REQUEST_TOKENS": "2000", "CIV_LLM_REQUEST_MICROS": "0",
+            "CIV_LLM_VERIFIED_ZERO_MARGINAL": "true",
+            "CIV_LLM_DAILY_REQUEST_LIMIT": "4", "CIV_LLM_MONTHLY_TOKEN_LIMIT": "20000",
+            "CIV_LLM_MONTHLY_MICROS": "0", "CIV_LLM_MAX_OUTPUT_TOKENS": "256",
+            "CIV_LLM_LEDGER": str(Path(self.ledger.path).parent / "free.db"),
+        }
+        self.assertEqual(configured_service(env).status()["provider"], "openrouter")
+        for model in ("openrouter/auto", "some/paid-model"):
+            with self.assertRaises(ValueError):
+                configured_service({**env, "CIV_LLM_MODEL": model})
+        with self.assertRaises(ValueError):
+            configured_service({**env, "CIV_LLM_VERIFIED_ZERO_MARGINAL": "false"})
+        with self.assertRaises(ValueError):
+            configured_service({**env, "OPENROUTER_API_KEY": ""})
+
     def test_same_origin_and_input_guards(self):
         self.start()
         for headers in [{"Origin": "https://evil.invalid"}, {"Host": "evil.invalid"},
