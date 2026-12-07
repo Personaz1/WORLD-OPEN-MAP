@@ -1,14 +1,16 @@
-import {loadGdpReference,gdpJoin,gdpColor} from './gdp-reference.mjs';
+import {loadGdpReference,gdpColor} from './gdp-reference.mjs';
+import {loadRealGdpReference,realGdpColor} from './real-gdp-reference.mjs';
+import {annualExtent,annualSnapshot} from './annual-state.mjs';
 import {createCameraController} from './camera-controller.mjs';
 import {loadPopulationReference} from './population-reference.mjs';
-import {populationJoin,populationColor} from './population-map.mjs';
+import {populationColor} from './population-map.mjs';
 import {loadComputeCatalog,territoryCompute} from './compute-catalog.mjs';
 import {loadBundle as load} from './bundle.mjs';
 import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs'; import {sampleFlow} from './flow-sample.mjs';
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 let data = null, manifest = null, scale = 1, pan = [0,0], hits = [], drag = null, generation = 0;
-let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, flowDoc=null,computeCatalog=null,computeState="loading",mapPopulation=null,populationMatches=null,mapGdp=null,gdpMatches=null,gdpState='loading';
+let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, flowDoc=null,computeCatalog=null,computeState="loading",mapPopulation=null,populationMatches=null,mapGdp=null,gdpMatches=null,gdpState='loading',mapRealGdp=null,realGdpMatches=null,realGdpState='loading';
 const status = s => $('status').textContent = s;
 function project([lon,lat]) {const unit=Math.min(canvas.width/360,canvas.height/180)*scale;return [canvas.width/2+lon*unit+pan[0],canvas.height/2-lat*unit+pan[1]];}
 function polygon(feature) {
@@ -36,7 +38,7 @@ function updatePopulationDossier(){
   const target=$('populationDossier');
   if(!mapPopulation){target.textContent='Historical population archive not loaded.';return;}
   if(!selected){target.textContent='Select a territory.';return;}
-  const year=Number($('populationYear').value),r=populationMatches?.matched.get(selected.iso3);
+  const year=Number($('worldYear').value),r=populationMatches?.matched.get(selected.iso3);
   const scope=mapPopulation.reference?'World Bank WDI via pinned DataHub mirror; source status flags unavailable':'Direct local WDI export';
   target.textContent=r?fmt(r.value)+' persons · '+year+' · '+scope+'. Unique publisher-code association; footprint equivalence unverified.':year+' · No eligible matched observation (not zero). '+scope+'.';
 }
@@ -44,21 +46,32 @@ function updateGdpDossier(){
   const target=$('gdpDossier');
   if(!mapGdp){target.textContent=gdpState==='loading'?'Checking historical GDP archive…':'Historical GDP archive unavailable or rejected.';return;}
   if(!selected){target.textContent='Select a territory.';return;}
-  const year=Number($('gdpYear').value),r=gdpMatches?.matched.get(selected.iso3);
+  const year=Number($('worldYear').value),r=gdpMatches?.matched.get(selected.iso3);
   target.textContent=(r?fmt(r.value)+' current USD': 'No eligible matched observation (not zero)')+' · '+year+' · WDI via pinned DataHub mirror; source status flags unavailable. Unique publisher-code association; footprint equivalence unverified.';
 }
-function syncPopulationLayer(){
-  const opt=[...$('layer').options].find(o=>o.value==='population');
-  opt.disabled=!data||!mapPopulation;
-  if(opt.disabled&&$('layer').value==='population')$('layer').value='boundaries';
-  $('populationYearPanel').hidden=!mapPopulation;
-  const gdp=[...$('layer').options].find(o=>o.value==='gdp');gdp.disabled=!data||!mapGdp;
-  if(gdp.disabled&&$('layer').value==='gdp')$('layer').value='boundaries';
-  $('gdpYearPanel').hidden=!mapGdp;
+function updateRealGdpDossier(){
+  const target=$('realGdpDossier');
+  if(!mapRealGdp){target.textContent=realGdpState==='loading'?'Checking direct WDI archive…':'Real GDP archive unavailable or rejected.';return;}
+  if(!selected){target.textContent='Select a territory.';return;}
+  const year=Number($('worldYear').value),r=realGdpMatches?.matched.get(selected.iso3);
+  const growth=r?.growthPercent;
+  target.textContent=(r?fmt(r.value)+' constant 2015 USD · annual real change '+(growth===null?'unavailable':fmt(growth)+'%'):'No eligible matched observation (not zero)')+' · '+year+' · World Bank WDI · updated '+mapRealGdp.provenance.last_updated_as_reported+'. Unique publisher-code association; footprint equivalence unverified.';
 }
-function installPopulation(d){
-  mapPopulation=d;$('populationYear').min=d.first;$('populationYear').max=d.last;$('populationYear').value=d.last;
+function annualCatalogs(){return {population:mapPopulation,nominalGdp:mapGdp,realGdp:mapRealGdp};}
+function syncAnnualLayers(){
+  for(const [key,catalog] of [['population',mapPopulation],['gdp',mapGdp],['real-gdp',mapRealGdp]]){
+    const opt=[...$('layer').options].find(o=>o.value===key);
+    opt.disabled=!data||!catalog;
+    if(opt.disabled&&$('layer').value===key)$('layer').value='boundaries';
+  }
+  const extent=annualExtent(annualCatalogs()),slider=$('worldYear');
+  $('worldYearPanel').hidden=!extent;
+  if(extent){
+    const old=Number(slider.value);
+    slider.min=extent[0];slider.max=extent[1];slider.value=Math.max(extent[0],Math.min(extent[1],old));
+  }
 }
+function installPopulation(d){mapPopulation=d;}
 async function loadReferencePopulation(){
   const token=++wdiGeneration;demographics=null;mapPopulation=null;
   $('wdiStatus').textContent='Checking historical population archive…';draw();
@@ -69,7 +82,7 @@ async function loadReferencePopulation(){
   }catch(err){if(token===wdiGeneration){$('wdiStatus').textContent='Historical archive rejected: '+err.message;draw();}}
 }
 function updateDossier(){
-  updateComputeDossier();updatePopulationDossier();updateGdpDossier();
+  updateComputeDossier();updatePopulationDossier();updateGdpDossier();updateRealGdpDossier();
   $('countryName').textContent=selected?.name||'Select a territory';
   $('dossier').replaceChildren();$('scenarioPanel').hidden=true;
   $('scope').textContent=selected?'No matched data.':'No territory selected.';
@@ -96,13 +109,12 @@ function updateFlow(){const mode=$('flowMode').value;if(!flowDoc){return null;}c
 function draw() {
   const rect=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(rect.width));canvas.height=Math.max(1,Math.round(rect.height));hits=[];
   ctx.fillStyle='#132434';ctx.fillRect(0,0,canvas.width,canvas.height);
-  syncPopulationLayer();
+  syncAnnualLayers();
   const key=$('layer').value, overlays=new Set();
-  if(!['boundaries','energy','population','gdp'].includes(key))overlays.add(key);
-  const popYear=Number($('populationYear').value);$('populationYearValue').textContent=String(popYear);
-  populationMatches=populationJoin(data?.boundaries||[],mapPopulation,popYear);
-  const gdpYear=Number($('gdpYear').value);$('gdpYearValue').textContent=String(gdpYear);
-  gdpMatches=gdpJoin(data?.boundaries||[],mapGdp,gdpYear);
+  if(!['boundaries','energy','population','gdp','real-gdp'].includes(key))overlays.add(key);
+  const popYear=Number($('worldYear').value),gdpYear=popYear;$('worldYearValue').textContent=String(popYear);
+  const state=annualSnapshot(data?.boundaries||[],annualCatalogs(),popYear);
+  populationMatches=state.population;gdpMatches=state.nominalGdp;realGdpMatches=state.realGdp;
   for(const [id,k] of [['showAirports','airports'],['showQuakes','earthquakes'],['showHistory','history']])if($(id).checked)overlays.add(k);
   $('timeline').hidden=!data||!overlays.has('history');
   if(!data){joined=null;$('legend').textContent='Loading local reference geography, or select a research bundle.';updateWorld(null);globe?.setWorld([],new Map(),null,false,[]);return;}
@@ -114,28 +126,28 @@ function draw() {
   const flow=updateFlow();
   let matched=joined.matched.size;
   const useGlobe=globe&&$('cameraMode').value==='globe';
-  if(useGlobe){globe.setWorld(data.boundaries,key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
+  if(useGlobe){globe.setWorld(data.boundaries,key==='real-gdp'?realGdpMatches.matched:key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,key==='real-gdp'?'real-gdp':key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
   else {
   matched=0;
   for(const f of data.boundaries){const p=f.properties, path=polygon(f), row=joined.matched.get(p.iso3);const v=row?.value;
     const valid=typeof v==='number'&&Number.isFinite(v)&&v>=0;if(valid)matched++;
-    ctx.fillStyle=key==='gdp'?gdpColor(gdpMatches.matched.get(p.iso3)?.value):key==='population'?populationColor(populationMatches.matched.get(p.iso3)?.value):key==='energy'?(valid?`hsl(165 65% ${25+Math.min(50,Math.log10(1+v)*12)}%)`:'#42505c'):'#314e55';ctx.fill(path,'evenodd');ctx.strokeStyle=selected===p?'#efcb88':'#7b9294';ctx.lineWidth=selected===p?2:.5;ctx.stroke(path);hits.push({path,country:p,detail:{...p,...(key==='gdp'?{gdp:gdpMatches.matched.get(p.iso3)??'Unmatched / missing'}:key==='population'?{population:populationMatches.matched.get(p.iso3)??'Unmatched / missing'}:key==='energy'?{energy:valid?row:'Unmatched / missing'}:{})}});
+    ctx.fillStyle=key==='real-gdp'?realGdpColor(realGdpMatches.matched.get(p.iso3)?.value):key==='gdp'?gdpColor(gdpMatches.matched.get(p.iso3)?.value):key==='population'?populationColor(populationMatches.matched.get(p.iso3)?.value):key==='energy'?(valid?`hsl(165 65% ${25+Math.min(50,Math.log10(1+v)*12)}%)`:'#42505c'):'#314e55';ctx.fill(path,'evenodd');ctx.strokeStyle=selected===p?'#efcb88':'#7b9294';ctx.lineWidth=selected===p?2:.5;ctx.stroke(path);hits.push({path,country:p,detail:{...p,...(key==='real-gdp'?{realGdp:realGdpMatches.matched.get(p.iso3)??'Unmatched / missing'}:key==='gdp'?{gdp:gdpMatches.matched.get(p.iso3)??'Unmatched / missing'}:key==='population'?{population:populationMatches.matched.get(p.iso3)??'Unmatched / missing'}:key==='energy'?{energy:valid?row:'Unmatched / missing'}:{})}});
   }
   for(const overlay of overlays){
     const bins=new Map();for(const f of (overlay==='history'?history.visible:data[overlay])){const p=f.geometry?.coordinates;if(f.geometry?.type!=='Point'||!Array.isArray(p)||p.length<2||!p.slice(0,2).every(Number.isFinite))continue;const [x,y]=project(p);if(x<0||y<0||x>canvas.width||y>canvas.height)continue;const k=`${Math.floor(x/12)},${Math.floor(y/12)}`;const b=bins.get(k);if(b)b.count++;else bins.set(k,{x,y,count:1,detail:f.properties});}
     for(const b of bins.values()){const path=new Path2D();path.arc(b.x,b.y,Math.min(10,3+Math.log2(b.count)),0,Math.PI*2);ctx.fillStyle=({airports:'#79c8f1',earthquakes:'#ff9d71',history:'#e5cc81'})[overlay];ctx.fill(path);hits.push({path,detail:b.count===1?b.detail:{visible_grid_count:b.count,note:'Screen-space aggregation; zoom to inspect individual objects'}});}
   }
   }
-  $('legend').textContent=key==='gdp'?`Nominal GDP ${gdpYear}, current USD (fixed logarithmic color). Gray = missing or held. Code matches: ${gdpMatches.matched.size}/${gdpMatches.total} features. Not real output. Modern reference boundaries; statistical footprints unverified.`:key==='population'?`Population ${popYear}, persons (fixed logarithmic color). Gray = missing or held. Code matches: ${populationMatches.matched.size}/${populationMatches.total} features. Modern reference boundaries; statistical footprints unverified.`:key==='energy'?`Total generation, TWh (log color). Gray = missing. Exact overview matches: ${matched}/${joined.total}. Held rows: ${joined.held.length}. Footprints not certified equivalent.`:key==='boundaries'?'Natural Earth cartographic boundaries; not a sovereignty determination.':key==='history'?`Source-date filter: ${history.visible.length}/${history.total} places; ${history.unknown} unknown intervals. Present-day reference boundaries, not historical borders.`:'Points aggregated into 12-pixel screen cells. Zoom to inspect.';
-  if(preview){if(!['population','gdp'].includes(key))$('legend').textContent='Local Natural Earth reference geography · historical population and GDP available when loaded; other layers require a private world bundle.';$('source').textContent='Natural Earth 1:110m repository snapshot · public domain per DATA-LICENSES.md · not a current sovereignty statement. No live observations loaded.'+(mapPopulation?' | '+mapPopulation.provenance.attribution+' · '+(mapPopulation.provenance.source_url||mapPopulation.provenance.indicator_glossary_url||'World Bank WDI'):'')+(mapGdp?' | '+mapGdp.provenance.attribution+' · '+mapGdp.provenance.license_url+' · '+mapGdp.provenance.source_url:'');return;}
+  $('legend').textContent=key==='real-gdp'?('Real GDP '+gdpYear+', constant 2015 USD (fixed logarithmic color). Gray = missing or held. Code matches: '+realGdpMatches.matched.size+'/'+realGdpMatches.total+' features. Modern reference boundaries; statistical footprints unverified.'):key==='gdp'?`Nominal GDP ${gdpYear}, current USD (fixed logarithmic color). Gray = missing or held. Code matches: ${gdpMatches.matched.size}/${gdpMatches.total} features. Not real output. Modern reference boundaries; statistical footprints unverified.`:key==='population'?`Population ${popYear}, persons (fixed logarithmic color). Gray = missing or held. Code matches: ${populationMatches.matched.size}/${populationMatches.total} features. Modern reference boundaries; statistical footprints unverified.`:key==='energy'?`Total generation, TWh (log color). Gray = missing. Exact overview matches: ${matched}/${joined.total}. Held rows: ${joined.held.length}. Footprints not certified equivalent.`:key==='boundaries'?'Natural Earth cartographic boundaries; not a sovereignty determination.':key==='history'?`Source-date filter: ${history.visible.length}/${history.total} places; ${history.unknown} unknown intervals. Present-day reference boundaries, not historical borders.`:'Points aggregated into 12-pixel screen cells. Zoom to inspect.';
+  if(preview){if(!['population','gdp','real-gdp'].includes(key))$('legend').textContent='Local Natural Earth reference geography · historical population and both GDP measures available when loaded; other layers require a private world bundle.';$('source').textContent='Natural Earth 1:110m repository snapshot · public domain per DATA-LICENSES.md · not a current sovereignty statement. No live observations loaded.'+(mapPopulation?' | '+mapPopulation.provenance.attribution+' · '+(mapPopulation.provenance.source_url||mapPopulation.provenance.indicator_glossary_url||'World Bank WDI'):'')+(mapGdp?' | '+mapGdp.provenance.attribution+' · '+mapGdp.provenance.license_url+' · '+mapGdp.provenance.source_url:'')+(mapRealGdp?' | '+mapRealGdp.provenance.attribution+' · '+mapRealGdp.provenance.license_url+' · '+mapRealGdp.provenance.source_url+' · updated '+mapRealGdp.provenance.last_updated_as_reported:'');return;}
   if(useGlobe&&overlays.size)$('legend').textContent='Globe points are visual overlays; use Flat map to inspect individual points. '+$('legend').textContent;
-  const active=[...new Set(['boundaries',key,...overlays])].filter(k=>!['population','gdp'].includes(k));$('legend').textContent+=' · Overlays: '+([...overlays].join(', ')||'none');if(history&&key!=='history')$('legend').textContent+=' · '+history.visible.length+' historic places in source-date filter.';
-  $('source').textContent=active.map(k=>{const e=manifest.layers[k];return `Research only · ${e.records} records · ${e.license||'License unknown'} · ${e.source_url||''} · checked ${e.last_validated_epoch?new Date(e.last_validated_epoch*1000).toISOString():'unknown'} · ${e.cache_status||'unknown cache status'}`;}).join(' | ')+(mapPopulation?' | '+mapPopulation.provenance.attribution+' · '+(mapPopulation.provenance.source_url||mapPopulation.provenance.indicator_glossary_url||'World Bank WDI'):'')+(mapGdp?' | '+mapGdp.provenance.attribution+' · '+mapGdp.provenance.license_url+' · '+mapGdp.provenance.source_url:'');
+  const active=[...new Set(['boundaries',key,...overlays])].filter(k=>!['population','gdp','real-gdp'].includes(k));$('legend').textContent+=' · Overlays: '+([...overlays].join(', ')||'none');if(history&&key!=='history')$('legend').textContent+=' · '+history.visible.length+' historic places in source-date filter.';
+  $('source').textContent=active.map(k=>{const e=manifest.layers[k];return `Research only · ${e.records} records · ${e.license||'License unknown'} · ${e.source_url||''} · checked ${e.last_validated_epoch?new Date(e.last_validated_epoch*1000).toISOString():'unknown'} · ${e.cache_status||'unknown cache status'}`;}).join(' | ')+(mapPopulation?' | '+mapPopulation.provenance.attribution+' · '+(mapPopulation.provenance.source_url||mapPopulation.provenance.indicator_glossary_url||'World Bank WDI'):'')+(mapGdp?' | '+mapGdp.provenance.attribution+' · '+mapGdp.provenance.license_url+' · '+mapGdp.provenance.source_url:'')+(mapRealGdp?' | '+mapRealGdp.provenance.attribution+' · '+mapRealGdp.provenance.license_url+' · '+mapRealGdp.provenance.source_url+' · updated '+mapRealGdp.provenance.last_updated_as_reported:'');
 }
 $('folder').onchange=async e=>{const token=++generation;data=null;manifest=null;selected=null;preview=false;$('layer').disabled=true;for(const id of ['showAirports','showQuakes','showHistory']){$(id).checked=false;$(id).disabled=true;}draw();status('Verifying local files…');try{const [m,d]=await load(e.target.files);if(token!==generation)return;manifest=m;data=d;const extent=historyExtent(d.history);$('allYears').checked=true;$('unknownDates').checked=false;$('year').disabled=true;if(extent){$('year').min=extent[0];$('year').max=extent[1];$('year').value=extent[0];} $('allYears').disabled=!extent;$('layer').value='boundaries';for(const opt of $('layer').options)opt.disabled=false;$('layer').disabled=false;for(const id of ['showAirports','showQuakes','showHistory'])$(id).disabled=false;status(`Verified local research bundle: ${m.snapshot}`);draw();}catch(err){if(token===generation)status(`Rejected: ${err.message}`);}};
 $('allYears').onchange=()=>{$('year').disabled=$('allYears').checked;draw();};$('year').oninput=draw;$('unknownDates').onchange=draw;
 $('wdiFolder').onchange=async e=>{const token=++wdiGeneration;demographics=null;mapPopulation=null;draw();$('wdiStatus').textContent='Checking WDI export…';try{const d=await loadGlobal(e.target.files);if(token!==wdiGeneration)return;demographics=d;installPopulation(d);$('wdiStatus').textContent='WDI verified · '+d.index.size+' entries · '+d.provenance.last_updated_as_reported;draw();}catch(err){if(token===wdiGeneration){$('wdiStatus').textContent='Rejected: '+err.message;draw();}}};
-$('populationReference').onclick=loadReferencePopulation;$('populationYear').oninput=draw;$('gdpYear').oninput=draw;
+$('populationReference').onclick=loadReferencePopulation;$('worldYear').oninput=draw;
 for(const id of ['showAirports','showQuakes','showHistory'])$(id).onchange=draw;
 $('supply').oninput=updateDossier;$('population').oninput=updateDossier;
 $('layer').onchange=()=>{$('detail').textContent='Click a map object to inspect it.';draw();};$('reset').onclick=()=>{scale=1;pan=[0,0];globe?.reset();draw();};
@@ -173,9 +185,14 @@ async function initGdp(){
   catch(err){mapGdp=null;gdpState='failed';}
   draw();
 }
+async function initRealGdp(){
+  try{mapRealGdp=await loadRealGdpReference();realGdpState='ready';}
+  catch(err){mapRealGdp=null;realGdpState='failed';}
+  draw();
+}
 async function initCompute(){
   try{computeCatalog=await loadComputeCatalog();computeState='ready';}
   catch(err){computeCatalog=null;computeState='failed';}
   updateComputeDossier();
 }
-new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();
+new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();

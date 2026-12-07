@@ -31,7 +31,7 @@ def run(root, chrome):
                 page.on('response', lambda r: bad_responses.append((r.status, r.url))
                         if r.status >= 400 and not r.url.endswith('/favicon.ico') else None)
                 page.goto(url, wait_until='load')
-                page.wait_for_function("document.querySelector('#wdiStatus').textContent.includes('17,460') && !document.querySelector('#gdpYearPanel').hidden", timeout=30000)
+                page.wait_for_function("document.querySelector('#wdiStatus').textContent.includes('17,460') && !document.querySelector('#worldYearPanel').hidden && !document.querySelector('#layer option[value=real-gdp]').disabled", timeout=30000)
                 page.wait_for_function("!document.querySelector('#layer').disabled", timeout=10000)
                 page.wait_for_function("!document.querySelector('#cameraStatus').textContent.includes('Checking')", timeout=15000)
                 print('MAP camera:', page.locator('#cameraStatus').inner_text(), flush=True)
@@ -46,15 +46,25 @@ def run(root, chrome):
 
                 page.select_option('#cameraMode', 'flat')
                 page.select_option('#layer', 'population')
-                choose_year('#populationYear', 1960)
+                choose_year('#worldYear', 1960)
                 pick_flat(-3.7, 40.4)
                 assert page.locator('#countryName').inner_text() == 'Spain'
                 assert '30,455,000' in page.locator('#populationDossier').inner_text()
-                choose_year('#populationYear', 2025)
+                choose_year('#worldYear', 2025)
                 assert '49,355,143' in page.locator('#populationDossier').inner_text()
                 page.select_option('#layer', 'gdp')
                 assert '1,906,453,309,985.9' in page.locator('#gdpDossier').inner_text()
-                print('PASS HTTP flat map and real historical population/GDP', flush=True)
+                assert '1,468,952,188,359.1' in page.locator('#realGdpDossier').inner_text()
+                assert '2.8%' in page.locator('#realGdpDossier').inner_text()
+                page.select_option('#layer', 'real-gdp')
+                choose_year('#worldYear', 1960)
+                assert '30,455,000' in page.locator('#populationDossier').inner_text()
+                assert '191,405,165,865.5' in page.locator('#realGdpDossier').inner_text()
+                assert 'annual real change unavailable' in page.locator('#realGdpDossier').inner_text()
+                assert 'Real GDP 1960' in page.locator('#legend').inner_text()
+                choose_year('#worldYear', 2025)
+                page.select_option('#layer', 'gdp')
+                print('PASS HTTP flat map and shared historical population/nominal/real GDP year', flush=True)
 
                 # Start from a different selected country: a missed 3D click cannot pass.
                 pick_flat(77.2, 28.6)
@@ -79,17 +89,19 @@ def run(root, chrome):
                 assert page.locator('#countryName').inner_text() == 'Spain', 'Globe did not change selection to Spain'
                 print('PASS native globe drag and India-to-Spain selection', flush=True)
 
+                page.select_option('#layer', 'real-gdp')
+                assert '1,468,952,188,359.1' in page.locator('#realGdpDossier').inner_text()
                 page.wait_for_timeout(300)
                 before = hashlib.sha256(canvas.screenshot()).hexdigest()
-                choose_year('#gdpYear', 1960)
+                choose_year('#worldYear', 1960)
                 page.wait_for_timeout(400)
                 after = hashlib.sha256(canvas.screenshot()).hexdigest()
                 assert before != after, 'Globe frame did not change with year'
-                doc = json.loads((root / 'atlas/samples/gdp-reference.json').read_text())
+                doc = json.loads((root / 'atlas/samples/real-gdp-reference.json').read_text())
                 value = next(s['values'][0] for s in doc['series'] if s['code'] == 'ESP')
                 expected = page.evaluate("(v)=>new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(v)", value)
-                assert expected in page.locator('#gdpDossier').inner_text()
-                print('PASS actual globe frame changes with historical GDP year', flush=True)
+                assert expected in page.locator('#realGdpDossier').inner_text()
+                print('PASS actual globe frame changes with historical real GDP year', flush=True)
 
                 lost = canvas.evaluate("(c)=>{const gl=c.getContext('webgl2')||c.getContext('webgl');const ext=gl.getExtension('WEBGL_lose_context');if(!ext)return false;ext.loseContext();return true}")
                 assert lost, 'WEBGL_lose_context unavailable'
@@ -98,9 +110,9 @@ def run(root, chrome):
                 assert canvas.is_hidden()
                 assert page.locator('#cameraMode option[value=globe]').is_disabled()
                 assert page.locator('#countryName').inner_text() == 'Spain'
-                assert page.locator('#layer').input_value() == 'gdp'
-                assert page.locator('#gdpYear').input_value() == '1960'
-                assert expected in page.locator('#gdpDossier').inner_text()
+                assert page.locator('#layer').input_value() == 'real-gdp'
+                assert page.locator('#worldYear').input_value() == '1960'
+                assert expected in page.locator('#realGdpDossier').inner_text()
                 print('PASS native context loss and state-preserving flat fallback', flush=True)
 
                 for file in ['demography.html', 'compute.html', 'energy.html', 'scenario.html', 'world-graph.html']:
