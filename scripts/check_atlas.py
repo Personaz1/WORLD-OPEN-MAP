@@ -7,7 +7,7 @@ import sys
 # Baseline test inventory: missing suites must not yield an accidental green run.
 CORE = '''admission bundle_v2 canonical eia_archive ingestion pilot_bundle
 wdi_global wdi_series intelligence_policy intelligence_provider intelligence_budget intelligence_runtime intelligence_advisor'''.split()
-ATLAS = '''mineral_map minerals resources strategy_terrain strategy_world strategy_map advisor_panel advisor_tools annual_state backtest bundle camera_controller compute compute_catalog demography energy_model ember_yearly wdi_trade eurostat_pairs baci_pairs civil_graph identity_registry workspace territory_history territory_scenario scenario_map
+ATLAS = '''connected_world mineral_map minerals resources strategy_terrain strategy_world strategy_map advisor_panel advisor_tools annual_state backtest bundle camera_controller compute compute_catalog demography energy_model ember_yearly wdi_trade eurostat_pairs baci_pairs civil_graph identity_registry workspace territory_history territory_scenario scenario_map
 flow_sample gdp_reference globe_geo grid_balance linked_scenario population_map population_reference real_gdp_reference rolling_backtest scenario_engine
 sensitivity systems temporal world_graph'''.split()
 REQUIRED = tuple(sorted(

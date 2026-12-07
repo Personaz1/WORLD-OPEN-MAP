@@ -1,3 +1,4 @@
+import {createConnectedPanel} from './connected-ui.mjs';
 import {createPresentation} from './presentation.mjs';
 import {createScenarioMapControl,scenarioMapRows,scenarioMapColor,SCENARIO_METRICS} from './scenario-map.mjs';
 import {createTerritoryScenarioPanel} from './territory-scenario-ui.mjs';
@@ -194,6 +195,7 @@ function draw() {
   const popYear=Number($('worldYear').value),gdpYear=popYear;$('worldYearValue').textContent=String(popYear);$('annualPairs').href='electricity-pairs.html?year='+popYear;$('merchandisePairs').href='merchandise-pairs.html?year='+popYear;$('civilGraph').href='civil-graph.html?year='+popYear;
   const state=annualSnapshot(data?.boundaries||[],annualCatalogs(),popYear);
   presentation?.sync({state,selected,boundaries:data?.boundaries});
+  const connectedScene=connectedPanel?.sync({boundaries:data?.boundaries,annual:state,catalogs:annualCatalogs(),selected,resourceCatalog,resourceRows:resourceCatalog&&data?resourceRows({boundaries:data.boundaries,catalog:resourceCatalog,year:popYear,view:'rent-total'}).rows:null});
   populationMatches=state.population;gdpMatches=state.nominalGdp;realGdpMatches=state.realGdp;electricityMatches=state.electricity;conditionalElectricityIntensity=state.conditionalDemandPerRealGdp;tradeMatches=state.trade;
   for(const [id,k] of [['showAirports','airports'],['showQuakes','earthquakes'],['showHistory','history']])if($(id).checked)overlays.add(k);
   $('timeline').hidden=!data||!overlays.has('history');
@@ -207,6 +209,7 @@ function draw() {
   strategyWorld.prepare(currentCamera(),modeled,$('cameraMode').value==='globe');
   $('strategyStatus').textContent=modeled?'Paused in hypothetical scenario.':$('cameraMode').value==='globe'?'Flat map only; switch camera to inspect tokens.':$('strategyTokens').checked?'Preparing territory totals…':'Flat map only. Symbols represent country totals, not sites.';
   if(modeled){
+    globe?.setConnected(null);
     const {result,year,metric}=modeled,rows=scenarioMapRows(result,data.boundaries,selected,year,metric),spec=SCENARIO_METRICS[metric];
     if(globe&&$('cameraMode').value==='globe')globe.setWorld(data.boundaries,rows,selected,'scenario:'+metric,[],null);
     else for(const f of data.boundaries){
@@ -227,7 +230,9 @@ function draw() {
   const mineralView=key==='minerals',mineral=mineralView?mineralPanel.snapshot(data.boundaries,popYear):null;
   const resourceView=isResourceView(key),resource=resourceView?resourceRows({boundaries:data.boundaries,catalog:resourceCatalog,electricity:electricityMatches,year:popYear,view:key}):null;
   const useGlobe=globe&&$('cameraMode').value==='globe';
-  if(useGlobe){globe.setWorld(data.boundaries,mineralView?mineral.rows:resourceView?resource.rows:historicalTrade?tradeRows:historicalElectricity?electricityRows:key==='real-gdp'?realGdpMatches.matched:key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,mineralView?{kind:'minerals',max:mineral.max}:resourceView?key:historicalTrade?key:historicalElectricity?key:key==='real-gdp'?'real-gdp':key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
+  if(connectedScene&&!useGlobe)$('connectedCaption').textContent='WORLD STATE / '+popYear+' / 3D unavailable or flat view';
+  if(useGlobe&&connectedScene){$('connectedCaption').textContent=connectedPanel.caption();$('mapModeTitle').textContent='CONNECTED EARTH / 3D';globe.setWorld(data.boundaries,new Map(),selected,false,[],null);globe.setConnected(connectedScene,connectedPanel.pick);$('legend').textContent='Connected Earth · animated annual statistical links · not real-time movement. Select countries or places.';return;}
+  if(useGlobe){globe.setConnected(null);globe.setWorld(data.boundaries,mineralView?mineral.rows:resourceView?resource.rows:historicalTrade?tradeRows:historicalElectricity?electricityRows:key==='real-gdp'?realGdpMatches.matched:key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,mineralView?{kind:'minerals',max:mineral.max}:resourceView?key:historicalTrade?key:historicalElectricity?key:key==='real-gdp'?'real-gdp':key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
   else {
   matched=0;
   const referenceImage=strategyWorld.background(ctx,currentCamera(),project);
@@ -326,5 +331,7 @@ const workspace=createWorkspace({document,onSelect:p=>{selected=p;$('detail').te
 const strategyWorld=createStrategyWorld(document,{redraw:draw,zoomTo:([lon,lat],target)=>{scale=Math.min(120,target??Math.max(2,scale*2.5));const unit=Math.min(canvas.width/360,canvas.height/180)*scale;pan=[-lon*unit,lat*unit];draw();}});
 const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document),advisorPanel=createAdvisorPanel(document),territoryScenarioPanel=createTerritoryScenarioPanel(document,draw),scenarioMapControl=createScenarioMapControl(document,draw);
 const presentation=createPresentation();
+const connectedPanel=createConnectedPanel(document,{redraw:draw,select:p=>{selected=p;draw();},focus:xy=>globe?.focus(xy)});
+if(connectedPanel){$('cameraMode').value='globe';}
 new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();initResources();
 document.querySelector('[data-dossier-tab=resources]').addEventListener('click',updateResourceDossier);

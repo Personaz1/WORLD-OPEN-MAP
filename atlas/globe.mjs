@@ -1,3 +1,4 @@
+import {visibleCells,cellEdges} from './strategy-world.mjs';
 import {mineralColor} from './mineral-map.mjs';
 import {isResourceView,resourceColor} from './resources.mjs';
 import {scenarioMapColor} from './scenario-map.mjs';
@@ -33,6 +34,7 @@ export class GlobeView {
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
     }));this.scene.add(rim);
     this.points=new THREE.Group();this.scene.add(this.points);this.links=new THREE.Group();this.scene.add(this.links);
+    this.connected=new THREE.Group();this.scene.add(this.connected);this.connectedScene=null;this.pulses=[];
     this.ray=new THREE.Raycaster();
     this.bind();this.setWorld([],new Map(),null,false,[]);this.render();
     // Optional presentation imagery: the already bundled reference image, no network source.
@@ -50,6 +52,7 @@ export class GlobeView {
     listen('pointerup',e=>{const d=this.drag;this.drag=null;if(d&&d.moved<5)this.pick(e);});
     listen('pointercancel',()=>{this.drag=null;});
     listen('wheel',e=>{e.preventDefault();this.distance=Math.max(1.35,Math.min(7,this.distance*Math.exp(e.deltaY*.001)));this.schedule();},{passive:false});
+    document.addEventListener('visibilitychange',()=>this.schedule(),{signal:this.events.signal});
     this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(c);
   }
   stop(){
@@ -107,12 +110,58 @@ export class GlobeView {
     tip.position.copy(target.clone().addScaledVector(tangent,-.012));
     tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tangent);this.links.add(tip);
   }
-  schedule(){if(!this.stopped&&!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.render();});}
-  render(){
+  focus(xy){if(!xy)return;this.lon=xy[0];this.lat=Math.max(-85,Math.min(85,xy[1]));this.schedule();}
+  setConnected(scene,onPlace){
+    if(this.stopped||this.connectedScene===scene)return;
+    this.connectedScene=scene;this.onPlace=onPlace;
+    for(const obj of [...this.connected.children]){this.connected.remove(obj);obj.geometry.dispose();obj.material.dispose();}
+    this.pulses=[];
+    if(!scene){this.schedule();return;}
+    if(scene.grid){
+      const coords=[];
+      for(const id of visibleCells({width:980,height:600,scale:1,pan:[0,0]}).cells)
+        for(const [a,b] of cellEdges(id)){
+          // Short segments follow the sphere, rather than clipping into it.
+          const x=new THREE.Vector3(...lonLatVector(...a)),y=new THREE.Vector3(...lonLatVector(...b));
+          for(let j=0;j<4;j++)for(const t of [j/4,(j+1)/4])coords.push(...x.clone().lerp(y,t).normalize().multiplyScalar(1.004).toArray());
+        }
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
+      this.connected.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x9fded6,transparent:true,opacity:.23,depthWrite:false})));
+    }
+    for(const kind of ['city','airport','port']){
+      const rows=scene.objects.filter(p=>p.kind===kind),coords=rows.flatMap(p=>lonLatVector(p.lon,p.lat,1.012));
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
+      this.connected.add(new THREE.Points(g,new THREE.PointsMaterial({color:{city:0xffe6b1,airport:0x8bcfff,port:0x69e1c4}[kind],size:kind==='city'?.012:.016,transparent:true,opacity:.9,depthWrite:false})));
+    }
+    for(const e of scene.edges){
+      const value=e.modeled?.modeled??(e.kind==='merchandise'?e.measures.value:e.measures.exporter);
+      const a=new THREE.Vector3(...lonLatVector(...e.start)),b=new THREE.Vector3(...lonLatVector(...e.end));
+      const points=[];
+      for(let j=0;j<=48;j++){
+        const t=j/48,v=a.clone().lerp(b,t);if(v.lengthSq()<1e-10)v.set(0,1,0);
+        points.push(v.normalize().multiplyScalar(1.016+.22*Math.sin(Math.PI*t)*Math.min(1,a.distanceTo(b))));
+      }
+      const curve=new THREE.CatmullRomCurve3(points);
+      const changed=e.modeled&&e.modeled.delta<0,color=changed?0xff8d7e:e.kind==='merchandise'?0x62ddd3:0xffc875;
+      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:value===0?.12:.65,depthWrite:false}));
+      this.connected.add(line);
+      if(value>0){
+        const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color}));
+        dot.position.copy(curve.getPoint(0));this.connected.add(dot);
+        this.pulses.push({dot,curve,offset:this.pulses.length*.137});
+      }
+    }
+    if(scene.objectId){const p=scene.objects.find(p=>p.id===scene.objectId);if(p){const marker=new THREE.Mesh(new THREE.SphereGeometry(.022,12,8),new THREE.MeshBasicMaterial({color:0xffedb5}));marker.position.set(...lonLatVector(p.lon,p.lat,1.025));this.connected.add(marker);}}
+    this.schedule();
+  }
+  schedule(){if(!this.stopped&&!this.frame)this.frame=requestAnimationFrame(now=>{this.frame=0;this.render(now);});}
+  render(now=performance.now()){
     if(this.stopped)return;
     const c=this.canvas,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+    if(this.connectedScene?.motion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)for(const p of this.pulses)p.dot.position.copy(p.curve.getPoint((now/4200+p.offset)%1));
     this.renderer.setSize(w,h,false);this.camera.aspect=w/h;
     this.camera.position.set(...lonLatVector(this.lon,this.lat,this.distance));this.camera.lookAt(0,0,0);this.camera.updateProjectionMatrix();this.renderer.render(this.scene,this.camera);
+    if(this.connectedScene?.motion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&this.pulses.length&&!document.hidden&&!this.canvas.hidden)this.schedule();
   }
   pick(event){
     if(this.stopped)return;
@@ -120,6 +169,12 @@ export class GlobeView {
     this.ray.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1),this.camera);
     const hit=this.ray.intersectObject(this.earth,false)[0];if(!hit)return;
     const [lon,lat]=vectorLonLat(hit.point.x,hit.point.y,hit.point.z);
+    if(this.connectedScene&&this.onPlace){
+      const v=hit.point.clone().normalize(),threshold=.016*this.distance;
+      let best=null,dist=threshold;
+      for(const p of this.connectedScene.objects){const d=v.distanceTo(new THREE.Vector3(...lonLatVector(p.lon,p.lat)));if(d<dist){best=p;dist=d;}}
+      if(best){this.onPlace(best.id);return;}
+    }
     const f=pickCountry(this.features,lon,lat);if(f)this.onCountry(f.properties);
   }
 }

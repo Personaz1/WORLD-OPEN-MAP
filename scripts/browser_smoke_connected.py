@@ -1,0 +1,37 @@
+import subprocess,sys,hashlib
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+s=subprocess.Popen([sys.executable,str(root/'scripts/serve_atlas.py'),'--port','0'],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
+try:
+ url=s.stdout.readline().strip().split()[-1]
+ with sync_playwright() as p:
+  b=p.chromium.launch(headless=True,executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args=['--enable-webgl','--enable-unsafe-swiftshader'])
+  try:
+   page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+   page.goto(url+'?world=1',wait_until='domcontentloaded')
+   page.wait_for_function("document.querySelector('#connectedStatus').textContent.includes('20,441 links')")
+   page.wait_for_function("document.querySelector('#connectedName').textContent==='Spain'")
+   assert page.locator('#cameraMode').input_value()=='globe'
+   assert page.locator('#connectedLinks button').count()>5
+   c=page.locator('#globeCanvas');a=hashlib.sha256(c.screenshot()).hexdigest();page.wait_for_timeout(500);assert hashlib.sha256(c.screenshot()).hexdigest()!=a
+   page.screenshot(path='/tmp/civil-connected-world.png')
+   page.locator('#connectedShock').evaluate("(e)=>{e.value='20';e.dispatchEvent(new Event('input'))}")
+   assert '82.95B' in page.locator('#connectedShockSummary').inner_text()
+   assert 'HYPOTHETICAL' in page.locator('#connectedCaption').inner_text()
+   page.locator('#connectedLinks button').filter(has_text='← Germany').first.click()
+   assert page.locator('#connectedName').inner_text()=='Germany'
+   assert 'Modeled supplier export change' in page.locator('#connectedMetrics').inner_text()
+   assert 'Spain import shock' in page.locator('#connectedShockSummary').inner_text()
+   assert 'HYPOTHETICAL' in page.locator('#connectedCaption').inner_text()
+   page.screenshot(path='/tmp/civil-connected-shock.png')
+   page.locator('#connectedReset').click()
+   page.fill('#connectedSearch','Madrid');page.locator('#connectedResults button').filter(has_text='Madrid · city').first.click()
+   assert 'H3' in page.locator('#connectedObject').inner_text()
+   page.screenshot(path='/tmp/civil-connected-madrid.png')
+   page.locator('#worldYear').evaluate("(e)=>{e.value='2025';e.dispatchEvent(new Event('input'))}")
+   assert page.locator('#connectedShock').is_disabled()
+   assert not errors,errors
+   print('PASS connected 3D world, animated links, import shock, H3 object search, exact-year missingness')
+  finally:b.close()
+finally:s.terminate();s.wait(timeout=10)

@@ -60,3 +60,27 @@ html[data-presentation] footer{font-size:10px;max-height:60px;overflow:auto;back
 @media(min-width:1001px){html[data-presentation] body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}html[data-presentation] main{height:auto;min-height:0;flex:1;overflow:hidden}html[data-presentation] .command-header,html[data-presentation] .command-nav,html[data-presentation] .world-stats{flex:none}html[data-presentation] footer{flex:none;max-height:30px;padding:6px 16px;white-space:nowrap;overflow:auto}html[data-presentation] #worldStage{min-height:0}html[data-presentation] #map{min-height:0}html[data-presentation] .territory-heading{top:-16px}}
 
 html[data-presentation] #resourcePanel:not([hidden]){display:flex;flex-direction:column}html[data-presentation] #mineralExplorer{order:-1;margin-top:0}#presentationAction{border-color:#b09a68;color:#ffe3a8}html[data-presentation] .map-bottom{pointer-events:none} @media(max-width:620px){#presentationStory{flex-wrap:wrap}#presentationStory .story-copy{flex-basis:100%}}
+
+html[data-connected] .command-header>div:first-child small{font-size:0}
+html[data-connected] .command-header>div:first-child small:after{content:'CONNECTED WORLD / OBSERVATION & EXPOSURE';font-size:10px}
+#connectedControls{padding:13px;border:1px solid #536858;background:linear-gradient(145deg,#293b35,#11232d);border-radius:8px;margin-bottom:16px}
+#connectedControls h2{font:23px Georgia,serif;letter-spacing:0;text-transform:none;color:#f5d7a1}
+#connectedControls p,#connectedInspector p,#connectedInspector small{font-size:11px;line-height:1.55;color:#b8cbd3}
+#connectedControls select,#connectedControls input:not([type=checkbox]){width:100%;margin-top:5px}
+#connectedControls input[type=search]{padding:7px;background:#11222d;border:1px solid #49606a;color:#e5f1ef;border-radius:4px}
+#connectedControls button,#connectedObject button{width:100%;text-align:left;margin:4px 0;padding:7px;font-size:12px}
+#connectedResults{max-height:180px;overflow:auto}
+#connectedBanner{background:#172c38;border-top:1px solid #46616a;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#connectedBanner[hidden]{display:none}
+#connectedBanner strong{color:#f4d8a8;letter-spacing:.1em;font-size:12px}
+#connectedBanner small{color:#bed3d9;font-size:11px}
+#connectedInspector h2{font:23px Georgia,serif;letter-spacing:0;text-transform:none}
+#connectedInspector h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#e4c995;margin:14px 0 8px}
+.connected-link{display:block;width:100%;text-align:left;margin:5px 0;padding:9px!important;border-left:3px solid #64c4be!important}
+.connected-link.electricity{border-left-color:#e8bc66!important}
+.connected-link strong,.connected-link small{display:block}
+#connectedObject{overflow-wrap:anywhere}
+html[data-connected] .layer-panel #connectedControls~section{display:none}
+html[data-connected] .map-bottom{max-height:72px}
+
+#connectedMinerals details{border-bottom:1px solid #334956;padding:7px 0}#connectedMinerals summary{cursor:pointer;color:#dbc696;font-size:12px}#connectedMinerals a{font-size:11px}html[data-connected] .mode-bar [data-world-mode],html[data-connected] #strategyWorldToggle{display:none}
