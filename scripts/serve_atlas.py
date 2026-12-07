@@ -1,5 +1,7 @@
 """Loopback-only, explicit-asset server for the private Civilization OS atlas."""
 import argparse
+import json
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -44,10 +46,68 @@ def preflight(root):
     return root
 
 
-def handler(root):
+def handler(root, advisor=None):
     class AtlasHandler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.path == '/api/advisor/status':
+                if not self.advisor_origin(False):
+                    return
+                self.advisor_json(200, advisor.status() if advisor else {'enabled': False, 'scope': 'packaged_reference'})
+                return
             self.serve(True)
+
+        def advisor_json(self, status, value):
+            data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode('utf-8')
+            self.send_response(status)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.send_header('Referrer-Policy', 'no-referrer')
+            self.end_headers()
+            self.wfile.write(data)
+
+        def advisor_origin(self, post):
+            host = f'127.0.0.1:{self.server.server_port}'
+            if self.headers.get_all('Host') != [host] or (post and (
+                    self.headers.get_all('Origin') != ['http://' + host] or
+                    self.headers.get('X-Civilization-Advisor') != '1' or
+                    self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin')):
+                self.advisor_json(403, {'error': 'same_origin_required'})
+                return False
+            return True
+
+        def do_POST(self):
+            if self.path != '/api/advisor/ask':
+                self.send_error(501)
+                return
+            if not self.advisor_origin(True):
+                return
+            if advisor is None:
+                self.advisor_json(503, {'error': 'advisor_disabled'})
+                return
+            lengths = self.headers.get_all('Content-Length') or []
+            if (self.headers.get_content_type() != 'application/json' or
+                    self.headers.get('Transfer-Encoding') is not None or len(lengths) != 1 or
+                    not lengths[0].isascii() or not lengths[0].isdecimal() or
+                    len(lengths[0]) > 5 or not 1 <= int(lengths[0]) <= 16384):
+                self.advisor_json(400, {'error': 'invalid_request'})
+                return
+            self.connection.settimeout(5)
+            try:
+                from intelligence_advisor import strict_json
+                raw = self.rfile.read(int(lengths[0]))
+                if len(raw) != int(lengths[0]):
+                    raise ValueError()
+                data = strict_json(raw)
+            except (ValueError, OSError):
+                self.advisor_json(400, {'error': 'invalid_request'})
+                return
+            try:
+                status, result = advisor.ask(data)
+            except Exception:
+                status, result = 500, {'error': 'advisor_internal_error'}
+            self.advisor_json(status, result)
 
         def do_HEAD(self):
             self.serve(False)
@@ -108,7 +168,13 @@ def main():
     if args.check:
         print(f'Asset preflight passed: {len(ASSETS)} files')
         return
-    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root)) as server:
+    sys.path.insert(0, str(root / 'core'))
+    from intelligence_service import configured_service
+    try:
+        advisor = configured_service()
+    except (ValueError, OSError) as exc:
+        parser.error('Invalid advisor configuration; check required settings and private ledger path.')
+    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root, advisor)) as server:
         print(f'Private atlas: http://127.0.0.1:{server.server_port}/atlas/', flush=True)
         try:
             server.serve_forever()
