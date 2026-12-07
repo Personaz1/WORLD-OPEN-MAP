@@ -29,6 +29,27 @@ def run(chrome):
                 page.locator('[data-world-mode=resources]').click()
                 assert page.locator("#layer").input_value() == "rent-total"
                 assert "last numeric year 2021" in page.locator("#legend").inner_text()
+                page.locator("#mineralExplorer > summary").click()
+                page.wait_for_function("document.querySelector('#mineralStatus').textContent.includes('3,303 records')")
+                assert page.locator("#mineralChapter option").count() == 83
+                assert page.locator("#mineralChapter").input_value() == "LITHIUM"
+                assert page.locator("#mineralYear").input_value() == "2025"
+                assert "Australia · 92,000 metric tons (estimated)" in page.locator("#mineralRows").inner_text()
+                assert "United States · W" in page.locator("#mineralRows").inner_text()
+                assert "World total · 290,000 metric tons (estimated)" in page.locator("#mineralRows").inner_text()
+                page.locator("#mineralRows summary").filter(has_text="World total").click()
+                assert "Excludes U.S. production" in page.locator("#mineralRows").inner_text()
+                page.fill("#mineralCountry", "Chile")
+                assert "Chile · 56,000 metric tons" in page.locator("#mineralRows").inner_text()
+                assert "Australia · 92,000" not in page.locator("#mineralRows").inner_text()
+                page.fill("#mineralCountry", "")
+                page.select_option("#mineralYear", "2024")
+                assert "Australia · 82,700 metric tons" in page.locator("#mineralRows").inner_text()
+                page.select_option("#mineralSeries", label="Lithium · Reserves · metric tons")
+                assert page.locator("#mineralYear").input_value() == "2025"
+                assert "37,000,000 metric tons" in page.locator("#mineralRows").inner_text()
+                page.locator("#mineralExplorer > summary").click()
+                print("PASS USGS mineral explorer: exact source series, estimates, qualifiers, year and filter")
                 page.locator("#worldYear").evaluate("(e)=>{e.value='2021';e.dispatchEvent(new Event('input'))}")
                 assert page.locator("#resourceRanking button").count() == 12
                 # Select a territory via its verified map identity and preserve selection.

@@ -2,6 +2,7 @@ import {createScenarioMapControl,scenarioMapRows,scenarioMapColor,SCENARIO_METRI
 import {createTerritoryScenarioPanel} from './territory-scenario-ui.mjs';
 import {createHistoryPanel} from './territory-history-ui.mjs';
 import {RESOURCE_VIEWS,isResourceView,loadResourceRents,resourceRows,resourceColor} from './resources.mjs';
+import {createMineralPanel} from './minerals-ui.mjs';
 import {createWorkspace} from './workspace.mjs';
 import {STRATEGY_METRICS,strategicTokens,drawStrategyTokens} from './strategy-map.mjs';
 import {createStrategyWorld} from './strategy-world-ui.mjs';
@@ -310,6 +311,7 @@ async function initCompute(){
   catch(err){computeCatalog=null;computeState='failed';}
   updateComputeDossier();
 }
+const mineralPanel=createMineralPanel(document);
 const workspace=createWorkspace({document,onSelect:p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();}});
 const strategyWorld=createStrategyWorld(document,{redraw:draw,zoomTo:([lon,lat],target)=>{scale=Math.min(120,target??Math.max(2,scale*2.5));const unit=Math.min(canvas.width/360,canvas.height/180)*scale;pan=[-lon*unit,lat*unit];draw();}});
 const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document),advisorPanel=createAdvisorPanel(document),territoryScenarioPanel=createTerritoryScenarioPanel(document,draw),scenarioMapControl=createScenarioMapControl(document,draw);
