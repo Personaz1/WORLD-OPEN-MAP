@@ -1,4 +1,4 @@
-"""Offline Population UI smoke test with checksum-verified synthetic exports."""
+"""Offline Population UI smoke test with pinned real reference and synthetic edge cases."""
 import argparse
 import base64
 import hashlib
@@ -78,6 +78,19 @@ console.log(JSON.stringify({...d,index:[...d.index].map(([k,v])=>[k,[...v]])}));
     return json.loads(result.stdout)
 
 
+def verified_reference(root):
+    script = '''
+import {readFile} from 'node:fs/promises';
+const {loadPopulationReference}=await import(process.argv[1]);
+const d=await loadPopulationReference(async url=>new Response(await readFile(url)));
+console.log(JSON.stringify({...d,index:[...d.index].map(([k,v])=>[k,[...v]])}));
+'''
+    result = subprocess.run(['node', '--input-type=module', '-e', script,
+                             (root / 'atlas/population-reference.mjs').as_uri()],
+                            check=True, capture_output=True, text=True, timeout=30)
+    return json.loads(result.stdout)
+
+
 def module(source):
     return 'data:text/javascript;base64,' + base64.b64encode(source.encode()).decode()
 
@@ -103,9 +116,11 @@ def run(root, executable):
         adapter = 'export {timeline,segments} from ' + json.dumps(module(original)) + ';\n'
         adapter += 'const fixtures=' + json.dumps(catalogs) + ';\n'
         adapter += '''export async function loadGlobal(files){const name=files[0]?.webkitRelativePath.split('/')[0];if(!Object.hasOwn(fixtures,name))throw Error('synthetic rejection');const d=fixtures[name];return {...d,index:new Map(d.index.map(([k,v])=>[k,new Map(v)]))};}'''
+        reference = 'const d=' + json.dumps(verified_reference(root)) + ';\n'
+        reference += 'export async function loadPopulationReference(){return {...d,index:new Map(d.index.map(([k,v])=>[k,new Map(v)]))};}'
         baseline = module((atlas / 'backtest.mjs').read_text(encoding='utf-8'))
         rolling = module((atlas / 'rolling-backtest.mjs').read_text(encoding='utf-8').replace("'./backtest.mjs'", json.dumps(baseline)))
-        for name, url in [('demography.mjs', module(adapter)), ('backtest.mjs', baseline), ('rolling-backtest.mjs', rolling)]:
+        for name, url in [('population-reference.mjs', module(reference)), ('demography.mjs', module(adapter)), ('backtest.mjs', baseline), ('rolling-backtest.mjs', rolling)]:
             spec = "'./" + name + "'"
             assert ui.count(spec) == 1
             ui = ui.replace(spec, json.dumps(url))
@@ -125,7 +140,18 @@ def run(root, executable):
                 def load(name):
                     page.locator('#folder').set_input_files(str(folders[name]))
                     page.locator('#controls').wait_for(state='visible', timeout=10000)
-                assert page.locator('#controls').is_hidden()
+                page.locator('#controls').wait_for(state='visible', timeout=10000)
+                assert page.locator('#a option').count() == 265
+                assert page.locator('#rows tr').count() == 66
+                assert '49,355,143' in page.locator('#summary').inner_text()
+                assert '17,460 values' in page.locator('#status').inner_text()
+                page.locator('#b').select_option('WLD')
+                assert '8,215,424,893' in page.locator('#summary').inner_text()
+                page.locator('#btRun').click()
+                assert 'Compound: MAE' in page.locator('#btSummary').inner_text()
+                assert 'MAPE 0.96%' in page.locator('#btSummary').inner_text()
+                assert 'does not retain original WDI observation-status flags' in page.locator('#btSummary').inner_text()
+                print('PASS: real historical reference and default backtest')
                 load('long')
                 assert page.locator('#rows tr').count() == 11
                 assert 'Synthetic test data' in page.locator('#credits').inner_text()
@@ -165,12 +191,15 @@ def run(root, executable):
                 assert 'Rejected: synthetic rejection' in page.locator('#status').inner_text()
                 load('long')
                 assert page.locator('#btRun').is_enabled() and page.locator('#rollRun').is_enabled()
+                page.locator('#referenceRun').click()
+                page.wait_for_function("document.getElementById('status').textContent.includes('17,460 values')")
+                assert page.locator('#rows tr').count() == 66
                 assert not errors, errors
                 print('PASS: rejected import and recovery')
                 context.close()
             finally:
                 browser.close()
-    print('6/6 offline population browser cases passed; actual browser file checks and HTTP navigation NOT tested.')
+    print('7/7 offline population browser cases passed; actual browser file checks and HTTP navigation NOT tested.')
 
 
 if __name__ == '__main__':
