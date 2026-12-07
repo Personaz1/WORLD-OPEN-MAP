@@ -12,6 +12,8 @@ The code in this repository (HTML, CSS, JavaScript, Python build/validation scri
 - **Earth texture** — `vendor/earth.jpg` is a public-domain Blue Marble-style equirectangular image (NASA Visible Earth / Blue Marble derivation, via the webgl-earth sample collection). NASA material is generally not copyrighted; check the originating source for the specific product. The previous texture is kept as `vendor/earth_atmos_backup.jpg` for reference.
 - **Country boundaries** — `data/ne110.countries.json` is derived from Natural Earth 1:110m Admin 0, which is public domain.
 - **Fonts** — system fonts only; no webfont is embedded.
+- **H3 / h3-js 4.4.0** — Apache-2.0. Vendored browser ES module in vendor/h3-js.mjs; license and notice in vendor/h3-LICENSE and vendor/h3-NOTICE.
+- **Strategy reference places** — Natural Earth v5.1.2 populated places, airports and ports, public domain; source pins and terms in the generated catalog and docs/strategy-world.md.
 
 ## Measurement data
 

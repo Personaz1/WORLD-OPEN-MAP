@@ -7,19 +7,19 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 # No directory listing, wildcard directory rules, or arbitrary local file reads.
-ATLAS = '''index.html atlas.js strategy-map.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
+ATLAS = '''index.html atlas.js strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
 compute-ui.mjs compute.html compute.mjs demography-ui.mjs demography.html
 demography.mjs energy-model.mjs energy-ui.mjs energy.html flow-sample.mjs
 globe-geo.mjs globe.mjs grid-balance.mjs linked-scenario.mjs rolling-backtest.mjs
 scenario-engine.mjs scenario-ui.mjs scenario.html sensitivity.mjs systems.mjs
 temporal.mjs world-graph-ui.mjs world-graph.html world-graph.mjs
-samples/cbs-datacenter-annual.json samples/cso-datacenter-selected.json
+samples/strategy-places.json samples/cbs-datacenter-annual.json samples/cso-datacenter-selected.json
 samples/electricity-integral-minimal.json samples/energy-per-person-minimal.json
 samples/urban-internet-minimal.json population-reference.mjs population-map.mjs gdp-reference.mjs
 samples/population-reference.json samples/gdp-reference.json samples/real-gdp-reference.json annual-state.mjs real-gdp-reference.mjs ember-yearly.mjs samples/ember-yearly.json wdi-trade.mjs samples/wdi-trade.json eurostat-pairs.mjs electricity-pairs-ui.mjs electricity-pairs.html samples/eurostat-electricity-pairs.json baci-pairs.mjs merchandise-pairs-ui.mjs merchandise-pairs.html samples/baci-pairs-2023.json civil-graph.mjs civil-graph-ui.mjs civil-graph.html identity-registry.mjs identity-registry-ui.mjs identity-registry.html samples/identity-registry.json'''.split()
 ASSETS = frozenset(['atlas/' + name for name in ATLAS] + [
     'index.html', 'app.js', 'data/ne110.countries.json', 'data/map.json',
-    'data/sources.json', 'vendor/three.module.js', 'vendor/earth.jpg',
+    'data/sources.json', 'vendor/three.module.js', 'vendor/earth.jpg', 'vendor/h3-js.mjs',
 ])
 TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
          '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json',
