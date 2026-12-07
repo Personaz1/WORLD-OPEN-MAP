@@ -14,6 +14,8 @@ The code in this repository (HTML, CSS, JavaScript, Python build/validation scri
 - **Fonts** — system fonts only; no webfont is embedded.
 - **H3 / h3-js 4.4.0** — Apache-2.0. Vendored browser ES module in vendor/h3-js.mjs; license and notice in vendor/h3-LICENSE and vendor/h3-NOTICE.
 - **Strategy reference places** — Natural Earth v5.1.2 populated places, airports and ports, public domain; source pins and terms in the generated catalog and docs/strategy-world.md.
+- **ETOPO1 relief** — NOAA NGDC/NCEI, ice-sheet-surface grid via CoastWatch ERDDAP; free reuse and redistribution, not intended for legal use (source terms linked in strategy-terrain.json). Subsampled at every 15th grid node; no averaging.
+- **Matthews natural vegetation and cultivation** — NASA GISS, original 1983 publication, dataset DOI 10.5065/6RCB-YJ96; NCAR GDEX lists CC BY 4.0. Packed source values with separate ocean/mask and undefined codes; not modern land cover.
 
 ## Measurement data
 

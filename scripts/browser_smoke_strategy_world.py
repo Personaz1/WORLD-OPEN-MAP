@@ -1,5 +1,6 @@
 """Browser acceptance for native H3 strategy workspace and real reference places."""
 import argparse
+import hashlib
 from pathlib import Path
 import subprocess
 import sys
@@ -39,6 +40,28 @@ def run(chrome):
                 assert "Madrid · city" in page.locator("#strategyTileObjects").inner_text()
                 assert page.locator("#strategyZoomTile").is_disabled()
                 assert "km²" in page.locator("#strategyTileFacts").inner_text()
+                page.select_option("#strategyTerrain", "elevation")
+                page.wait_for_function("document.querySelector('#strategyTerrainStatus').textContent.includes('source grid 0.25°')")
+                canvas = page.locator("#canvas")
+                relief = hashlib.sha256(canvas.screenshot()).hexdigest()
+                assert "Source context at the H3 center" in page.locator("#strategyTileTerrain").inner_text()
+                assert "Source 0.25°" in page.locator("#strategyTileTerrain").inner_text()
+                assert "Negative elevations" in page.locator("#strategyTerrainLegend").inner_text()
+                page.select_option("#strategyTerrain", "vegetation")
+                assert "archival 1983" in page.locator("#strategyTerrainStatus").inner_text()
+                vegetation = hashlib.sha256(canvas.screenshot()).hexdigest()
+                page.select_option("#strategyTerrain", "cultivation")
+                crop = hashlib.sha256(canvas.screenshot()).hexdigest()
+                assert len({relief, vegetation, crop}) == 3
+                assert "75% cultivated" in page.locator("#strategyTileTerrain").inner_text()
+                assert "not modern land cover" in page.locator("#strategyTerrainLegend").inner_text()
+                page.locator("#worldYear").evaluate("(e)=>{e.value='1960';e.dispatchEvent(new Event('input'))}")
+                assert "independent of world year" in page.locator("#strategyTerrainStatus").inner_text()
+                page.select_option("#layer", "population")
+                assert "Physical raster paused" in page.locator("#strategyTerrainStatus").inner_text()
+                page.select_option("#strategyTerrain", "elevation")
+                assert page.locator("#layer").input_value() == "boundaries"
+                print("PASS three physical source rasters, H3 context, archive-year separation and thematic pause")
                 page.locator("#strategyWorldToggle").click()
                 assert page.locator("#strategyWorldControls").is_hidden()
                 assert page.locator("#mapModeTitle").inner_text() == "EARTH / OBSERVATION MODE"

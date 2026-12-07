@@ -15,3 +15,14 @@ Vendored H3: https://registry.npmjs.org/h3-js/-/h3-js-4.4.0.tgz. Package SHA-512
 
 ## Explicit limits
 Reference points are undated cartographic records, not evidence of existence or activity during the selected historical year. Counts are catalog counts, not a census or proof of absence. National GDP, population and electricity totals are not allocated to hex cells. The grid does not replace source geometry. H3 and static point markers currently use the flat map; the existing 3D globe remains separate. No automatic geographic joins to BACI/Eurostat statistical areas are made: the identity registry is review-only. Future terrain, resource extraction, industrial and energy facilities require admitted source records; simulation remains separate from observations.
+
+
+## Physical world source rasters
+Three independently pinned rasters are loaded only in Strategy mode:
+- NOAA ETOPO1 ice-sheet surface: 1,038,961 retained nodes, quarter-degree spacing, 1441 × 721 inclusive endpoints. Every 15th one-arc-minute source node; no cell average. Values in metres, including bathymetry. Source CSV SHA-256 and redistribution terms in archive.
+- Elaine Matthews / NASA GISS natural vegetation: 64,800 original 1° cells. Class codes preserved; palette groups related classes only for display.
+- Matthews cultivation intensity: 64,800 original 1° cells, five publisher classes (0, 20, 50, 75, 100 percent). The original publication is 1983, exact reference year unspecified; neither source represents present-day land use. Publisher ocean/mask and undefined states remain distinct, not zero cultivation.
+
+The builder scripts/build_strategy_terrain.py validates the three source file hashes and exact grid alignment. It preserves NOAA signed 16-bit integers and GISS categorical bytes, with separate checksums and metadata. The browser verifies the complete package before rendering. Reproduce using the URLs and filenames in the builder and compare the generated archive SHA-256. Attribution and terms in DATA-LICENSES.md.
+
+The renderer displays the native source raster without smoothing. Terrain colors are not classified H3 land areas. Selecting a hex shows source context at its center: nearest retained NOAA node and containing GISS pixel, including original coordinates and whether that source center lies inside the hex. No coarse raster is falsely upsampled to R6 measurements. The physical raster pauses for national thematic choropleths; selecting a physical layer returns to geographic boundaries. The selected world year never changes these static or archival source records. Modern land cover, crop production, hydrology and finer DEM tiles remain separate acquisition tasks.
