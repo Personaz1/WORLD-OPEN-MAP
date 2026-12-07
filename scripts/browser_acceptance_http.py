@@ -342,7 +342,8 @@ def run(root, chrome):
                 page.wait_for_function("document.querySelector('#cameraStatus').textContent.includes('context lost')", timeout=10000)
                 assert page.locator('#canvas').is_visible()
                 assert canvas.is_hidden()
-                assert page.locator('#cameraMode option[value=globe]').is_disabled()
+                assert page.locator('#cameraMode option[value=globe]').evaluate('(option) => option.disabled === true')
+                assert page.locator('#cameraMode').input_value() == 'flat'
                 assert page.locator('#countryName').inner_text() == 'Spain'
                 assert page.locator('#layer').input_value() == 'real-gdp'
                 assert page.locator('#worldYear').input_value() == '1960'
