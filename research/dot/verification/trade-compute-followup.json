@@ -1,0 +1,38 @@
+{
+  "checked_date_utc": "2026-12-07",
+  "wdi_api": {
+    "template": "https://api.worldbank.org/v2/country/ESP;DEU;KOR;BRA/indicator/{id}?source=2&date=2019:2023&format=json&per_page=50",
+    "lastupdated": "2026-11-11",
+    "http_for_each": 200,
+    "rows_for_each": 20,
+    "numeric_for_each": 20,
+    "bytes_by_series": {
+      "TX.VAL.ICTG.ZS.UN": 4601,
+      "TM.VAL.ICTG.ZS.UN": 4540,
+      "TX.VAL.MRCH.CD.WT": 4541,
+      "TM.VAL.MRCH.CD.WT": 4541
+    }
+  },
+  "wdi_csv_zip": {
+    "url": "https://databank.worldbank.org/data/download/WDI_CSV.zip",
+    "http": 206,
+    "bytes_read": 64,
+    "full_bytes_reported": 282495540,
+    "zip_signature": true,
+    "status": "prefix_only"
+  },
+  "ember_yearly": {
+    "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+    "http": 200,
+    "bytes_read": 32768,
+    "complete_rows_in_prefix": 244,
+    "status": "prefix_only"
+  },
+  "eurostat_flows": {
+    "template": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{id}?lang=en&geo=ES&partner=FR&siec=E7000&unit=GWH&time=2024",
+    "updated": "2026-10-22T23:00:00+0200",
+    "http_for_each": 200,
+    "numeric_values_for_each": 1,
+    "bytes_by_series": {"nrg_ti_eh": 3551, "nrg_te_eh": 3563}
+  }
+}
