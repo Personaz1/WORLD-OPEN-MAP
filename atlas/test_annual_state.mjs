@@ -1,3 +1,4 @@
+import {decodeTrade} from './wdi-trade.mjs';
 import {decodeEmberYearly} from './ember-yearly.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -51,4 +52,15 @@ test('conditional demand per real GDP uses same year, positive real denominator 
   for(const bad of [{...g,value:0},{...g,unit:'current_USD'},{...g,api_obs_status:'F'},{...g,year:2024}])assert.equal(conditionalDemandPerRealGdp(e,bad,2025),null);
   assert.equal(conditionalDemandPerRealGdp({...e,demand:null},g,2025),null);
   assert.equal(conditionalDemandPerRealGdp({...e,demand:0},g,2025),0);
+});
+
+test('trade joins shared year without replacing missing or independent economic series',async()=>{
+ const trade=decodeTrade(await read('./samples/wdi-trade.json'));
+ const state=annualSnapshot(geo,{...catalogs,trade},2025);
+ const r=state.trade.matched.get('ESP');
+ assert.equal(r.exports,698476476631.372);assert.equal(r.balance,r.exports-r.imports);
+ assert.equal(state.trade.matched.size,122);
+ assert.equal(state.population.matched.get('ESP').value,49355143);
+ assert.equal(annualSnapshot(geo,{...catalogs,trade},1959).trade.matched.size,0);
+ assert.equal(annualSnapshot(geo,catalogs,2025).trade.matched.size,0);
 });

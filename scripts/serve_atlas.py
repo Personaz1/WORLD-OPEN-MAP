@@ -14,7 +14,7 @@ temporal.mjs world-graph-ui.mjs world-graph.html world-graph.mjs
 samples/cbs-datacenter-annual.json samples/cso-datacenter-selected.json
 samples/electricity-integral-minimal.json samples/energy-per-person-minimal.json
 samples/urban-internet-minimal.json population-reference.mjs population-map.mjs gdp-reference.mjs
-samples/population-reference.json samples/gdp-reference.json samples/real-gdp-reference.json annual-state.mjs real-gdp-reference.mjs ember-yearly.mjs samples/ember-yearly.json'''.split()
+samples/population-reference.json samples/gdp-reference.json samples/real-gdp-reference.json annual-state.mjs real-gdp-reference.mjs ember-yearly.mjs samples/ember-yearly.json wdi-trade.mjs samples/wdi-trade.json'''.split()
 ASSETS = frozenset(['atlas/' + name for name in ATLAS] + [
     'index.html', 'app.js', 'data/ne110.countries.json', 'data/map.json',
     'data/sources.json', 'vendor/three.module.js', 'vendor/earth.jpg',

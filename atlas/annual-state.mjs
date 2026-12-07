@@ -1,3 +1,4 @@
+import {tradeJoin} from './wdi-trade.mjs';
 import {emberJoin} from './ember-yearly.mjs';
 import {populationJoin} from './population-map.mjs';
 import {gdpJoin} from './gdp-reference.mjs';
@@ -8,10 +9,10 @@ export function annualExtent(catalogs){
   const available=Object.values(catalogs).filter(d=>d&&Number.isInteger(d.first)&&Number.isInteger(d.last)&&d.first<=d.last);
   return available.length?[Math.min(...available.map(d=>d.first)),Math.max(...available.map(d=>d.last))]:null;
 }
-export function annualSnapshot(boundaries,{population,nominalGdp,realGdp,electricity},year){
+export function annualSnapshot(boundaries,{population,nominalGdp,realGdp,electricity,trade},year){
   if(!Number.isInteger(year))throw Error('Expected integer calendar year');
   const state={year,population:populationJoin(boundaries,population,year),
-    nominalGdp:gdpJoin(boundaries,nominalGdp,year),realGdp:realGdpJoin(boundaries,realGdp,year),electricity:emberJoin(boundaries,electricity,year)};
+    nominalGdp:gdpJoin(boundaries,nominalGdp,year),realGdp:realGdpJoin(boundaries,realGdp,year),electricity:emberJoin(boundaries,electricity,year),trade:tradeJoin(boundaries,trade,year)};
   state.conditionalDemandPerRealGdp=new Map();
   for(const [code,e] of state.electricity.matched){
     const g=state.realGdp.matched.get(code);
