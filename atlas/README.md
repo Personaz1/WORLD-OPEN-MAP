@@ -119,3 +119,20 @@ Optional local reproduction with Python Playwright and installed Chromium:
     python3 scripts/browser_smoke_graph.py --chromium /usr/bin/chromium
 
 This checks DOM/SVG interaction with attributed real samples, not their independent upstream measurement validity or a full world graph. The 3D globe, live HTTP navigation and complete real population archive in Chromium remain separate verification gates. No paid API, main/research branch modification or deployment.
+
+## Camera lifecycle and WebGL loss fallback — 2026-12-07
+
+World Command now uses camera-controller.mjs to isolate camera availability from the map, selected territory, year and data state. The globe option stays disabled during initialization; when successful, the globe opens as before. If initialization fails or the canvas emits webglcontextlost, the controller clears the active renderer, disables the globe option and redraws the flat map. Reloading is the explicit recovery path; there is no automatic WebGL restoration or reinitialization. A late renderer arriving after context loss is shut down, and a shutdown exception cannot prevent flat fallback. GlobeView.stop() cancels pending animation, detaches pointer listeners and ResizeObserver, disposes scene geometry/materials and texture/renderer, and prevents further rendering or picking. This is a conservative availability decision; the camera code does not clear or replace population data, layer selection or selected territory.
+
+Actual verification:
+- Node.js 22.16.0: 4/4 camera-controller tests passed (initialization rejection, successful/mock renderer and switches, repeated context loss, asynchronous loss, shutdown exception).
+- Chromium via Playwright: 3/3 camera-controller DOM cases passed on an isolated test document with actual canvas 2D pixel readback, preserved test year/territory controls, disabled globe option and no page errors. Native WebGL context acquisition returned false in this environment; successful initialization and context loss were simulated using a stand-in renderer and a dispatched event. This is not a full World Command browser test.
+- Separate direct Chromium probes returned false for WebGL and WebGL2 even with SwiftShader flags. No actual 3D frame, raycast picking, globe population texture or GPU resource release verified.
+- Fetched exact committed GlobeView class and atlas.js parsed in JS isolate after adapting static imports; invoked GlobeView.stop() on a mocked instance twice, confirming the expected resource callbacks fire once and stopped renderer methods return without invoking graphics code. No assertion about real GPU disposal.
+
+Exact locally executed file blobs: camera-controller.mjs 4949bf6bd635336be522ba4cebdf149346701e23, test_camera_controller.mjs 5dfe6d56b5c7f459f5ea151d7357bf1f540f87e2, browser_smoke_camera.py 3cf065157dd63a8a37e7405a91cbb3ed38219d42. Integrated atlas.js e8edd1aae7413e23921aec006d943828db60169e and globe.mjs 8267388f471846d8caf3fee109c379eff3074a1b were checked from GitHub. Added module to the local asset allowlist and baseline test inventory.
+
+    node --test atlas/test_camera_controller.mjs
+    python3 scripts/browser_smoke_camera.py --chromium /usr/bin/chromium
+
+Actual 3D acceptance still requires a WebGL-capable browser on a complete checkout: render the real geometry and population archive, test map/globe territory selection, year changes, camera drag/zoom and deliberate native context loss. Full HTTP/browser regression remains outstanding. No paid API, Work, Codex, public deployment or modification of main/research/dot.
