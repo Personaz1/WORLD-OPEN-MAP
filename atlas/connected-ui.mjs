@@ -1,3 +1,5 @@
+import {attachEnergyAccounts,energyExpansion,ENERGY_MEANING} from './energy-metabolism.mjs';
+import {symbolHeight} from './world-layers.mjs';
 import {loadGeology,geologicalContext,GEOLOGY_MEANING} from './geology.mjs';
 import {territoryStories} from './world-meaning.mjs';
 import {DEVELOPMENT,loadDevelopment,attachDevelopment} from './development.mjs';
@@ -19,12 +21,19 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  const $=id=>doc.getElementById(id),node=(tag,t='')=>{const el=doc.createElement(tag);el.textContent=t;return el;};
  for(const id of ['connectedControls','connectedBanner','connectedTab'])$(id).hidden=false;
  createInventoryPanel(doc);
- let archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null,referenceMinerals=null,referenceTopology=null;
+ let archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null,referenceMinerals=null,referenceTopology=null,energyTarget=null,energyYear=null;
  function tab(){$('connectedTab').click();}
  function invalidate(){lastKey='';redraw();}
  for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban','connectedGeology','connectedGeologyCode'])$(id).addEventListener('change',invalidate);
  $('connectedShock').addEventListener('input',()=>{shockTarget=context?.boundaries?.find(f=>f.properties===context.selected)?.id;shockYear=world?.year;invalidate();});
  $('connectedReset').onclick=()=>{$('connectedShock').value='0';shockTarget=null;shockYear=null;invalidate();};
+ for(const key of ['connectedAdditionalDemand','connectedAdditionalSupply'])$(key).addEventListener('input',()=>{
+  const id=context?.boundaries?.find(f=>f.properties===context.selected)?.id;
+  if(!world?.territories.get(id)?.energyAccount)return;
+  if(energyTarget!==id){const changed=$(key).value;$('connectedAdditionalDemand').value='0';$('connectedAdditionalSupply').value='0';$(key).value=changed;}
+  energyTarget=id;energyYear=world.year;invalidate();
+ });
+ $('connectedEnergyReset').onclick=()=>{energyTarget=null;energyYear=null;$('connectedAdditionalDemand').value='0';$('connectedAdditionalSupply').value='0';invalidate();};
  $('connectedBaseline').onclick=()=>{$('worldYear').value='2023';$('worldYear').dispatchEvent(new Event('input'));};
  $('connectedExit').onclick=()=>{location.href=location.pathname+'?presentation=1';};
  function pick(id){const p=topology?.objects.get(id)??topology?.unlocated.get(id);if(!p)return;if(p.kind==='deposit'&&p.lon!==null){$('connectedGeology').checked=true;if($('connectedGeologyCode').value&&!p.attributes.codes.includes($('connectedGeologyCode').value))$('connectedGeologyCode').value='';}if(p.lon!==null)focus([p.lon,p.lat]);const f=topology.features.get(p.territory);if(f)select(f.properties);objectId=id;lastKey='';tab();redraw();}
@@ -51,7 +60,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
      for(const [code,r] of m.rows){const t=world.territories.get(topology.byCode.get(code));if(t){if(!t.mineralRecords)t.mineralRecords=[];t.mineralRecords.push(r);}}
     }
    }
-   attachDevelopment(world,archives.development);
+   attachDevelopment(world,archives.development);attachEnergyAccounts(world);
    lastState=sk;lastKey='';}
   if(archives.minerals&&referenceTopology!==topology){
    const records=new Map();
@@ -64,12 +73,14 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   const id=next.boundaries.find(f=>f.properties===next.selected)?.id;
   if(objectId&&topology.objects.get(objectId)?.territory&&topology.objects.get(objectId).territory!==id)objectId=null;
   if(shockYear!==null&&shockYear!==world.year){shockTarget=null;shockYear=null;$('connectedShock').value='0';}
+  if(energyYear!==null&&energyYear!==world.year){energyTarget=null;energyYear=null;$('connectedAdditionalDemand').value='0';$('connectedAdditionalSupply').value='0';}
+  const additionalDemand=Number($('connectedAdditionalDemand').value),additionalSupply=Number($('connectedAdditionalSupply').value);
   const fraction=Number($('connectedShock').value)/100;
   const target=shockTarget??id;
   const metricsEnabled=[['population','connectedPopulation'],['realGdp','connectedEconomy'],['generation','connectedEnergy'],['electricityAccess','connectedAccess'],['internet','connectedInternet'],['ppp','connectedPPP'],['longevity','connectedLongevity'],['urban','connectedUrban']].filter(([,key])=>$(key).checked).map(([key])=>key);
   const placesEnabled=[['city','connectedObjects'],['airport','connectedAirports'],['port','connectedPorts'],['deposit','connectedGeology']].filter(([,key])=>$(key).checked).map(([key])=>key);
   const geologyCode=$('connectedGeologyCode').value||null;
-  const k=JSON.stringify([metricsEnabled,placesEnabled,geologyCode,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
+  const k=JSON.stringify([energyTarget,additionalDemand,additionalSupply,metricsEnabled,placesEnabled,geologyCode,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
   if(k===lastKey)return scene;lastKey=k;
   const scenario=target&&world.territories.has(target)?shockImports(world,target,fraction):null;
   const edges=selectWorldEdges(world,id,$('connectedFlows').value,5);
@@ -81,7 +92,9 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
    for(const e of major)if(!edges.some(x=>x.id===e.id))edges.push(e);
   }
   const layers=composeWorldLayers(world,{selectedId:id,metrics:metricsEnabled,mineral:$('connectedMineralLayer').checked,places:placesEnabled,allSymbols:$('connectedAllSymbols').checked,objectId,mineralReference,geologyCode});
-  scene={...layers,surface:$('connectedSurface').value,terrain:archives.terrain??null,edges:edges.map(e=>({...e,start:world.territories.get(e.source).anchor,end:world.territories.get(e.target).anchor,modeled:scenario?.affected.get(e.id)??null})),grid:$('connectedGrid').checked,motion:$('connectedMotion').checked,selectedId:id,world};
+  const energyNode=world.territories.get(energyTarget),energyScenario=energyNode?.energyAccount&&(additionalDemand||additionalSupply)?energyExpansion(energyNode.energyAccount,{additionalDemandTWh:additionalDemand,additionalWindSolarTWh:additionalSupply}):null;
+  if(energyScenario&&energyNode.anchor)for(const [key,v,color,offset] of [['modeledDemand',additionalDemand,0xffabce,-3],['modeledSupply',additionalSupply,0xc3ff96,-2]])if(v>0)layers.symbols.push({id:energyTarget+':'+key,territory:energyTarget,key,anchor:energyNode.anchor,value:v,unit:'TWh/year increment',color,offset,height:symbolHeight(v,1),year:world.year,kind:'hypothetical'});
+  scene={...layers,surface:$('connectedSurface').value,terrain:archives.terrain??null,edges:edges.map(e=>({...e,start:world.territories.get(e.source).anchor,end:world.territories.get(e.target).anchor,modeled:scenario?.affected.get(e.id)??null})),grid:$('connectedGrid').checked,motion:$('connectedMotion').checked,selectedId:id,world,energyScenario};
   const t=world.territories.get(id),c=world.coverage;
   const counts=Object.entries(layers.counts).map(([key,v])=>key+': '+v.rendered+'/'+v.eligible);
   $('connectedLayerStatus').textContent=layers.objects.filter(p=>p.kind!=='deposit').length.toLocaleString('en')+' enabled place records · '+layers.objects.filter(p=>p.kind==='deposit').length.toLocaleString('en')+' enabled geological points · '+scene.edges.length+' displayed links · '+(counts.join(' · ')||'no territory symbols')+($('connectedMineralLayer').checked?' · USGS '+(mineralReference?.year??world.year)+' reference marks':'')+(scene.surface!=='reference'&&!scene.terrain?' · surface unavailable':'');
@@ -95,6 +108,28 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   const metrics=$('connectedMetrics');metrics.replaceChildren();
   if(t)for(const [label,value,unit] of [['Population',t.metrics.population,'people'],['Real GDP',t.metrics.realGdp,'2015 USD'],['Generation',t.metrics.generation,'TWh'],['Demand',t.metrics.demand,'TWh'],['Generation − demand',t.derived.annualElectricityDifference,'TWh'],['Exports (goods/services)',t.metrics.exports,'USD'],['Imports (goods/services)',t.metrics.imports,'USD'],['Resource rents',t.resourceRents?.value,'% GDP']])row(metrics,label,n(value,unit));
   if(fraction&&scenario&&id!==target&&scenario.suppliers.has(id))row(metrics,'Modeled supplier export change',n(scenario.suppliers.get(id),'USD FOB'));
+  const energy=$('connectedEnergyAccount');energy.replaceChildren();
+  $('connectedAdditionalDemand').disabled=$('connectedAdditionalSupply').disabled=!t?.energyAccount;
+  $('connectedEnergyAssumptions').textContent=(energyScenario?'Scenario for '+energyNode.name+' · '+world.year:'Select a territory with annual electricity observations')+' · demand +'+additionalDemand+' TWh · wind/solar +'+additionalSupply+' TWh.';
+  const a=t?.energyAccount;
+  if(a){
+   energy.append(node('p',ENERGY_MEANING.story));
+   const account=node('div');
+   for(const [label,v,unit] of [['Generation',a.generation,'TWh'],['Reported net imports (signed)',a.netImports,'TWh'],['Reported demand',a.demand,'TWh'],['Generation + net imports − demand',a.balance,'TWh'],['Fuel-mix sum − reported generation',a.mixDifference,'TWh'],['Fossil generation',a.fossilTWh,'TWh'],['Low-carbon generation (incl. nuclear)',a.lowCarbonTWh,'TWh'],['Low-carbon share',a.lowCarbonShare,'%'],['Installed generation capacity',a.capacityGW,'GW'],['Generation emissions',a.emissionsMtCO2e,'MtCO2e'],['Generation carbon intensity',a.carbonIntensity,'gCO2e/kWh'],['Demand per person',a.demandPerPersonKWh,'kWh/person'],['Demand per real GDP',a.demandPerRealGdp,'kWh/2015 USD']])row(account,label,n(Math.abs(v??1)<1e-10?0:v,unit));
+   energy.append(account);
+   const mix=node('details');mix.append(node('summary','Fuel mix · nine source categories'));
+   for(const [fuel,v] of Object.entries(a.mix))row(mix,fuel,n(v,'TWh'));energy.append(mix);
+   const reports=node('details');reports.append(node('summary','Mapped bilateral reports · separate perspectives'));
+   for(const [label,v] of [['Incoming · exporter report',a.bilateral.incomingExporter],['Incoming · importer report',a.bilateral.incomingImporter],['Outgoing · exporter report',a.bilateral.outgoingExporter],['Outgoing · importer report',a.bilateral.outgoingImporter]])row(reports,label,n(v,'TWh'));
+   reports.append(node('small','Partial EU-27 mapped positive edges only. Reporter totals are distinct; not national net imports.'));energy.append(reports);
+   const source=node('a','Ember yearly electricity data');source.href=ENERGY_MEANING.source;source.target='_blank';source.rel='noopener noreferrer';energy.append(source,node('p',ENERGY_MEANING.limits));
+  }else energy.append(node('p','No admitted electricity observation for selected territory/year.'));
+  const model=$('connectedEnergyScenario');model.replaceChildren();
+  if(energyScenario){
+   model.append(node('h3','Annual energy scenario · '+energyNode.name),node('p','Hypothetical increments; observed account unchanged.'));
+   for(const [label,v,unit] of [['Additional demand',additionalDemand,'TWh'],['Additional wind/solar',additionalSupply,'TWh'],['Incremental supply required',energyScenario.incrementalSupplyRequiredTWh,'TWh'],['Incremental excess',energyScenario.incrementalExcessTWh,'TWh'],['Modeled generation',energyScenario.generationTWh,'TWh'],['Modeled demand',energyScenario.demandTWh,'TWh'],['Modeled annual residual',energyScenario.modeledResidualTWh,'TWh'],['Modeled low-carbon share',energyScenario.lowCarbonShare,'%']])row(model,label,n(Math.abs(v??1)<1e-10?0:v,unit));
+   model.append(node('small',energyScenario.scope));
+  }
   const dev=$('connectedDevelopment');dev.replaceChildren();
   if(t)for(const [key,spec] of Object.entries(DEVELOPMENT)){const r=t.development?.[key],card=node('details');card.append(node('summary',spec.label+' · '+n(r?.value,spec.unit)),node('p',world.year+' · '+(r?.status??'source unavailable').replaceAll('_',' ')));if(r?.source){card.append(node('p',r.source.comparability),node('small',r.source.attribution));const a=node('a','WDI indicator and source');a.href=r.source.indicator_url;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}dev.append(card);}
   const stories=$('connectedStories');stories.replaceChildren();
@@ -132,5 +167,5 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   return scene;
  }
  Promise.allSettled(Object.entries({places:loadStrategyPlaces,registry:loadIdentityRegistry,trade:loadBaciPairs,electricity:loadElectricityPairs,minerals:loadMinerals,terrain:loadStrategyTerrain,development:loadDevelopment,geology:loadGeology}).map(async ([key,load])=>{archives[key]=await load();if(key==='geology'){for(const code of archives.geology.codes){const o=node('option',code);o.value=code;$('connectedGeologyCode').append(o);}}})).then(()=>{loaded=true;invalidate();});
- return {sync,pick,caption:()=>('WORLD STATE / '+(world?.year??'—')+(Number($('connectedShock').value)>0?' / HYPOTHETICAL EXPOSURE':' / OBSERVATIONS'))};
+ return {sync,pick,caption:()=>('WORLD STATE / '+(world?.year??'—')+(Number($('connectedShock').value)>0||scene?.energyScenario?' / HYPOTHETICAL SCENARIO':' / OBSERVATIONS'))};
 }
