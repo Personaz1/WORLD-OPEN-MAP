@@ -1,5 +1,6 @@
 // Regional narrative inside the existing Earth, not a second map or a measured flow model.
 // Rounded public-place reference anchors; no engineering alignment, route geometry or individual movement.
+import {MUNICIPAL_POPULATION,POPULATION_SOURCE,populationSummary,populationDiameter,formatPopulation} from './regional-population.mjs';
 const BUS='https://turismo.torrevieja.es/es/planifica/como-desplazarse',AENA='https://www.aena.es/es/alicante-elche-miguel-hernandez/como-llegar/autobus.html',SALT='https://turismo.torrevieja.es/es/que-hacer/las-salinas',PARK='https://turismo.torrevieja.es/es/poi/parque-natural-de-las-lagunas-de-la-mata-torrevieja',AIR='https://www.aena.es/es/aerolineas/aeropuertos-y-destinos/nuestros-aeropuertos/alicante-elche-miguel-hernandez.html';
 const WATER='https://www.chsegura.es/es/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-tramita-la-peticion-de-la-MCT-de-20-hm3-de-agua-para-abastecimiento-procedentes-de-la-desaladora-de-Torrevieja/',DESAL='https://www.acuamed.es/actuaciones/alicante-planta-desaladora-para-garantizar-los-regadios-del-trasvase-tajo-segura-torrevieja/',RIVER='https://www.orihuela.es/servicios-basicos/medio-ambiente/el-rio-segura/',RETURN='https://www.chsegura.es/va/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-ha-venido-actuando-en-la-desembocadura-del-Rio-Segura-como-una-muestra-mas-del-compromiso-del-organismo-de-cuenca-con-la-Vega-Baja./';
 export const WATER_ALLOCATION=Object.freeze({year:2023,authorized:40,requested:20,released:20,unit:'hm³',source:WATER});
@@ -27,6 +28,9 @@ export const REGION=Object.freeze({
  stories:{
   overview:{title:'Regional network · overview',steps:[
    {title:'01 / One region, connected systems',focus:'torrevieja',links:['airport-alicante','airport-elche','airport-guardamar','airport-torrevieja','alicante-torrevieja','salt','river'],text:'The airport and intercity buses connect the coastal cities. The lower Segura ties the agricultural plain to the coast. The lagoons illustrate a distinct salt-production process. Select a place or a connection to trace its role.',fact:'8 reference places · 7 documented relationships · separate system boundaries',source:BUS,view:{center:[-.715,38.17],radius:34000}}
+  ]},
+  population:{title:'Population · municipal scale',steps:[
+   {title:'01 / Five municipalities, different scales',focus:'torrevieja',links:[],population:true,text:'Compare registered populations on 1 January 2025. Circle area represents municipal population, not urban density, visitor flows or the physical extent of a city. Select a municipality for its count and source.',fact:'Five selected municipalities · Padrón, 1 Jan 2025 · secondary transcription',source:POPULATION_SOURCE.retrieval,view:{center:[-.715,38.17],radius:34000}}
   ]},
   coast:{title:'The coast and its gateway',steps:[
    {title:'01 / Arrive in Costa Blanca',focus:'airport',links:['airport-alicante','airport-elche'],text:'The airport links the region to international travel. The C-6 and R11 connect its terminal with Alicante and Elche.',fact:'≈20 million passenger movements · 2025',source:AIR},
@@ -94,6 +98,7 @@ export class RegionalStory{
   const allocation=document.createElement('div');allocation.id='regionalAllocation';allocation.hidden=true;
   allocation.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';
   $('regionalFact').after(allocation);this.allocation=allocation;
+  const population=document.createElement('div');population.id='regionalPopulation';population.hidden=true;population.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';allocation.after(population);this.population=population;
   const nav=document.createElement('div');nav.id='regionalPlaces';nav.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin-top:8px';
   $('regionalNode').after(nav);this.nav=nav;
   const connections=document.createElement('div');connections.id='regionalConnections';connections.style.cssText='display:grid;gap:6px;margin-top:8px';nav.after(connections);this.connections=connections;
@@ -116,19 +121,20 @@ export class RegionalStory{
   const {center,radius}=frameRegion(this.story,this.index);
   this.view.scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(...center,0),radius),{offset:new C.HeadingPitchRange(C.Math.toRadians(-12),C.Math.toRadians(-67),radius*3.1),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.25});
  }
- inspect(id){if(!this.active||!REGION.nodes[id])return false;const n=REGION.nodes[id];this.selectedNode=id;this.focusButton.hidden=false;this.$('regionalNode').textContent=n.name+' · '+n.role;this.$('regionalNodeSource').href=n.source;this.$('regionalNodeSource').hidden=false;this.renderConnections(id);return true;}
+ inspect(id){if(!this.active||!REGION.nodes[id])return false;const n=REGION.nodes[id];this.selectedNode=id;this.focusButton.hidden=false;const p=MUNICIPAL_POPULATION[id],populationMode=storyStep(this.story,this.index).population;this.$('regionalNode').textContent=n.name+' · '+n.role+(p?' · '+formatPopulation(p.value)+' registered residents (1 Jan 2025)':'');this.$('regionalNodeSource').href=populationMode&&p?POPULATION_SOURCE.retrieval:n.source;this.$('regionalNodeSource').hidden=false;this.renderConnections(id);return true;}
  render(fly){
   if(!this.active)return;
   const s=storyStep(this.story,this.index),$=this.$;
   $('regionalTitle').textContent=s.title;$('regionalText').textContent=s.text;$('regionalFact').textContent=s.fact;$('regionalSource').href=s.source;$('regionalSource').hidden=this.story==='overview';
   $('regionalStep').textContent=(this.index+1)+' / '+REGION.stories[this.story].steps.length;
   $('regionalExplore').textContent=REGION.nodes[s.focus].kind==='nature'?'Explore nearby Torrevieja in 3D':'Explore this place in 3D';
-  this.elapsed=0;this.clock=null;this.renderAllocation(s);this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
+  this.elapsed=0;this.clock=null;this.renderAllocation(s);this.renderPopulation(s);this.$('legend').textContent=s.population?'Population · circle area ∝ municipal Padrón, 1 Jan 2025 · not density or traffic.':'Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.';this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
   for(const id of this.contextNodes(s)){const b=document.createElement('button');b.type='button';b.textContent=REGION.nodes[id].name;b.style.cssText='font-size:10px;padding:5px 7px';b.addEventListener('click',()=>this.inspect(id));this.nav.append(b);}
   $('regionalNode').textContent='Select a map marker or place below';$('regionalNodeSource').hidden=true;
   this.build(s);this.renderPlayback();if(fly)this.focus(s.focus);this.queueFrame();this.view.schedule();
  }
  contextNodes(step){
+  if(step.population)return new Set(Object.keys(MUNICIPAL_POPULATION));
   const ids=new Set(this.story==='overview'?Object.keys(REGION.nodes):this.story==='coast'?['alicante','airport','elche','guardamar','torrevieja']:this.story==='water'?['orihuela','guardamar','torrevieja']:['mata','rosa','torrevieja']);
   ids.add(step.focus);for(const e of REGION.links)if(step.links.includes(e.id)){ids.add(e.a);ids.add(e.b);}return ids;
  }
@@ -178,19 +184,29 @@ export class RegionalStory{
   root.append(bar,labels,node('small','Administrative allocation, 26 Apr 2023. Not measured delivery.'));
 
  }
+ renderPopulation(step){
+  const root=this.population;root.hidden=!step.population;root.replaceChildren();if(!step.population)return;
+  const {total,rows}=populationSummary();
+  const title=document.createElement('strong');title.textContent=formatPopulation(total)+' registered residents';title.style.cssText='display:block;color:#e8d5b3;font-size:18px';root.append(title);
+  const sub=document.createElement('small');sub.textContent='Sum of five selected municipalities only · 1 Jan 2025';root.append(sub);
+  for(const row of rows){const b=document.createElement('button');b.type='button';b.style.cssText='display:block;width:100%;margin-top:7px;text-align:left;padding:7px';const label=document.createElement('span');label.style.cssText='display:flex;justify-content:space-between;gap:6px;font-size:11px';const name=document.createElement('span');name.textContent=REGION.nodes[row.id].name;const value=document.createElement('strong');value.textContent=formatPopulation(row.value);label.append(name,value);const track=document.createElement('div');track.style.cssText='height:5px;margin-top:5px;background:#203c43;border-radius:3px;overflow:hidden';const fill=document.createElement('div');fill.style.cssText='height:100%;background:#7de0ce;width:'+100*row.relative+'%';track.append(fill);b.append(label,track);b.onclick=()=>this.inspect(row.id);root.append(b);}
+  const a=document.createElement('a');a.href=POPULATION_SOURCE.table;a.target='_blank';a.rel='noopener noreferrer';a.textContent='INE table 2856 (primary reference)';a.style.cssText='display:block;margin-top:9px;font-size:11px';root.append(a);
+  const note=document.createElement('small');note.textContent='Counts transcribed from INEstats; direct INE download not verified. Not a complete regional total.';root.append(note);
+ }
  build(step){
   const v=this.view,C=this.C;
   if(!this.layer)this.layer=v.scene.primitives.add(new C.PrimitiveCollection());
   this.layer.removeAll();this.motion=[];
   const points=this.layer.add(new C.PointPrimitiveCollection()),labels=this.layer.add(new C.LabelCollection({scene:v.scene})),lines=this.layer.add(new C.PolylineCollection());
-  const ids=this.contextNodes(step);
+  const ids=this.contextNodes(step),populationMax=step.population?populationSummary().max:0;
   for(const [id,n] of Object.entries(REGION.nodes)){
    if(!ids.has(id))continue;
    const linked=id===step.focus||REGION.links.some(e=>step.links.includes(e.id)&&(e.a===id||e.b===id));
    const color=id===step.focus?0xffd49a:!linked?0xa8bec5:n.kind==='nature'?0xe4a2d0:n.kind==='gateway'?0xf1c778:0x7de0ce;
    const position=C.Cartesian3.fromDegrees(...n.xy,450);
-   points.add({position,pixelSize:id===step.focus?15:linked?10:7,color:v.color(color),outlineColor:v.color(0x10232e),outlineWidth:3,id:{regional:id},disableDepthTestDistance:Infinity});
-   labels.add({position,text:n.name,font:'bold 13px sans-serif',fillColor:v.color(color),showBackground:true,backgroundColor:v.color(0x09212a,.88),backgroundPadding:new C.Cartesian2(7,4),pixelOffset:new C.Cartesian2(0,-15),verticalOrigin:C.VerticalOrigin.BOTTOM,disableDepthTestDistance:Infinity,id:{regional:id}});
+   const p=step.population?MUNICIPAL_POPULATION[id]:null,size=p?populationDiameter(p.value,populationMax):id===step.focus?15:linked?10:7;
+   points.add({position,pixelSize:size,color:v.color(color),outlineColor:v.color(0x10232e),outlineWidth:3,id:{regional:id},disableDepthTestDistance:Infinity});
+   labels.add({position,text:p?n.name+' · '+formatPopulation(p.value):n.name,font:'bold 13px sans-serif',fillColor:v.color(color),showBackground:true,backgroundColor:v.color(0x09212a,.88),backgroundPadding:new C.Cartesian2(7,4),pixelOffset:new C.Cartesian2(0,-Math.max(15,size/2+5)),verticalOrigin:C.VerticalOrigin.BOTTOM,disableDepthTestDistance:Infinity,id:{regional:id}});
   }
   for(const e of REGION.links.filter(e=>step.links.includes(e.id))){
    const a=C.Cartographic.fromDegrees(...REGION.nodes[e.a].xy),b=C.Cartographic.fromDegrees(...REGION.nodes[e.b].xy),g=new C.EllipsoidGeodesic(a,b),pos=[];

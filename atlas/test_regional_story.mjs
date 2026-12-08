@@ -32,3 +32,12 @@ test('playback requires active visible regional view and honors reduced motion',
  for(const key of ['active','playing','visible','regional'])assert.equal(playbackAllowed({...state,[key]:false}),false);
  for(const key of ['city','reduced'])assert.equal(playbackAllowed({...state,[key]:true}),false);
 });
+
+import {MUNICIPAL_POPULATION,POPULATION_SOURCE,populationSummary,populationDiameter} from './regional-population.mjs';
+test('municipal population snapshot is dated, disjoint and not a regional total',()=>{
+ const s=populationSummary();assert.equal(s.total,813435);assert.equal(s.max,366221);assert.equal(s.rows.length,5);assert.equal(POPULATION_SOURCE.date,'2025-01-01');assert.ok(POPULATION_SOURCE.evidence.includes('secondary'));assert.ok(Math.abs(s.rows.reduce((a,r)=>a+r.share,0)-1)<1e-12);for(const r of s.rows)assert.equal(REGION.nodes[r.id].kind,'city');assert.equal(MUNICIPAL_POPULATION.airport,undefined);
+ const step=storyStep('population',0);assert.equal(step.population,true);assert.deepEqual(step.links,[]);assert.ok(chapterView('population',0).radius>0);
+});
+test('population marker area follows counts and rejects invalid inputs',()=>{
+ const a=populationDiameter(100,400),b=populationDiameter(400,400);assert.equal(b,34);assert.equal(a*a/(b*b),.25);assert.equal(populationDiameter(0,400),0);assert.throws(()=>populationDiameter(401,400));assert.throws(()=>populationDiameter(1,0));assert.throws(()=>populationSummary({x:{code:'03014',value:-1}}));assert.throws(()=>populationSummary({x:{code:'03014',value:1},y:{code:'03014',value:2}}));
+});
