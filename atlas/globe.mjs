@@ -120,9 +120,9 @@ export class GlobeView {
     tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tangent);this.links.add(tip);
   }
   focus(xy){if(!xy)return;this.lon=xy[0];this.lat=Math.max(-85,Math.min(85,xy[1]));this.schedule();}
-  setConnected(scene,onPlace){
+  setConnected(scene,onPlace,onEvent){
     if(this.stopped||this.connectedScene===scene)return;
-    this.connectedScene=scene;this.onPlace=onPlace;
+    this.connectedScene=scene;this.onPlace=onPlace;this.onEvent=onEvent;
     for(const obj of [...this.connected.children]){this.connected.remove(obj);obj.geometry.dispose();obj.material.dispose();}
     this.pulses=[];this.placeGroups=[];
     if(!scene){this.schedule();return;}
@@ -144,6 +144,7 @@ export class GlobeView {
       const points=new THREE.Points(g,new THREE.PointsMaterial({color:{city:0xffe6b1,airport:0x8bcfff,port:0x69e1c4,deposit:0xd6a5ff}[kind],size:tier===0?.011:.006,transparent:true,opacity:tier===0?.9:.7,depthWrite:false}));
       this.connected.add(points);this.placeGroups.push({points,tier,kind});
     }
+    if(scene.liveEvents?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(scene.liveEvents.flatMap(p=>lonLatVector(p.lon,p.lat,1.016)),3));this.connected.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xff7357,size:.016,opacity:.95,transparent:true,depthWrite:false})));}
     // Radial bars encode territory totals independently of every other layer.
     // Small angular offsets are cartographic symbol placement, not local observations.
     const symbols=scene.symbols??[];
@@ -202,6 +203,8 @@ export class GlobeView {
     if(this.connectedScene&&this.onPlace){
       const v=hit.point.clone().normalize(),threshold=.016*this.distance;
       let best=null,dist=threshold;
+      for(const p of this.connectedScene.liveEvents??[]){const d=v.distanceTo(new THREE.Vector3(...lonLatVector(p.lon,p.lat)));if(d<dist){best=p;dist=d;}}
+      if(best){this.onEvent?.(best.id);return;}
       for(const p of this.connectedScene.objects){if(p.id!==this.connectedScene.objectId&&p.tier>(this.distance<1.8?2:this.distance<2.8||p.kind!=='city'?1:0))continue;const d=v.distanceTo(new THREE.Vector3(...lonLatVector(p.lon,p.lat)));if(d<dist){best=p;dist=d;}}
       if(best){this.onPlace(best.id);return;}
     }

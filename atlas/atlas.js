@@ -231,7 +231,7 @@ function draw() {
   const resourceView=isResourceView(key),resource=resourceView?resourceRows({boundaries:data.boundaries,catalog:resourceCatalog,electricity:electricityMatches,year:popYear,view:key}):null;
   const useGlobe=globe&&$('cameraMode').value==='globe';
   if(connectedScene&&!useGlobe)$('connectedCaption').textContent='WORLD STATE / '+popYear+' / 3D unavailable or flat view';
-  if(useGlobe&&connectedScene){$('connectedCaption').textContent=connectedPanel.caption();$('mapModeTitle').textContent='CONNECTED EARTH / 3D';globe.setWorld(data.boundaries,new Map(),selected,false,[],null,connectedScene);globe.setConnected(connectedScene,connectedPanel.pick);$('legend').textContent='Connected Earth · animated annual statistical links · not real-time movement. Select countries or places.';return;}
+  if(useGlobe&&connectedScene){$('source').textContent='Annual reference archives · source attribution in dossiers · optional external terrain / imagery / USGS observations have separate source clocks and terms.';$('connectedCaption').textContent=connectedPanel.caption();$('mapModeTitle').textContent=useCesium?'CONNECTED EARTH / CESIUM':'CONNECTED EARTH / 3D';globe.setWorld(data.boundaries,new Map(),selected,false,[],null,connectedScene);globe.setConnected(connectedScene,connectedPanel.pick,connectedPanel.inspectEvent);$('legend').textContent='Annual statistical links · not live movement. '+(connectedScene.liveEvents?.length?'USGS recent earthquakes (separate current clock). ':'')+'Select countries or places.';return;}
   if(useGlobe){globe.setConnected(null);globe.setWorld(data.boundaries,mineralView?mineral.rows:resourceView?resource.rows:historicalTrade?tradeRows:historicalElectricity?electricityRows:key==='real-gdp'?realGdpMatches.matched:key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,mineralView?{kind:'minerals',max:mineral.max}:resourceView?key:historicalTrade?key:historicalElectricity?key:key==='real-gdp'?'real-gdp':key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
   else {
   matched=0;
@@ -269,12 +269,14 @@ $('supply').oninput=updateDossier;$('population').oninput=updateDossier;
 $('layer').onchange=()=>{$('detail').textContent='Click a map object to inspect it.';draw();};$('reset').onclick=()=>{scale=1;pan=[0,0];globe?.reset();draw();};
 canvas.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(1,Math.min(strategyWorld.enabled()?120:40,scale*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
 canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(dx||dy){drag.moved=true;pan[0]+=dx;pan[1]+=dy;drag.x=e.clientX;drag.y=e.clientY;draw();}};canvas.onpointercancel=()=>{drag=null;};canvas.onpointerup=e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const hit=hits.slice().reverse().find(h=>ctx.isPointInPath(h.path,x,y,'evenodd'));$('detail').textContent=hit?JSON.stringify(hit.detail,null,2):'No object selected.';if(hit?.country){selected=hit.country;$('supply').value=0;$('population').value=0;}const tile=strategyWorld.inspect(x,y,currentCamera(),hit);if(hit?.country||tile)draw();}drag=null;};
+const useCesium=new URLSearchParams(location.search).get('world')==='1'&&new URLSearchParams(location.search).get('renderer')==='cesium';
 const cameraController=createCameraController({
-  flatCanvas:canvas,globeCanvas:$('globeCanvas'),mode:$('cameraMode'),status:$('cameraStatus'),
+  flatCanvas:canvas,globeCanvas:$(useCesium?'cesiumCanvas':'globeCanvas'),mode:$('cameraMode'),status:$('cameraStatus'),
   redraw:draw,onGlobe:view=>{globe=view;},
   createGlobe:async()=>{
-    const {GlobeView}=await import('./globe.mjs');
-    return new GlobeView($('globeCanvas'),p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();});
+    const select=p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();};
+    if(useCesium){const {CesiumWorld}=await import('./cesium-world.mjs');return CesiumWorld.create($('cesiumCanvas'),select);}
+    const {GlobeView}=await import('./globe.mjs');return new GlobeView($('globeCanvas'),select);
   }
 });
 async function loadLocalOverview(){

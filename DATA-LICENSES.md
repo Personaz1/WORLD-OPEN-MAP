@@ -46,3 +46,5 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 - **Economy-wide material flows** — Eurostat env_ac_mfa, 2026-07-02 release, fixed EU27 and published aggregate; source reuse terms and attribution retained. See docs/material-metabolism.md.
 
 - **Industrial products** — Eurostat PRODCOM DS-059358 and DS-059359, release 2026-10-20, EU27 and published aggregate, selected 2023–2024 codes. Source attribution and reuse terms retained. Illustrative reference coefficients from JRC BREF 2013 (table 1.15, CEMBUREAU 1997) and IEA Cement 2023 (global 2022). See docs/industry-metabolism.md.
+
+- **Physical Earth renderer** — CesiumJS 1.148.1 Apache-2.0 and third-party notices in vendor/cesium/LICENSE.md. Optional Re:Earth Terrain / Mapterhorn (CC BY 4.0), EGM2008 (public domain); NASA GIBS Blue Marble reference imagery; USGS earthquake public observation feed. External layers opt-in, no redistribution of fetched tiles or event snapshots. See docs/physical-earth.md.

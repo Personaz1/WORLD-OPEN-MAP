@@ -1,0 +1,180 @@
+// Cesium renderer adapter. Existing Connected World Engine remains authoritative.
+import {pickCountry,polygons} from './globe-geo.mjs';
+import {visibleCells,cellEdges} from './strategy-world.mjs';
+import {createTerrainRaster} from './strategy-terrain.mjs';
+let engine;
+async function loadCesium(){
+ if(engine)return engine;
+ window.CESIUM_BASE_URL=new URL('../vendor/cesium/',import.meta.url).href;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=window.CESIUM_BASE_URL+'Widgets/widgets.css';document.head.append(css);
+ await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=window.CESIUM_BASE_URL+'Cesium.js';s.onload=resolve;s.onerror=reject;document.head.append(s);});
+ if(!window.Cesium)throw Error('Local Cesium unavailable');return engine=window.Cesium;
+}
+const colors={city:0xffe6b1,airport:0x8bcfff,port:0x69e1c4,deposit:0xd6a5ff};
+const R=6371008.8;
+export class CesiumWorld {
+ static async create(root,onCountry){const C=await loadCesium();return new CesiumWorld(C,root,onCountry);}
+ constructor(C,root,onCountry){
+  this.C=C;this.root=root;this.onCountry=onCountry;this.features=[];this.stopped=false;this.surfaceCache=new Map();this.generation=0;this.terrainGeneration=0;
+  this.widget=new C.CesiumWidget(root,{baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),skyBox:false,sceneModePicker:false,requestRenderMode:true,maximumRenderTimeChange:Infinity,showRenderLoopErrors:false});
+  this.scene=this.widget.scene;this.scene.globe.baseColor=C.Color.fromCssColorString('#163548');this.scene.globe.enableLighting=false;
+  this.scene.screenSpaceCameraController.minimumZoomDistance=80;
+  this.scene.screenSpaceCameraController.maximumZoomDistance=30000000;
+  this.scene.fog.enabled=true;this.scene.globe.maximumScreenSpaceError=3;
+  this.primitives=this.scene.primitives.add(new C.PrimitiveCollection());
+  this.boundaries=this.scene.primitives.add(new C.PrimitiveCollection());
+  this.events=new AbortController();
+  this.handler=new C.ScreenSpaceEventHandler(this.scene.canvas);
+  this.handler.setInputAction(e=>this.pick(e.position),C.ScreenSpaceEventType.LEFT_CLICK);
+  this.removeRender=this.scene.preRender.addEventListener(()=>this.updateMotion());
+  this.removeCamera=this.scene.camera.changed.addEventListener(()=>{this.applyLOD();this.schedule();});
+  this.scene.camera.percentageChanged=.035;
+  this.resize=new ResizeObserver(()=>{this.widget.resize();this.schedule();});this.resize.observe(root);
+  document.addEventListener('visibilitychange',()=>this.schedule(),{signal:this.events.signal});
+  this.scene.canvas.addEventListener('webglcontextlost',()=>root.dispatchEvent(new Event('webglcontextlost')),{signal:this.events.signal});
+  this.terrainStatus=document.getElementById('connectedTerrainStatus');
+  this.imageryStatus=document.getElementById('connectedImageryStatus');
+  this.imageryToggle=document.getElementById('connectedImagery');
+  this.localStatus=document.getElementById('connectedLODStatus');
+  this.imageryToggle.addEventListener('change',()=>this.updateSurface(this.requestedSurface??'reference',this.requestedTerrain),{signal:this.events.signal});
+  document.getElementById('connectedAlps').addEventListener('click',()=>this.flyToAlps(),{signal:this.events.signal});
+  this.imageryToggle.disabled=false;document.getElementById('connectedAlps').disabled=false;
+  this.optics=document.getElementById('connectedOptics');
+  document.getElementById('connectedTerrain').addEventListener('change',e=>this.changeTerrain(e.target.checked),{signal:this.events.signal});
+  this.optics.addEventListener('change',()=>this.setOptics(this.optics.value),{signal:this.events.signal});
+  document.getElementById('connectedFly').addEventListener('click',()=>this.flyToSelection(),{signal:this.events.signal});
+  document.getElementById('connectedEarthReset').addEventListener('click',()=>this.reset(),{signal:this.events.signal});
+  document.getElementById('connectedTerrain').disabled=false;this.optics.disabled=false;
+  document.getElementById('connectedFly').disabled=false;document.getElementById('connectedEarthReset').disabled=false;
+  this.terrainStatus.textContent='Local ellipsoid · external terrain off';
+  this.reset();this.updateSurface('reference',null);
+ }
+ color(hex,alpha=1){return new this.C.Color((hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255,alpha);}
+ schedule(){if(!this.stopped)this.scene.requestRender();}
+ reset(){if(this.stopped)return;const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(12,25,17000000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:0});this.schedule();}
+ focus(xy){if(!xy||this.stopped)return;const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(xy[0],xy[1],280000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.6});}
+ flyToAlps(){const C=this.C;this.scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(7.7,45.95,2500),10000),{offset:new C.HeadingPitchRange(0,C.Math.toRadians(-28),35000),duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:2.4});}
+ flyToSelection(){const p=this.connectedScene?.objects.find(p=>p.id===this.connectedScene.objectId);const t=this.connectedScene?.world.territories.get(this.connectedScene.selectedId);const xy=p?[p.lon,p.lat]:t?.anchor;if(xy)this.focus(xy);}
+ async changeTerrain(on){
+  const C=this.C,token=++this.terrainGeneration;
+  if(!on){this.scene.terrainProvider=new C.EllipsoidTerrainProvider();this.terrainStatus.textContent='Local ellipsoid · external terrain off';this.schedule();return;}
+  this.terrainStatus.textContent='Connecting to open terrain…';
+  let timer;
+  try{
+   const provider=await Promise.race([C.CesiumTerrainProvider.fromUrl('https://terrain.reearth.land/cesium-mesh/ellipsoid',{requestVertexNormals:true,requestWaterMask:false}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('terrain timeout')),12000);})]);
+   if(this.stopped||token!==this.terrainGeneration)return;
+   provider.errorEvent.addEventListener(()=>{if(token===this.terrainGeneration){this.terrainStatus.textContent='Terrain tile error · partial / unavailable tiles';}});
+   this.scene.terrainProvider=provider;this.terrainStatus.textContent='Open terrain · provider connected; tile detail depends on coverage';
+   this.schedule();
+  }catch{if(!this.stopped&&token===this.terrainGeneration){this.scene.terrainProvider=new C.EllipsoidTerrainProvider();document.getElementById('connectedTerrain').checked=false;this.terrainStatus.textContent='Open terrain unavailable · local ellipsoid retained';this.schedule();}}
+  finally{clearTimeout(timer);}
+ }
+ setOptics(mode){
+  if(this.opticStage){this.scene.postProcessStages.remove(this.opticStage);this.opticStage=null;}
+  const C=this.C;
+  const expressions={mono:'vec3(l)',night:'vec3(l*.12,l*.92,l*.31)',thermal:'mix(vec3(.05,.07,.35),vec3(1.,.55,.09),l)',crt:'c.rgb*(.82+.18*sin(gl_FragCoord.y*2.0))'};
+  if(expressions[mode])this.opticStage=this.scene.postProcessStages.add(new C.PostProcessStage({fragmentShader:'uniform sampler2D colorTexture; in vec2 v_textureCoordinates; void main(){vec4 c=texture(colorTexture,v_textureCoordinates);float l=dot(c.rgb,vec3(.2126,.7152,.0722));out_FragColor=vec4('+expressions[mode]+',1.);}' }));
+  this.schedule();
+ }
+ async updateSurface(key,terrain){
+  this.requestedSurface=key;this.requestedTerrain=terrain;
+  const nasa=key==='reference'&&this.imageryToggle?.checked,available=key==='reference'||!!terrain?.[key],cacheKey=key+':'+nasa+':'+available;
+  if(this.surface===cacheKey)return;this.surface=cacheKey;const token=++this.generation,C=this.C;
+  let url=new URL('../vendor/earth.jpg',import.meta.url).href;
+  if(key!=='reference'&&terrain?.[key]){
+   if(!this.surfaceCache.has(key)){
+    const r=createTerrainRaster(document,terrain,key),c=document.createElement('canvas');c.width=2048;c.height=1024;
+    c.getContext('2d').drawImage(r.canvas,(-180-r.west)/r.step,(r.north-90)/r.step,360/r.step,180/r.step,0,0,c.width,c.height);
+    this.surfaceCache.set(key,c.toDataURL('image/png'));
+   }
+   url=this.surfaceCache.get(key);
+  }
+  try{
+   const provider=await C.SingleTileImageryProvider.fromUrl(url);
+   if(this.stopped||token!==this.generation)return;
+   this.scene.imageryLayers.removeAll(true);this.scene.imageryLayers.addImageryProvider(provider);
+   this.imageryStatus.textContent=key==='reference'?'Local reference imagery':'Local source raster · historical/reference';
+   if(nasa){
+    const wms=new C.WebMapServiceImageryProvider({url:'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi',layers:'BlueMarble_ShadedRelief_Bathymetry',parameters:{version:'1.1.1',format:'image/jpeg',transparent:false},tilingScheme:new C.GeographicTilingScheme(),tileWidth:512,tileHeight:512,maximumLevel:7,credit:'NASA GIBS / Blue Marble (reference composite)'});
+    wms.errorEvent.addEventListener(e=>{e.retry=false;if(!this.stopped&&token===this.generation)this.imageryStatus.textContent='NASA tile unavailable · local imagery beneath';});
+    this.scene.imageryLayers.addImageryProvider(wms);this.imageryStatus.textContent='NASA Blue Marble reference tiles requested · local fallback';
+   }
+   this.schedule();
+  }catch{if(token===this.generation)this.surface=null;}
+ }
+ setWorld(features,energy,selected,mode,overlays,flow,connected){
+  this.features=features;
+  this.updateSurface(connected?.surface??'reference',connected?.terrain);
+  if(this.lastFeatures===features&&this.selected===selected)return;
+  this.lastFeatures=features;this.selected=selected;this.boundaries.removeAll();
+  const C=this.C,lines=this.boundaries.add(new C.PolylineCollection());
+  for(const f of features)for(const poly of polygons(f))for(const ring of poly){
+   const xy=ring.flatMap(([lon,lat])=>[lon,lat,16000]);
+   if(xy.length<6)continue;
+   lines.add({positions:C.Cartesian3.fromDegreesArrayHeights(xy),width:f.properties===selected?2:1,material:C.Material.fromType('Color',{color:this.color(f.properties===selected?0xffdda0:0xa4b9b6,f.properties===selected?.95:.43)})});
+  }
+  this.schedule();
+ }
+ setConnected(scene,onPlace,onEvent){
+  if(this.stopped||this.connectedScene===scene)return;
+  this.connectedScene=scene;this.onPlace=onPlace;this.onEvent=onEvent;this.primitives.removeAll();this.groups=[];this.pulses=[];this.gridLines=null;this.symbolLines=null;this.flowLines=null;
+  if(!scene){this.schedule();return;}
+  const C=this.C;
+  if(scene.grid){
+   const lines=this.gridLines=this.primitives.add(new C.PolylineCollection());
+   const material=C.Material.fromType('Color',{color:this.color(0x9fded6,.17)});
+   for(const id of visibleCells({width:980,height:600,scale:1,pan:[0,0]}).cells)for(const [a,b] of cellEdges(id)){
+    const g=new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(...a),C.Cartographic.fromDegrees(...b));const p=[];
+    for(let i=0;i<=4;i++){const c=g.interpolateUsingFraction(i/4);p.push(C.Cartesian3.fromRadians(c.longitude,c.latitude,12000));}
+    lines.add({positions:p,width:1,material});
+   }
+  }
+  const points=this.primitives.add(new C.PointPrimitiveCollection());
+  for(const p of scene.objects){
+   const selected=p.id===scene.objectId;
+   const point=points.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,500),pixelSize:selected?13:p.tier===0?5:3,color:this.color(selected?0xffedb5:colors[p.kind]??0xffffff,.93),outlineColor:C.Color.BLACK,outlineWidth:selected?2:0,id:{place:p.id}});
+   this.groups.push({point,p});
+  }
+  for(const p of scene.liveEvents??[])points.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,8000),pixelSize:Math.min(17,4+1.6*p.magnitude),color:this.color(0xff7357,.95),outlineColor:C.Color.WHITE,outlineWidth:1,id:{event:p.id}});
+  const lines=this.symbolLines=this.primitives.add(new C.PolylineCollection());
+  for(const s of scene.symbols??[]){
+   const [lon,lat]=s.anchor,shift=s.offset*.75/Math.max(.35,Math.cos(lat*Math.PI/180));
+   const h=Math.max(20000,s.height*R);
+   lines.add({positions:[C.Cartesian3.fromDegrees(lon+shift,lat,12000),C.Cartesian3.fromDegrees(lon+shift,lat,12000+h)],width:s.key==='minerals'?5:4,material:C.Material.fromType('Color',{color:this.color(s.color,.9)}),id:{territory:s.territory}});
+  }
+  const flows=this.flowLines=this.primitives.add(new C.PolylineCollection());
+  for(const e of scene.edges){
+   const a=C.Cartographic.fromDegrees(...e.start),b=C.Cartographic.fromDegrees(...e.end);
+   let g;try{g=new C.EllipsoidGeodesic(a,b);}catch{continue;}
+   const pos=[];const height=Math.min(1700000,g.surfaceDistance*.19);
+   for(let i=0;i<=40;i++){const f=i/40,c=g.interpolateUsingFraction(f);pos.push(C.Cartesian3.fromRadians(c.longitude,c.latitude,22000+height*Math.sin(Math.PI*f)));}
+   const color=e.modeled?.delta<0?0xff8d7e:e.kind==='merchandise'?0x62ddd3:0xffc875;
+   const v=e.modeled?.modeled??(e.kind==='merchandise'?e.measures.value:e.measures.exporter);
+   flows.add({positions:pos,width:1.7,material:C.Material.fromType('Color',{color:this.color(color,v===0?.12:.65)})});
+   if(v>0){const point=points.add({position:pos[0],pixelSize:5,color:this.color(color)});this.pulses.push({point,pos,offset:this.pulses.length*.137});}
+  }
+  this.applyLOD();this.schedule();
+ }
+ applyLOD(){
+  if(!this.groups)return;
+  const h=this.scene.camera.positionCartographic.height,tier=h<2500000?2:h<10000000?1:0;
+  const regional=h<350000;this.boundaries.show=!regional;if(this.gridLines)this.gridLines.show=!regional;if(this.symbolLines)this.symbolLines.show=!regional;if(this.flowLines)this.flowLines.show=!regional;for(const p of this.pulses??[])p.point.show=!regional;
+  this.localStatus.textContent=regional?'Regional LOD · national symbols and long arcs hidden; zoom out to restore.':'Planetary LOD · all enabled national channels.';
+  for(const {point,p} of this.groups)point.show=p.id===this.connectedScene?.objectId||p.tier<=Math.max(tier,p.kind==='city'?0:1);
+ }
+ updateMotion(){
+  if(this.scene.camera.positionCartographic.height<350000||!this.connectedScene?.motion||document.hidden||this.root.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const C=this.C,now=performance.now();
+  for(const p of this.pulses??[]){const x=(now/4200+p.offset)%1*(p.pos.length-1),i=Math.floor(x);p.point.position=C.Cartesian3.lerp(p.pos[i],p.pos[i+1],x-i,new C.Cartesian3());}
+  if(this.pulses?.length)this.schedule();
+ }
+ pick(position){
+  const C=this.C,hit=this.scene.pick(position);
+  if(hit?.id?.event){this.onEvent?.(hit.id.event);return;}
+  if(hit?.id?.place){this.onPlace?.(hit.id.place);return;}
+  if(hit?.id?.territory){const t=this.connectedScene?.world.territories.get(hit.id.territory);if(t)this.onCountry(t.feature.properties);return;}
+  const ray=this.scene.camera.getPickRay(position),point=ray&&this.scene.globe.pick(ray,this.scene);if(!point)return;
+  const c=C.Cartographic.fromCartesian(point);const f=pickCountry(this.features,C.Math.toDegrees(c.longitude),C.Math.toDegrees(c.latitude));if(f)this.onCountry(f.properties);
+ }
+ stop(){if(this.stopped)return;this.stopped=true;this.events.abort();this.resize.disconnect();this.removeRender();this.removeCamera();this.handler.destroy();this.widget.destroy();}
+}
