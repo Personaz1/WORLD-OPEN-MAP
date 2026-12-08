@@ -34,6 +34,19 @@ try:
    assert page.locator('#worldCoverLegend').is_visible()
    page.screenshot(path='/tmp/civil-worldcover-hydrology.png')
    assert '2023'==page.locator('#worldYear').input_value()
+   page.locator('#worldYear').evaluate("(e)=>{e.value='2022';e.dispatchEvent(new Event('input'))}")
+   page.wait_for_function("document.querySelector('#connectedFreshwaterAccount').textContent.includes('29.02')")
+   page.locator('#connectedFreshwaterDetails > summary').click()
+   assert '18.96' in page.locator('#connectedFreshwaterAccount').inner_text()
+   page.locator('#connectedWaterWithdrawal').check()
+   assert 'waterWithdrawal:' in page.locator('#connectedLayerStatus').inner_text()
+   page.locator('#connectedFreshwaterPercent').evaluate("(e)=>{e.value='10';e.dispatchEvent(new Event('input'))}")
+   assert '27.12' in page.locator('#connectedFreshwaterModel').inner_text()
+   assert 'HYPOTHETICAL' in page.locator('#connectedCaption').inner_text()
+   page.locator('#worldYear').evaluate("(e)=>{e.value='2023';e.dispatchEvent(new Event('input'))}")
+   assert page.locator('#connectedFreshwaterModel').inner_text()==''
+   assert page.locator('#connectedFreshwaterPercent').is_disabled()
+
    assert not errors,errors
    page.locator('#waterRivers').uncheck();page.locator('#waterLakes').uncheck()
    page.locator('#connectedWorldCover').uncheck()

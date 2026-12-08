@@ -108,3 +108,5 @@ html[data-connected] .map-bottom{max-height:72px}
 #waterPanel{border-bottom:1px solid #536858;margin-bottom:8px;padding-bottom:8px}#waterPanel summary{color:#e4c589;cursor:pointer;font-size:12px}#waterResults{max-height:300px;overflow:auto}#waterResults button{font-size:11px;width:100%;margin:3px 0;text-align:left}#waterPanel small{display:block;color:#a6bbc5;font-size:10px}
 
 .cover-legend{display:grid;grid-template-columns:1fr;gap:3px;padding:7px 0}.cover-legend span{font-size:10px;display:flex;align-items:center;gap:6px}.cover-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+#connectedFreshwaterDetails{padding:9px 0;border-bottom:1px solid #40565a}#connectedFreshwaterDetails summary{color:#dbc696;cursor:pointer;font-size:12px}#connectedFreshwaterDetails select,#connectedFreshwaterDetails input[type=range]{width:100%;margin:5px 0}#connectedFreshwaterModel:not(:empty){border:1px solid #927952;border-radius:6px;padding:8px;margin-top:8px}
