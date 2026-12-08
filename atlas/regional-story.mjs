@@ -78,7 +78,7 @@ export class RegionalStory{
   const nav=document.createElement('div');nav.id='regionalPlaces';nav.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin-top:8px';
   $('regionalNode').after(nav);this.nav=nav;
   const focusButton=document.createElement('button');focusButton.type='button';focusButton.textContent='Focus selected place';focusButton.hidden=true;focusButton.style.cssText='width:100%;margin-top:7px';nav.after(focusButton);this.focusButton=focusButton;
-  focusButton.addEventListener('click',()=>{if(!this.selectedNode)return;this.playing=false;this.renderPlayback();if(this.view.cityActive)this.view.city.close();this.view.focus(REGION.nodes[this.selectedNode].xy);},opts);
+  focusButton.addEventListener('click',()=>{if(!this.selectedNode)return;this.playing=false;this.renderPlayback();if(this.view.cityActive)this.view.city.close();const xy=REGION.nodes[this.selectedNode].xy;this.view.scene.camera.flyTo({destination:this.C.Cartesian3.fromDegrees(...xy,18000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.2});},opts);
   this.toggle.addEventListener('click',()=>this.active?this.close():this.open(),opts);
   $('regionalClose').addEventListener('click',()=>this.close(),opts);
   $('regionalStorySelect').addEventListener('change',e=>{this.story=e.target.value;this.index=0;this.render(true);},opts);
