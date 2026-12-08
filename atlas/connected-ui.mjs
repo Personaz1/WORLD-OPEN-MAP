@@ -1,3 +1,4 @@
+import {createCouncil} from './council.mjs';
 import {transitionScenario,renderTransition} from './transition.mjs';
 import {territoryBrief,renderWorldBrief,tradeCascade} from './world-story.mjs';
 import {loadFoodBalance,attachFoodBalance,additionalFoodSupply,FBS_MEANING,ELEMENTS as FBS_ELEMENTS} from './food-balance.mjs';
@@ -65,6 +66,32 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  function invalidate(){lastKey='';redraw();}
  for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban','connectedGeology','connectedGeologyCode','connectedFinalEnergy','connectedIndustryEnergy','connectedTransportEnergy','connectedOil','connectedGas','connectedPrimaryEnergy','connectedExtraction','connectedMaterialUse','connectedFossilMass','connectedClinker','connectedCement','connectedWaterWithdrawal','connectedWaterStress','connectedCerealProduction','connectedCerealYield','connectedAgriculturalLand','connectedFoodCalories','connectedFoodProtein','connectedCerealFeed'])$(id).addEventListener('change',()=>{for(const b of doc.querySelectorAll('[data-world-preset]'))b.setAttribute('aria-pressed','false');invalidate();});
  function clearTransition(){transitionTarget=null;transitionYear=null;}
+ const council=createCouncil(doc,{
+  context:()=>({world,id:context?.boundaries?.find(f=>f.properties===context.selected)?.id}),
+  apply:(mission,params,id,year)=>{
+   const t=world?.territories.get(id);if(!t||world.year!==year)return false;
+   // One explicitly launched experiment at a time: no silent overlap of separate scenario accounts.
+   if(mission==='energy'&&!transitionScenario(t,year,params))return false;
+   if(mission==='food'&&(!t.foodBalance?.['2905']||!additionalFoodSupply(t.foodBalance['2905'],params.increment,params.share)))return false;
+   if(mission==='trade'&&!world.incident.get(id)?.some(e=>e.kind==='merchandise'&&e.target===id&&edgeValue(e)>0))return false;
+   clearTransition();shockTarget=shockYear=energyTarget=energyYear=sectorTarget=sectorYear=carrierTarget=carrierYear=materialTarget=materialYear=industryTarget=industryYear=freshwaterTarget=freshwaterYear=foodTarget=foodYear=balanceTarget=balanceYear=balanceItem=null;
+   for(const key of ['connectedShock','connectedFeedback','connectedAdditionalDemand','connectedAdditionalSupply','connectedSectorPercent','connectedCarrierPercent','connectedMaterialPercent','connectedIndustryIncrement','connectedFreshwaterPercent','connectedFoodPercent','connectedBalanceIncrement'])$(key).value='0';
+   $('connectedBalanceShare').value='25';
+   if(mission==='energy'){
+    transitionTarget=id;transitionYear=year;
+    $('worldTransitionTransport').value=String(params.transport);$('worldTransitionIndustry').value=String(params.industry);$('worldTransitionRenewables').value=String(params.renewables);
+    preset('energy',false);$('worldTransitionControls').open=true;
+   }else if(mission==='food'){
+    balanceTarget=id;balanceYear=year;balanceItem='2905';
+    $('connectedBalanceInspect').value='2905';$('connectedBalanceIncrement').value=String(params.increment);$('connectedBalanceShare').value=String(params.share);
+    preset('food',false);$('connectedBalanceDetails').open=true;
+   }else if(mission==='trade'){
+    shockTarget=id;shockYear=year;$('connectedShock').value=String(params.fraction*100);$('connectedFeedback').value=String(params.feedback*100);
+    preset('trade',false);$('connectedMotion').checked=true;
+   }else return false;
+   tab();invalidate();return true;
+  }
+ });
  $('worldTransitionStart').onclick=()=>{
   const id=context?.boundaries?.find(f=>f.properties===context.selected)?.id;
   if(!world?.territories.get(id)||!transitionScenario(world.territories.get(id),world.year))return;
@@ -257,6 +284,16 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
    $('worldTransitionMapGap').textContent=n(transition.additionalSupplyNeeded||transition.incrementalExcess,'TWh');
    $('worldTransitionMapGapLabel').textContent=transition.additionalSupplyNeeded>0?'Additional annual supply required':'Incremental supply excess';
   }
+  const foodMap=$('worldFoodMap');foodMap.hidden=!balanceScenario||!!transition||!!cascade?.affected.size;
+  if(balanceScenario){
+   $('worldFoodMapTarget').textContent=balanceNode.name+' · '+world.year;
+   $('worldFoodMapFood').textContent=n(balanceScenario.additionalFood,'Mt');
+   $('worldFoodMapFeed').textContent=n(balanceScenario.additionalFeed,'Mt');
+   $('worldFoodMapSupply').textContent=n(balanceScenario.modeledSupply,'Mt');
+   $('worldFoodMapAllocation').style.width=balanceShare+'%';
+  }
+  $('worldCouncilOpen').disabled=!t||!loaded;
+  council.refresh();
   const impact=$('worldImpact');impact.hidden=!cascade?.affected.size;
   if(cascade?.affected.size){
    $('worldImpactTarget').textContent=world.territories.get(target)?.name+' · '+Math.round(fraction*100)+'% import reduction';

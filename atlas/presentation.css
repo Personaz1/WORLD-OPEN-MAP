@@ -207,3 +207,45 @@ html[data-explore] #map .map-bottom{font-size:10px}
 #worldTransitionMap{position:absolute;z-index:6;right:12px;bottom:55px;max-width:calc(100% - 24px);width:330px;background:#102b31ec;border:1px solid #689a90;border-radius:10px;padding:10px 12px;pointer-events:none}
 .transition-map-gap{border-top:1px solid #52716e;margin-top:8px;padding-top:6px;display:flex;justify-content:space-between;gap:5px;align-items:center;color:#e8c08f}
 .transition-map-gap strong{font-size:17px}
+
+#worldCouncilOpen{width:100%;padding:10px 8px;text-align:left;background:linear-gradient(125deg,#294b46,#213440);border:1px solid #78ad9d;border-radius:7px;margin:6px 0;color:#e3f6eb}
+#worldCouncilOpen strong,#worldCouncilOpen small{display:block}#worldCouncilOpen small{font-size:10px;margin-top:3px;color:#b1d5cd}
+#worldCouncil{width:min(920px,94vw);max-height:92vh;padding:0;border:1px solid #62857f;border-radius:14px;background:#10212c;color:#e3eeec;box-shadow:0 20px 70px #000b;overflow:auto}
+#worldCouncil::backdrop{background:#050e16b8;backdrop-filter:blur(3px)}
+.council-head{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:17px 20px;border-bottom:1px solid #34515b;background:#182e38}
+.council-head small{font-size:10px;letter-spacing:.13em;color:#9ad5c2}
+.council-head h2{font:24px Georgia,serif;color:#f0dcb7;margin:4px 0}
+#councilTerritory{font-size:13px;color:#c2d6d5}
+.council-missions{display:flex;gap:7px;padding:12px 20px 0}
+.council-missions button{flex:1}
+#worldCouncil button{border:1px solid #45646b;background:#182e3a;color:#dcece8;border-radius:6px;padding:8px;cursor:pointer}
+#worldCouncil button:disabled{opacity:.42;cursor:default}
+#worldCouncil button[aria-pressed=true]{border-color:#9bd2b7;background:#24453f}
+#councilContent{padding:10px 20px}
+#councilContent h3{margin:0 0 4px;color:#f0dcb7;font:20px Georgia,serif}
+.council-goal{font-size:14px;color:#c9e6da;margin:3px 0}
+.council-description,.council-scope{font-size:11px;color:#adc3cb;line-height:1.45;margin:5px 0 10px}
+.council-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#worldCouncil .council-card{text-align:left;padding:11px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.council-card>strong{font-size:15px;color:#e9dfc5}.council-card>small{font-size:10px;color:#b5c8cd;min-height:28px}
+.council-card>p{font-size:12px;font-weight:600;margin:0;padding:6px;background:#101e29;border-radius:4px;color:#ccdeda}
+.council-card>p.gap{color:#f3be91}.council-card>p.covered{color:#99dbb8}
+.council-card-value{display:flex;justify-content:space-between;gap:5px;font-size:10px;color:#bacfd2}
+.council-card-value b{white-space:nowrap;color:#ecdfc3;font-size:11px}
+.council-compare{margin-top:12px;border:1px solid #385764;border-radius:8px;padding:10px}
+.council-compare h4{font-size:12px;color:#b6d7cd;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.council-compare-row{display:grid;grid-template-columns:minmax(0,1fr) auto 16px auto;gap:5px;align-items:center;margin:7px 0;font-size:11px}
+.council-compare-row strong:last-of-type{color:#a7e1c4}
+.council-tracks{grid-column:1/-1;display:grid;gap:3px}
+.council-tracks>div{height:4px;border-radius:3px;background:#20323b;overflow:hidden}.council-tracks i{display:block;height:100%;background:#7897ad;border-radius:3px}.council-tracks>div+div i{background:#8ad0af}
+.council-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid #34515b;background:#182e38}
+.council-footer small{display:block;font-size:10px;color:#b4c9ca}
+#worldCouncil #councilApply{background:#315c4d;border-color:#94c8ab;padding:11px 16px;font-weight:bold}
+#worldFoodMap{position:absolute;z-index:6;right:12px;bottom:55px;max-width:calc(100% - 24px);width:330px;background:#142b31ee;border:1px solid #719a85;border-radius:10px;padding:10px 12px;pointer-events:none}
+#worldFoodMap[hidden]{display:none}.food-map-track{height:8px;background:#d4b37a;border-radius:4px;overflow:hidden;margin-top:10px}.food-map-track i{height:100%;display:block;background:#81c6a9}
+@media(max-width:640px){.council-cards{grid-template-columns:1fr}.council-head,.council-footer{padding:10px}.council-missions{padding:8px 10px 0}#councilContent{padding:8px 10px}.council-card>small{min-height:0}}
+#worldCouncil[open]{display:flex;flex-direction:column;overflow:hidden}
+.council-head,.council-missions,.council-footer{flex-shrink:0}
+#councilContent{overflow:auto;min-height:0;flex:1 1 auto}
+.council-footer{position:relative;z-index:1}
+@media(max-height:760px){.council-head{padding:10px 20px}.council-head h2{font-size:21px}.council-footer{padding:8px 20px}.council-cards{gap:7px}#worldCouncil .council-card{padding:8px;gap:4px}.council-compare{padding:7px;margin-top:8px}.council-compare-row{margin:4px 0}}
