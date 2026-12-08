@@ -21,6 +21,9 @@ export const WORLD_SYMBOLS=Object.freeze({
  cerealProduction:{label:'Cereal production',unit:'t/year',color:0xe8c86d,scale:1e6,offset:20,food:'production'},
  cerealYield:{label:'Cereal yield',unit:'kg/ha',color:0x9bd784,scale:1000,offset:21,food:'yield'},
  agriculturalLand:{label:'Agricultural land',unit:'km²',color:0x68bb82,scale:10000,offset:22,food:'land'},
+ foodCalories:{label:'Food energy availability',unit:'kcal/person/day',color:0xffcc88,scale:1000,offset:23,fbs:['2901','664']},
+ foodProtein:{label:'Protein availability',unit:'g/person/day',color:0xe6aabf,scale:10,offset:24,fbs:['2901','674']},
+ cerealFeed:{label:'Cereal feed use',unit:'1000 t/year',color:0xc2b67f,scale:1000,offset:25,fbs:['2905','5521']},
  ...Object.fromEntries(Object.entries(DEVELOPMENT).map(([k,s],i)=>[k,{label:s.label,unit:s.unit,color:s.color,scale:k==='ppp'?1000:10,offset:i+3,development:true}]))
 });
 export function symbolHeight(value,scale){
@@ -31,7 +34,7 @@ export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=fal
  const symbols=[],counts={};
  for(const [key,spec] of Object.entries(WORLD_SYMBOLS)){
   if(!metrics.includes(key))continue;
-  const value=t=>spec.food?t.food?.values[spec.food]?.value:spec.freshwater?t.freshwater?.values[spec.freshwater]?.value:spec.industry?t.industry?.products[spec.industry[0]]?.[spec.industry[1]]?.value:spec.material?t.materialFlow?.materials[spec.material[0]]?.flows[spec.material[1]]?.value:spec.carrier?t.carrierEnergy?.sectors.FC_E[spec.carrier]?.value:spec.balance?t.carrierEnergy?.flows[spec.balance]?.value:spec.sector?t.sectorEnergy?.rows[spec.sector]?.total:spec.development?t.development?.[key]?.value:t.metrics[key];
+  const value=t=>spec.fbs?t.foodBalance?.[spec.fbs[0]]?.values[spec.fbs[1]]?.value:spec.food?t.food?.values[spec.food]?.value:spec.freshwater?t.freshwater?.values[spec.freshwater]?.value:spec.industry?t.industry?.products[spec.industry[0]]?.[spec.industry[1]]?.value:spec.material?t.materialFlow?.materials[spec.material[0]]?.flows[spec.material[1]]?.value:spec.carrier?t.carrierEnergy?.sectors.FC_E[spec.carrier]?.value:spec.balance?t.carrierEnergy?.flows[spec.balance]?.value:spec.sector?t.sectorEnergy?.rows[spec.sector]?.total:spec.development?t.development?.[key]?.value:t.metrics[key];
   const rows=[...world.territories.values()].filter(t=>t.anchor&&symbolHeight(value(t),spec.scale)!==null)
    .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||value(b)-value(a)||a.id.localeCompare(b.id));
   const rendered=allSymbols?rows:rows.slice(0,32);

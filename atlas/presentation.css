@@ -112,3 +112,5 @@ html[data-connected] .map-bottom{max-height:72px}
 #connectedFreshwaterDetails{padding:9px 0;border-bottom:1px solid #40565a}#connectedFreshwaterDetails summary{color:#dbc696;cursor:pointer;font-size:12px}#connectedFreshwaterDetails select,#connectedFreshwaterDetails input[type=range]{width:100%;margin:5px 0}#connectedFreshwaterModel:not(:empty){border:1px solid #927952;border-radius:6px;padding:8px;margin-top:8px}
 
 #connectedFoodDetails{padding:9px 0;border-bottom:1px solid #40565a}#connectedFoodDetails summary{color:#dbc696;cursor:pointer;font-size:12px}#connectedFoodDetails input[type=range]{width:100%;margin:5px 0}#connectedFoodModel:not(:empty){border:1px solid #927952;border-radius:6px;padding:8px;margin-top:8px}
+
+#connectedBalanceDetails{padding:9px 0;border-bottom:1px solid #40565a}#connectedBalanceDetails summary{color:#dbc696;cursor:pointer;font-size:12px}#connectedBalanceDetails select,#connectedBalanceDetails input[type=range]{width:100%;margin:5px 0}#connectedBalanceModel:not(:empty){border:1px solid #927952;border-radius:6px;padding:8px;margin-top:8px}

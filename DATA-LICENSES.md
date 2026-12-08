@@ -54,3 +54,5 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 - **Freshwater statistics** — FAO AQUASTAT via World Bank WDI, six pinned indicator responses, release 2026-11-11; CC BY 4.0 subject to source-specific terms. See docs/freshwater-metabolism.md.
 
 - **Agricultural land and cereal production** — FAO via World Bank WDI, six pinned indicator responses, release 2026-11-11, CC BY 4.0 subject to source-specific terms. See docs/food-metabolism.md.
+
+- **FAOSTAT food balances** — FAO, Food Balances (2010–), release 2026-11-23, original public archive pinned. CC BY 4.0 plus FAO Statistical Database Terms of Use; source attribution and adaptation disclosure retained. See docs/food-balance.md.
