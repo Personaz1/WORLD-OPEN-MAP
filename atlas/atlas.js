@@ -18,6 +18,7 @@ import {annualExtent,annualSnapshot} from './annual-state.mjs';
 import {createCameraController} from './camera-controller.mjs';
 import {loadPopulationReference} from './population-reference.mjs';
 import {populationColor} from './population-map.mjs';
+import {modelSkillRows,modelSkillColor} from './model-skill-map.mjs';
 import {loadComputeCatalog,territoryCompute} from './compute-catalog.mjs';
 import {loadBundle as load} from './bundle.mjs';
 import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs'; import {sampleFlow} from './flow-sample.mjs';
@@ -102,7 +103,7 @@ function updateTradeDossier(){
 }
 function annualCatalogs(){return {population:mapPopulation,nominalGdp:mapGdp,realGdp:mapRealGdp,electricity:mapElectricity,trade:mapTrade};}
 function syncAnnualLayers(){
-  for(const [key,catalog] of [['population',mapPopulation],['gdp',mapGdp],['real-gdp',mapRealGdp],...Object.keys(ELECTRICITY_VIEWS).map(key=>[key,mapElectricity]),...Object.keys(TRADE_VIEWS).map(key=>[key,mapTrade]),...Object.entries(RESOURCE_VIEWS).map(([key,s])=>[key,s.kind==='rent'?resourceCatalog:mapElectricity])]){
+  for(const [key,catalog] of [['model-skill',mapPopulation?.reference?mapPopulation:null],['population',mapPopulation],['gdp',mapGdp],['real-gdp',mapRealGdp],...Object.keys(ELECTRICITY_VIEWS).map(key=>[key,mapElectricity]),...Object.keys(TRADE_VIEWS).map(key=>[key,mapTrade]),...Object.entries(RESOURCE_VIEWS).map(([key,s])=>[key,s.kind==='rent'?resourceCatalog:mapElectricity])]){
     const opt=[...$('layer').options].find(o=>o.value===key);
     opt.disabled=!data||!catalog;
     if(opt.disabled&&$('layer').value===key)$('layer').value='boundaries';
@@ -191,7 +192,9 @@ function draw() {
   ctx.fillStyle='#132434';ctx.fillRect(0,0,canvas.width,canvas.height);
   syncAnnualLayers();
   const key=$('layer').value, overlays=new Set();
-  if(!['boundaries','energy','population','gdp','real-gdp'].includes(key)&&!isElectricityView(key)&&!isTradeView(key)&&!isResourceView(key)&&key!=='minerals')overlays.add(key);
+  const skillView=key==='model-skill',skillHorizon=Number($('modelSkillHorizon').value);
+  $('modelSkillControls').hidden=!skillView;
+  if(!['boundaries','energy','population','gdp','real-gdp','model-skill'].includes(key)&&!isElectricityView(key)&&!isTradeView(key)&&!isResourceView(key)&&key!=='minerals')overlays.add(key);
   const popYear=Number($('worldYear').value),gdpYear=popYear;$('worldYearValue').textContent=String(popYear);$('annualPairs').href='electricity-pairs.html?year='+popYear;$('merchandisePairs').href='merchandise-pairs.html?year='+popYear;$('civilGraph').href='civil-graph.html?year='+popYear;
   const state=annualSnapshot(data?.boundaries||[],annualCatalogs(),popYear);
   presentation?.sync({state,selected,boundaries:data?.boundaries});
@@ -208,6 +211,19 @@ function draw() {
   $('map').classList.remove('strategy-active');
   strategyWorld.prepare(currentCamera(),modeled,$('cameraMode').value==='globe');
   $('strategyStatus').textContent=modeled?'Paused in hypothetical scenario.':$('cameraMode').value==='globe'?'Flat map only; switch camera to inspect tokens.':$('strategyTokens').checked?'Preparing territory totals…':'Flat map only. Symbols represent country totals, not sites.';
+  if(skillView){
+    const rows=modelSkillRows(data.boundaries,mapPopulation,skillHorizon);
+    const use3D=globe&&$('cameraMode').value==='globe'&&!useCesium;
+    if(useCesium&&$('cameraMode').value==='globe'){$('legend').textContent='Model intelligence: switch to Flat map (Cesium thematic fill unavailable).';return;}
+    globe?.setConnected(null);
+    if(use3D)globe.setWorld(data.boundaries,rows,selected,'model-skill',[],null);
+    else for(const f of data.boundaries){const p=f.properties,path=polygon(f),row=rows.get(p.iso3);ctx.fillStyle=modelSkillColor(row?.value);ctx.fill(path,'evenodd');ctx.strokeStyle=selected===p?'#ffe9b0':'#71808a';ctx.lineWidth=selected===p?2:.5;ctx.stroke(path);hits.push({path,country:p,detail:{...p,modelSkill:row??null}});}
+    const h=rows.get(selected?.iso3);
+    $('modelSkillDossier').textContent=h?skillHorizon+' yr · '+h.count+' paired windows · constant MAE '+fmt(h.baselineMAE)+' · growth MAE '+fmt(h.modelMAE)+' · relative improvement '+(h.value===null?'Unavailable':fmt(h.value*100)+'%'):'Select a matched territory.';
+    $('legend').textContent='MODEL INTELLIGENCE · '+skillHorizon+' yr · Green: growth better by >5%; red: worse by >5%; sand: small difference; gray: unavailable. Fixed historical cutoffs 1985–2015; independent of world year.';
+    $('source').textContent='Pinned WDI-derived population mirror; original observation status flags unavailable. Retrospective same-vintage comparison; overlapping windows, no live forecast validation.';
+    return;
+  }
   if(modeled){
     globe?.setConnected(null);
     const {result,year,metric}=modeled,rows=scenarioMapRows(result,data.boundaries,selected,year,metric),spec=SCENARIO_METRICS[metric];
@@ -264,6 +280,7 @@ $('folder').onchange=async e=>{const token=++generation;data=null;manifest=null;
 $('allYears').onchange=()=>{$('year').disabled=$('allYears').checked;draw();};$('year').oninput=draw;$('unknownDates').onchange=draw;
 $('wdiFolder').onchange=async e=>{const token=++wdiGeneration;demographics=null;mapPopulation=null;draw();$('wdiStatus').textContent='Checking WDI export…';try{const d=await loadGlobal(e.target.files);if(token!==wdiGeneration)return;demographics=d;installPopulation(d);$('wdiStatus').textContent='WDI verified · '+d.index.size+' entries · '+d.provenance.last_updated_as_reported;draw();}catch(err){if(token===wdiGeneration){$('wdiStatus').textContent='Rejected: '+err.message;draw();}}};
 $('strategyTokens').onchange=draw;$('strategyMetric').onchange=draw;
+$('modelSkillHorizon').onchange=draw;
 $('populationReference').onclick=loadReferencePopulation;$('worldYear').oninput=draw;
 for(const id of ['showAirports','showQuakes','showHistory'])$(id).onchange=draw;
 $('supply').oninput=updateDossier;$('population').oninput=updateDossier;
