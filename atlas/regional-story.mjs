@@ -143,7 +143,7 @@ export class RegionalStory{
  }
  inspectLink(id){
   const e=REGION.links.find(x=>x.id===id);if(!this.active||!e)return false;
-  this.selectedNode=null;this.focusButton.hidden=true;this.$('regionalNode').textContent=REGION.nodes[e.a].name+(e.type==='bus'?' ↔ ':' → ')+REGION.nodes[e.b].name+' · '+e.label;
+  this.playing=false;this.clock=null;this.renderPlayback();this.selectedNode=null;this.focusButton.hidden=true;this.$('regionalNode').textContent=REGION.nodes[e.a].name+(e.type==='bus'?' ↔ ':' → ')+REGION.nodes[e.b].name+' · '+e.label;
   this.$('regionalNodeSource').href=e.source;this.$('regionalNodeSource').hidden=false;this.connections.replaceChildren();
   const C=this.C,points=[e.a,e.b].map(id=>C.Cartesian3.fromDegrees(...REGION.nodes[id].xy,0));
   const sphere=C.BoundingSphere.fromPoints(points);sphere.radius=Math.max(sphere.radius,3000);
