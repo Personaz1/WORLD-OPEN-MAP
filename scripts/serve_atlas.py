@@ -24,7 +24,7 @@ ASSETS = frozenset(['atlas/' + name for name in ATLAS] + [
 # Exact paths from the pinned browser distribution, never a directory wildcard.
 CESIUM_MANIFEST = json.loads((Path(__file__).resolve().parents[1]/'vendor/cesium-assets.json').read_text())['assets']
 ASSETS = ASSETS | frozenset(CESIUM_MANIFEST)
-TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+TYPES = {'.txt': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
          '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json',
          '.jpg': 'image/jpeg', '.css': 'text/css; charset=utf-8', '.png':'image/png', '.gif':'image/gif', '.svg':'image/svg+xml', '.wasm':'application/wasm', '.xml':'application/xml'}
 
