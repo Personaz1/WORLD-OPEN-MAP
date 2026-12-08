@@ -1,4 +1,4 @@
-import {backtest} from './backtest.mjs';
+import {backtest, baselineSkill} from './backtest.mjs';
 
 // One series and one retrieved vintage. Score separately by forecast horizon.
 function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max;}
@@ -25,7 +25,9 @@ export function rollingBacktest(rows,{firstCutoff,lastCutoff,trainingYears=5,hor
   const byHorizon=[];
   for(let h=1;h<=horizon;h++){
     const pairs=windows.map(w=>w.rows[h-1]).filter(r=>r.status==='evaluated');
-    byHorizon.push({horizon:h,persistence:metrics(pairs,'persistence'),compound:metrics(pairs,'compound')});
+    const persistence=metrics(pairs,'persistence'),compound=metrics(pairs,'compound');
+    const skill=baselineSkill({scores:{persistence,compound}});
+    byHorizon.push({horizon:h,persistence,compound,skill});
   }
   return {model:'population-rolling-baselines-v1',kind:'retrospective_same_vintage',configuration:{firstCutoff,lastCutoff,trainingYears,horizon,step},attempted:windows.length+skipped.length,windows,skipped,byHorizon,limitations:['Separate scores by forecast horizon; the same target year may occur at different horizons.','Skipped training windows remain explicit; missing holdout estimates are not scored.','Single retrospective vintage: revisions may postdate the cutoffs. No real-time forecast skill or confidence intervals.']};
 }

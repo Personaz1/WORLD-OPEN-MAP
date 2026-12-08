@@ -46,7 +46,7 @@ function evaluateRolling(){
     const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2});
     const val=(v,unit='')=>v===null?'—':fmt.format(v)+unit;
     $('rollSummary').textContent=label($('a').value)+' · '+r.windows.length+'/'+r.attempted+' training windows eligible · '+r.skipped.length+' skipped · MAE in persons, MAPE in percent · Same-vintage retrospective only.'+estimateNotice();
-    for(const entry of r.byHorizon){const tr=document.createElement('tr');for(const v of [entry.horizon,entry.compound.count,val(entry.persistence.mae),val(entry.compound.mae),val(entry.persistence.mapePercent,'%'),val(entry.compound.mapePercent,'%')]){const td=document.createElement('td');td.textContent=v;tr.append(td);}$('rollRows').append(tr);}
+    for(const entry of r.byHorizon){const tr=document.createElement('tr');for(const v of [entry.horizon,entry.compound.count,val(entry.persistence.mae),val(entry.compound.mae),val(entry.persistence.mapePercent,'%'),val(entry.compound.mapePercent,'%'),entry.skill.skill===null?'Unavailable ('+entry.skill.reason+')':val(entry.skill.skill*100,'%')]){const td=document.createElement('td');td.textContent=v;tr.append(td);}$('rollRows').append(tr);}
     $('rollSkipped').textContent=r.skipped.length?'Skipped cutoffs (ineligible training years): '+r.skipped.map(w=>w.cutoff+' ('+w.years.join(', ')+')').join('; '):'No training windows skipped.';
   }catch(e){$('rollSummary').textContent='Evaluation unavailable: '+e.message;}
 }
