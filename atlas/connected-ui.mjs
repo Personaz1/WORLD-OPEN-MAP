@@ -1,3 +1,4 @@
+import {loadFood,attachFood,yieldScenario,FOOD_MEANING} from './food.mjs';
 import {loadFreshwater,attachFreshwater,waterSaving,FRESHWATER_MEANING} from './freshwater.mjs';
 import {createWaterPanel} from './water-reference.mjs';
 import {createLiveEarth} from './live-earth.mjs';
@@ -31,10 +32,10 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  const liveEarth=createLiveEarth(doc,{onChange:()=>invalidate(),focus});
  const water=createWaterPanel(doc,{onChange:()=>invalidate(),focus});
  let archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null,referenceMinerals=null,referenceTopology=null,energyTarget=null,energyYear=null,sectorTarget=null,sectorYear=null,carrierTarget=null,carrierYear=null;
- let materialTarget=null,materialYear=null,industryTarget=null,industryYear=null,freshwaterTarget=null,freshwaterYear=null;
+ let materialTarget=null,materialYear=null,industryTarget=null,industryYear=null,freshwaterTarget=null,freshwaterYear=null,foodTarget=null,foodYear=null;
  function tab(){$('connectedTab').click();}
  function invalidate(){lastKey='';redraw();}
- for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban','connectedGeology','connectedGeologyCode','connectedFinalEnergy','connectedIndustryEnergy','connectedTransportEnergy','connectedOil','connectedGas','connectedPrimaryEnergy','connectedExtraction','connectedMaterialUse','connectedFossilMass','connectedClinker','connectedCement','connectedWaterWithdrawal','connectedWaterStress'])$(id).addEventListener('change',invalidate);
+ for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban','connectedGeology','connectedGeologyCode','connectedFinalEnergy','connectedIndustryEnergy','connectedTransportEnergy','connectedOil','connectedGas','connectedPrimaryEnergy','connectedExtraction','connectedMaterialUse','connectedFossilMass','connectedClinker','connectedCement','connectedWaterWithdrawal','connectedWaterStress','connectedCerealProduction','connectedCerealYield','connectedAgriculturalLand'])$(id).addEventListener('change',invalidate);
  $('connectedShock').addEventListener('input',()=>{shockTarget=context?.boundaries?.find(f=>f.properties===context.selected)?.id;shockYear=world?.year;invalidate();});
  $('connectedReset').onclick=()=>{$('connectedShock').value='0';shockTarget=null;shockYear=null;invalidate();};
  for(const key of ['connectedAdditionalDemand','connectedAdditionalSupply'])$(key).addEventListener('input',()=>{
@@ -77,6 +78,12 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   freshwaterTarget=id;freshwaterYear=world.year;invalidate();
  });
  $('connectedFreshwaterReset').onclick=()=>{freshwaterTarget=null;freshwaterYear=null;$('connectedFreshwaterPercent').value='0';invalidate();};
+ $('connectedFoodPercent').addEventListener('input',()=>{
+  const id=context?.boundaries?.find(f=>f.properties===context.selected)?.id;
+  if(!world?.territories.get(id)?.food?.consistent)return;
+  foodTarget=id;foodYear=world.year;invalidate();
+ });
+ $('connectedFoodReset').onclick=()=>{foodTarget=null;foodYear=null;$('connectedFoodPercent').value='0';invalidate();};
  $('connectedBaseline').onclick=()=>{$('worldYear').value='2023';$('worldYear').dispatchEvent(new Event('input'));};
  $('connectedExit').onclick=()=>{location.href=location.pathname+'?presentation=1';};
  function pick(id){const p=topology?.objects.get(id)??topology?.unlocated.get(id);if(!p)return;if(p.kind==='deposit'&&p.lon!==null){$('connectedGeology').checked=true;if($('connectedGeologyCode').value&&!p.attributes.codes.includes($('connectedGeologyCode').value))$('connectedGeologyCode').value='';}if(p.lon!==null)focus([p.lon,p.lat]);const f=topology.features.get(p.territory);if(f)select(f.properties);objectId=id;lastKey='';tab();redraw();}
@@ -95,7 +102,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   }
   const tk=[next.boundaries,archives.places,archives.registry,archives.geology];
   if(tk.some((v,i)=>v!==lastTopo[i])){topology=buildWorldTopology(next.boundaries,archives.places,archives.registry,archives.geology);lastTopo=tk;lastState=[];objectId=null;}
-  const sk=[topology,next.annual.year,...Object.values(next.catalogs),archives.trade,archives.electricity,next.resourceCatalog,archives.minerals,archives.development,archives.sectors,archives.carriers,archives.materials,archives.industry,archives.freshwater];
+  const sk=[topology,next.annual.year,...Object.values(next.catalogs),archives.trade,archives.electricity,next.resourceCatalog,archives.minerals,archives.development,archives.sectors,archives.carriers,archives.materials,archives.industry,archives.freshwater,archives.food];
   if(sk.some((v,i)=>v!==lastState[i])){world=buildWorldState(topology,next.annual,{trade:archives.trade,electricity:archives.electricity,resources:next.resourceRows});
    if(archives.minerals){
     for(const g of archives.minerals.groups.values()){
@@ -103,7 +110,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
      for(const [code,r] of m.rows){const t=world.territories.get(topology.byCode.get(code));if(t){if(!t.mineralRecords)t.mineralRecords=[];t.mineralRecords.push(r);}}
     }
    }
-   attachDevelopment(world,archives.development);attachEnergyAccounts(world);attachSectorEnergy(world,archives.sectors);attachCarrierEnergy(world,archives.carriers);attachMaterialFlow(world,archives.materials);attachIndustry(world,archives.industry);attachFreshwater(world,archives.freshwater);
+   attachDevelopment(world,archives.development);attachEnergyAccounts(world);attachSectorEnergy(world,archives.sectors);attachCarrierEnergy(world,archives.carriers);attachMaterialFlow(world,archives.materials);attachIndustry(world,archives.industry);attachFreshwater(world,archives.freshwater);attachFood(world,archives.food);
    lastState=sk;lastKey='';}
   if(archives.minerals&&referenceTopology!==topology){
    const records=new Map();
@@ -122,6 +129,8 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   if(materialYear!==null&&materialYear!==world.year){materialTarget=null;materialYear=null;$('connectedMaterialPercent').value='0';}
   if(industryYear!==null&&industryYear!==world.year){industryTarget=null;industryYear=null;$('connectedIndustryIncrement').value='0';}
   if(freshwaterYear!==null&&freshwaterYear!==world.year){freshwaterTarget=null;freshwaterYear=null;$('connectedFreshwaterPercent').value='0';}
+  if(foodYear!==null&&foodYear!==world.year){foodTarget=null;foodYear=null;$('connectedFoodPercent').value='0';}
+  const foodPercent=Number($('connectedFoodPercent').value);
   const freshwaterSector=$('connectedFreshwaterSector').value,freshwaterPercent=Number($('connectedFreshwaterPercent').value);
   const industryIncrement=Number($('connectedIndustryIncrement').value),industryInspect=$('connectedIndustryInspect').value;
   const materialKey=$('connectedMaterialScenarioKey').value,materialPercent=Number($('connectedMaterialPercent').value),materialInspect=$('connectedMaterialInspect').value;
@@ -130,10 +139,10 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   const additionalDemand=Number($('connectedAdditionalDemand').value),additionalSupply=Number($('connectedAdditionalSupply').value);
   const fraction=Number($('connectedShock').value)/100;
   const target=shockTarget??id;
-  const metricsEnabled=[['population','connectedPopulation'],['realGdp','connectedEconomy'],['generation','connectedEnergy'],['finalEnergy','connectedFinalEnergy'],['industryEnergy','connectedIndustryEnergy'],['transportEnergy','connectedTransportEnergy'],['oilFinal','connectedOil'],['gasFinal','connectedGas'],['primaryEnergy','connectedPrimaryEnergy'],['extraction','connectedExtraction'],['materialUse','connectedMaterialUse'],['fossilMass','connectedFossilMass'],['clinkerOutput','connectedClinker'],['cementSold','connectedCement'],['waterWithdrawal','connectedWaterWithdrawal'],['waterStress','connectedWaterStress'],['electricityAccess','connectedAccess'],['internet','connectedInternet'],['ppp','connectedPPP'],['longevity','connectedLongevity'],['urban','connectedUrban']].filter(([,key])=>$(key).checked).map(([key])=>key);
+  const metricsEnabled=[['population','connectedPopulation'],['realGdp','connectedEconomy'],['generation','connectedEnergy'],['finalEnergy','connectedFinalEnergy'],['industryEnergy','connectedIndustryEnergy'],['transportEnergy','connectedTransportEnergy'],['oilFinal','connectedOil'],['gasFinal','connectedGas'],['primaryEnergy','connectedPrimaryEnergy'],['extraction','connectedExtraction'],['materialUse','connectedMaterialUse'],['fossilMass','connectedFossilMass'],['clinkerOutput','connectedClinker'],['cementSold','connectedCement'],['waterWithdrawal','connectedWaterWithdrawal'],['waterStress','connectedWaterStress'],['cerealProduction','connectedCerealProduction'],['cerealYield','connectedCerealYield'],['agriculturalLand','connectedAgriculturalLand'],['electricityAccess','connectedAccess'],['internet','connectedInternet'],['ppp','connectedPPP'],['longevity','connectedLongevity'],['urban','connectedUrban']].filter(([,key])=>$(key).checked).map(([key])=>key);
   const placesEnabled=[['city','connectedObjects'],['airport','connectedAirports'],['port','connectedPorts'],['deposit','connectedGeology']].filter(([,key])=>$(key).checked).map(([key])=>key);
   const geologyCode=$('connectedGeologyCode').value||null;
-  const k=JSON.stringify([freshwaterTarget,freshwaterSector,freshwaterPercent,water.revision,liveEarth.revision,industryTarget,industryIncrement,industryInspect,materialTarget,materialKey,materialPercent,materialInspect,carrierTarget,carrierSector,carrierPercent,carrierInspect,sectorTarget,sectorKey,sectorPercent,energyTarget,additionalDemand,additionalSupply,metricsEnabled,placesEnabled,geologyCode,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
+  const k=JSON.stringify([foodTarget,foodPercent,freshwaterTarget,freshwaterSector,freshwaterPercent,water.revision,liveEarth.revision,industryTarget,industryIncrement,industryInspect,materialTarget,materialKey,materialPercent,materialInspect,carrierTarget,carrierSector,carrierPercent,carrierInspect,sectorTarget,sectorKey,sectorPercent,energyTarget,additionalDemand,additionalSupply,metricsEnabled,placesEnabled,geologyCode,$('connectedMineralLayer').checked,$('connectedMineralYear').value,$('connectedAllSymbols').checked,$('connectedSurface').value,id,objectId,fraction,target,$('connectedFlows').value,$('connectedGrid').checked,$('connectedObjects').checked,$('connectedMotion').checked,$('connectedGlobal').checked,loaded]);
   if(k===lastKey)return scene;lastKey=k;
   const scenario=target&&world.territories.has(target)?shockImports(world,target,fraction):null;
   const edges=selectWorldEdges(world,id,$('connectedFlows').value,5);
@@ -155,7 +164,8 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   const industryNode=world.territories.get(industryTarget),industryScenario=industryNode?.industry&&industryIncrement>0?clinkerExpansion(industryNode.industry,industryIncrement):null;
   if(industryScenario&&industryNode.anchor)for(const [key,v,unit,color,offset] of [['clinkerExtra',industryIncrement,'Mt/year',0xf3cb8a,15],['dryMixExtra',industryScenario.dryMixMt,'Mt/year',0xc7ad80,16],['thermalExtra',industryScenario.thermalTWh,'TWh/year',0xf58a68,17]])layers.symbols.push({id:industryTarget+':'+key,territory:industryTarget,key,anchor:industryNode.anchor,value:v,unit,color,offset,height:symbolHeight(v,1),year:world.year,kind:'hypothetical'});
   const freshwaterNode=world.territories.get(freshwaterTarget),freshwaterScenario=freshwaterNode?.freshwater&&freshwaterPercent>0?waterSaving(freshwaterNode.freshwater,freshwaterSector,freshwaterPercent):null;
-  scene={...layers,water:water.scene,liveEvents:liveEarth.records,surface:$('connectedSurface').value,terrain:archives.terrain??null,edges:edges.map(e=>({...e,start:world.territories.get(e.source).anchor,end:world.territories.get(e.target).anchor,modeled:scenario?.affected.get(e.id)??null})),grid:$('connectedGrid').checked,motion:$('connectedMotion').checked,selectedId:id,world,energyScenario,sectorScenario,carrierScenario,materialScenario,industryScenario,freshwaterScenario};
+  const foodNode=world.territories.get(foodTarget),foodScenario=foodNode?.food&&foodPercent!==0?yieldScenario(foodNode.food,foodPercent):null;
+  scene={...layers,water:water.scene,liveEvents:liveEarth.records,surface:$('connectedSurface').value,terrain:archives.terrain??null,edges:edges.map(e=>({...e,start:world.territories.get(e.source).anchor,end:world.territories.get(e.target).anchor,modeled:scenario?.affected.get(e.id)??null})),grid:$('connectedGrid').checked,motion:$('connectedMotion').checked,selectedId:id,world,energyScenario,sectorScenario,carrierScenario,materialScenario,industryScenario,freshwaterScenario,foodScenario};
   const t=world.territories.get(id),c=world.coverage;
   const counts=Object.entries(layers.counts).map(([key,v])=>key+': '+v.rendered+'/'+v.eligible);
   $('connectedLayerStatus').textContent=layers.objects.filter(p=>p.kind!=='deposit').length.toLocaleString('en')+' enabled place records · '+layers.objects.filter(p=>p.kind==='deposit').length.toLocaleString('en')+' enabled geological points · '+scene.edges.length+' displayed links · '+(counts.join(' · ')||'no territory symbols')+($('connectedMineralLayer').checked?' · USGS '+(mineralReference?.year??world.year)+' reference marks':'')+(scene.surface!=='reference'&&!scene.terrain?' · surface unavailable':'');
@@ -327,6 +337,30 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
    for(const [label,v] of [['Sector withdrawal before',freshwaterScenario.sectorBefore],['Sector withdrawal after',freshwaterScenario.sectorAfter],['Withdrawal reduction',freshwaterScenario.saved],['Modeled total withdrawal',freshwaterScenario.totalAfter]])row(fwModel,label,n(v,'km³/year'));
    fwModel.append(node('small',freshwaterScenario.scope));
   }
+  const food=$('connectedFoodAccount'),foodModel=$('connectedFoodModel');food.replaceChildren();foodModel.replaceChildren();
+  const fa2=t?.food;
+  $('connectedFoodPercent').disabled=!fa2?.consistent;
+  if(fa2?.hasData){
+   food.append(node('p',FOOD_MEANING.story),node('h3','Agriculture · '+world.year));
+   for(const [key,r] of Object.entries(fa2.values))row(food,r.label,n(r.value,r.unit));
+   row(food,'Derived irrigated agricultural area',n(fa2.irrigatedHa,'ha'));
+   row(food,'Area × yield (calculated)',n(fa2.expected,'t'));
+   row(food,'Reported production − calculated',n(fa2.residual,'t'));
+   food.append(node('small',fa2.consistent?'Production identity consistent within stated rounding tolerance.':'Yield scenario withheld: missing or inconsistent production identity.'));
+   const related=node('details');related.append(node('summary','Same-year resource context'));
+   row(related,'Agriculture withdrawals (all agricultural uses)',n(t.freshwater?.sectors?.agriculture??null,'km³/year'));
+   row(related,'Agriculture / forestry final energy (EU27)',n(t.sectorEnergy?.rows.agriculture?.total??null,'TWh'));
+   row(related,'Population',n(t.metrics.population,'people'));
+   related.append(node('small','These are wider national accounts, not cereal-specific inputs. No water productivity or crop-specific energy intensity inferred.'));
+   food.append(related,node('p',FOOD_MEANING.limits));
+   for(const key of ['production','yield','harvested','irrigation']){const a=node('a',fa2.values[key].label+' · FAO / WDI');a.href=fa2.values[key].source.url;a.target='_blank';a.rel='noopener noreferrer';food.append(a,node('p',''));}
+  }else food.append(node('p',archives.food?'No eligible agriculture observation for this exact year.':'Checking FAO / WDI archive…'));
+  $('connectedFoodState').textContent=foodTarget&&foodPercent?'Scenario target: '+foodNode?.name+' · '+foodPercent+'%':'Choose a yield change at fixed harvested area.';
+  if(foodScenario){
+   foodModel.append(node('h3','Cereal yield scenario · '+foodNode.name));
+   for(const [label,v,unit] of [['Baseline production',foodScenario.baseline/1e6,'Mt'],['Modeled production',foodScenario.modeled/1e6,'Mt'],['Production change',foodScenario.delta/1e6,'Mt'],['Modeled yield',foodScenario.yieldAfter,'kg/ha']])row(foodModel,label,n(v,unit));
+   foodModel.append(node('small',foodScenario.scope));
+  }
   const dev=$('connectedDevelopment');dev.replaceChildren();
   if(t)for(const [key,spec] of Object.entries(DEVELOPMENT)){const r=t.development?.[key],card=node('details');card.append(node('summary',spec.label+' · '+n(r?.value,spec.unit)),node('p',world.year+' · '+(r?.status??'source unavailable').replaceAll('_',' ')));if(r?.source){card.append(node('p',r.source.comparability),node('small',r.source.attribution));const a=node('a','WDI indicator and source');a.href=r.source.indicator_url;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}dev.append(card);}
   const stories=$('connectedStories');stories.replaceChildren();
@@ -363,6 +397,6 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   if(t&&!p&&topology.geology){const deposits=t.placeIds.map(k=>topology.objects.get(k)).filter(p=>p.kind==='deposit');const d=node('details');d.append(node('summary','Geological reference occurrences · '+deposits.length),node('p',GEOLOGY_MEANING.story));for(const p of deposits.slice(0,20)){const b=node('button',p.name+' · '+p.attributes.label);b.onclick=()=>pick(p.id);d.append(b);}if(deposits.length>20)d.append(node('small','First 20; use global search or commodity filter.'));obj.append(d);}
   return scene;
  }
- Promise.allSettled(Object.entries({places:loadStrategyPlaces,registry:loadIdentityRegistry,trade:loadBaciPairs,electricity:loadElectricityPairs,minerals:loadMinerals,terrain:loadStrategyTerrain,development:loadDevelopment,geology:loadGeology,sectors:loadSectorEnergy,carriers:loadCarrierEnergy,materials:loadMaterialFlow,industry:loadIndustry,freshwater:loadFreshwater}).map(async ([key,load])=>{archives[key]=await load();if(key==='geology'){for(const code of archives.geology.codes){const o=node('option',code);o.value=code;$('connectedGeologyCode').append(o);}}})).then(()=>{loaded=true;invalidate();});
- return {sync,pick,inspectEvent:liveEarth.inspect,inspectWater:water.inspect,caption:()=>('WORLD STATE / '+(world?.year??'—')+(Number($('connectedShock').value)>0||scene?.energyScenario||scene?.sectorScenario||scene?.carrierScenario||scene?.materialScenario||scene?.industryScenario||scene?.freshwaterScenario?' / HYPOTHETICAL SCENARIO':' / OBSERVATIONS'))};
+ Promise.allSettled(Object.entries({places:loadStrategyPlaces,registry:loadIdentityRegistry,trade:loadBaciPairs,electricity:loadElectricityPairs,minerals:loadMinerals,terrain:loadStrategyTerrain,development:loadDevelopment,geology:loadGeology,sectors:loadSectorEnergy,carriers:loadCarrierEnergy,materials:loadMaterialFlow,industry:loadIndustry,freshwater:loadFreshwater,food:loadFood}).map(async ([key,load])=>{archives[key]=await load();if(key==='geology'){for(const code of archives.geology.codes){const o=node('option',code);o.value=code;$('connectedGeologyCode').append(o);}}})).then(()=>{loaded=true;invalidate();});
+ return {sync,pick,inspectEvent:liveEarth.inspect,inspectWater:water.inspect,caption:()=>('WORLD STATE / '+(world?.year??'—')+(Number($('connectedShock').value)>0||scene?.energyScenario||scene?.sectorScenario||scene?.carrierScenario||scene?.materialScenario||scene?.industryScenario||scene?.freshwaterScenario||scene?.foodScenario?' / HYPOTHETICAL SCENARIO':' / OBSERVATIONS'))};
 }
