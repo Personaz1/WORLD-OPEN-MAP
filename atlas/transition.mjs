@@ -32,7 +32,7 @@ export function renderTransition(root,r,{active=false,reason='Select a territory
  const doc=root.ownerDocument,node=(tag,text='',cls='')=>{const el=doc.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;};
  root.replaceChildren();
  if(!active)return;
- root.append(node('span','TRANSITION LAB · HYPOTHETICAL','brief-eyebrow'),node('h3',r?r.name+' · '+r.year:'Transition unavailable'));
+ root.append(node('span',r?.kind==='hypothetical_sequence'?'CUMULATIVE LEDGER · HYPOTHETICAL':'TRANSITION LAB · HYPOTHETICAL','brief-eyebrow'),node('h3',r?r.name+' · '+r.year:'Transition unavailable'));
  if(!r){root.append(node('p',reason));return;}
  const fmt=v=>new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(v)+' TWh';
  const signed=v=>(v>0?'+':'')+fmt(v);

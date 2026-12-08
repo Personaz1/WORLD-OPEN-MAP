@@ -269,3 +269,15 @@ html[data-explore] #map .map-bottom{font-size:10px}
 #worldJournal #journalReplay{margin-top:8px;width:100%;background:#315c4d;border-color:#94c8ab;font-weight:bold}
 #journalMessage{color:#ffbf98}
 @media(max-width:620px){#journalContent{grid-template-columns:1fr}}
+
+#worldSimulationControls{border:1px solid #6b8b7b;border-radius:7px;padding:8px;margin:8px 0;background:#203d39}
+#worldSimulationControls summary{cursor:pointer;color:#d4e5bb;font-size:12px}
+#worldSimulationControls button{width:100%;margin:4px 0;text-align:left;font-size:11px}
+#worldSimulationControls small{display:block;color:#b9cfca;font-size:10px}
+#worldSimulationActions[hidden]{display:none}
+#worldSimulationTimeline:not(:empty){border:1px solid #648a7c;background:#183238;border-radius:9px;padding:10px;margin:8px 0}
+#worldSimulationTimeline h3{font:18px Georgia,serif;color:#f0dcb7;margin:5px 0 9px}
+.simulation-timeline{border-left:2px solid #83b9a2;padding-left:9px;max-height:230px;overflow:auto}
+.simulation-step{position:relative;padding:6px;margin:5px 0;border-radius:5px;background:#10242e}
+.simulation-step small,.simulation-step strong,.simulation-step span{display:block}
+.simulation-step small{font-size:9px;color:#90b8ba}.simulation-step strong{font-size:12px;color:#e3ddc2}.simulation-step span{font-size:10px;color:#aac6c9}
