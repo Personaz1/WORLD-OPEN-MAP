@@ -281,3 +281,14 @@ html[data-explore] #map .map-bottom{font-size:10px}
 .simulation-step{position:relative;padding:6px;margin:5px 0;border-radius:5px;background:#10242e}
 .simulation-step small,.simulation-step strong,.simulation-step span{display:block}
 .simulation-step small{font-size:9px;color:#90b8ba}.simulation-step strong{font-size:12px;color:#e3ddc2}.simulation-step span{font-size:10px;color:#aac6c9}
+
+#worldCityCanvas{position:absolute;inset:0;z-index:4;background:#192e3c}
+#worldCityCanvas[hidden],#worldCityBack[hidden]{display:none}
+#worldCityStatus{display:none;position:absolute;left:12px;bottom:40px;z-index:5;pointer-events:none;background:#10212ee8;border:1px solid #6f8584;border-radius:6px;padding:7px 10px;color:#dcece8;font-size:11px}
+#worldCityCanvas:not([hidden])+#worldCityStatus{display:block}
+#worldCityCanvas .maplibregl-ctrl-top-right{top:90px}
+#worldDetailedEarth[aria-pressed=true]{background:#29534b;border-color:#98d3be}
+#worldCityCanvas .maplibregl-ctrl-attrib{font-size:10px;background:#f4f4f0e8}
+html[data-explore] #map{background:radial-gradient(ellipse at 50% 45%,#10273e,#050b15 70%)}
+
+html[data-city-view] #map .map-bottom{display:none}html[data-city-view] #worldCityStatus{bottom:42px}html[data-city-view] #worldCityCanvas .maplibregl-ctrl-attrib{font-size:11px;opacity:1}html[data-city-view] #worldCityCanvas .maplibregl-ctrl-bottom-right{bottom:4px}html[data-city-view] #worldCityCanvas .maplibregl-ctrl-top-right{top:90px}html[data-city-view] #worldStreetView{display:none}

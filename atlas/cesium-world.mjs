@@ -1,4 +1,5 @@
 // Cesium renderer adapter. Existing Connected World Engine remains authoritative.
+import {CityView} from './city-view.mjs';
 import {flowAppearance} from './world-story.mjs';
 import {visibleWater} from './water-reference.mjs';
 import {pickCountry,polygons} from './globe-geo.mjs';
@@ -19,10 +20,10 @@ export class CesiumWorld {
  constructor(C,root,onCountry){
   this.C=C;this.root=root;this.onCountry=onCountry;this.features=[];this.stopped=false;this.surfaceCache=new Map();this.generation=0;this.terrainGeneration=0;
   this.widget=new C.CesiumWidget(root,{baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),skyBox:false,sceneModePicker:false,requestRenderMode:true,maximumRenderTimeChange:Infinity,showRenderLoopErrors:false});
-  this.scene=this.widget.scene;this.scene.globe.baseColor=C.Color.fromCssColorString('#163548');this.scene.globe.enableLighting=false;
+  this.scene=this.widget.scene;this.scene.globe.baseColor=C.Color.fromCssColorString('#163548');this.scene.globe.enableLighting=false;this.scene.backgroundColor=C.Color.fromCssColorString('#050c17');this.scene.globe.showGroundAtmosphere=true;this.scene.globe.maximumScreenSpaceError=1.8;
   this.scene.screenSpaceCameraController.minimumZoomDistance=80;
   this.scene.screenSpaceCameraController.maximumZoomDistance=30000000;
-  this.scene.fog.enabled=true;this.scene.globe.maximumScreenSpaceError=3;
+  this.scene.fog.enabled=true;
   this.primitives=this.scene.primitives.add(new C.PrimitiveCollection());
   this.boundaries=this.scene.primitives.add(new C.PrimitiveCollection());
   this.waterPrimitives=this.scene.groundPrimitives.add(new C.PrimitiveCollection());
@@ -30,7 +31,7 @@ export class CesiumWorld {
   this.handler=new C.ScreenSpaceEventHandler(this.scene.canvas);
   this.handler.setInputAction(e=>this.pick(e.position),C.ScreenSpaceEventType.LEFT_CLICK);
   this.removeRender=this.scene.preRender.addEventListener(()=>this.updateMotion());
-  this.removeCamera=this.scene.camera.changed.addEventListener(()=>{this.applyLOD();this.scheduleWater();this.schedule();});
+  this.removeCamera=this.scene.camera.changed.addEventListener(()=>{this.applyLOD();this.scheduleWater();this.schedule();this.maybeStreet();});
   this.scene.camera.percentageChanged=.035;
   this.resize=new ResizeObserver(()=>{this.widget.resize();this.schedule();});this.resize.observe(root);
   document.addEventListener('visibilitychange',()=>this.schedule(),{signal:this.events.signal});
@@ -52,13 +53,24 @@ export class CesiumWorld {
   document.getElementById('connectedTerrain').disabled=false;this.optics.disabled=false;
   document.getElementById('connectedFly').disabled=false;document.getElementById('connectedEarthReset').disabled=false;
   this.terrainStatus.textContent='Local ellipsoid · external terrain off';
+  this.detailToggle=document.getElementById('worldDetailedEarth');
+  this.city=new CityView(document.getElementById('worldCityCanvas'),document.getElementById('worldCityStatus'),xy=>{this.cityActive=false;this.streetArmed=false;document.documentElement.removeAttribute('data-city-view');document.getElementById('worldCityBack').hidden=true;this.widget.useDefaultRenderLoop=true;if(xy)this.focus(xy);this.schedule();});
+  this.detailToggle.disabled=false;this.detailToggle.addEventListener('click',()=>this.enableDetail(!this.detail),{signal:this.events.signal});
+  document.getElementById('worldStreetView').disabled=false;
+  document.getElementById('worldStreetView').addEventListener('click',()=>{if(this.cityActive)return;this.enableDetail(true);const p=this.connectedScene?.objects.find(p=>p.id===this.connectedScene.objectId&&p.kind==='city');this.openCity(p?[p.lon,p.lat]:this.center());},{signal:this.events.signal});
+  document.getElementById('worldCityBack').addEventListener('click',()=>this.city.close(),{signal:this.events.signal});
   this.reset();this.updateSurface('reference',null);
+  if(new URLSearchParams(location.search).get('detail')==='1'){this.enableDetail(true);this.reset();}
  }
  color(hex,alpha=1){return new this.C.Color((hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255,alpha);}
  schedule(){if(!this.stopped)this.scene.requestRender();}
- zoomBy(factor){if(this.stopped)return;const camera=this.scene.camera,h=camera.positionCartographic.height;if(factor<1)camera.zoomIn(Math.max(0,h*(1-factor)));else camera.zoomOut(h*(factor-1));this.schedule();}
- reset(){if(this.stopped)return;const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(12,25,17000000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:0});this.schedule();}
- focus(xy){if(!xy||this.stopped)return;const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(xy[0],xy[1],280000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.6});}
+ center(){const C=this.C,canvas=this.scene.canvas,ray=this.scene.camera.getPickRay(new C.Cartesian2(canvas.clientWidth/2,canvas.clientHeight/2)),p=ray&&this.scene.globe.pick(ray,this.scene);const c=p?C.Cartographic.fromCartesian(p):this.scene.camera.positionCartographic;return [C.Math.toDegrees(c.longitude),Math.max(-80,Math.min(80,C.Math.toDegrees(c.latitude)))];}
+ enableDetail(on){this.detail=on;this.streetArmed=on;this.detailToggle.setAttribute('aria-pressed',String(on));this.detailToggle.textContent=on?'Detail on':'Detailed Earth';document.getElementById('connectedTerrain').checked=on;this.changeTerrain(on);this.updateSurface(this.requestedSurface??'reference',this.requestedTerrain);if(!on&&this.cityActive)this.city.close();}
+ maybeStreet(){if(!this.detail||this.cityActive||this.stopped||this.root.hidden)return;const h=this.scene.camera.positionCartographic.height;if(h>35000)this.streetArmed=true;if(h<9000&&this.streetArmed)this.openCity(this.center());}
+ openCity(xy){if(!xy||this.cityActive||this.stopped)return;this.cityActive=true;this.streetArmed=false;document.documentElement.setAttribute('data-city-view','');this.widget.useDefaultRenderLoop=false;document.getElementById('worldCityBack').hidden=false;this.city.open(xy);}
+ zoomBy(factor){if(this.stopped)return;if(this.cityActive){this.city.zoom(factor);return;}const camera=this.scene.camera,h=camera.positionCartographic.height;if(factor<1)camera.zoomIn(Math.max(0,h*(1-factor)));else camera.zoomOut(h*(factor-1));this.schedule();}
+ reset(){if(this.stopped)return;if(this.cityActive)this.city.close();const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(12,25,this.detail?12500000:17000000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:0});this.schedule();}
+ focus(xy){if(!xy||this.stopped)return;if(this.cityActive){this.city.map?.jumpTo({center:xy});return;}const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(xy[0],xy[1],280000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.6});}
  flyToAlps(){const C=this.C;this.scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(7.7,45.95,2500),10000),{offset:new C.HeadingPitchRange(0,C.Math.toRadians(-28),35000),duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:2.4});}
  flyToSelection(){const p=this.connectedScene?.objects.find(p=>p.id===this.connectedScene.objectId);const t=this.connectedScene?.world.territories.get(this.connectedScene.selectedId);const xy=p?[p.lon,p.lat]:t?.anchor;if(xy)this.focus(xy);}
  async changeTerrain(on){
@@ -84,7 +96,7 @@ export class CesiumWorld {
  }
  async updateSurface(key,terrain){
   this.requestedSurface=key;this.requestedTerrain=terrain;
-  const nasa=key==='reference'&&this.imageryToggle?.checked,cover=key==='reference'&&this.worldCoverToggle?.checked,available=key==='reference'||!!terrain?.[key],cacheKey=key+':'+nasa+':'+cover+':'+available;
+  const nasa=key==='reference'&&this.imageryToggle?.checked,cover=key==='reference'&&this.worldCoverToggle?.checked,available=key==='reference'||!!terrain?.[key],satellite=key==='reference'&&this.detail&&!nasa&&!cover,cacheKey=key+':'+nasa+':'+cover+':'+available+':'+satellite;
   if(this.surface===cacheKey)return;this.surface=cacheKey;const token=++this.generation,C=this.C;
   let url=new URL('../vendor/earth.jpg',import.meta.url).href;
   if(key!=='reference'&&terrain?.[key]){
@@ -100,6 +112,12 @@ export class CesiumWorld {
    if(this.stopped||token!==this.generation)return;
    this.scene.imageryLayers.removeAll(true);this.scene.imageryLayers.addImageryProvider(provider);
    this.imageryStatus.textContent=key==='reference'?'Local reference imagery':'Local source raster · historical/reference';
+   if(satellite){
+    const sat=new C.UrlTemplateImageryProvider({url:'https://tiles.versatiles.org/tiles/satellite-raster/{z}/{x}/{y}',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:12,credit:new C.Credit('<a href="https://versatiles.org/sources/">VersaTiles satellite / imagery sources</a>',true)});
+    sat.errorEvent.addEventListener(e=>{e.retry=false;if(!this.stopped&&token===this.generation)this.imageryStatus.textContent='Satellite tile unavailable · local fallback';});
+    const layer=this.scene.imageryLayers.addImageryProvider(sat);layer.brightness=.98;layer.saturation=1.05;layer.contrast=1.14;
+    this.imageryStatus.textContent='VersaTiles satellite mosaic · source dates vary · detail through zoom 12';
+   }
    if(nasa){
     const wms=new C.WebMapServiceImageryProvider({url:'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi',layers:'BlueMarble_ShadedRelief_Bathymetry',parameters:{version:'1.1.1',format:'image/jpeg',transparent:false},tilingScheme:new C.GeographicTilingScheme(),tileWidth:512,tileHeight:512,maximumLevel:7,credit:'NASA GIBS / Blue Marble (reference composite)'});
     wms.errorEvent.addEventListener(e=>{e.retry=false;if(!this.stopped&&token===this.generation)this.imageryStatus.textContent='NASA tile unavailable · local imagery beneath';});
@@ -218,5 +236,5 @@ export class CesiumWorld {
   const ray=this.scene.camera.getPickRay(position),point=ray&&this.scene.globe.pick(ray,this.scene);if(!point)return;
   const c=C.Cartographic.fromCartesian(point);const f=pickCountry(this.features,C.Math.toDegrees(c.longitude),C.Math.toDegrees(c.latitude));if(f)this.onCountry(f.properties);
  }
- stop(){if(this.stopped)return;this.stopped=true;clearTimeout(this.waterTimer);this.events.abort();this.resize.disconnect();this.removeRender();this.removeCamera();this.handler.destroy();this.widget.destroy();}
+ stop(){if(this.stopped)return;this.stopped=true;document.documentElement.removeAttribute('data-city-view');this.city?.destroy();clearTimeout(this.waterTimer);this.events.abort();this.resize.disconnect();this.removeRender();this.removeCamera();this.handler.destroy();this.widget.destroy();}
 }

@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 # No directory listing, wildcard directory rules, or arbitrary local file reads.
-ATLAS = '''index.html atlas.js presentation.css presentation.mjs connected-world.mjs world-story.mjs decision-journal.mjs council.mjs simulation.mjs transition.mjs connected-ui.mjs cesium-world.mjs live-earth.mjs water-reference.mjs freshwater.mjs food.mjs food-balance.mjs world-layers.mjs development.mjs world-meaning.mjs energy-metabolism.mjs sector-energy.mjs carrier-energy.mjs material-flow.mjs industry.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
+ATLAS = '''index.html atlas.js presentation.css presentation.mjs connected-world.mjs world-story.mjs decision-journal.mjs council.mjs simulation.mjs transition.mjs connected-ui.mjs cesium-world.mjs city-view.mjs live-earth.mjs water-reference.mjs freshwater.mjs food.mjs food-balance.mjs world-layers.mjs development.mjs world-meaning.mjs energy-metabolism.mjs sector-energy.mjs carrier-energy.mjs material-flow.mjs industry.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
 compute-ui.mjs compute.html compute.mjs demography-ui.mjs demography.html
 demography.mjs energy-model.mjs energy-ui.mjs energy.html flow-sample.mjs
 globe-geo.mjs globe.mjs grid-balance.mjs linked-scenario.mjs rolling-backtest.mjs
@@ -19,7 +19,7 @@ samples/urban-internet-minimal.json population-reference.mjs population-map.mjs 
 samples/population-reference.json samples/gdp-reference.json samples/real-gdp-reference.json annual-state.mjs real-gdp-reference.mjs ember-yearly.mjs samples/ember-yearly.json wdi-trade.mjs samples/wdi-trade.json eurostat-pairs.mjs electricity-pairs-ui.mjs electricity-pairs.html samples/eurostat-electricity-pairs.json baci-pairs.mjs merchandise-pairs-ui.mjs merchandise-pairs.html samples/baci-pairs-2023.json civil-graph.mjs civil-graph-ui.mjs civil-graph.html identity-registry.mjs identity-registry-ui.mjs identity-registry.html samples/identity-registry.json'''.split()
 ASSETS = frozenset(['atlas/' + name for name in ATLAS] + [
     'index.html', 'app.js', 'data/ne110.countries.json', 'data/map.json',
-    'data/sources.json', 'vendor/three.module.js', 'vendor/earth.jpg', 'vendor/h3-js.mjs',
+    'data/sources.json', 'vendor/three.module.js', 'vendor/earth.jpg', 'vendor/h3-js.mjs', 'vendor/maplibre/maplibre-gl.js', 'vendor/maplibre/maplibre-gl.css', 'vendor/maplibre/LICENSE.txt',
 ])
 # Exact paths from the pinned browser distribution, never a directory wildcard.
 CESIUM_MANIFEST = json.loads((Path(__file__).resolve().parents[1]/'vendor/cesium-assets.json').read_text())['assets']

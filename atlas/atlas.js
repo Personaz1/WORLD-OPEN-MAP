@@ -286,7 +286,7 @@ if(new URLSearchParams(location.search).get('world')==='1'){
   $('worldCameraFocus').onclick=()=>{const f=data?.boundaries.find(f=>f.properties===selected);if(f){const xy=territoryAnchor(f);if(!xy)return;if(globe&&$('cameraMode').value==='globe')globe.focus(xy);else{scale=3;const unit=Math.min(canvas.width/360,canvas.height/180)*scale;pan=[-xy[0]*unit,xy[1]*unit];draw();}}};
   $('worldCameraZoomIn').onclick=()=>{if(globe&&$('cameraMode').value==='globe'){globe.zoomBy?.(0.55);}else{scale=Math.min(40,scale*1.6);draw();}};
   $('worldCameraZoomOut').onclick=()=>{if(globe&&$('cameraMode').value==='globe'){globe.zoomBy?.(1.8);}else{scale=Math.max(1,scale/1.6);draw();}};
-  $('worldCameraFlat').onclick=()=>{const mode=$('cameraMode');if(mode.value==='globe'){mode.value='flat';}else if(![...mode.options].find(o=>o.value==='globe').disabled){mode.value='globe';}else{location.reload();return;}mode.dispatchEvent(new Event('change'));};
+  $('worldCameraFlat').onclick=()=>{const mode=$('cameraMode');if(mode.value==='globe'){if(globe?.cityActive)globe.city.close();mode.value='flat';}else if(![...mode.options].find(o=>o.value==='globe').disabled){mode.value='globe';}else{location.reload();return;}mode.dispatchEvent(new Event('change'));};
   $('worldCameraWide').onclick=()=>{const on=document.documentElement.toggleAttribute('data-wide-world');$('worldCameraWide').setAttribute('aria-pressed',String(on));requestAnimationFrame(()=>{globe?.schedule();draw();});};
   $('worldCameraPlay').onclick=()=>{const e=$('connectedMotion');e.checked=!e.checked;e.dispatchEvent(new Event('change'));};
 }

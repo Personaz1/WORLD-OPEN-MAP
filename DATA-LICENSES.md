@@ -56,3 +56,5 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 - **Agricultural land and cereal production** — FAO via World Bank WDI, six pinned indicator responses, release 2026-11-11, CC BY 4.0 subject to source-specific terms. See docs/food-metabolism.md.
 
 - **FAOSTAT food balances** — FAO, Food Balances (2010–), release 2026-11-23, original public archive pinned. CC BY 4.0 plus FAO Statistical Database Terms of Use; source attribution and adaptation disclosure retained. See docs/food-balance.md.
+
+- **Detailed Earth** — MapLibre GL JS 5.24.0 (BSD-3-Clause and bundled notices), VersaTiles satellite source mosaic and OSM vector tiles (ODbL attribution), external service opt-in. See docs/detailed-earth.md and https://versatiles.org/sources/.
