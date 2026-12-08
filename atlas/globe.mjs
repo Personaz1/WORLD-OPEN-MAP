@@ -1,3 +1,4 @@
+import {flowAppearance} from './world-story.mjs';
 import {visibleWater} from './water-reference.mjs';
 import {createTerrainRaster} from './strategy-terrain.mjs';
 import {visibleCells,cellEdges} from './strategy-world.mjs';
@@ -64,6 +65,7 @@ export class GlobeView {
     this.scene.traverse(obj=>{obj.geometry?.dispose();if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose());else obj.material?.dispose();});
     this.texture.dispose();this.renderer.dispose();
   }
+  zoomBy(factor){if(this.stopped)return;this.distance=Math.max(1.35,Math.min(7,this.distance*factor));this.schedule();}
   reset(){if(this.stopped)return;this.lon=12;this.lat=22;this.distance=3.1;this.schedule();}
   setWorld(features,energy,selected,energyMode,overlays,flow=null,connected=null){
     if(this.stopped)return;
@@ -174,8 +176,8 @@ export class GlobeView {
         points.push(v.normalize().multiplyScalar(1.016+.22*Math.sin(Math.PI*t)*Math.min(1,a.distanceTo(b))));
       }
       const curve=new THREE.CatmullRomCurve3(points);
-      const changed=e.modeled&&e.modeled.delta<0,color=changed?0xff8d7e:e.kind==='merchandise'?0x62ddd3:0xffc875;
-      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:value===0?.12:.65,depthWrite:false}));
+      const appearance=flowAppearance(e),color=appearance.color;
+      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:value===0?.28:appearance.opacity,depthWrite:false}));
       this.connected.add(line);
       if(value>0){
         const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color}));

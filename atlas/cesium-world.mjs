@@ -1,4 +1,5 @@
 // Cesium renderer adapter. Existing Connected World Engine remains authoritative.
+import {flowAppearance} from './world-story.mjs';
 import {visibleWater} from './water-reference.mjs';
 import {pickCountry,polygons} from './globe-geo.mjs';
 import {visibleCells,cellEdges} from './strategy-world.mjs';
@@ -55,6 +56,7 @@ export class CesiumWorld {
  }
  color(hex,alpha=1){return new this.C.Color((hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255,alpha);}
  schedule(){if(!this.stopped)this.scene.requestRender();}
+ zoomBy(factor){if(this.stopped)return;const camera=this.scene.camera,h=camera.positionCartographic.height;if(factor<1)camera.zoomIn(Math.max(0,h*(1-factor)));else camera.zoomOut(h*(factor-1));this.schedule();}
  reset(){if(this.stopped)return;const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(12,25,17000000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:0});this.schedule();}
  focus(xy){if(!xy||this.stopped)return;const C=this.C;this.scene.camera.flyTo({destination:C.Cartesian3.fromDegrees(xy[0],xy[1],280000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.6});}
  flyToAlps(){const C=this.C;this.scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(7.7,45.95,2500),10000),{offset:new C.HeadingPitchRange(0,C.Math.toRadians(-28),35000),duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:2.4});}
@@ -127,7 +129,7 @@ export class CesiumWorld {
  }
  setConnected(scene,onPlace,onEvent,onWater){
   if(this.stopped||this.connectedScene===scene)return;
-  this.connectedScene=scene;this.onPlace=onPlace;this.onEvent=onEvent;this.onWater=onWater;this.primitives.removeAll();this.groups=[];this.pulses=[];this.gridLines=null;this.symbolLines=null;this.flowLines=null;
+  this.connectedScene=scene;this.onPlace=onPlace;this.onEvent=onEvent;this.onWater=onWater;this.primitives.removeAll();this.groups=[];this.pulses=[];this.gridLines=null;this.symbolLines=null;this.flowLines=null;this.labels=null;
   if(!scene){this.waterPrimitives.removeAll();this.waterKey='';this.schedule();return;}
   const C=this.C;
   if(scene.grid){
@@ -153,14 +155,22 @@ export class CesiumWorld {
    lines.add({positions:[C.Cartesian3.fromDegrees(lon+shift,lat,12000),C.Cartesian3.fromDegrees(lon+shift,lat,12000+h)],width:s.key==='minerals'?5:4,material:C.Material.fromType('Color',{color:this.color(s.color,.9)}),id:{territory:s.territory}});
   }
   const flows=this.flowLines=this.primitives.add(new C.PolylineCollection());
+  const labels=this.labels=this.primitives.add(new C.LabelCollection());
+  const ids=new Set([scene.selectedId]);
+  if(scene.cascade){ids.add(scene.cascade.target);for(const [id] of [...scene.cascade.suppliers.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6))ids.add(id);}
+  for(const id of ids){
+   const t=scene.world.territories.get(id);if(!t?.anchor)continue;
+   const isOrigin=id===scene.cascade?.target;
+   labels.add({position:C.Cartesian3.fromDegrees(...t.anchor,25000),text:t.name,font:isOrigin?'bold 14px sans-serif':'12px sans-serif',fillColor:this.color(isOrigin?0xffd5a9:0xe0f3f2),showBackground:true,backgroundColor:this.color(0x10232e,.86),backgroundPadding:new C.Cartesian2(6,4),pixelOffset:new C.Cartesian2(0,-16),horizontalOrigin:C.HorizontalOrigin.CENTER,verticalOrigin:C.VerticalOrigin.BOTTOM,id:{territory:id}});
+  }
   for(const e of scene.edges){
    const a=C.Cartographic.fromDegrees(...e.start),b=C.Cartographic.fromDegrees(...e.end);
    let g;try{g=new C.EllipsoidGeodesic(a,b);}catch{continue;}
    const pos=[];const height=Math.min(1700000,g.surfaceDistance*.19);
    for(let i=0;i<=40;i++){const f=i/40,c=g.interpolateUsingFraction(f);pos.push(C.Cartesian3.fromRadians(c.longitude,c.latitude,22000+height*Math.sin(Math.PI*f)));}
-   const color=e.modeled?.delta<0?0xff8d7e:e.kind==='merchandise'?0x62ddd3:0xffc875;
+   const appearance=flowAppearance(e),color=appearance.color;
    const v=e.modeled?.modeled??(e.kind==='merchandise'?e.measures.value:e.measures.exporter);
-   flows.add({positions:pos,width:1.7,material:C.Material.fromType('Color',{color:this.color(color,v===0?.12:.65)})});
+   flows.add({positions:pos,width:appearance.width,material:C.Material.fromType('Color',{color:this.color(color,v===0?.28:appearance.opacity)})});
    if(v>0){const point=points.add({position:pos[0],pixelSize:5,color:this.color(color)});this.pulses.push({point,pos,offset:this.pulses.length*.137});}
   }
   this.applyLOD();this.scheduleWater();this.schedule();
@@ -189,7 +199,7 @@ export class CesiumWorld {
  applyLOD(){
   if(!this.groups)return;
   const h=this.scene.camera.positionCartographic.height,tier=h<2500000?2:h<10000000?1:0;
-  const regional=h<350000;this.boundaries.show=!regional;if(this.gridLines)this.gridLines.show=!regional;if(this.symbolLines)this.symbolLines.show=!regional;if(this.flowLines)this.flowLines.show=!regional;for(const p of this.pulses??[])p.point.show=!regional;
+  const regional=h<350000;this.boundaries.show=!regional;if(this.gridLines)this.gridLines.show=!regional;if(this.symbolLines)this.symbolLines.show=!regional;if(this.flowLines)this.flowLines.show=!regional;if(this.labels)this.labels.show=!regional;for(const p of this.pulses??[])p.point.show=!regional;
   this.localStatus.textContent=regional?'Regional LOD · national symbols and long arcs hidden; zoom out to restore.':'Planetary LOD · all enabled national channels.';
   for(const {point,p} of this.groups)point.show=p.id===this.connectedScene?.objectId||p.tier<=Math.max(tier,p.kind==='city'?0:1);
  }

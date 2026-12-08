@@ -114,3 +114,75 @@ html[data-connected] .map-bottom{max-height:72px}
 #connectedFoodDetails{padding:9px 0;border-bottom:1px solid #40565a}#connectedFoodDetails summary{color:#dbc696;cursor:pointer;font-size:12px}#connectedFoodDetails input[type=range]{width:100%;margin:5px 0}#connectedFoodModel:not(:empty){border:1px solid #927952;border-radius:6px;padding:8px;margin-top:8px}
 
 #connectedBalanceDetails{padding:9px 0;border-bottom:1px solid #40565a}#connectedBalanceDetails summary{color:#dbc696;cursor:pointer;font-size:12px}#connectedBalanceDetails select,#connectedBalanceDetails input[type=range]{width:100%;margin:5px 0}#connectedBalanceModel:not(:empty){border:1px solid #927952;border-radius:6px;padding:8px;margin-top:8px}
+
+#worldQuickModes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0}
+#connectedControls #worldQuickModes button{margin:0;padding:7px 5px;text-align:center;font-size:11px}
+#worldQuickModes button[aria-pressed=true],#worldCameraBar button[aria-pressed=true]{border-color:#86c9bb;background:#284b46;color:#e3fff4}
+#worldCameraBar{position:absolute;z-index:6;top:44px;left:12px;right:12px;display:flex;gap:4px;flex-wrap:wrap;pointer-events:none}
+#worldCameraBar[hidden]{display:none}
+#worldCameraBar button{pointer-events:auto;background:#10212eea;font-size:11px;padding:6px 9px;border-color:#536978}
+html[data-explore] .command-header{padding:9px 16px}
+html[data-explore] .command-header h1{font-size:21px}
+html[data-explore] .command-header>div:first-child small{display:none}
+html[data-explore] .command-time>small{display:none}
+html[data-explore] .command-nav{padding:3px 12px}
+html[data-explore] .world-stats{display:none}
+html[data-explore] main{grid-template-columns:202px minmax(0,1fr) 278px}
+html[data-explore] aside{padding:10px}
+html[data-explore] #connectedControls{padding:9px;background:#142530}
+html[data-explore] #connectedControls h2{font-size:19px}
+html[data-explore] .territory-heading{top:-10px;padding:4px 0}
+html[data-explore] .territory-heading #countryName{font-size:25px}
+html[data-explore] .dossier-tabs button{font-size:10px;padding:4px 6px}
+html[data-explore] .readout{padding:6px 0}
+html[data-explore] #connectedBanner{padding:5px 10px}
+html[data-explore] #connectedBanner>small{display:none}
+html[data-explore] #map .map-bottom{bottom:8px;max-height:42px}
+html[data-wide-world] main{grid-template-columns:minmax(0,1fr)!important}
+html[data-wide-world] .layer-panel,html[data-wide-world] .territory-panel{display:none}
+@media(max-width:900px){html[data-explore] main{grid-template-columns:185px minmax(0,1fr)}}
+@media(max-width:620px){html[data-explore] main{display:flex}}
+
+#worldBrief{margin:8px 0 15px;padding:12px;border:1px solid #385764;border-radius:10px;background:linear-gradient(145deg,#172e3b,#11202c)}
+#worldBrief h3{font:19px/1.2 Georgia,serif;text-transform:none;letter-spacing:0;color:#f1ddba;margin:6px 0}
+.brief-eyebrow{font-size:9px;letter-spacing:.13em;color:#83d2c4}
+#worldBrief .brief-subtitle{margin:5px 0 12px;color:#b1c6ce}
+.brief-nodes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#worldBrief .brief-node{padding:9px 7px;text-align:left;background:#10242f;border:1px solid #3a6063;border-radius:6px;min-width:0}
+.brief-node small{display:block;color:#a8c8cf;font-size:10px}
+.brief-node strong{display:block;color:#e5efeb;font-size:13px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;margin-top:3px}
+#worldBrief .brief-relation{border-left:2px solid #8cc9b9;padding-left:9px;margin:12px 0;color:#c5d5d4}
+.brief-partners{border-top:1px solid #38505d;padding-top:9px}
+.brief-partners>small{font-size:9px;letter-spacing:.08em}
+#worldBrief .brief-partners button{display:flex;justify-content:space-between;gap:5px;width:100%;margin:4px 0;padding:7px;text-align:left;font-size:11px}
+.brief-partners strong{color:#8edccd}
+.brief-impact{background:#33292c;border:1px solid #976c64;padding:9px;border-radius:7px;margin-top:10px}
+.brief-impact .brief-eyebrow{color:#ffc1a8}
+.brief-stage{display:grid;grid-template-columns:1fr auto;gap:4px;margin-top:7px;align-items:center}
+.brief-stage strong{color:#ffc6b0;font-size:11px}
+.brief-track{grid-column:1/-1;background:#1f242a;height:5px;border-radius:3px;overflow:hidden}
+.brief-track i{height:100%;background:#e3947b;display:block}
+#worldShockControls{border:1px solid #526c6a;border-radius:7px;padding:7px;margin:8px 0;background:#192d36}
+#worldShockControls summary{cursor:pointer;color:#f1cf9f;font-size:12px}
+#worldShockControls small{font-size:10px;color:#b4c6cf}
+#connectedSelectedPlace:not([hidden]){background:#263c35;border:1px solid #83c9b3;padding:10px;border-radius:7px;color:#e1f4d8;font-size:13px;margin:7px 0}
+html[data-explore] #connectedInspector>#connectedName{font-size:0;margin:0}
+html[data-explore] .territory-heading{position:static}
+html[data-explore] .territory-heading .dossier-tabs{max-height:62px;overflow:auto}
+html[data-explore] .territory-panel section{margin-top:5px}
+html[data-explore] #worldBrief{margin-top:3px}
+html[data-explore] #map .map-bottom{font-size:10px}
+
+#worldImpact{position:absolute;z-index:6;right:12px;bottom:55px;max-width:calc(100% - 24px);width:370px;background:#10232eea;border:1px solid #6f8584;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px #0005;pointer-events:none}
+#worldImpact[hidden],#worldImpactIndirectGroup[hidden]{display:none}
+.impact-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.impact-heading span{font-size:9px;letter-spacing:.15em;color:#e8bc9e}
+.impact-heading strong{font-size:13px;font-weight:600;color:#f2e7d5}
+.impact-values{display:flex;gap:12px;justify-content:space-between}
+.impact-values>div{min-width:0}
+.impact-values small{display:block;color:#aabfc7;font-size:10px;line-height:1.3}
+.impact-values strong{display:block;font-size:17px;font-variant-numeric:tabular-nums;color:#f1ddba;margin-top:3px}
+.impact-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}
+.impact-dot.direct{background:#ff9a73}.impact-dot.indirect{background:#c0a1ff}
+.impact-note{display:block;font-size:9px;color:#b1c6ce;margin-top:7px}
+.brief-stage:nth-of-type(n+3) .brief-track i{background:#c0a1ff}

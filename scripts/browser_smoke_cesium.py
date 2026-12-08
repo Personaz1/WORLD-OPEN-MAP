@@ -16,7 +16,7 @@ try:
    page.on('requestfailed',lambda r:failed.append(r.url))
 
    page.on('console',lambda m:print('CONSOLE',m.text[:350],flush=True) if m.type=='error' else None)
-   page.goto(url+'?world=1&renderer=cesium',wait_until='domcontentloaded')
+   page.goto(url+'?world=1&renderer=cesium&workspace=full',wait_until='domcontentloaded')
    page.wait_for_function("document.querySelector('#mapModeTitle').textContent.includes('CESIUM') && document.querySelector('#connectedStatus').textContent.includes('20,441 links')",timeout=60000)
    print('Ready',page.locator('#connectedStatus').inner_text(),flush=True)
    assert page.locator('#cesiumCanvas').is_visible()

@@ -12,7 +12,7 @@ try:
    errors=[];tiles=[];page.on('pageerror',lambda e:errors.append(str(e)))
    page.on('console',lambda m:print('CONSOLE',m.text[:350],flush=True) if m.type=='error' else None)
    page.on('response',lambda r:tiles.append(r.url) if r.url.startswith('https://mapproxy.terrascope.be/') and r.status==200 else None)
-   page.goto(url+'?world=1&renderer=cesium',wait_until='domcontentloaded')
+   page.goto(url+'?world=1&renderer=cesium&workspace=full',wait_until='domcontentloaded')
    page.wait_for_function("document.querySelector('#mapModeTitle').textContent.includes('CESIUM') && document.querySelector('#connectedStatus').textContent.includes('20,441 links')",timeout=60000)
    page.locator('#connectedMotion').uncheck()
    page.locator('#waterPanel > summary').click()

@@ -7,7 +7,7 @@ import {RESOURCE_VIEWS,isResourceView,loadResourceRents,resourceRows,resourceCol
 import {createMineralPanel} from './minerals-ui.mjs';
 import {mineralColor,MINERAL_SCOPE} from './mineral-map.mjs';
 import {createWorkspace} from './workspace.mjs';
-import {STRATEGY_METRICS,strategicTokens,drawStrategyTokens} from './strategy-map.mjs';
+import {STRATEGY_METRICS,strategicTokens,drawStrategyTokens,territoryAnchor} from './strategy-map.mjs';
 import {createStrategyWorld} from './strategy-world-ui.mjs';
 import {createAdvisorPanel} from './advisor-panel.mjs';
 import {loadTrade,TRADE_VIEWS,isTradeView,tradeView,tradeColor} from './wdi-trade.mjs';
@@ -230,7 +230,8 @@ function draw() {
   const mineralView=key==='minerals',mineral=mineralView?mineralPanel.snapshot(data.boundaries,popYear):null;
   const resourceView=isResourceView(key),resource=resourceView?resourceRows({boundaries:data.boundaries,catalog:resourceCatalog,electricity:electricityMatches,year:popYear,view:key}):null;
   const useGlobe=globe&&$('cameraMode').value==='globe';
-  if(connectedScene&&!useGlobe)$('connectedCaption').textContent='WORLD STATE / '+popYear+' / 3D unavailable or flat view';
+  if(connectedScene){$('worldCameraFlat').textContent=useGlobe?'2D':'3D';$('worldCameraPlay').setAttribute('aria-pressed',String($('connectedMotion').checked));}
+  if(connectedScene&&!useGlobe)$('connectedCaption').textContent='WORLD STATE / '+popYear+' / Flat reference map (3D layers not drawn)';
   if(useGlobe&&connectedScene){$('source').textContent='Annual reference archives · source attribution in dossiers · optional external terrain / imagery / USGS observations have separate source clocks and terms.';$('connectedCaption').textContent=connectedPanel.caption();$('mapModeTitle').textContent=useCesium?'CONNECTED EARTH / CESIUM':'CONNECTED EARTH / 3D';globe.setWorld(data.boundaries,new Map(),selected,false,[],null,connectedScene);globe.setConnected(connectedScene,connectedPanel.pick,connectedPanel.inspectEvent,connectedPanel.inspectWater);$('legend').textContent='Annual statistical links · not live movement. '+(connectedScene.liveEvents?.length?'USGS recent earthquakes (separate current clock). ':'')+'Select countries or places.';return;}
   if(useGlobe){globe.setConnected(null);globe.setWorld(data.boundaries,mineralView?mineral.rows:resourceView?resource.rows:historicalTrade?tradeRows:historicalElectricity?electricityRows:key==='real-gdp'?realGdpMatches.matched:key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,mineralView?{kind:'minerals',max:mineral.max}:resourceView?key:historicalTrade?key:historicalElectricity?key:key==='real-gdp'?'real-gdp':key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
   else {
@@ -279,6 +280,16 @@ const cameraController=createCameraController({
     const {GlobeView}=await import('./globe.mjs');return new GlobeView($('globeCanvas'),select);
   }
 });
+if(new URLSearchParams(location.search).get('world')==='1'){
+  $('worldCameraBar').hidden=false;
+  $('worldCameraHome').onclick=()=>$('reset').click();
+  $('worldCameraFocus').onclick=()=>{const f=data?.boundaries.find(f=>f.properties===selected);if(f){const xy=territoryAnchor(f);if(!xy)return;if(globe&&$('cameraMode').value==='globe')globe.focus(xy);else{scale=3;const unit=Math.min(canvas.width/360,canvas.height/180)*scale;pan=[-xy[0]*unit,xy[1]*unit];draw();}}};
+  $('worldCameraZoomIn').onclick=()=>{if(globe&&$('cameraMode').value==='globe'){globe.zoomBy?.(0.55);}else{scale=Math.min(40,scale*1.6);draw();}};
+  $('worldCameraZoomOut').onclick=()=>{if(globe&&$('cameraMode').value==='globe'){globe.zoomBy?.(1.8);}else{scale=Math.max(1,scale/1.6);draw();}};
+  $('worldCameraFlat').onclick=()=>{const mode=$('cameraMode');if(mode.value==='globe'){mode.value='flat';}else if(![...mode.options].find(o=>o.value==='globe').disabled){mode.value='globe';}else{location.reload();return;}mode.dispatchEvent(new Event('change'));};
+  $('worldCameraWide').onclick=()=>{const on=document.documentElement.toggleAttribute('data-wide-world');$('worldCameraWide').setAttribute('aria-pressed',String(on));requestAnimationFrame(()=>{globe?.schedule();draw();});};
+  $('worldCameraPlay').onclick=()=>{const e=$('connectedMotion');e.checked=!e.checked;e.dispatchEvent(new Event('change'));};
+}
 async function loadLocalOverview(){
   const token=generation;
   try{
