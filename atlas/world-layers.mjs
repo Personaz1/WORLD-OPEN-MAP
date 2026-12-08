@@ -8,6 +8,9 @@ export const WORLD_SYMBOLS=Object.freeze({
  finalEnergy:{label:'Final energy use',unit:'TWh/year',color:0xc9d2d3,scale:1,offset:-4,sector:'total'},
  industryEnergy:{label:'Industry final energy',unit:'TWh/year',color:0xf1a56d,scale:1,offset:-5,sector:'industry'},
  transportEnergy:{label:'Transport final energy',unit:'TWh/year',color:0x9bd6ff,scale:1,offset:-6,sector:'transport'},
+ oilFinal:{label:'Oil final energy',unit:'TWh/year',color:0xc4916c,scale:1,offset:-8,carrier:'O4000XBIO'},
+ gasFinal:{label:'Natural gas final energy',unit:'TWh/year',color:0xa9d6f5,scale:1,offset:-9,carrier:'G3000'},
+ primaryEnergy:{label:'Primary energy production',unit:'TWh/year',color:0xe7a6bb,scale:1,offset:-10,balance:'PPRD'},
  ...Object.fromEntries(Object.entries(DEVELOPMENT).map(([k,s],i)=>[k,{label:s.label,unit:s.unit,color:s.color,scale:k==='ppp'?1000:10,offset:i+3,development:true}]))
 });
 export function symbolHeight(value,scale){
@@ -18,7 +21,7 @@ export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=fal
  const symbols=[],counts={};
  for(const [key,spec] of Object.entries(WORLD_SYMBOLS)){
   if(!metrics.includes(key))continue;
-  const value=t=>spec.sector?t.sectorEnergy?.rows[spec.sector]?.total:spec.development?t.development?.[key]?.value:t.metrics[key];
+  const value=t=>spec.carrier?t.carrierEnergy?.sectors.FC_E[spec.carrier]?.value:spec.balance?t.carrierEnergy?.flows[spec.balance]?.value:spec.sector?t.sectorEnergy?.rows[spec.sector]?.total:spec.development?t.development?.[key]?.value:t.metrics[key];
   const rows=[...world.territories.values()].filter(t=>t.anchor&&symbolHeight(value(t),spec.scale)!==null)
    .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||value(b)-value(a)||a.id.localeCompare(b.id));
   const rendered=allSymbols?rows:rows.slice(0,32);
