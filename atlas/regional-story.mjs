@@ -1,6 +1,7 @@
 // Regional narrative inside the existing Earth, not a second map or a measured flow model.
 // Rounded public-place reference anchors; no engineering alignment, route geometry or individual movement.
 import {MUNICIPAL_POPULATION,POPULATION_SOURCE,populationSummary,populationDiameter,formatPopulation} from './regional-population.mjs';
+import {HOTEL_SOURCE,WATER_PEAK,hotelSeason,waterEquivalent,scenarioWaterDemand} from './regional-season.mjs';
 const BUS='https://turismo.torrevieja.es/es/planifica/como-desplazarse',AENA='https://www.aena.es/es/alicante-elche-miguel-hernandez/como-llegar/autobus.html',SALT='https://turismo.torrevieja.es/es/que-hacer/las-salinas',PARK='https://turismo.torrevieja.es/es/poi/parque-natural-de-las-lagunas-de-la-mata-torrevieja',AIR='https://www.aena.es/es/aerolineas/aeropuertos-y-destinos/nuestros-aeropuertos/alicante-elche-miguel-hernandez.html';
 const WATER='https://www.chsegura.es/es/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-tramita-la-peticion-de-la-MCT-de-20-hm3-de-agua-para-abastecimiento-procedentes-de-la-desaladora-de-Torrevieja/',DESAL='https://www.acuamed.es/actuaciones/alicante-planta-desaladora-para-garantizar-los-regadios-del-trasvase-tajo-segura-torrevieja/',RIVER='https://www.orihuela.es/servicios-basicos/medio-ambiente/el-rio-segura/',RETURN='https://www.chsegura.es/va/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-ha-venido-actuando-en-la-desembocadura-del-Rio-Segura-como-una-muestra-mas-del-compromiso-del-organismo-de-cuenca-con-la-Vega-Baja./';
 export const WATER_ALLOCATION=Object.freeze({year:2023,authorized:40,requested:20,released:20,unit:'hm³',source:WATER});
@@ -28,6 +29,11 @@ export const REGION=Object.freeze({
  stories:{
   overview:{title:'Regional network · overview',steps:[
    {title:'01 / One region, connected systems',focus:'torrevieja',links:['airport-alicante','airport-elche','airport-guardamar','airport-torrevieja','alicante-torrevieja','salt','river'],text:'The airport and intercity buses connect the coastal cities. The lower Segura ties the agricultural plain to the coast. The lagoons illustrate a distinct salt-production process. Select a place or a connection to trace its role.',fact:'8 reference places · 7 documented relationships · separate system boundaries',source:BUS,view:{center:[-.715,38.17],radius:34000}}
+  ]},
+  season:{title:'Torrevieja · seasonal pressure',steps:[
+   {title:'01 / Hotel season, observed nights',focus:'torrevieja',links:[],season:'hotel',text:'Published hotel nights reveal seasonal demand in covered establishments. Missing months remain unknown. Hotels are only one part of local tourism; the figures do not count second-home residents or all visitors.',fact:'2025 · 7 of 12 published months · INE EOH via secondary source',source:HOTEL_SOURCE.url,view:{center:[-.68,37.98],radius:8200}},
+   {title:'02 / The summer water peak',focus:'torrevieja',links:[],season:'water',text:'The municipality reported its 2024 daily supplied-water peak on 12 August. A water-equivalent population depends on an assumed consumption rate and is not a head count.',fact:'12 Aug 2024 · approximately 47,000 m³ supplied in one day',source:WATER_PEAK.source,view:{center:[-.685,37.995],radius:10500}},
+   {title:'03 / Water demand sensitivity',focus:'torrevieja',links:[],season:'scenario',text:'Change the assumed demand-equivalent population and per-person daily use. This arithmetic scenario is independent of observed hotel nights; it is not a forecast, plant capacity estimate or measured service deficit.',fact:'Hypothetical scenario · no inferred tourist counts or supply allocation',source:WATER_PEAK.source,view:{center:[-.685,37.995],radius:10500}}
   ]},
   population:{title:'Population · municipal scale',steps:[
    {title:'01 / Five municipalities, different scales',focus:'torrevieja',links:[],population:true,text:'Compare registered populations on 1 January 2025. Circle area represents municipal population, not urban density, visitor flows or the physical extent of a city. Select a municipality for its count and source.',fact:'Five selected municipalities · Padrón, 1 Jan 2025 · secondary transcription',source:POPULATION_SOURCE.retrieval,view:{center:[-.715,38.17],radius:34000}}
@@ -99,6 +105,7 @@ export class RegionalStory{
   allocation.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';
   $('regionalFact').after(allocation);this.allocation=allocation;
   const population=document.createElement('div');population.id='regionalPopulation';population.hidden=true;population.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';allocation.after(population);this.population=population;
+  const season=document.createElement('div');season.id='regionalSeason';season.hidden=true;season.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';population.after(season);this.season=season;
   const nav=document.createElement('div');nav.id='regionalPlaces';nav.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin-top:8px';
   $('regionalNode').after(nav);this.nav=nav;
   const connections=document.createElement('div');connections.id='regionalConnections';connections.style.cssText='display:grid;gap:6px;margin-top:8px';nav.after(connections);this.connections=connections;
@@ -128,12 +135,13 @@ export class RegionalStory{
   $('regionalTitle').textContent=s.title;$('regionalText').textContent=s.text;$('regionalFact').textContent=s.fact;$('regionalSource').href=s.source;$('regionalSource').hidden=this.story==='overview';
   $('regionalStep').textContent=(this.index+1)+' / '+REGION.stories[this.story].steps.length;
   $('regionalExplore').textContent=REGION.nodes[s.focus].kind==='nature'?'Explore nearby Torrevieja in 3D':'Explore this place in 3D';
-  this.elapsed=0;this.clock=null;this.renderAllocation(s);this.renderPopulation(s);this.$('legend').textContent=s.population?'Population · circle area ∝ municipal Padrón, 1 Jan 2025 · not density or traffic.':'Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.';this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
+  this.elapsed=0;this.clock=null;this.renderAllocation(s);this.renderPopulation(s);this.renderSeason(s);this.$('legend').textContent=s.season?'Torrevieja · dated tourism and water evidence · no measured regional flows.':s.population?'Population · circle area ∝ municipal Padrón, 1 Jan 2025 · not density or traffic.':'Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.';this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
   for(const id of this.contextNodes(s)){const b=document.createElement('button');b.type='button';b.textContent=REGION.nodes[id].name;b.style.cssText='font-size:10px;padding:5px 7px';b.addEventListener('click',()=>this.inspect(id));this.nav.append(b);}
   $('regionalNode').textContent='Select a map marker or place below';$('regionalNodeSource').hidden=true;
   this.build(s);this.renderPlayback();if(fly)this.focus(s.focus);this.queueFrame();this.view.schedule();
  }
  contextNodes(step){
+  if(step.season)return new Set(['torrevieja']);
   if(step.population)return new Set(Object.keys(MUNICIPAL_POPULATION));
   const ids=new Set(this.story==='overview'?Object.keys(REGION.nodes):this.story==='coast'?['alicante','airport','elche','guardamar','torrevieja']:this.story==='water'?['orihuela','guardamar','torrevieja']:['mata','rosa','torrevieja']);
   ids.add(step.focus);for(const e of REGION.links)if(step.links.includes(e.id)){ids.add(e.a);ids.add(e.b);}return ids;
@@ -183,6 +191,26 @@ export class RegionalStory{
   }
   root.append(bar,labels,node('small','Administrative allocation, 26 Apr 2023. Not measured delivery.'));
 
+ }
+ renderSeason(step){
+  const root=this.season;root.hidden=!step.season;root.replaceChildren();if(!step.season)return;
+  const node=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;return el;};
+  const metric=t=>{const el=node('strong',t);el.style.cssText='display:block;color:#e8d5b3;font-size:20px;margin:6px 0';root.append(el);return el;};
+  const source=(url,label)=>{const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;margin-top:8px;font-size:11px';root.append(a);};
+  if(step.season==='hotel'){
+   const data=hotelSeason();metric(formatPopulation(data.total)+' hotel nights');root.append(node('small','Seven published months, not an annual total.'));const detail=node('small','Select a month to inspect mean occupied hotel places.');
+   for(const row of data.rows){const b=node('button','');b.type='button';b.disabled=row.nights===null;b.style.cssText='display:grid;grid-template-columns:30px 1fr 55px;gap:6px;align-items:center;width:100%;margin-top:4px;padding:4px;font-size:10px;text-align:left';const name=node('span',new Intl.DateTimeFormat('en',{month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2025,row.month-1,1))));const track=node('div','');track.style.cssText='height:7px;background:#203c43;border-radius:3px;overflow:hidden';if(row.nights!==null){const fill=node('div','');fill.style.cssText='height:100%;background:#7de0ce;width:'+100*row.nights/data.max+'%';track.append(fill);}b.append(name,track,node('span',row.nights===null?'N/A':formatPopulation(row.nights)));b.onclick=()=>{detail.textContent=name.textContent+': '+formatPopulation(Math.round(row.meanOccupiedPlaces))+' mean occupied hotel places per night (nights ÷ days).';};root.append(b);}
+   root.append(detail);source(HOTEL_SOURCE.primary,'INE source catalogue');source(HOTEL_SOURCE.url,'Secondary transcription · monthly observations');return;
+  }
+  if(step.season==='water'){
+   metric('≈47,000 m³/day');root.append(node('small','12 Aug 2024 · supplied water, municipal report.'));
+   metric('>460,000 water-equivalent people');root.append(node('small','Reported estimate uses 100 L/person/day. Rounded volume implies approximately '+formatPopulation(waterEquivalent(WATER_PEAK.waterM3,100))+' equivalents. Not actual head count.'));source(WATER_PEAK.source,'Municipal report · 3 Oct 2024');return;
+  }
+  const output=metric('');const assumptions=node('small','Hypothetical demand, not actual water use.');root.append(assumptions);
+  const control=(name,min,max,step,value)=>{const label=node('label','');label.style.cssText='display:block;margin-top:10px;font-size:11px';const caption=node('span','');const input=node('input','');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.style.width='100%';label.append(caption,input);root.append(label);return {input,caption,name};};
+  const people=control('Demand-equivalent people',50000,500000,10000,300000),rate=control('Litres/person/day',50,250,10,100);
+  const update=()=>{const p=Number(people.input.value),l=Number(rate.input.value),d=scenarioWaterDemand(p,l);people.caption.textContent=people.name+': '+formatPopulation(p);rate.caption.textContent=rate.name+': '+l;output.textContent=formatPopulation(d)+' m³/day';assumptions.textContent='Hypothetical volume: '+(d/WATER_PEAK.waterM3*100).toFixed(1)+'% of the rounded historical peak, not capacity utilisation.';};
+  people.input.oninput=rate.input.oninput=update;update();source(WATER_PEAK.source,'Historical comparison reference');
  }
  renderPopulation(step){
   const root=this.population;root.hidden=!step.population;root.replaceChildren();if(!step.population)return;
