@@ -19,6 +19,23 @@ try:
    page.wait_for_function("document.querySelector('#connectedLayerStatus').textContent.includes('9,222 enabled place records')")
    assert 'realGdp:' in page.locator('#connectedLayerStatus').inner_text()
    page.wait_for_function("document.querySelector('#connectedEnergyAccount').textContent.includes('279.11')")
+   page.wait_for_function("document.querySelector('#connectedSectorAccount').textContent.includes('906.02')")
+   page.locator('#connectedSectorDetails > summary').click()
+   assert '222.67 TWh' in page.locator('#connectedSectorAccount').inner_text()
+   assert 'Industry · 218.81 TWh' in page.locator('#connectedSectorAccount').inner_text()
+   assert page.locator('#connectedSectorAccount .sector-row').count()==7
+   page.locator('#connectedIndustryEnergy').check()
+   assert 'industryEnergy:' in page.locator('#connectedLayerStatus').inner_text()
+   assert 'generation:' in page.locator('#connectedLayerStatus').inner_text()
+   page.locator('#connectedSectorPercent').evaluate("(e)=>{e.value='10';e.dispatchEvent(new Event('input'))}")
+   assert '21.88 TWh' in page.locator('#connectedSectorScenario').inner_text()
+   assert '6.72 TWh' in page.locator('#connectedSectorScenario').inner_text()
+   assert 'HYPOTHETICAL' in page.locator('#connectedCaption').inner_text()
+   page.locator('#connectedSectorReset').click()
+   assert page.locator('#connectedSectorScenario').inner_text()==''
+   page.locator('#connectedIndustryEnergy').uncheck()
+   page.locator('#connectedSectorDetails > summary').click()
+
    page.locator('#connectedEnergyDetails > summary').click()
    assert '265.15 TWh' in page.locator('#connectedEnergyAccount').inner_text()
    assert '-13.96 TWh' in page.locator('#connectedEnergyAccount').inner_text()

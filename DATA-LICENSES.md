@@ -38,3 +38,5 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 - **Mineral Commodity Summaries 2026** — USGS National Minerals Information Center, DOI 10.5066/P1WKQ63T, CC0-1.0; source-native world production, reserves and capacity tables. See docs/mineral-economy.md.
 
 - **Historical geology** — USGS OFR 2005-1294 Major mineral deposits of the world; source metadata currentness 2009, no access/use constraints stated. Attribution and bibliography retained; mirror ZIP checksum pinned. See docs/geology-world.md.
+
+- **Sector final energy** — Eurostat complete energy balances (nrg_bal_c), DOI 10.2908/NRG_BAL_C, source release 2026-08-27, fixed EU27 selection and publisher aggregate. Two pinned JSON-stat responses; adaptation and attribution, source reuse terms https://ec.europa.eu/eurostat/help/copyright-notice. See docs/sector-energy.md.
