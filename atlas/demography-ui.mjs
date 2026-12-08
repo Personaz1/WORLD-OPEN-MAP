@@ -1,6 +1,6 @@
 import {loadPopulationReference} from './population-reference.mjs';
 import {loadGlobal,timeline,segments} from './demography.mjs';
-import {backtest} from './backtest.mjs';
+import {backtest, baselineSkill} from './backtest.mjs';
 import {rollingBacktest} from './rolling-backtest.mjs';
 const $=id=>document.getElementById(id), svg=$('chart');
 let data=null,generation=0;
@@ -27,7 +27,9 @@ function evaluate(){
     const r=backtest(timeline(data,$('a').value),{cutoff,trainingYears,horizon});
     const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2});
     const metric=s=>s.count?('MAE '+fmt.format(s.mae)+' persons; MAPE '+fmt.format(s.mapePercent)+'%'):'no eligible years';
-    $('btSummary').textContent=label($('a').value)+' · Training '+r.trainingStart+'–'+r.cutoff+' · '+r.scores.compound.count+'/'+r.horizon+' eligible holdout years · Annual compound rate '+fmt.format(r.compoundRate*100)+'% · Constant: '+metric(r.scores.persistence)+' · Compound: '+metric(r.scores.compound)+' · Same-vintage retrospective only.'+estimateNotice();
+    const skill=baselineSkill(r);
+    const skillLabel=skill.skill===null?'Unavailable ('+skill.reason+')':fmt.format(skill.skill*100)+'% relative MAE improvement';
+    $('btSummary').textContent=label($('a').value)+' · Training '+r.trainingStart+'–'+r.cutoff+' · '+r.scores.compound.count+'/'+r.horizon+' eligible holdout years · Annual compound rate '+fmt.format(r.compoundRate*100)+'% · Constant: '+metric(r.scores.persistence)+' · Compound: '+metric(r.scores.compound)+' · Skill: '+skillLabel+' · Same-vintage retrospective only; not independently verified.'+estimateNotice();
     for(const entry of r.rows){const tr=document.createElement('tr');for(const v of [entry.year,entry.actual===null?'—':number.format(entry.actual),fmt.format(entry.persistence),fmt.format(entry.compound),entry.status]){const td=document.createElement('td');td.textContent=v;tr.append(td);}$('btRows').append(tr);}
   }catch(e){$('btSummary').textContent='Evaluation unavailable: '+e.message;}
 }
