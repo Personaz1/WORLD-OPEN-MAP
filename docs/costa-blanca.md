@@ -2,7 +2,7 @@
 
 No separate application or duplicate world. The existing Cesium Connected Earth gains a regional story controller, available through the camera toolbar and the optional region=costa-blanca entry URL. It retains global navigation, existing imagery, national accounts and MapLibre street view. This is a geographically scoped enrichment, not a reconstruction of municipal accounts.
 
-Seven rounded geographic reference anchors identify Alicante, Elche, Alicante–Elche airport, Guardamar, Torrevieja, La Mata lagoon and Torrevieja lagoon. The coordinates are approximate place anchors, not surveyed facility points. Six documented relationships are rendered as illustrative links, with no route geometry or traffic estimates. Chapters group those links, dim other context nodes, and show explanatory movement only during playback. Bus pulses alternate direction; the salt process points from concentration to crystallisation. Reduced motion is respected. Street exploration uses the existing real vector renderer; wetland chapters open nearby Torrevieja rather than empty water. World reset exits the story. No tracking, real-time traffic, pipe alignment, historical reconstruction or estimated local consumption.
+Eight rounded geographic reference anchors identify Alicante, Elche, Alicante–Elche airport, Guardamar, Torrevieja, Orihuela, La Mata lagoon and Torrevieja lagoon. The coordinates are approximate place anchors, not surveyed facility points. Seven documented relationships are rendered as illustrative links, with no route geometry or traffic estimates. Chapters group those links, dim other context nodes, and show explanatory movement only during playback. Bus pulses alternate direction; the salt process points from concentration to crystallisation. Reduced motion is respected. Street exploration uses the existing real vector renderer; wetland chapters open nearby Torrevieja rather than empty water. World reset exits the story. No tracking, real-time traffic, pipe alignment, historical reconstruction or estimated local consumption.
 
 Sources accessed 2026-12-08:
 - Aena, Alicante-Elche airport business data: https://www.aena.es/es/aerolineas/aeropuertos-y-destinos/nuestros-aeropuertos/alicante-elche-miguel-hernandez.html — around 20 million passenger movements in 2025, not distinct people or Torrevieja visitors.
@@ -12,3 +12,15 @@ Sources accessed 2026-12-08:
 - Torrevieja tourism authority park: https://turismo.torrevieja.es/es/poi/parque-natural-de-las-lagunas-de-la-mata-torrevieja — 3,700 ha natural park. No legal boundary polygon imported.
 
 All text paraphrased; each chapter and place links to its publisher. The local story is present-day reference information independent of the global historical year selector. No new large statistical archives; no paid services or inference. Next local work should prioritize visual legibility, local topography/real route geometry, and measured municipal inputs only where evidence permits.
+
+## Water, cities and agriculture
+
+Four chapters add the lower Segura, desalination as a complementary resource, the 2023 administrative allocation decision and irrigation return water near the coast. The documented April 26, 2023 request was 20 hm³ for public supply out of an authorized annual maximum of 40 hm³; the remaining 20 hm³ were released to transfer-dependent irrigators. The graphic represents that particular administrative decision, not observed delivery, total plant production, current supply or allocations to individual municipalities. The Orihuela–Guardamar line is a schematic lower-river relationship and not the channel geometry. No facility coordinates, pipeline paths or inferred deliveries are introduced. Camera framing varies by chapter; place selection offers independent focus. Playback toggles existing markers without rebuilding primitives and pauses when outside the displayed region.
+
+Sources:
+- https://www.orihuela.es/servicios-basicos/medio-ambiente/el-rio-segura/
+- https://www.acuamed.es/actuaciones/alicante-planta-desaladora-para-garantizar-los-regadios-del-trasvase-tajo-segura-torrevieja/
+- https://www.chsegura.es/es/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-tramita-la-peticion-de-la-MCT-de-20-hm3-de-agua-para-abastecimiento-procedentes-de-la-desaladora-de-Torrevieja/
+- https://www.chsegura.es/va/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-ha-venido-actuando-en-la-desembocadura-del-Rio-Segura-como-una-muestra-mas-del-compromiso-del-organismo-de-cuenca-con-la-Vega-Baja./
+
+No browser run or server start on the user's Mac. Browser acceptance for this iteration remains pending.
