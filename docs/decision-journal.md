@@ -1,0 +1,7 @@
+# Decision Journal
+
+Development Council launches create bounded, versioned local records of the selected reference territory, year, mission, alternative and three baseline / modeled metrics. Maximum 40 decisions per browser origin; newest first. Storage errors leave new records session-only. No account or network calls. Browser storage is tied to scheme/host/port; separate development demo ports have separate journals. Clear requires confirmation. No personal information or credentials.
+
+The journal compares an entry with its most recent earlier compatible entry (same territory, year, mission, metric names, units and exact baseline). No comparison across different units or historical baselines. Replay selects the saved reference geography/year and recomputes the named Council alternative. It applies the experiment only if the available current result matches the saved baseline and modeled values within relative numerical tolerance. Replay does not create another record. Changing the reference year can reset the prior active experiment even if replay subsequently fails. Manual slider changes are not journaled; only Council launches are saved. No accumulated policy effects, elapsed years, predictions, or modified historical observations.
+
+Acceptance: storage validation, bounded entries, equality gate, compatible comparisons; browser test saves three missions, replays a saved experiment, reloads the same origin and restores a decision from a different selected country.

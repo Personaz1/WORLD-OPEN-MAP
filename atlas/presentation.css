@@ -249,3 +249,23 @@ html[data-explore] #map .map-bottom{font-size:10px}
 #councilContent{overflow:auto;min-height:0;flex:1 1 auto}
 .council-footer{position:relative;z-index:1}
 @media(max-height:760px){.council-head{padding:10px 20px}.council-head h2{font-size:21px}.council-footer{padding:8px 20px}.council-cards{gap:7px}#worldCouncil .council-card{padding:8px;gap:4px}.council-compare{padding:7px;margin-top:8px}.council-compare-row{margin:4px 0}}
+
+#worldJournalOpen{width:100%;text-align:left;background:#182e38;border:1px solid #536e78;border-radius:7px;padding:8px;margin:3px 0;color:#dce7e4}
+#worldJournalOpen strong,#worldJournalOpen small{display:block}#worldJournalOpen small{font-size:10px;color:#a8c6ce;margin-top:3px}
+#worldJournal{width:min(850px,94vw);max-height:90vh;padding:0;border:1px solid #62857f;border-radius:14px;background:#10212c;color:#e3eeec;box-shadow:0 20px 70px #000b}
+#worldJournal[open]{display:flex;flex-direction:column;overflow:hidden}
+#worldJournal::backdrop{background:#050e16b8;backdrop-filter:blur(3px)}
+#journalContent{display:grid;grid-template-columns: minmax(190px,1fr) minmax(0,1.5fr);gap:14px;padding:16px;overflow:auto;min-height:0}
+#worldJournal button{background:#182e3a;color:#dcece8;border:1px solid #45646b;border-radius:6px;padding:8px;cursor:pointer}
+.journal-list{display:flex;flex-direction:column;gap:6px}
+#worldJournal .journal-entry{text-align:left;display:flex;flex-direction:column;gap:5px}
+#worldJournal .journal-entry[aria-pressed=true]{border-color:#9bd2b7;background:#24453f}
+.journal-entry small{font-size:10px;color:#a8c7ce}.journal-entry strong{font-size:14px;color:#f0dcb7}.journal-entry span{font-size:11px;color:#c5dacf}
+.journal-detail{padding:12px;border:1px solid #385764;border-radius:8px;background:#132a35}
+.journal-detail h3{font:22px Georgia,serif;color:#f0dcb7;margin:5px 0}.journal-detail h4{font-size:12px;color:#9ad5cc;margin:14px 0 5px}
+.journal-outcome{font-size:13px;color:#9ad5cc}
+.journal-metric{display:flex;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #34515b;font-size:12px}
+.journal-metric strong{color:#e9dfc5;text-align:right}
+#worldJournal #journalReplay{margin-top:8px;width:100%;background:#315c4d;border-color:#94c8ab;font-weight:bold}
+#journalMessage{color:#ffbf98}
+@media(max-width:620px){#journalContent{grid-template-columns:1fr}}

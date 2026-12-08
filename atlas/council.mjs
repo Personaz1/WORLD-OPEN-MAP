@@ -41,7 +41,7 @@ export function councilOptions(world,id,key){
   return {...o,available:!!r,metrics,outcome,tone,scope:r?.scope??'Required observations are unavailable or inconsistent for this territory and year.'};
  });
 }
-export function createCouncil(doc,{apply,context}){
+export function createCouncil(doc,{apply,context,onDecision}){
  const $=id=>doc.getElementById(id),node=(tag,t='',cls='')=>{const el=doc.createElement(tag);el.textContent=t;if(cls)el.className=cls;return el;};
  let mission='energy',chosen=null,opened=false,lastApplied=null,preview=null;
  const dialog=$('worldCouncil'),root=$('councilContent');
@@ -82,7 +82,7 @@ export function createCouncil(doc,{apply,context}){
  $('councilApply').onclick=()=>{
   const {world,id}=context(),o=preview;
   if(!o?.available||!world?.territories.has(id))return;
-  if(apply(mission,o.params,id,world.year)){lastApplied=world.territories.get(id).name+' · '+world.year+' · '+o.name;dialog.close();}
+  if(apply(mission,o.params,id,world.year)){lastApplied=world.territories.get(id).name+' · '+world.year+' · '+o.name;onDecision?.({territory:id,name:world.territories.get(id).name,year:world.year,mission,option:o.id,title:o.name,outcome:o.outcome,metrics:o.metrics,savedAt:Date.now()});dialog.close();}
  };
  return {refresh(){if(opened)render();}};
 }

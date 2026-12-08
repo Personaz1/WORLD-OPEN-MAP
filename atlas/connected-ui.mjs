@@ -1,4 +1,5 @@
-import {createCouncil} from './council.mjs';
+import {createJournal,sameResult} from './decision-journal.mjs';
+import {createCouncil,councilOptions} from './council.mjs';
 import {transitionScenario,renderTransition} from './transition.mjs';
 import {territoryBrief,renderWorldBrief,tradeCascade} from './world-story.mjs';
 import {loadFoodBalance,attachFoodBalance,additionalFoodSupply,FBS_MEANING,ELEMENTS as FBS_ELEMENTS} from './food-balance.mjs';
@@ -66,9 +67,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  function invalidate(){lastKey='';redraw();}
  for(const id of ['connectedFlows','connectedGrid','connectedObjects','connectedMotion','connectedGlobal','connectedAirports','connectedPorts','connectedPopulation','connectedEconomy','connectedEnergy','connectedMineralLayer','connectedAllSymbols','connectedSurface','connectedMineralYear','connectedAccess','connectedInternet','connectedPPP','connectedLongevity','connectedUrban','connectedGeology','connectedGeologyCode','connectedFinalEnergy','connectedIndustryEnergy','connectedTransportEnergy','connectedOil','connectedGas','connectedPrimaryEnergy','connectedExtraction','connectedMaterialUse','connectedFossilMass','connectedClinker','connectedCement','connectedWaterWithdrawal','connectedWaterStress','connectedCerealProduction','connectedCerealYield','connectedAgriculturalLand','connectedFoodCalories','connectedFoodProtein','connectedCerealFeed'])$(id).addEventListener('change',()=>{for(const b of doc.querySelectorAll('[data-world-preset]'))b.setAttribute('aria-pressed','false');invalidate();});
  function clearTransition(){transitionTarget=null;transitionYear=null;}
- const council=createCouncil(doc,{
-  context:()=>({world,id:context?.boundaries?.find(f=>f.properties===context.selected)?.id}),
-  apply:(mission,params,id,year)=>{
+ function applyCouncil(mission,params,id,year){
    const t=world?.territories.get(id);if(!t||world.year!==year)return false;
    // One explicitly launched experiment at a time: no silent overlap of separate scenario accounts.
    if(mission==='energy'&&!transitionScenario(t,year,params))return false;
@@ -90,7 +89,24 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
     preset('trade',false);$('connectedMotion').checked=true;
    }else return false;
    tab();invalidate();return true;
-  }
+ }
+ let storage;try{storage=window.localStorage;}catch{}
+ const journal=createJournal(doc,{storage,restore:entry=>{
+   if(!loaded||!world?.territories.has(entry.territory))return {ok:false,reason:'Original territory is unavailable.'};
+   const f=context.boundaries.find(f=>f.id===entry.territory);
+   const slider=$('worldYear');
+   if(!f||entry.year<Number(slider.min)||entry.year>Number(slider.max))return {ok:false,reason:'Original geography or year is unavailable.'};
+   // Select the original reference state, then re-evaluate the exact saved option.
+   objectId=null;slider.value=String(entry.year);slider.dispatchEvent(new Event('input'));select(f.properties);
+   const o=councilOptions(world,entry.territory,entry.mission).find(o=>o.id===entry.option);
+   if(world.year!==entry.year||!sameResult(entry,o))return {ok:false,reason:'Saved result differs from the current model or observations. No saved decision was applied.'};
+   if(!applyCouncil(entry.mission,o.params,entry.territory,entry.year))return {ok:false,reason:'Original scenario is unavailable.'};
+   const t=world.territories.get(entry.territory);if(t.anchor)focus(t.anchor);
+   return {ok:true};
+ }});
+ const council=createCouncil(doc,{
+  context:()=>({world,id:context?.boundaries?.find(f=>f.properties===context.selected)?.id}),
+  apply:applyCouncil,onDecision:entry=>journal.record(entry)
  });
  $('worldTransitionStart').onclick=()=>{
   const id=context?.boundaries?.find(f=>f.properties===context.selected)?.id;
