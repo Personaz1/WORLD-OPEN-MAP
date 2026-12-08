@@ -33,3 +33,14 @@ export function backtest(rows,{cutoff,trainingYears=5,horizon=5}={}) {
   }
   return {kind:'retrospective_same_vintage',model:'population-baselines-v1',cutoff,trainingStart:cutoff-trainingYears,trainingYears,horizon,compoundRate,rows:results,scores:{persistence:scores(results,'persistence'),compound:scores(results,'compound')},limitations:['Training uses only years at or before cutoff, but all values are from one retrospective data vintage.','Both baselines use the same eligible holdout estimates. Missing and forecast-flagged values are not scored.','No uncertainty, calibration of causal parameters, or real-time forecast skill is established.']};
 }
+
+
+/** Paired baseline comparison; retrospective evidence, not live forecast skill. */
+export function baselineSkill(result){
+  const a=result.scores.persistence,b=result.scores.compound;
+  if(a.count!==b.count)throw new Error('Unpaired holdout');
+  const skill=a.count>0&&a.mae>0?1-b.mae/a.mae:null;
+  return {kind:'retrospective_same_vintage',count:a.count,baselineMAE:a.mae,modelMAE:b.mae,
+    skill:Number.isFinite(skill)?skill:null,independentVerification:false,
+    reason:!a.count?'no_holdout':a.mae===0?'zero_baseline_error':!Number.isFinite(skill)?'nonfinite_skill':null};
+}

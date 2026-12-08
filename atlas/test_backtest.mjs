@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {backtest} from './backtest.mjs';
+import {backtest, baselineSkill} from './backtest.mjs';
 const row=(year,value,kind='midyear_de_facto_estimate',availability='present')=>({year,value,observation_kind:kind,availability});
 const rows=()=>Array.from({length:11},(_,i)=>row(2000+i,100*2**i));
 const options={cutoff:2005,trainingYears:5,horizon:5};
@@ -15,3 +15,21 @@ test('training forecast, zero, null rejected',()=>{for(const r of [row(2003,10,'
 test('duplicate year rejected',()=>assert.throws(()=>backtest([...rows(),row(2003,10)],options),/Duplicate/));
 test('invalid windows rejected',()=>{for(const change of [{cutoff:1900},{trainingYears:1},{horizon:31},{cutoff:2099},{cutoff:2005.5}])assert.throws(()=>backtest(rows(),{...options,...change}));});
 test('declining population and input immutability',()=>{const s=rows().map(x=>({...x,value:204800/x.value}));const before=JSON.stringify(s);const r=backtest(s,options);near(r.compoundRate,-0.5);near(r.scores.compound.mae,0);assert.equal(JSON.stringify(s),before);});
+
+
+test('baseline skill rewards improvement and preserves undefined scores',()=>{
+  const result=baselineSkill(backtest(rows(),options));
+  near(result.skill,1);
+  assert.equal(result.independentVerification,false);
+  const constant=baselineSkill(backtest(rows().map(x=>({...x,value:100})),options));
+  assert.equal(constant.skill,null);
+  assert.equal(constant.reason,'zero_baseline_error');
+  const missing=baselineSkill(backtest(rows().filter(x=>x.year<=2005),options));
+  assert.equal(missing.skill,null);
+  assert.equal(missing.reason,'no_holdout');
+});
+test('baseline skill can be negative and rejects unpaired samples',()=>{
+  const scores={persistence:{count:2,mae:10},compound:{count:2,mae:15}};
+  assert.equal(baselineSkill({scores}).skill,-0.5);
+  assert.throws(()=>baselineSkill({scores:{...scores,compound:{count:1,mae:15}}}),/Unpaired/);
+});
