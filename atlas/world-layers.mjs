@@ -11,6 +11,9 @@ export const WORLD_SYMBOLS=Object.freeze({
  oilFinal:{label:'Oil final energy',unit:'TWh/year',color:0xc4916c,scale:1,offset:-8,carrier:'O4000XBIO'},
  gasFinal:{label:'Natural gas final energy',unit:'TWh/year',color:0xa9d6f5,scale:1,offset:-9,carrier:'G3000'},
  primaryEnergy:{label:'Primary energy production',unit:'TWh/year',color:0xe7a6bb,scale:1,offset:-10,balance:'PPRD'},
+ extraction:{label:'Domestic material extraction',unit:'Mt/year',color:0xc9a478,scale:1,offset:9,material:['TOTAL','DE']},
+ materialUse:{label:'Domestic material consumption',unit:'Mt/year',color:0x96d5a5,scale:1,offset:10,material:['TOTAL','DMC']},
+ fossilMass:{label:'Fossil material imports',unit:'Mt/year',color:0xf1a56d,scale:1,offset:11,material:['MF4','IMP']},
  ...Object.fromEntries(Object.entries(DEVELOPMENT).map(([k,s],i)=>[k,{label:s.label,unit:s.unit,color:s.color,scale:k==='ppp'?1000:10,offset:i+3,development:true}]))
 });
 export function symbolHeight(value,scale){
@@ -21,7 +24,7 @@ export function composeWorldLayers(world,{selectedId=null,metrics=[],mineral=fal
  const symbols=[],counts={};
  for(const [key,spec] of Object.entries(WORLD_SYMBOLS)){
   if(!metrics.includes(key))continue;
-  const value=t=>spec.carrier?t.carrierEnergy?.sectors.FC_E[spec.carrier]?.value:spec.balance?t.carrierEnergy?.flows[spec.balance]?.value:spec.sector?t.sectorEnergy?.rows[spec.sector]?.total:spec.development?t.development?.[key]?.value:t.metrics[key];
+  const value=t=>spec.material?t.materialFlow?.materials[spec.material[0]]?.flows[spec.material[1]]?.value:spec.carrier?t.carrierEnergy?.sectors.FC_E[spec.carrier]?.value:spec.balance?t.carrierEnergy?.flows[spec.balance]?.value:spec.sector?t.sectorEnergy?.rows[spec.sector]?.total:spec.development?t.development?.[key]?.value:t.metrics[key];
   const rows=[...world.territories.values()].filter(t=>t.anchor&&symbolHeight(value(t),spec.scale)!==null)
    .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||value(b)-value(a)||a.id.localeCompare(b.id));
   const rendered=allSymbols?rows:rows.slice(0,32);

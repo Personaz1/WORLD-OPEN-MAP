@@ -42,3 +42,5 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 - **Sector final energy** — Eurostat complete energy balances (nrg_bal_c), DOI 10.2908/NRG_BAL_C, source release 2026-08-27, fixed EU27 selection and publisher aggregate. Two pinned JSON-stat responses; adaptation and attribution, source reuse terms https://ec.europa.eu/eurostat/help/copyright-notice. See docs/sector-energy.md.
 
 - **Energy carriers and supply balances** — Eurostat nrg_bal_c, DOI 10.2908/NRG_BAL_C, source release 2026-08-27, fixed EU27 selection and publisher aggregate. See docs/carrier-energy.md and source reuse terms.
+
+- **Economy-wide material flows** — Eurostat env_ac_mfa, 2026-07-02 release, fixed EU27 and published aggregate; source reuse terms and attribution retained. See docs/material-metabolism.md.
