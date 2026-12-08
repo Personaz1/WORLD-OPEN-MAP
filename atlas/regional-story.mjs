@@ -120,7 +120,7 @@ export class RegionalStory{
  render(fly){
   if(!this.active)return;
   const s=storyStep(this.story,this.index),$=this.$;
-  $('regionalTitle').textContent=s.title;$('regionalText').textContent=s.text;$('regionalFact').textContent=s.fact;$('regionalSource').href=s.source;
+  $('regionalTitle').textContent=s.title;$('regionalText').textContent=s.text;$('regionalFact').textContent=s.fact;$('regionalSource').href=s.source;$('regionalSource').hidden=this.story==='overview';
   $('regionalStep').textContent=(this.index+1)+' / '+REGION.stories[this.story].steps.length;
   $('regionalExplore').textContent=REGION.nodes[s.focus].kind==='nature'?'Explore nearby Torrevieja in 3D':'Explore this place in 3D';
   this.elapsed=0;this.clock=null;this.renderAllocation(s);this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
@@ -145,6 +145,7 @@ export class RegionalStory{
   const e=REGION.links.find(x=>x.id===id);if(!this.active||!e)return false;
   this.playing=false;this.clock=null;this.renderPlayback();this.selectedNode=null;this.focusButton.hidden=true;this.$('regionalNode').textContent=REGION.nodes[e.a].name+(e.type==='bus'?' ↔ ':' → ')+REGION.nodes[e.b].name+' · '+e.label;
   this.$('regionalNodeSource').href=e.source;this.$('regionalNodeSource').hidden=false;this.connections.replaceChildren();
+  if(this.view.cityActive)this.view.city.close();
   const C=this.C,points=[e.a,e.b].map(id=>C.Cartesian3.fromDegrees(...REGION.nodes[id].xy,0));
   const sphere=C.BoundingSphere.fromPoints(points);sphere.radius=Math.max(sphere.radius,3000);
   this.view.scene.camera.flyToBoundingSphere(sphere,{offset:new C.HeadingPitchRange(0,-Math.PI/2,sphere.radius*3.1),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.2});
@@ -155,7 +156,9 @@ export class RegionalStory{
   this.cancelFrame();
   if(!this.active||!this.playing||document.hidden||this.view.cityActive||this.view.root.hidden||this.view.scene.camera.positionCartographic.height>=500000){this.clock=null;return;}
   // Limit extra requestRender calls from regional playback to 15 Hz. No GPU work while paused.
-  this.frameTimer=setTimeout(()=>{this.frameTimer=null;if(this.active&&this.playing)this.view.schedule();},67);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced&&REGION.stories[this.story].steps.length===1)return;
+  this.frameTimer=setTimeout(()=>{this.frameTimer=null;if(this.active&&this.playing)this.view.schedule();},reduced?250:67);
  }
  renderPlayback(){
   this.$('regionalPlay').textContent=this.playing?'Pause':'Play';this.$('regionalPlay').setAttribute('aria-pressed',String(this.playing));
