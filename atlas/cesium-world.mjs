@@ -20,7 +20,23 @@ export class CesiumWorld {
  constructor(C,root,onCountry){
   this.C=C;this.root=root;this.onCountry=onCountry;this.features=[];this.stopped=false;this.surfaceCache=new Map();this.generation=0;this.terrainGeneration=0;
   this.widget=new C.CesiumWidget(root,{baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),skyBox:false,sceneModePicker:false,requestRenderMode:true,maximumRenderTimeChange:Infinity,showRenderLoopErrors:false});
-  this.scene=this.widget.scene;this.scene.globe.baseColor=C.Color.fromCssColorString('#163548');this.scene.globe.enableLighting=false;this.scene.backgroundColor=C.Color.fromCssColorString('#050c17');this.scene.globe.showGroundAtmosphere=true;this.scene.globe.maximumScreenSpaceError=1.8;
+  this.scene=this.widget.scene;this.scene.globe.baseColor=C.Color.fromCssColorString('#163548');this.scene.globe.enableLighting=false;
+  this.cinematic=new URLSearchParams(location.search).get('look')!=='neutral';
+  if(this.cinematic){
+   const sky=window.CESIUM_BASE_URL+'Assets/Textures/SkyBox/tycho2t3_80_';
+   this.scene.skyBox=new C.SkyBox({sources:{positiveX:sky+'px.jpg',negativeX:sky+'mx.jpg',positiveY:sky+'py.jpg',negativeY:sky+'my.jpg',positiveZ:sky+'pz.jpg',negativeZ:sky+'mz.jpg'}});
+   this.scene.globe.enableLighting=true;
+   this.scene.globe.dynamicAtmosphereLighting=true;
+   this.scene.globe.dynamicAtmosphereLightingFromSun=false;
+   this.scene.globe.lightingFadeOutDistance=6500000;
+   this.scene.globe.lightingFadeInDistance=9000000;
+   this.scene.globe.vertexShadowDarkness=.2;
+   this.scene.globe.atmosphereLightIntensity=10;
+   this.scene.light=new C.DirectionalLight({direction:C.Cartesian3.negate(C.Cartesian3.normalize(C.Cartesian3.fromDegrees(-38,42,0),new C.Cartesian3()),new C.Cartesian3()),intensity:1.2});
+   this.scene.highDynamicRange=true;
+   this.scene.globe.depthTestAgainstTerrain=true;
+  }
+  this.scene.backgroundColor=C.Color.fromCssColorString('#050c17');this.scene.globe.showGroundAtmosphere=true;this.scene.globe.maximumScreenSpaceError=1.8;
   this.scene.screenSpaceCameraController.minimumZoomDistance=80;
   this.scene.screenSpaceCameraController.maximumZoomDistance=30000000;
   this.scene.fog.enabled=true;
@@ -115,7 +131,7 @@ export class CesiumWorld {
    if(satellite){
     const sat=new C.UrlTemplateImageryProvider({url:'https://tiles.versatiles.org/tiles/satellite-raster/{z}/{x}/{y}',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:12,credit:new C.Credit('<a href="https://versatiles.org/sources/">VersaTiles satellite / imagery sources</a>',true)});
     sat.errorEvent.addEventListener(e=>{e.retry=false;if(!this.stopped&&token===this.generation)this.imageryStatus.textContent='Satellite tile unavailable · local fallback';});
-    const layer=this.scene.imageryLayers.addImageryProvider(sat);layer.brightness=.98;layer.saturation=1.05;layer.contrast=1.14;
+    const layer=this.scene.imageryLayers.addImageryProvider(sat);layer.brightness=this.cinematic?1.03:.98;layer.saturation=this.cinematic?1.19:1.05;layer.contrast=this.cinematic?1.24:1.14;layer.gamma=this.cinematic?.92:1;
     this.imageryStatus.textContent='VersaTiles satellite mosaic · source dates vary · detail through zoom 12';
    }
    if(nasa){
@@ -141,7 +157,9 @@ export class CesiumWorld {
   for(const f of features)for(const poly of polygons(f))for(const ring of poly){
    const xy=ring.flatMap(([lon,lat])=>[lon,lat,16000]);
    if(xy.length<6)continue;
-   lines.add({positions:C.Cartesian3.fromDegreesArrayHeights(xy),width:f.properties===selected?2:1,material:C.Material.fromType('Color',{color:this.color(f.properties===selected?0xffdda0:0xa4b9b6,f.properties===selected?.95:.43)})});
+   const active=f.properties===selected,positions=C.Cartesian3.fromDegreesArrayHeights(xy);
+   if(active&&this.cinematic)lines.add({positions,width:6,material:C.Material.fromType('PolylineGlow',{color:this.color(0xffad48,.82),glowPower:.24,taperPower:1})});
+   lines.add({positions,width:active?2:1,material:C.Material.fromType('Color',{color:this.color(active?0xffd697:0x9cc3c2,active?.98:.32)})});
   }
   this.schedule();
  }
@@ -160,10 +178,21 @@ export class CesiumWorld {
    }
   }
   const points=this.primitives.add(new C.PointPrimitiveCollection());
+  const cityLabels=this.cityLabels=this.primitives.add(new C.LabelCollection({scene:this.scene}));
+  const halos=this.primitives.add(new C.BillboardCollection({scene:this.scene}));
+  if(!this.markerTexture){
+   const canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;const ctx=canvas.getContext('2d'),g=ctx.createRadialGradient(16,16,0,16,16,16);
+   g.addColorStop(0,'rgba(255,215,145,1)');g.addColorStop(.15,'rgba(255,196,93,.85)');g.addColorStop(.4,'rgba(255,155,47,.23)');g.addColorStop(1,'rgba(255,155,47,0)');ctx.fillStyle=g;ctx.fillRect(0,0,32,32);this.markerTexture=canvas;
+  }
   for(const p of scene.objects){
    const selected=p.id===scene.objectId;
-   const point=points.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,500),pixelSize:selected?13:p.tier===0?5:3,color:this.color(selected?0xffedb5:colors[p.kind]??0xffffff,.93),outlineColor:C.Color.BLACK,outlineWidth:selected?2:0,id:{place:p.id}});
-   this.groups.push({point,p});
+   const point=points.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,500),pixelSize:selected?11:p.tier===0?3.5:2.5,color:this.color(selected?0xffedb5:p.kind==='city'?0xffc478:colors[p.kind]??0xffffff,.95),outlineColor:C.Color.BLACK,outlineWidth:selected?2:0,id:{place:p.id}});
+   let halo=null,label=null;
+   if(this.cinematic&&p.kind==='city'&&p.tier<=1){
+    halo=halos.add({position:point.position,image:this.markerTexture,width:p.tier===0?11:7,height:p.tier===0?11:7,disableDepthTestDistance:0,id:{place:p.id}});
+    label=cityLabels.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,0),heightReference:C.HeightReference.CLAMP_TO_GROUND,text:p.name,font:'12px system-ui',fillColor:this.color(0xffebc3),style:C.LabelStyle.FILL_AND_OUTLINE,outlineColor:this.color(0x0a1620),outlineWidth:3,pixelOffset:new C.Cartesian2(0,-11),horizontalOrigin:C.HorizontalOrigin.CENTER,verticalOrigin:C.VerticalOrigin.BOTTOM,id:{place:p.id},show:false});
+   }
+   this.groups.push({point,p,halo,label});
   }
   for(const p of scene.liveEvents??[])points.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,8000),pixelSize:Math.min(17,4+1.6*p.magnitude),color:this.color(0xff7357,.95),outlineColor:C.Color.WHITE,outlineWidth:1,id:{event:p.id}});
   const lines=this.symbolLines=this.primitives.add(new C.PolylineCollection());
@@ -188,7 +217,7 @@ export class CesiumWorld {
    for(let i=0;i<=40;i++){const f=i/40,c=g.interpolateUsingFraction(f);pos.push(C.Cartesian3.fromRadians(c.longitude,c.latitude,22000+height*Math.sin(Math.PI*f)));}
    const appearance=flowAppearance(e),color=appearance.color;
    const v=e.modeled?.modeled??(e.kind==='merchandise'?e.measures.value:e.measures.exporter);
-   flows.add({positions:pos,width:appearance.width,material:C.Material.fromType('Color',{color:this.color(color,v===0?.28:appearance.opacity)})});
+   flows.add({positions:pos,width:appearance.width+1,material:C.Material.fromType(this.cinematic?'PolylineGlow':'Color',this.cinematic?{color:this.color(color,v===0?.28:appearance.opacity),glowPower:.18,taperPower:1}:{color:this.color(color,v===0?.28:appearance.opacity)})});
    if(v>0){const point=points.add({position:pos[0],pixelSize:5,color:this.color(color)});this.pulses.push({point,pos,offset:this.pulses.length*.137});}
   }
   this.applyLOD();this.scheduleWater();this.schedule();
@@ -218,8 +247,14 @@ export class CesiumWorld {
   if(!this.groups)return;
   const h=this.scene.camera.positionCartographic.height,tier=h<2500000?2:h<10000000?1:0;
   const regional=h<350000;this.boundaries.show=!regional;if(this.gridLines)this.gridLines.show=!regional;if(this.symbolLines)this.symbolLines.show=!regional;if(this.flowLines)this.flowLines.show=!regional;if(this.labels)this.labels.show=!regional;for(const p of this.pulses??[])p.point.show=!regional;
-  this.localStatus.textContent=regional?'Regional LOD · national symbols and long arcs hidden; zoom out to restore.':'Planetary LOD · all enabled national channels.';
-  for(const {point,p} of this.groups)point.show=p.id===this.connectedScene?.objectId||p.tier<=Math.max(tier,p.kind==='city'?0:1);
+  this.localStatus.textContent=regional?'Regional LOD · national symbols and long arcs hidden; zoom out to restore.':'Planetary LOD · all enabled national channels. Gold city markers are reference locations, not night-light measurements.';
+  for(const {point,p,halo,label} of this.groups){
+   point.show=p.id===this.connectedScene?.objectId||p.tier<=Math.max(tier,p.kind==='city'?0:1);
+   if(halo)halo.show=point.show&&h>350000;
+   if(label)label.show=point.show&&h<2200000&&(p.tier===0||h<450000||p.id===this.connectedScene?.objectId);
+  }
+  if(this.cinematic){this.scene.globe.enableLighting=h>350000;this.scene.globe.depthTestAgainstTerrain=h>350000;this.scene.highDynamicRange=h>350000;}
+  const scale=document.getElementById('worldScale');if(scale)scale.textContent=h>1000000?'PLANETARY · '+Math.round(h/1000).toLocaleString('en')+' km':h>1000?'REGIONAL · '+Math.round(h/1000)+' km':'LOCAL · '+Math.round(h)+' m';
  }
  updateMotion(){
   if(this.scene.camera.positionCartographic.height<350000||!this.connectedScene?.motion||document.hidden||this.root.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;

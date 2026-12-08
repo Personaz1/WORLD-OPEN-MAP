@@ -59,7 +59,20 @@ export function renderWorldBrief(root,brief,cascade,actions){
  root.append(node('span',brief.year+' · SYSTEM BRIEF','brief-eyebrow'),node('h3',brief.title),node('p',brief.subtitle,'brief-subtitle'));
  const cards=node('div','','brief-nodes');
  for(const [label,value,mode] of brief.nodes){
-  const b=node('button','','brief-node');b.type='button';b.append(node('small',label),node('strong',value));b.onclick=()=>actions.mode(mode);cards.append(b);
+  const b=node('button','','brief-node');b.type='button';b.dataset.system=mode;b.append(node('small',label),node('strong',value));
+  const points=brief.trends?.[label];
+  if(points?.filter(p=>number(p.value)).length>=2){
+   const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 25');svg.setAttribute('class','brief-trend');svg.setAttribute('aria-hidden','true');
+   const values=points.filter(p=>number(p.value)).map(p=>p.value),lo=Math.min(...values),hi=Math.max(...values);
+   let path='',started=false;
+   for(const [i,p] of points.entries()){
+    if(!number(p.value)){started=false;continue;}
+    const x=2+116*i/Math.max(1,points.length-1),y=hi===lo?12.5:22-19*(p.value-lo)/(hi-lo);
+    path+=(started?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);started=true;
+   }
+   const line=doc.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','1.6');line.setAttribute('stroke-linecap','round');svg.append(line);b.append(svg);b.title=points[0].year+'–'+points.at(-1).year+' · annual observations · local vertical scale';
+  }
+  b.onclick=()=>actions.mode(mode);cards.append(b);
  }
  root.append(cards,node('p',brief.relation,'brief-relation'));
  if(brief.links.length){

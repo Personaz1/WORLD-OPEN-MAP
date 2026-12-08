@@ -2,6 +2,7 @@ import {startSimulation,advanceSimulation,undoSimulation,simulationResult,render
 import {createJournal,sameResult} from './decision-journal.mjs';
 import {createCouncil,councilOptions} from './council.mjs';
 import {transitionScenario,renderTransition} from './transition.mjs';
+import {createHistoryQuery} from './territory-history.mjs';
 import {territoryBrief,renderWorldBrief,tradeCascade} from './world-story.mjs';
 import {loadFoodBalance,attachFoodBalance,additionalFoodSupply,FBS_MEANING,ELEMENTS as FBS_ELEMENTS} from './food-balance.mjs';
 import {loadFood,attachFood,yieldScenario,FOOD_MEANING} from './food.mjs';
@@ -60,6 +61,7 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
  if(simple){doc.documentElement.dataset.explore='true';preset('explore',false);$('connectedMotion').checked=false;$('worldShockControls').open=false;}
  for(const b of doc.querySelectorAll('[data-world-preset]'))b.onclick=()=>preset(b.dataset.worldPreset);
 
+ const briefHistory=createHistoryQuery();
  const liveEarth=createLiveEarth(doc,{onChange:()=>invalidate(),focus});
  const water=createWaterPanel(doc,{onChange:()=>invalidate(),focus});
  let archiveFailures=[],archives={},world=null,topology=null,lastTopo=[],lastState=[],lastKey='',scene=null,context=null,objectId=null,initialized=false,loaded=false,shockTarget=null,shockYear=null,referenceMinerals=null,referenceTopology=null,energyTarget=null,energyYear=null,sectorTarget=null,sectorYear=null,carrierTarget=null,carrierYear=null;
@@ -346,7 +348,15 @@ export function createConnectedPanel(doc,{redraw,select,focus}){
   }
   $('connectedFeedbackValue').textContent=Math.round(feedback*100)+'%';
   $('connectedFeedback').disabled=!fraction||!scenario?.affected.size;
-  renderWorldBrief($('worldBrief'),territoryBrief(world,t,activePreset),cascade,{targetName:world.territories.get(target)?.name,mode:key=>preset(key),peer:pid=>{const peer=world.territories.get(pid);if(peer){objectId=null;select(peer.feature.properties);focus(peer.anchor);}}});
+  const brief=territoryBrief(world,t,activePreset);
+  if(brief&&activePreset==='explore'&&t?.feature?.properties){
+   brief.trends={};
+   for(const [label,metric] of [['People','population'],['Economy','real-gdp'],['Electricity','generation']]){
+    const history=briefHistory.query({boundaries:context.boundaries,catalogs:context.catalogs,metric,features:[t.feature.properties],first:Math.max(1960,world.year-9),last:world.year});
+    brief.trends[label]=history.series[0]?.points??[];
+   }
+  }
+  renderWorldBrief($('worldBrief'),brief,cascade,{targetName:world.territories.get(target)?.name,mode:key=>preset(key),peer:pid=>{const peer=world.territories.get(pid);if(peer){objectId=null;select(peer.feature.properties);focus(peer.anchor);}}});
 
   $('connectedShockValue').textContent=Math.round(fraction*100)+'%';
   $('connectedShock').disabled=!id||!world.incident.get(id)?.some(e=>e.kind==='merchandise'&&e.target===id);

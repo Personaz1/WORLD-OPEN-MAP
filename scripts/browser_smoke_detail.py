@@ -14,6 +14,9 @@ try:
    page.goto(url+'?world=1&renderer=cesium&detail=1',wait_until='domcontentloaded')
    page.wait_for_function("document.querySelector('#connectedStatus').textContent.includes('World ready') && document.querySelector('#mapModeTitle').textContent.includes('CESIUM')",timeout=60000)
    page.wait_for_timeout(5000)
+   assert page.locator('.brief-trend').count()==3
+   assert 'PLANETARY' in page.locator('#worldScale').inner_text()
+   assert all(page.locator('.brief-trend path').nth(i).get_attribute('d').startswith('M') for i in range(3))
    print('Satellite',len([u for u in tiles if 'satellite-raster' in u]),flush=True)
    page.screenshot(path='/tmp/civil-detail-globe.png')
    page.fill('#connectedSearch','Madrid')
