@@ -267,6 +267,7 @@ export class CesiumWorld {
  }
  pick(position){
   const C=this.C,hit=this.scene.pick(position);
+  if(hit?.id?.regionalLink&&this.regional?.inspectLink(hit.id.regionalLink))return;
   if(hit?.id?.regional&&this.regional?.inspect(hit.id.regional))return;
   if(hit?.id?.water){this.onWater?.(hit.id.water);return;}
   if(hit?.id?.event){this.onEvent?.(hit.id.event);return;}
