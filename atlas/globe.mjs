@@ -1,3 +1,4 @@
+import {visibleWater} from './water-reference.mjs';
 import {createTerrainRaster} from './strategy-terrain.mjs';
 import {visibleCells,cellEdges} from './strategy-world.mjs';
 import {mineralColor} from './mineral-map.mjs';
@@ -145,6 +146,7 @@ export class GlobeView {
       this.connected.add(points);this.placeGroups.push({points,tier,kind});
     }
     if(scene.liveEvents?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(scene.liveEvents.flatMap(p=>lonLatVector(p.lon,p.lat,1.016)),3));this.connected.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xff7357,size:.016,opacity:.95,transparent:true,depthWrite:false})));}
+    if(scene.water?.catalog){const coords={river:[],lake:[]};for(const p of visibleWater(scene.water.catalog,{...scene.water,maxZoom:2.1,vertexBudget:65000}))for(const part of p.parts)for(let i=1;i<part.length;i++)coords[p.kind].push(...lonLatVector(...part[i-1],1.006),...lonLatVector(...part[i],1.006));for(const [kind,v] of Object.entries(coords)){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));this.connected.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:kind==='lake'?0x71d4ee:0x5da7e6,transparent:true,opacity:.8,depthWrite:false})));}}
     // Radial bars encode territory totals independently of every other layer.
     // Small angular offsets are cartographic symbol placement, not local observations.
     const symbols=scene.symbols??[];

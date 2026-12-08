@@ -97,6 +97,6 @@ export function shockImports(world,id,fraction){
 }
 export function inspectWorldCell(world,id,terrain=null){
  const d=describeCell(id,null),res=d.res;
- const objects=[...world.topology.objects.values()].filter(p=>h3.cellToParent(p.cell,res)===id);
+ const objects=[...world.topology.objects.values()].filter(p=>h3.latLngToCell(p.lat,p.lon,res)===id);
  return {...d,records:objects,counts:{city:objects.filter(p=>p.kind==='city').length,airport:objects.filter(p=>p.kind==='airport').length,port:objects.filter(p=>p.kind==='port').length,deposit:objects.filter(p=>p.kind==='deposit').length},scope:world.topology.placeScope,terrain};
 }

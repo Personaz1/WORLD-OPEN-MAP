@@ -48,3 +48,5 @@ Quality grades, confidence flags, family/domain assignments, era assignments and
 - **Industrial products** — Eurostat PRODCOM DS-059358 and DS-059359, release 2026-10-20, EU27 and published aggregate, selected 2023–2024 codes. Source attribution and reuse terms retained. Illustrative reference coefficients from JRC BREF 2013 (table 1.15, CEMBUREAU 1997) and IEA Cement 2023 (global 2022). See docs/industry-metabolism.md.
 
 - **Physical Earth renderer** — CesiumJS 1.148.1 Apache-2.0 and third-party notices in vendor/cesium/LICENSE.md. Optional Re:Earth Terrain / Mapterhorn (CC BY 4.0), EGM2008 (public domain); NASA GIBS Blue Marble reference imagery; USGS earthquake public observation feed. External layers opt-in, no redistribution of fetched tiles or event snapshots. See docs/physical-earth.md.
+
+- **Surface water and land cover** — Natural Earth v5.1.2 reference rivers/lake boundaries (public domain); ESA WorldCover 2021 v200 (CC BY 4.0), external WMS opt-in, full source attribution. See docs/water-and-land.md.
