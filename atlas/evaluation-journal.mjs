@@ -33,3 +33,16 @@ export function saveEvaluation(storage,entry){
  const next=[entry,...entries.filter(e=>!same(e))].slice(0,LIMIT);
  storage.setItem(KEY,JSON.stringify({version:1,entries:next}));return next;
 }
+
+/** Descriptive recommendation from one fixed evaluation, never a live forecast claim. */
+export function historicalPreference(entry,horizon,{minPairs=10,minImprovement=0.05}={}){
+ if(!validEvaluation(entry)||!Number.isInteger(horizon)||horizon<1||horizon>entry.configuration.horizon)throw Error('Invalid evaluation or horizon');
+ if(!Number.isInteger(minPairs)||minPairs<1||!Number.isFinite(minImprovement)||minImprovement<0||minImprovement>=1)throw Error('Invalid preference policy');
+ const h=entry.horizons[horizon-1];
+ const base={horizon,count:h.count,skill:h.skill,minPairs,minImprovement,kind:'retrospective_same_vintage',liveValidated:false};
+ if(h.count<minPairs)return {...base,preferred:null,reason:'insufficient_pairs'};
+ if(h.skill===null)return {...base,preferred:null,reason:'undefined_relative_skill'};
+ if(h.skill>minImprovement)return {...base,preferred:'compound',reason:'historically_lower_mae'};
+ if(h.skill< -minImprovement)return {...base,preferred:'persistence',reason:'historically_lower_mae'};
+ return {...base,preferred:null,reason:'small_difference'};
+}
