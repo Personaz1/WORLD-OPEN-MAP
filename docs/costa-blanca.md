@@ -24,3 +24,9 @@ Sources:
 - https://www.chsegura.es/va/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-ha-venido-actuando-en-la-desembocadura-del-Rio-Segura-como-una-muestra-mas-del-compromiso-del-organismo-de-cuenca-con-la-Vega-Baja./
 
 No browser run or server start on the user's Mac. Browser acceptance for this iteration remains pending.
+
+## Inspectable regional network
+
+The overview chapter displays all seven admitted relationships, with no inferred bus routes or river paths. Select a place to list its documented incoming/outgoing or bidirectional connections. Select a relationship from the list or pick its map line to pause playback and frame both endpoints. Sources stay attached to relationships. Regional playback requests extra frames at intervals of at least 67 ms, stops when paused, and suspends the animation clock when hidden or outside the region. Cesium itself can still render at other rates during normal camera interaction and tile loading; this is not a measured total-GPU performance result.
+
+The pinned Natural Earth 1:10m water archive was inspected; it has no named Segura, Torrevieja or La Mata feature and no retained vertices within the tested local extent (-1.08,-0.45 longitude; 37.85,38.36 latitude). The river relationship remains schematic. IGN IGR-Hidrografía is a candidate for detailed geometry: https://www.ign.es/web/seccion-hidrografia. Its WMS capabilities could not be retrieved from the current environment; no unverified overlay or geometry is admitted. No browser run or server start on the user's Mac.
