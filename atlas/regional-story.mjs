@@ -25,6 +25,9 @@ export const REGION=Object.freeze({
   {id:'river',a:'orihuela',b:'guardamar',type:'river',label:'Lower Segura valley → Mediterranean (schematic)',source:RIVER}
  ],
  stories:{
+  overview:{title:'Regional network · overview',steps:[
+   {title:'01 / One region, connected systems',focus:'torrevieja',links:['airport-alicante','airport-elche','airport-guardamar','airport-torrevieja','alicante-torrevieja','salt','river'],text:'The airport and intercity buses connect the coastal cities. The lower Segura ties the agricultural plain to the coast. The lagoons illustrate a distinct salt-production process. Select a place or a connection to trace its role.',fact:'8 reference places · 7 documented relationships · separate system boundaries',source:BUS,view:{center:[-.715,38.17],radius:34000}}
+  ]},
   coast:{title:'The coast and its gateway',steps:[
    {title:'01 / Arrive in Costa Blanca',focus:'airport',links:['airport-alicante','airport-elche'],text:'The airport links the region to international travel. The C-6 and R11 connect its terminal with Alicante and Elche.',fact:'≈20 million passenger movements · 2025',source:AIR},
    {title:'02 / Travel down the coast',focus:'guardamar',links:['airport-guardamar','airport-torrevieja','alicante-torrevieja'],text:'Regular public transport connects the airport and regional cities with the southern coast. Torrevieja is linked directly to the airport and Alicante.',fact:'Documented bus services · no passenger counts by connection',source:BUS},
@@ -62,12 +65,28 @@ export function allocationSegments(a=WATER_ALLOCATION){
  if(![a.authorized,a.requested,a.released].every(v=>Number.isFinite(v)&&v>=0)||a.authorized<=0||Math.abs(a.authorized-a.requested-a.released)>1e-8)throw Error('Invalid water allocation');
  return [{label:'Public supply requested',value:a.requested,share:a.requested/a.authorized,color:'#74cfe5'},{label:'Released for irrigation',value:a.released,share:a.released/a.authorized,color:'#b3d38e'}];
 }
+// Explicit relation graph: no invented link quantities or transportation routes.
+export function regionalConnections(node,region=REGION){
+ return region.links.filter(e=>e.a===node||e.b===node).map(e=>({...e,peer:e.a===node?e.b:e.a,direction:e.type==='bus'?'both':e.a===node?'out':'in'}));
+}
+export function frameRegion(story,index,region=REGION){
+ const step=storyStep(story,index);if(!step)return null;
+ if(story==='overview')return {center:[-.715,38.17],radius:34000};
+ return chapterView(story,index);
+}
+export function playbackAllowed({active,playing,visible,city,regional,reduced}){
+ return !!(active&&playing&&visible&&!city&&regional&&!reduced);
+}
 export class RegionalStory{
  constructor(view){
-  this.view=view;this.C=view.C;this.active=false;this.story='coast';this.index=0;this.playing=false;this.last=0;this.motion=[];
+  this.view=view;this.C=view.C;this.active=false;this.story='coast';this.index=0;this.playing=false;this.last=0;this.motion=[];this.frameTimer=null;this.elapsed=0;this.clock=null;
   const $=id=>document.getElementById(id);this.$=$;
   this.root=$('regionalStory');this.toggle=$('worldRegion');this.toggle.disabled=false;
   const opts={signal:view.events.signal};
+  document.addEventListener('visibilitychange',()=>{this.clock=null;this.queueFrame();},opts);
+  view.scene.camera.changed.addEventListener(()=>{if(this.active)this.queueFrame();});
+  const overview=document.createElement('button');overview.type='button';overview.textContent='Show all regional connections';overview.id='regionalOverview';overview.style.cssText='width:100%;margin-top:7px';$('regionalStorySelect').after(overview);
+  overview.addEventListener('click',()=>{this.story='overview';this.index=0;this.playing=false;menu.value=this.story;this.render(true);},opts);
   // Derive story menu from the catalog; one regional renderer for every narrative.
   const menu=$('regionalStorySelect');menu.replaceChildren();
   for(const [id,story] of Object.entries(REGION.stories)){const o=document.createElement('option');o.value=id;o.textContent=story.title;menu.append(o);}
@@ -77,6 +96,7 @@ export class RegionalStory{
   $('regionalFact').after(allocation);this.allocation=allocation;
   const nav=document.createElement('div');nav.id='regionalPlaces';nav.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin-top:8px';
   $('regionalNode').after(nav);this.nav=nav;
+  const connections=document.createElement('div');connections.id='regionalConnections';connections.style.cssText='display:grid;gap:6px;margin-top:8px';nav.after(connections);this.connections=connections;
   const focusButton=document.createElement('button');focusButton.type='button';focusButton.textContent='Focus selected place';focusButton.hidden=true;focusButton.style.cssText='width:100%;margin-top:7px';nav.after(focusButton);this.focusButton=focusButton;
   focusButton.addEventListener('click',()=>{if(!this.selectedNode)return;this.playing=false;this.renderPlayback();if(this.view.cityActive)this.view.city.close();const xy=REGION.nodes[this.selectedNode].xy;this.view.scene.camera.flyTo({destination:this.C.Cartesian3.fromDegrees(...xy,18000),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.2});},opts);
   this.toggle.addEventListener('click',()=>this.active?this.close():this.open(),opts);
@@ -84,37 +104,63 @@ export class RegionalStory{
   $('regionalStorySelect').addEventListener('change',e=>{this.story=e.target.value;this.index=0;this.render(true);},opts);
   $('regionalPrev').addEventListener('click',()=>this.move(-1),opts);
   $('regionalNext').addEventListener('click',()=>this.move(1),opts);
-  $('regionalPlay').addEventListener('click',()=>{this.playing=!this.playing;this.last=performance.now();this.renderPlayback();this.view.schedule();},opts);
-  $('regionalExplore').addEventListener('click',()=>{const n=REGION.nodes[storyStep(this.story,this.index).focus];this.playing=false;this.render(false);view.openCity(n.kind==='nature'?REGION.nodes.torrevieja.xy:n.xy);},opts);
+  $('regionalPlay').addEventListener('click',()=>{this.playing=!this.playing;this.clock=null;this.renderPlayback();this.queueFrame();this.view.schedule();},opts);
+  $('regionalExplore').addEventListener('click',()=>{const n=REGION.nodes[storyStep(this.story,this.index).focus];this.playing=false;this.clock=null;this.render(false);view.openCity(n.kind==='nature'?REGION.nodes.torrevieja.xy:n.xy);},opts);
  }
  open(){if(this.active)return;this.active=true;document.documentElement.setAttribute('data-region-active','');this.root.hidden=false;this.$('legend').textContent='Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.';document.querySelector('.territory-panel').scrollTop=0;this.toggle.setAttribute('aria-pressed','true');this.view.enableDetail(true);if(this.view.cityActive)this.view.city.close();this.render(true);}
- close(){this.active=false;document.documentElement.removeAttribute('data-region-active');this.playing=false;this.root.hidden=true;this.toggle.setAttribute('aria-pressed','false');this.layer?.removeAll();this.motion=[];this.$('legend').textContent='Gold markers: reference cities · lines: annual statistical links, not live movement. Select countries or places.';this.view.schedule();}
- move(delta){const steps=REGION.stories[this.story].steps;this.index=(this.index+delta+steps.length)%steps.length;this.last=performance.now();this.render(true);}
+ close(){this.active=false;this.clock=null;this.cancelFrame();document.documentElement.removeAttribute('data-region-active');this.playing=false;this.root.hidden=true;this.toggle.setAttribute('aria-pressed','false');this.layer?.removeAll();this.motion=[];this.$('legend').textContent='Gold markers: reference cities · lines: annual statistical links, not live movement. Select countries or places.';this.view.schedule();}
+ move(delta){const steps=REGION.stories[this.story].steps;this.index=(this.index+delta+steps.length)%steps.length;this.elapsed=0;this.clock=null;this.render(true);}
  focus(id){
   const n=REGION.nodes[id],C=this.C;if(!n)return;
   if(this.view.cityActive)this.view.city.close();
-  const {center,radius}=chapterView(this.story,this.index);
+  const {center,radius}=frameRegion(this.story,this.index);
   this.view.scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(...center,0),radius),{offset:new C.HeadingPitchRange(C.Math.toRadians(-12),C.Math.toRadians(-67),radius*3.1),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.25});
  }
- inspect(id){if(!this.active||!REGION.nodes[id])return false;const n=REGION.nodes[id];this.selectedNode=id;this.focusButton.hidden=false;this.$('regionalNode').textContent=n.name+' · '+n.role;this.$('regionalNodeSource').href=n.source;this.$('regionalNodeSource').hidden=false;return true;}
+ inspect(id){if(!this.active||!REGION.nodes[id])return false;const n=REGION.nodes[id];this.selectedNode=id;this.focusButton.hidden=false;this.$('regionalNode').textContent=n.name+' · '+n.role;this.$('regionalNodeSource').href=n.source;this.$('regionalNodeSource').hidden=false;this.renderConnections(id);return true;}
  render(fly){
   if(!this.active)return;
   const s=storyStep(this.story,this.index),$=this.$;
   $('regionalTitle').textContent=s.title;$('regionalText').textContent=s.text;$('regionalFact').textContent=s.fact;$('regionalSource').href=s.source;
   $('regionalStep').textContent=(this.index+1)+' / '+REGION.stories[this.story].steps.length;
   $('regionalExplore').textContent=REGION.nodes[s.focus].kind==='nature'?'Explore nearby Torrevieja in 3D':'Explore this place in 3D';
-  this.renderAllocation(s);this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
+  this.elapsed=0;this.clock=null;this.renderAllocation(s);this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
   for(const id of this.contextNodes(s)){const b=document.createElement('button');b.type='button';b.textContent=REGION.nodes[id].name;b.style.cssText='font-size:10px;padding:5px 7px';b.addEventListener('click',()=>this.inspect(id));this.nav.append(b);}
   $('regionalNode').textContent='Select a map marker or place below';$('regionalNodeSource').hidden=true;
-  this.build(s);this.renderPlayback();if(fly)this.focus(s.focus);this.view.schedule();
+  this.build(s);this.renderPlayback();if(fly)this.focus(s.focus);this.queueFrame();this.view.schedule();
  }
  contextNodes(step){
-  const ids=new Set(this.story==='coast'?['alicante','airport','elche','guardamar','torrevieja']:this.story==='water'?['orihuela','guardamar','torrevieja']:['mata','rosa','torrevieja']);
+  const ids=new Set(this.story==='overview'?Object.keys(REGION.nodes):this.story==='coast'?['alicante','airport','elche','guardamar','torrevieja']:this.story==='water'?['orihuela','guardamar','torrevieja']:['mata','rosa','torrevieja']);
   ids.add(step.focus);for(const e of REGION.links)if(step.links.includes(e.id)){ids.add(e.a);ids.add(e.b);}return ids;
+ }
+ renderConnections(id){
+  const root=this.connections;root.replaceChildren();
+  for(const e of regionalConnections(id)){
+   const b=document.createElement('button');b.type='button';b.style.cssText='text-align:left;padding:7px;font-size:11px;border-color:#48696d';
+   b.textContent=(e.direction==='both'?'↔ ':e.direction==='out'?'→ ':'← ')+REGION.nodes[e.peer].name+' · '+e.label;
+   b.onclick=()=>{this.playing=false;this.story='overview';this.index=0;this.$('regionalStorySelect').value=this.story;this.render(false);this.inspectLink(e.id);};root.append(b);
+  }
+  if(!root.childElementCount){const p=document.createElement('small');p.textContent='No documented connection in this regional graph.';root.append(p);}
+ }
+ inspectLink(id){
+  const e=REGION.links.find(x=>x.id===id);if(!this.active||!e)return false;
+  this.selectedNode=null;this.focusButton.hidden=true;this.$('regionalNode').textContent=REGION.nodes[e.a].name+(e.type==='bus'?' ↔ ':' → ')+REGION.nodes[e.b].name+' · '+e.label;
+  this.$('regionalNodeSource').href=e.source;this.$('regionalNodeSource').hidden=false;this.connections.replaceChildren();
+  const C=this.C,points=[e.a,e.b].map(id=>C.Cartesian3.fromDegrees(...REGION.nodes[id].xy,0));
+  const sphere=C.BoundingSphere.fromPoints(points);sphere.radius=Math.max(sphere.radius,3000);
+  this.view.scene.camera.flyToBoundingSphere(sphere,{offset:new C.HeadingPitchRange(0,-Math.PI/2,sphere.radius*3.1),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.2});
+  return true;
+ }
+ cancelFrame(){if(this.frameTimer!==null){clearTimeout(this.frameTimer);this.frameTimer=null;}}
+ queueFrame(){
+  this.cancelFrame();
+  if(!this.active||!this.playing||document.hidden||this.view.cityActive||this.view.root.hidden||this.view.scene.camera.positionCartographic.height>=500000){this.clock=null;return;}
+  // Limit extra requestRender calls from regional playback to 15 Hz. No GPU work while paused.
+  this.frameTimer=setTimeout(()=>{this.frameTimer=null;if(this.active&&this.playing)this.view.schedule();},67);
  }
  renderPlayback(){
   this.$('regionalPlay').textContent=this.playing?'Pause':'Play';this.$('regionalPlay').setAttribute('aria-pressed',String(this.playing));
   for(const p of this.motion)p.point.show=this.playing&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!this.playing)this.cancelFrame();
  }
  renderAllocation(step){
   const root=this.allocation;root.hidden=!step.allocation;root.replaceChildren();if(!step.allocation)return;
@@ -147,8 +193,8 @@ export class RegionalStory{
    const a=C.Cartographic.fromDegrees(...REGION.nodes[e.a].xy),b=C.Cartographic.fromDegrees(...REGION.nodes[e.b].xy),g=new C.EllipsoidGeodesic(a,b),pos=[];
    for(let i=0;i<=40;i++){const f=i/40,p=g.interpolateUsingFraction(f);pos.push(C.Cartesian3.fromRadians(p.longitude,p.latitude,450+Math.min(2300,g.surfaceDistance*.085)*Math.sin(Math.PI*f)));}
    const color=e.type==='process'?0xe4a2d0:e.type==='river'?0x74cfe5:0x70e2ce;
-   lines.add({positions:pos,width:6,material:C.Material.fromType('Color',{color:v.color(0x10232e,.75)})});
-   lines.add({positions:pos,width:4,material:C.Material.fromType('PolylineGlow',{color:v.color(color,.95),glowPower:.27,taperPower:1})});
+   lines.add({id:{regionalLink:e.id},positions:pos,width:6,material:C.Material.fromType('Color',{color:v.color(0x10232e,.75)})});
+   lines.add({id:{regionalLink:e.id},positions:pos,width:4,material:C.Material.fromType('PolylineGlow',{color:v.color(color,.95),glowPower:.27,taperPower:1})});
    const point=points.add({position:pos[0],pixelSize:9,color:v.color(color),outlineColor:v.color(0xffffff,.8),outlineWidth:1,show:this.playing&&!matchMedia('(prefers-reduced-motion: reduce)').matches});
    this.motion.push({point,pos,bidirectional:e.type==='bus'});
   }
@@ -157,12 +203,17 @@ export class RegionalStory{
  tick(){
   if(!this.active)return;
   if(this.layer)this.layer.show=!this.view.cityActive&&this.view.scene.camera.positionCartographic.height<500000;
-  if(!this.playing||this.view.cityActive||document.hidden||this.view.root.hidden||!this.layer?.show)return;
-  const now=performance.now();if(now-this.last>8000){this.move(1);return;}
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const [i,p] of this.motion.entries()){
-   let f=((now-this.last)/2400+i*.19)%1;if(p.bidirectional)f=1-Math.abs(2*f-1);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const eligible=this.active&&this.playing&&!this.view.cityActive&&!document.hidden&&!this.view.root.hidden&&!!this.layer?.show;
+  if(!eligible){this.clock=null;this.cancelFrame();return;}
+  const now=performance.now();if(this.clock!==null)this.elapsed+=Math.min(250,now-this.clock);this.clock=now;
+  if(this.elapsed>=8000&&REGION.stories[this.story].steps.length>1){this.move(1);return;}
+  const animate=playbackAllowed({active:this.active,playing:this.playing,visible:!document.hidden&&!this.view.root.hidden,city:this.view.cityActive,regional:!!this.layer?.show,reduced});
+  for(const [i,p] of this.motion.entries()){
+   p.point.show=animate;if(!animate)continue;
+   let f=(this.elapsed/2400+i*.19)%1;if(p.bidirectional)f=1-Math.abs(2*f-1);
    const x=f*(p.pos.length-1),k=Math.min(p.pos.length-2,Math.floor(x));p.point.position=this.C.Cartesian3.lerp(p.pos[k],p.pos[k+1],x-k,new this.C.Cartesian3());
   }
-  this.view.schedule();
+  this.queueFrame();
  }
 }
