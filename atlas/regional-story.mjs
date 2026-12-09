@@ -2,6 +2,7 @@
 // Rounded public-place reference anchors; no engineering alignment, route geometry or individual movement.
 import {MUNICIPAL_POPULATION,POPULATION_SOURCE,populationSummary,populationDiameter,formatPopulation} from './regional-population.mjs';
 import {HOTEL_SOURCE,WATER_PEAK,hotelSeason,waterEquivalent,scenarioWaterDemand} from './regional-season.mjs';
+import {WATER_PLAN,annualWaterBudget} from './regional-water-budget.mjs';
 const BUS='https://turismo.torrevieja.es/es/planifica/como-desplazarse',AENA='https://www.aena.es/es/alicante-elche-miguel-hernandez/como-llegar/autobus.html',SALT='https://turismo.torrevieja.es/es/que-hacer/las-salinas',PARK='https://turismo.torrevieja.es/es/poi/parque-natural-de-las-lagunas-de-la-mata-torrevieja',AIR='https://www.aena.es/es/aerolineas/aeropuertos-y-destinos/nuestros-aeropuertos/alicante-elche-miguel-hernandez.html';
 const WATER='https://www.chsegura.es/es/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-tramita-la-peticion-de-la-MCT-de-20-hm3-de-agua-para-abastecimiento-procedentes-de-la-desaladora-de-Torrevieja/',DESAL='https://www.acuamed.es/actuaciones/alicante-planta-desaladora-para-garantizar-los-regadios-del-trasvase-tajo-segura-torrevieja/',RIVER='https://www.orihuela.es/servicios-basicos/medio-ambiente/el-rio-segura/',RETURN='https://www.chsegura.es/va/confederacion/prensa-publicaciones-y-difusion/noticias/La-CHS-ha-venido-actuando-en-la-desembocadura-del-Rio-Segura-como-una-muestra-mas-del-compromiso-del-organismo-de-cuenca-con-la-Vega-Baja./';
 export const WATER_ALLOCATION=Object.freeze({year:2023,authorized:40,requested:20,released:20,unit:'hm³',source:WATER});
@@ -32,8 +33,11 @@ export const REGION=Object.freeze({
   ]},
   season:{title:'Torrevieja · seasonal pressure',steps:[
    {title:'01 / Hotel season, observed nights',focus:'torrevieja',links:[],season:'hotel',text:'Published hotel nights reveal seasonal demand in covered establishments. Missing months remain unknown. Hotels are only one part of local tourism; the figures do not count second-home residents or all visitors.',fact:'2025 · 7 of 12 published months · INE EOH via secondary source',source:HOTEL_SOURCE.url,view:{center:[-.68,37.98],radius:8200}},
-   {title:'02 / The summer water peak',focus:'torrevieja',links:[],season:'water',text:'The municipality reported its 2024 daily supplied-water peak on 12 August. A water-equivalent population depends on an assumed consumption rate and is not a head count.',fact:'12 Aug 2024 · approximately 47,000 m³ supplied in one day',source:WATER_PEAK.source,view:{center:[-.685,37.995],radius:10500}},
+   {title:'02 / The summer water peak',focus:'torrevieja',links:[],season:'water',text:'In its October 2024 report, the municipality identified 12 August as the highest daily consumption recorded that year to date. A water-equivalent population depends on an assumed consumption rate and is not a head count.',fact:'12 Aug 2024 · approximately 47,000 m³ supplied in one day',source:WATER_PEAK.source,view:{center:[-.685,37.995],radius:10500}},
    {title:'03 / Water demand sensitivity',focus:'torrevieja',links:[],season:'scenario',text:'Change the assumed demand-equivalent population and per-person daily use. This arithmetic scenario is independent of observed hotel nights; it is not a forecast, plant capacity estimate or measured service deficit.',fact:'Hypothetical scenario · no inferred tourist counts or supply allocation',source:WATER_PEAK.source,view:{center:[-.685,37.995],radius:10500}}
+  ]},
+  metabolism:{title:'Water · energy · agriculture',steps:[
+   {title:'01 / Shared regional resource',focus:'torrevieja',links:[],budget:true,text:'The 2023 expansion decision specifies 80 to 120 hm³/year design capacity. Explore annual water and energy accounting under explicit assumptions. No allocation to individual municipalities or farms is inferred.',fact:'Dated design reference · scenario outputs, not live operations',source:WATER_PLAN.capacitySource,view:{center:[-.715,38.17],radius:34000}}
   ]},
   population:{title:'Population · municipal scale',steps:[
    {title:'01 / Five municipalities, different scales',focus:'torrevieja',links:[],population:true,text:'Compare registered populations on 1 January 2025. Circle area represents municipal population, not urban density, visitor flows or the physical extent of a city. Select a municipality for its count and source.',fact:'Five selected municipalities · Padrón, 1 Jan 2025 · secondary transcription',source:POPULATION_SOURCE.retrieval,view:{center:[-.715,38.17],radius:34000}}
@@ -46,7 +50,7 @@ export const REGION=Object.freeze({
   water:{title:'Water, cities and agriculture',steps:[
    {title:'01 / The lower Segura valley',focus:'orihuela',links:['river'],text:'The lower Segura crosses the Vega Baja agricultural plain before reaching the Mediterranean near Guardamar. The river connects inland landscape and coast; the line is a schematic geographic relationship, not its channel.',fact:'Lower Segura · Orihuela → Guardamar',source:RIVER,view:{center:[-.80,38.085],radius:17000}},
    {title:'02 / Turning seawater into a resource',focus:'torrevieja',links:[],text:'Desalination in Torrevieja provides complementary water for public supply and irrigation across the wider Segura system. Its output is not assigned to individual towns or farms here.',fact:'Complementary supply and irrigation · Acuamed project objective',source:DESAL,view:{center:[-.685,37.995],radius:7600}},
-   {title:'03 / One resource, competing uses',focus:'torrevieja',links:[],text:'On 26 April 2023 CHS reported a request for 20 hm³ for public supply from an authorized annual maximum of 40 hm³. The other 20 hm³ were released for transfer-dependent irrigators. These figures describe that administrative allocation, not measured production or current deliveries.',fact:'2023 · documented allocation decision',source:WATER,allocation:true,view:{center:[-.77,38.045],radius:15500}},
+   {title:'03 / One resource, competing uses',focus:'torrevieja',links:[],text:'On 26 April 2023 CHS reported a request for 20 hm³ for public supply from an authorized annual maximum of 40 hm³. The other 20 hm³ were identified for transfer-dependent irrigation. CHS later reported the authorization reduction on 14 June 2023; a further concession entered public consultation in July 2025. None of these figures measures deliveries.',fact:'April 2023 request · June 2023 authorization change',source:WATER,allocation:true,view:{center:[-.77,38.045],radius:15500}},
    {title:'04 / Water returns to the coast',focus:'guardamar',links:['river'],text:'CHS describes the old river channel near Guardamar as receiving irrigation return water through drainage channels. This connects agriculture and the coastal environment, without quantifying or mapping individual flows.',fact:'CHS · 7 September 2021',source:RETURN,view:{center:[-.73,38.09],radius:13000}}
   ]},
   salt:{title:'Salt, sun and protected wetlands',steps:[
@@ -106,6 +110,7 @@ export class RegionalStory{
   $('regionalFact').after(allocation);this.allocation=allocation;
   const population=document.createElement('div');population.id='regionalPopulation';population.hidden=true;population.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';allocation.after(population);this.population=population;
   const season=document.createElement('div');season.id='regionalSeason';season.hidden=true;season.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';population.after(season);this.season=season;
+  const budget=document.createElement('div');budget.id='regionalWaterBudget';budget.hidden=true;budget.style.cssText='margin-top:12px;padding:10px;border:1px solid #45696b;border-radius:8px;background:#10252d';season.after(budget);this.budget=budget;
   const nav=document.createElement('div');nav.id='regionalPlaces';nav.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin-top:8px';
   $('regionalNode').after(nav);this.nav=nav;
   const connections=document.createElement('div');connections.id='regionalConnections';connections.style.cssText='display:grid;gap:6px;margin-top:8px';nav.after(connections);this.connections=connections;
@@ -128,19 +133,20 @@ export class RegionalStory{
   const {center,radius}=frameRegion(this.story,this.index);
   this.view.scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(...center,0),radius),{offset:new C.HeadingPitchRange(C.Math.toRadians(-12),C.Math.toRadians(-67),radius*3.1),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.25});
  }
- inspect(id){if(!this.active||!REGION.nodes[id])return false;const n=REGION.nodes[id];this.selectedNode=id;this.focusButton.hidden=false;const p=MUNICIPAL_POPULATION[id],populationMode=storyStep(this.story,this.index).population;this.$('regionalNode').textContent=n.name+' · '+n.role+(p?' · '+formatPopulation(p.value)+' registered residents (1 Jan 2025)':'');this.$('regionalNodeSource').href=populationMode&&p?POPULATION_SOURCE.retrieval:n.source;this.$('regionalNodeSource').hidden=false;this.renderConnections(id);return true;}
+ inspect(id){if(!this.active||!REGION.nodes[id])return false;const n=REGION.nodes[id];this.selectedNode=id;this.focusButton.hidden=false;const p=MUNICIPAL_POPULATION[id],populationMode=storyStep(this.story,this.index).population;this.$('regionalNode').textContent=n.name+' · '+n.role+(populationMode&&p?' · '+formatPopulation(p.value)+' registered residents (1 Jan 2025)':'');this.$('regionalNodeSource').href=populationMode&&p?POPULATION_SOURCE.retrieval:n.source;this.$('regionalNodeSource').hidden=false;this.renderConnections(id);return true;}
  render(fly){
   if(!this.active)return;
   const s=storyStep(this.story,this.index),$=this.$;
   $('regionalTitle').textContent=s.title;$('regionalText').textContent=s.text;$('regionalFact').textContent=s.fact;$('regionalSource').href=s.source;$('regionalSource').hidden=this.story==='overview';
   $('regionalStep').textContent=(this.index+1)+' / '+REGION.stories[this.story].steps.length;
   $('regionalExplore').textContent=REGION.nodes[s.focus].kind==='nature'?'Explore nearby Torrevieja in 3D':'Explore this place in 3D';
-  this.elapsed=0;this.clock=null;this.renderAllocation(s);this.renderPopulation(s);this.renderSeason(s);this.$('legend').textContent=s.season?'Torrevieja · dated tourism and water evidence · no measured regional flows.':s.population?'Population · circle area ∝ municipal Padrón, 1 Jan 2025 · not density or traffic.':'Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.';this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
+  this.elapsed=0;this.clock=null;this.renderAllocation(s);this.renderPopulation(s);this.renderSeason(s);this.renderBudget(s);this.$('legend').textContent=s.budget?'Annual water balance · hypothetical values, dated design reference.':s.season?'Torrevieja · dated tourism and water evidence · no measured regional flows.':s.population?'Population · circle area ∝ municipal Padrón, 1 Jan 2025 · not density or traffic.':'Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.';this.connections.replaceChildren();this.selectedNode=null;this.focusButton.hidden=true;this.nav.replaceChildren();
   for(const id of this.contextNodes(s)){const b=document.createElement('button');b.type='button';b.textContent=REGION.nodes[id].name;b.style.cssText='font-size:10px;padding:5px 7px';b.addEventListener('click',()=>this.inspect(id));this.nav.append(b);}
   $('regionalNode').textContent='Select a map marker or place below';$('regionalNodeSource').hidden=true;
   this.build(s);this.renderPlayback();if(fly)this.focus(s.focus);this.queueFrame();this.view.schedule();
  }
  contextNodes(step){
+  if(step.budget)return new Set(['torrevieja','orihuela','guardamar']);
   if(step.season)return new Set(['torrevieja']);
   if(step.population)return new Set(Object.keys(MUNICIPAL_POPULATION));
   const ids=new Set(this.story==='overview'?Object.keys(REGION.nodes):this.story==='coast'?['alicante','airport','elche','guardamar','torrevieja']:this.story==='water'?['orihuela','guardamar','torrevieja']:['mata','rosa','torrevieja']);
@@ -211,6 +217,22 @@ export class RegionalStory{
   const people=control('Demand-equivalent people',50000,500000,10000,300000),rate=control('Litres/person/day',50,250,10,100);
   const update=()=>{const p=Number(people.input.value),l=Number(rate.input.value),d=scenarioWaterDemand(p,l);people.caption.textContent=people.name+': '+formatPopulation(p);rate.caption.textContent=rate.name+': '+l;output.textContent=formatPopulation(d)+' m³/day';assumptions.textContent='Hypothetical volume: '+(d/WATER_PEAK.waterM3*100).toFixed(1)+'% of the rounded historical peak, not capacity utilisation.';};
   people.input.oninput=rate.input.oninput=update;update();source(WATER_PEAK.source,'Historical comparison reference');
+ }
+ renderBudget(step){
+  const root=this.budget;root.hidden=!step.budget;root.replaceChildren();if(!step.budget)return;
+  const node=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;return el;};
+  const add=t=>{const el=node('div',t);el.style.cssText='font-size:12px;margin:6px 0';root.append(el);return el;};
+  add('Planning scenario · annual volumes, not current deliveries');
+  const select=node('select','');for(const [v,label] of [[80,'80 hm³/year · reference design'],[120,'120 hm³/year · expansion plan']]){const opt=node('option',label);opt.value=v;select.append(opt);}root.append(select);
+  const slider=(name,min,max,step,value)=>{const label=node('label','');label.style.cssText='display:block;margin-top:8px;font-size:11px';const caption=node('span','');const input=node('input','');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.style.width='100%';label.append(caption,input);root.append(label);return {input,caption,name};};
+  const volume=slider('Annual production assumed',0,80,1,80),share=slider('Public supply share assumed',0,100,1,25),energy=slider('Electricity intensity assumed (kWh/m³)',2,6,.1,4);
+  const flow=add(''),split=add(''),electric=add('');
+  const bar=node('div','');bar.style.cssText='display:flex;height:12px;border-radius:4px;overflow:hidden';const publicBar=node('div',''),irrigationBar=node('div','');publicBar.style.background='#74cfe5';irrigationBar.style.background='#b3d38e';bar.append(publicBar,irrigationBar);root.append(bar);
+  const fmt=v=>v.toLocaleString('en-GB',{maximumFractionDigits:1});
+  const update=()=>{const cap=Number(select.value);volume.input.max=cap;const prod=Math.min(cap,Number(volume.input.value));volume.input.value=prod;const p=Number(share.input.value),e=Number(energy.input.value),b=annualWaterBudget({capacityHm3:cap,productionHm3:prod,publicHm3:prod*p/100,recovery:WATER_PLAN.referenceRecovery,energyKwhPerM3:e});volume.caption.textContent=volume.name+': '+prod+' hm³';share.caption.textContent=share.name+': '+p+'%';energy.caption.textContent=energy.name+': '+e.toFixed(1);flow.textContent=fmt(b.seawaterHm3)+' hm³ seawater = '+fmt(b.productionHm3)+' hm³ product + '+fmt(b.brineHm3)+' hm³ brine (45% design recovery)';split.textContent=fmt(b.publicHm3)+' hm³ public supply + '+fmt(b.irrigationHm3)+' hm³ irrigation (assumed split)';electric.textContent=fmt(b.energyGwh)+' GWh/year calculated electricity demand';publicBar.style.width=(prod?p:0)+'%';irrigationBar.style.width=(prod?100-p:0)+'%';};
+  select.onchange=volume.input.oninput=share.input.oninput=energy.input.oninput=update;update();
+  add('No evidence of actual municipal deliveries, environmental impact or crop yields. Intensity defaults to an illustrative 4 kWh/m³, not a measured plant value. Design recovery: BOE 2022.');
+  for(const [url,label] of [[WATER_PLAN.environmentalSource,'BOE 2022 · environmental design'],[WATER_PLAN.capacitySource,'MITECO 2023 · capacity plan'],[WATER_PLAN.allocationSource,'CHS 2024 · authorization history']]){const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;margin-top:6px;font-size:11px';root.append(a);}
  }
  renderPopulation(step){
   const root=this.population;root.hidden=!step.population;root.replaceChildren();if(!step.population)return;

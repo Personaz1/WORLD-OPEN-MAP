@@ -3,12 +3,12 @@ export const HOTEL_SOURCE=Object.freeze({
  publisher:'INE EOH via Ocupación Hotelera',year:2025,accessed:'2026-12-08',
  url:'https://ocupacionhotelera.online/puntos-turisticos/torrevieja/',
  primary:'https://datos.gob.es/es/catalogo/ea0042823-pernoctaciones-de-los-viajeros-por-puntos-turisticos-y-meses-eoh-identificador-api-59876',
- status:'secondary transcription; seven published months'
+ status:'secondary transcription; seven published months',license:'CC BY 4.0 (secondary publisher)',audited:'2026-12-09'
 });
 export const WATER_PEAK=Object.freeze({
  date:'2024-08-12',waterM3:47000,approximate:true,municipalEquivalentLowerBound:460000,
- assumedLitersPerPersonDay:100,source:'https://torrevieja.es/va/node/8097',published:'2024-10-03',
- status:'municipal report citing AGAMED; rounded daily supplied-water peak'
+ assumedLitersPerPersonDay:100,source:'https://torrevieja.es/es/noticias/2024-10-03-verano-record-torrevieja-segun-datos-consumo-agua-recogida-residuos-urbanos',published:'2024-10-03',
+ status:'municipal report citing AGAMED; rounded daily supplied-water peak as reported on 3 Oct 2024'
 });
 export const HOTEL_MONTHS=Object.freeze([null,23083,27730,28498,30528,null,42258,46515,null,32810,null,null]);
 export function hotelSeason(nights=HOTEL_MONTHS,year=2025){

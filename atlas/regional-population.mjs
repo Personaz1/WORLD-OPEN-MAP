@@ -4,7 +4,7 @@ export const POPULATION_SOURCE=Object.freeze({
  publisher:'INE',table:'https://www.ine.es/jaxiT3/Tabla.htm?t=2856',
  retrieval:'https://inestats.es/provincias/alicante',
  legal:'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25362',
- evidence:'secondary transcription; primary table download not verified',accessed:'2026-12-08'
+ evidence:'secondary transcription; Alicante and Elche corroborated by primary INE series; full table download not verified',accessed:'2026-12-08',audited:'2026-12-09',primarySeries:Object.freeze({alicante:'https://www.ine.es/consul/serie.do?L=0&d=true&s=DPOP466',elche:'https://www.ine.es/consul/serie.do?L=0&d=true&s=DPOP619'})
 });
 export const MUNICIPAL_POPULATION=Object.freeze({
  alicante:Object.freeze({code:'03014',value:366221}),
