@@ -17,3 +17,9 @@ Collected 2026-12-09 from the owner's technology reading list. These are researc
 | [Universal Deep Research](https://github.com/NVlabs/UniversalDeepResearch) | Evidence-based research strategies for advisors. |
 
 Adoption gate: confirm availability and terms, free data access, geographical coverage, timestamps, unit definitions and uncertainty. Compare existing implementation before adding code. Keep observed, inferred and simulated quantities distinct. No external benchmarks or current data availability asserted.
+
+## Internal research handoff — 2026-12-09
+
+- [Research report](https://github.com/Personaz1/WORLD-OPEN-MAP/blob/research/dot/research/dot/technology-intelligence/regional-simulator.md) and [research PR](https://github.com/Personaz1/WORLD-OPEN-MAP/pull/2).
+- Candidate next step: Use primary INE municipal stocks and separate migration flow vintages; add provenance and units in the existing map before attempting simulation.
+- Reported findings remain research evidence, not independent reproduction or deployed functionality. No code change is implied by this index.
