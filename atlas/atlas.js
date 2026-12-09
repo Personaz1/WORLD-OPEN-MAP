@@ -214,7 +214,7 @@ function draw() {
   if(skillView){
     const rows=modelSkillRows(data.boundaries,mapPopulation,skillHorizon);
     const use3D=globe&&$('cameraMode').value==='globe'&&!useCesium;
-    if(useCesium&&$('cameraMode').value==='globe'){$('legend').textContent='Model intelligence: switch to Flat map (Cesium thematic fill unavailable).';return;}
+    if(useCesium&&$('cameraMode').value==='globe'){cameraController.sync();return;}
     globe?.setConnected(null);
     if(use3D)globe.setWorld(data.boundaries,rows,selected,'model-skill',[],null);
     else for(const f of data.boundaries){const p=f.properties,path=polygon(f),row=rows.get(p.iso3);ctx.fillStyle=modelSkillColor(row?.value);ctx.fill(path,'evenodd');ctx.strokeStyle=selected===p?'#ffe9b0':'#71808a';ctx.lineWidth=selected===p?2:.5;ctx.stroke(path);hits.push({path,country:p,detail:{...p,modelSkill:row??null}});}
@@ -284,13 +284,14 @@ $('modelSkillHorizon').onchange=draw;
 $('populationReference').onclick=loadReferencePopulation;$('worldYear').oninput=draw;
 for(const id of ['showAirports','showQuakes','showHistory'])$(id).onchange=draw;
 $('supply').oninput=updateDossier;$('population').oninput=updateDossier;
-$('layer').onchange=()=>{$('detail').textContent='Click a map object to inspect it.';draw();};$('reset').onclick=()=>{scale=1;pan=[0,0];globe?.reset();draw();};
+$('layer').onchange=()=>{$('detail').textContent='Click a map object to inspect it.';cameraController.sync();};$('reset').onclick=()=>{scale=1;pan=[0,0];globe?.reset();draw();};
 canvas.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(1,Math.min(strategyWorld.enabled()?120:40,scale*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
 canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(dx||dy){drag.moved=true;pan[0]+=dx;pan[1]+=dy;drag.x=e.clientX;drag.y=e.clientY;draw();}};canvas.onpointercancel=()=>{drag=null;};canvas.onpointerup=e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const hit=hits.slice().reverse().find(h=>ctx.isPointInPath(h.path,x,y,'evenodd'));$('detail').textContent=hit?JSON.stringify(hit.detail,null,2):'No object selected.';if(hit?.country){selected=hit.country;$('supply').value=0;$('population').value=0;}const tile=strategyWorld.inspect(x,y,currentCamera(),hit);if(hit?.country||tile)draw();}drag=null;};
 const useCesium=new URLSearchParams(location.search).get('world')==='1'&&new URLSearchParams(location.search).get('renderer')==='cesium';
 const cameraController=createCameraController({
   flatCanvas:canvas,globeCanvas:$(useCesium?'cesiumCanvas':'globeCanvas'),mode:$('cameraMode'),status:$('cameraStatus'),
   redraw:draw,onGlobe:view=>{globe=view;},
+  allowGlobe:()=>!(useCesium&&$('layer').value==='model-skill'),
   createGlobe:async()=>{
     const select=p=>{selected=p;$('detail').textContent=JSON.stringify(p,null,2);$('supply').value=0;$('population').value=0;draw();};
     if(useCesium){const {CesiumWorld}=await import('./cesium-world.mjs');return CesiumWorld.create($('cesiumCanvas'),select);}
