@@ -1,0 +1,100 @@
+{
+  "source": {
+    "publisher": "Confederación Hidrográfica del Segura",
+    "url": "https://www.chsegura.es/export/sites/chs/descargas/informaciongeneral/elorganismo/memoriaanual/docsdescarga/MEMORIA_CHS_2025.pdf#page=45",
+    "table": "TAB-04",
+    "page": 45,
+    "sha256": "2d415c802df7df5c957094d24cf2ac3526973c6e1f1411ab6b90e718a737efed",
+    "bytes": 39234766,
+    "license": "CC-BY-SA-4.0",
+    "reuse_url": "https://www.chsegura.es/es/aviso-legal/",
+    "columns": [
+      "distributed",
+      "irrigation_designated",
+      "public_supply_mct"
+    ]
+  },
+  "unit": "m3",
+  "year": 2025,
+  "status": "reported_historical",
+  "transformation": "Selected 2025 calendar-month observations, normalized to integer cubic metres.",
+  "months": [
+    {
+      "period": "2025-01",
+      "distributed": 7432190,
+      "irrigation_designated": 6345990,
+      "public_supply_mct": 1086200
+    },
+    {
+      "period": "2025-02",
+      "distributed": 6596300,
+      "irrigation_designated": 6092000,
+      "public_supply_mct": 504300
+    },
+    {
+      "period": "2025-03",
+      "distributed": 2711550,
+      "irrigation_designated": 2498450,
+      "public_supply_mct": 213100
+    },
+    {
+      "period": "2025-04",
+      "distributed": 7038480,
+      "irrigation_designated": 6147980,
+      "public_supply_mct": 890500
+    },
+    {
+      "period": "2025-05",
+      "distributed": 6840270,
+      "irrigation_designated": 6090770,
+      "public_supply_mct": 749500
+    },
+    {
+      "period": "2025-06",
+      "distributed": 7255170,
+      "irrigation_designated": 6604370,
+      "public_supply_mct": 650800
+    },
+    {
+      "period": "2025-07",
+      "distributed": 7369640,
+      "irrigation_designated": 6320940,
+      "public_supply_mct": 1048700
+    },
+    {
+      "period": "2025-08",
+      "distributed": 7388390,
+      "irrigation_designated": 5876090,
+      "public_supply_mct": 1512300
+    },
+    {
+      "period": "2025-09",
+      "distributed": 7040070,
+      "irrigation_designated": 5828270,
+      "public_supply_mct": 1211800
+    },
+    {
+      "period": "2025-10",
+      "distributed": 7116290,
+      "irrigation_designated": 6740190,
+      "public_supply_mct": 376100
+    },
+    {
+      "period": "2025-11",
+      "distributed": 6798230,
+      "irrigation_designated": 6074830,
+      "public_supply_mct": 723400
+    },
+    {
+      "period": "2025-12",
+      "distributed": 7132660,
+      "irrigation_designated": 6686210,
+      "public_supply_mct": 446450
+    }
+  ],
+  "published_annual": {
+    "distributed": 80719240,
+    "irrigation_designated": 71306090,
+    "public_supply_mct": 9413150
+  }
+}
