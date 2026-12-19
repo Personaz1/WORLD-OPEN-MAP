@@ -1,0 +1,82 @@
+{
+  "municipality": {
+    "code_ine": "03133",
+    "name": "Torrevieja"
+  },
+  "source": "Instituto Nacional de Estadística (INE), Estadística de Migraciones y Cambios de Residencia (EMCR)",
+  "attribution": "Elaboración propia con datos extraídos del sitio web del INE: www.ine.es",
+  "reuse": {
+    "license": "CC BY 4.0",
+    "notice": "https://www.ine.es/aviso_legal/"
+  },
+  "retrieved_date_utc": "2026-12-19",
+  "coverage": "Calendar year, all sexes; total populations; not Padrón stock change",
+  "unit": "recorded migration movements or signed net",
+  "observations": [
+    {
+      "table": "https://www.ine.es/jaxiT3/Tabla.htm?t=69767",
+      "series": "EM2392636",
+      "api": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/EM2392636?nult=2",
+      "series_label": "Torrevieja. Ambos sexos. Saldo total. Dato base.",
+      "sha256_api_body": "5587450238332b40877d35c287337fd19882a805b15150d3e995b787ae2d6e57",
+      "metric": "net_total",
+      "values": {
+        "2024": 4969,
+        "2025": 4758
+      }
+    },
+    {
+      "table": "https://www.ine.es/jaxiT3/Tabla.htm?t=69767",
+      "series": "EM2392637",
+      "api": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/EM2392637?nult=2",
+      "series_label": "Torrevieja. Ambos sexos. Saldo exterior. Dato base.",
+      "sha256_api_body": "ba921eb7cd4413553d3988571ed3a75f00cd9642afae3d8bb49f6eae35f87342",
+      "metric": "net_external",
+      "values": {
+        "2024": 5319,
+        "2025": 5666
+      }
+    },
+    {
+      "table": "https://www.ine.es/jaxiT3/Tabla.htm?t=69767",
+      "series": "EM2392638",
+      "api": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/EM2392638?nult=2",
+      "series_label": "Torrevieja. Ambos sexos. Saldo interior. Dato base.",
+      "sha256_api_body": "53063eeddd967228c179f95c9e0f80563de2facd4ebc11b3026c4f3cc630f75b",
+      "metric": "net_internal",
+      "values": {
+        "2024": -350,
+        "2025": -908
+      }
+    },
+    {
+      "table": "https://www.ine.es/jaxiT3/Tabla.htm?t=69743",
+      "series": "EM1999275",
+      "api": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/EM1999275?nult=2",
+      "series_label": "Torrevieja. Total. Ambos sexos. Dato base. Inmigraciones intermunicipales.",
+      "sha256_api_body": "93e38e92722b477cf3640558d04bc3795126734de4bb43dc953ca7913829624d",
+      "metric": "internal_arrivals",
+      "values": {
+        "2024": 4047,
+        "2025": 4159
+      }
+    },
+    {
+      "table": "https://www.ine.es/jaxiT3/Tabla.htm?t=69746",
+      "series": "EM2220243",
+      "api": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/EM2220243?nult=2",
+      "series_label": "Torrevieja. Total. Ambos sexos. Dato base. Emigraciones intermunicipales.",
+      "sha256_api_body": "c4e291cf93c9b2332c689f08a8f5fa60721ef4d9c471a19efd15cf4ca0304448",
+      "metric": "internal_departures",
+      "values": {
+        "2024": 4397,
+        "2025": 5067
+      }
+    }
+  ],
+  "validation": [
+    "Use explicit Anyo, not UTC year of Fecha; validate exact series and both-sexes labels.",
+    "In each year total net = external net + internal net; internal net separately reconciles to internal arrivals minus departures.",
+    "Same publisher, not independent collection. A direct, dated series snapshot, not an archived first vintage."
+  ]
+}
