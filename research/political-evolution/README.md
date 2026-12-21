@@ -2,6 +2,9 @@
 
 Research question: can a population of evidence-conditioned agents reproduce the evolution of legislative opinions and coalition structure better than non-agent statistical baselines? This is a scenario laboratory, not an inevitable-future predictor or a system for political persuasion.
 
+## Research quality gate
+See [AGENTS.md](AGENTS.md) for the mandatory Builder / Critic / Verifier loop and the current adversarial assessment. Current status: **BLOCKED for forecasting / INCONCLUSIVE for collective intelligence**. No autonomous critic process or independent reproduction has yet run.
+
 ## Current implementation
 - Voteview CSV loader joins members, individual votes and roll-call dates by Congress, chamber and identifiers. Nonbinary/absent votes are excluded; codes 1–3 and 4–6 include paired and announced votes, so this is not an official passage tally.
 - Frozen historical party and member baselines, with accuracy, Brier score and log loss. These are deliberately weak, topic-agnostic baselines, not a validated forecast.
