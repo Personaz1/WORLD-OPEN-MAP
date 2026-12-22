@@ -1,0 +1,28 @@
+{
+  "attribution": [
+    "The World Bank: World Development Indicators, Urban population (% of total population) (SP.URB.TOTL.IN.ZS): World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+    "The World Bank: World Development Indicators, Individuals using the Internet (% of population) (IT.NET.USER.ZS): World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/"
+  ],
+  "licence": "CC BY 4.0 label for exact WDI series, subject to World Bank terms; no direct ITU data used",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "rows": [
+    {
+      "economy": "ESP",
+      "internet_pct": 95.7574516,
+      "internet_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Urban-vs-rural connectivity, a cross-tab, probability, or causal effect.",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "descriptive_pair",
+      "urban_pct": 80.315199821207,
+      "urban_status": "numeric",
+      "year": 2024
+    }
+  ],
+  "source_credentials_used": false,
+  "source_urls": [
+    "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+    "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  ],
+  "transforms": "Same economy/year pairing; units unchanged."
+}

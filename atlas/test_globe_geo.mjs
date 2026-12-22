@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {lonLatVector,vectorLonLat,textureXY,containsFeature,pickCountry,normalizeLegacyBoundaries} from './globe-geo.mjs';
+const features=normalizeLegacyBoundaries(JSON.parse(readFileSync(new URL('../data/ne110.countries.json',import.meta.url))));
+const near=(a,b)=>Math.abs(a-b)<1e-8;
+test('coordinate round-trip on both hemispheres',()=>{for(const [lon,lat] of [[0,0],[90,30],[-90,-30],[179,80],[-179,-80]]){const [a,b]=vectorLonLat(...lonLatVector(lon,lat));assert.ok(near(a,lon)&&near(b,lat));}});
+test('texture seam and poles',()=>{assert.deepEqual(textureXY(-180,90,360,180),[0,0]);assert.deepEqual(textureXY(180,-90,360,180),[360,180]);});
+test('polygon hole excluded',()=>{const f={geometry:{type:'Polygon',coordinates:[[[-10,-10],[10,-10],[10,10],[-10,10],[-10,-10]],[[-2,-2],[2,-2],[2,2],[-2,2],[-2,-2]]]}};assert.equal(containsFeature(f,0,0),false);assert.equal(containsFeature(f,5,5),true);assert.equal(pickCountry([f,f],5,5),null);});
+test('actual Natural Earth overview is preserved',()=>{assert.equal(features.length,177);assert.equal(new Set(features.map(f=>f.id)).size,177);});
+test('real territory picks on multiple continents',()=>{for(const [lon,lat,code] of [[-3.7,40.4,'ESP'],[-47.9,-15.8,'BRA'],[77.2,28.6,'IND'],[133.8,-25.3,'AUS'],[28.2,-25.7,'ZAF']])assert.equal(pickCountry(features,lon,lat)?.properties.iso3,code);});
+test('open ocean is not a country',()=>assert.equal(pickCountry(features,-140,0),null));
+test('strict codes not inferred from publisher aliases',()=>{const f=features.find(f=>f.properties.name==='France');assert.equal(f.properties.iso3,null);});

@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {simulateLinked} from './linked-scenario.mjs';
+const base=()=>({startYear:2026,years:3,base:{populationPersons:1e6,realGdpIndex:100,generationTWh:10,otherDemandTWh:8,itCapacityMW:100},growth:{populationPersons:0.01,realGdpIndex:0.02,generationTWh:0.03,otherDemandTWh:0,itCapacityMW:0.1},utilization:0.8,pue:1.2});
+const link={incomeElasticity:1,annualIntensityReduction:0.01};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('base-year demand and no compute double count',()=>{const r=simulateLinked(base(),link).rows[0];near(r.otherDemandTWh,8);near(r.totalDemandTWh,8.84096);near(r.annualDifferenceTWh,1.15904);});
+test('unit income elasticity reduces to GDP times intensity',()=>{const r=simulateLinked(base(),link).rows[2];near(r.otherDemandTWh,8*(1.02*0.99)**2);});
+test('zero income elasticity isolates population',()=>{const r=simulateLinked(base(),{incomeElasticity:0,annualIntensityReduction:0}).rows[2];near(r.otherDemandTWh,8*1.01**2);});
+test('constant per capita income with growing population',()=>{const s=base();s.growth.realGdpIndex=s.growth.populationPersons;near(simulateLinked(s,{incomeElasticity:2,annualIntensityReduction:0}).rows[2].otherDemandTWh,8*1.01**2);});
+test('intensity reduction offsets activity',()=>{const s=base();s.growth.populationPersons=0;s.growth.realGdpIndex=0;near(simulateLinked(s,{incomeElasticity:1,annualIntensityReduction:0.1}).rows[2].otherDemandTWh,6.48);});
+test('zero non-compute demand stays zero',()=>{const s=base();s.base.otherDemandTWh=0;const r=simulateLinked(s,link).rows[2];assert.equal(r.totalDemandTWh,r.computeDemandTWh);});
+test('zero GDP and zero elasticity are well defined',()=>{const s=base();s.growth.realGdpIndex=-1;assert.equal(simulateLinked(s,{incomeElasticity:0,annualIntensityReduction:0}).rows[1].incomeFactor,1);assert.equal(simulateLinked(s,link).rows[1].otherDemandTWh,0);});
+test('independent non-compute growth rejected',()=>{const s=base();s.growth.otherDemandTWh=0.01;assert.throws(()=>simulateLinked(s,link),/replaces/);});
+test('missing, extra and invalid link coefficients rejected',()=>{for(const l of [{},{...link,extra:0},{...link,incomeElasticity:-1},{...link,incomeElasticity:'1'},{...link,annualIntensityReduction:1.01},{...link,annualIntensityReduction:NaN}])assert.throws(()=>simulateLinked(base(),l));});
+test('determinism, input isolation and model identity',()=>{const s=base(),before=JSON.stringify(s);const r=simulateLinked(s,link);assert.deepEqual(r,simulateLinked(s,link));assert.equal(JSON.stringify(s),before);assert.equal(r.model,'linked-demand-v1');assert.equal(r.kind,'hypothetical_scenario');});

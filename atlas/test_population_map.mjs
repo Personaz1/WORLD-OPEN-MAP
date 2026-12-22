@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {populationJoin,populationColor} from './population-map.mjs';
+const f=iso3=>({properties:{iso3}});
+const r=(year,value,patch={})=>({year,value,availability:'present',observation_kind:'midyear_de_facto_estimate',...patch});
+function fixture(){return {first:2020,last:2021,entries:{ESP:{kind:'publisher_economy'},WLD:{kind:'publisher_aggregate'},FRA:{kind:'publisher_economy'}},index:new Map([['ESP',new Map([[2020,r(2020,0)],[2021,r(2021,100)]])],['WLD',new Map([[2020,r(2020,300)]])],['FRA',new Map([[2020,r(2020,200)]])]])};}
+test('exact year, zero preserved, unique economy only',()=>{const d=fixture(),b=[f('ESP'),f('WLD'),f('FRA'),f(null)];const j=populationJoin(b,d,2020);assert.equal(j.total,4);assert.equal(j.matched.size,1);assert.equal(j.matched.get('ESP').value,0);assert.equal(j.held.get('WLD'),'not_matched_economy');assert.equal(j.held.get('FRA'),'research_hold');assert.equal(populationJoin(b,d,2021).matched.get('ESP').value,100);});
+test('ambiguous and malformed codes never matched',()=>{const j=populationJoin([f('ESP'),f('ESP'),f('esp'),f(null)],fixture(),2021);assert.equal(j.matched.size,0);assert.equal(j.held.get('ESP'),'ambiguous_code');});
+test('missing, reported null and absent dataset withheld',()=>{const d=fixture();d.index.get('ESP').delete(2020);assert.equal(populationJoin([f('ESP')],d,2020).held.get('ESP'),'missing_observation');d.index.get('ESP').set(2020,r(2020,null));assert.equal(populationJoin([f('ESP')],d,2020).matched.size,0);assert.equal(populationJoin([f('ESP')],null,2020).matched.size,0);assert.equal(populationJoin([f('ESP')],d,2019).matched.size,0);});
+test('forecast, wrong year and invalid numbers withheld',()=>{for(const row of [r(2020,1,{observation_kind:'forecast_flagged_by_provider'}),r(2021,1),r(2020,-1),r(2020,1.2),r(2020,Infinity)]){const d=fixture();d.index.get('ESP').set(2020,row);assert.equal(populationJoin([f('ESP')],d,2020).held.get('ESP'),'not_eligible_estimate');}});
+test('color uses fixed scale, zero distinct from missing',()=>{assert.equal(populationColor(null),'#53636a');assert.notEqual(populationColor(0),populationColor(null));assert.notEqual(populationColor(1e6),populationColor(1e9));assert.equal(populationColor(1e9),populationColor(1e9));});

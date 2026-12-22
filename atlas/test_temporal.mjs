@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {sourceYear, interval, historyAt, historyExtent, energyJoin} from './temporal.mjs';
+const place = (a,b) => ({properties:{date_min_source_year:a,date_max_source_year:b}});
+const feature = iso3 => ({properties:{iso3}});
+const row = (iso3,value=0) => ({iso3,value,unit:'TWh',metric:'total_electricity_generation',year:2024});
+test('strict signed source years, including zero',()=>{assert.equal(sourceYear('-500'),-500);assert.equal(sourceYear('0'),0);for(const v of [null, '', '12.5', ' 4', 42])assert.equal(sourceYear(v),null);});
+test('reversed and partial bounds unknown',()=>{assert.equal(interval(place('20','10')),null);assert.equal(interval(place(null,'10')),null);});
+test('inclusive historical source bounds',()=>{const f=[place('-500','-400'),place('0','20'),place(null,null)];assert.equal(historyAt(f,-400).visible.length,1);assert.equal(historyAt(f,0).visible.length,1);assert.equal(historyAt(f,21).visible.length,0);});
+test('unknown date policy explicit',()=>{const f=[place(null,'20'),place('10','20')];assert.equal(historyAt(f,10,true).visible.length,2);assert.equal(historyAt(f,null).unknown,1);assert.equal(historyAt(f,null).visible.length,2);});
+test('extent excludes invalid dates',()=>{assert.deepEqual(historyExtent([place('-5','10'),place('80','99'),place('200','100')]),[-5,99]);assert.equal(historyExtent([place(null,null)]),null);});
+test('zero retained; no fabricated value for missing geometry',()=>{const r=energyJoin([feature('ESP')],[row('ESP'),row('IND')]);assert.equal(r.matched.get('ESP').value,0);assert.deepEqual(r.held,[{code:'IND',reason:'unresolved'}]);});
+test('duplicate observations or boundary codes held',()=>{const r=energyJoin([feature('ESP'),feature('ESP'),feature('IND')],[row('ESP'),row('IND'),row('IND')]);assert.equal(r.matched.size,0);assert.ok(r.held.every(x=>x.reason==='ambiguous'));});
+test('review holds override exact codes',()=>{const codes=['FRA','NOR','XKX'];const r=energyJoin(codes.map(feature),codes.map(c=>row(c)));assert.equal(r.matched.size,0);assert.ok(r.held.every(x=>x.reason==='research_hold'));});
+test('wrong units, year and negative values held',()=>{const r=energyJoin(['ESP','IND','KIR'].map(feature),[{...row('ESP'),unit:'GWh'},{...row('IND'),year:2025},row('KIR',-1)]);assert.ok(r.held.every(x=>x.reason==='invalid_observation'));});

@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Civilization OS source registry candidate v1",
+  "description": "Discovery metadata only. No entry grants ingestion or publication authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "official_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "documentation_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geographic_coverage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "temporal_coverage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "update_frequency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "formats": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "kind": {
+            "enum": [
+              "api",
+              "bulk",
+              "tiles",
+              "stream",
+              "other"
+            ]
+          },
+          "format": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "auth": {
+            "enum": [
+              "none",
+              "required",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "kind",
+          "format",
+          "auth"
+        ]
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cost_claim": {
+          "enum": [
+            "free",
+            "freemium",
+            "paid",
+            "unknown"
+          ]
+        },
+        "auth_claim": {
+          "enum": [
+            "none",
+            "required",
+            "unknown"
+          ]
+        },
+        "quota_claim": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "terms_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cost_claim",
+        "auth_claim",
+        "quota_claim",
+        "terms_url"
+      ]
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "redistribution_claim": {
+          "enum": [
+            "allowed",
+            "restricted",
+            "prohibited",
+            "unknown"
+          ]
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "claim",
+        "evidence_url",
+        "redistribution_claim",
+        "attribution"
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "legacy_verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "last_checked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "access_status": {
+          "enum": [
+            "unchecked",
+            "reachable",
+            "blocked",
+            "failed",
+            "data_validated"
+          ]
+        },
+        "evidence_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reliability": {
+          "enum": [
+            "unknown",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "legacy_verified",
+        "last_checked_at",
+        "access_status",
+        "evidence_url",
+        "reliability"
+      ]
+    },
+    "connector_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "admission": {
+      "const": "candidate"
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "legacy",
+            "dot",
+            "manual"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "reference",
+        "record_sha256"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_id",
+    "name",
+    "publisher",
+    "category",
+    "official_url",
+    "documentation_url",
+    "description",
+    "geographic_coverage",
+    "temporal_coverage",
+    "update_frequency",
+    "formats",
+    "endpoints",
+    "access",
+    "license",
+    "verification",
+    "connector_version",
+    "admission",
+    "origin"
+  ]
+}

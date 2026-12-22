@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {sampleFlow} from './flow-sample.mjs';
+const doc=JSON.parse(readFileSync(new URL('./samples/electricity-integral-minimal.json',import.meta.url)));
+test('pinned observed physical component',()=>{const f=sampleFlow(doc,'cbpf');assert.equal(f.from,'FR');assert.equal(f.to,'ES');assert.equal(f.gwh,3.54775);});
+test('commercial schedule remains separate',()=>assert.equal(sampleFlow(doc,'cbet').gwh,3.753));
+test('off never generates an edge',()=>assert.equal(sampleFlow(doc,''),null));
+test('partial coverage or duplicate rows fail',()=>{const d=structuredClone(doc);d.rows[0].numeric_intervals=7;assert.throws(()=>sampleFlow(d,'cbpf'));d.rows.push(d.rows[1]);assert.throws(()=>sampleFlow(d,'cbet'));});
+test('source provenance and directional components required',()=>{const d=structuredClone(doc);d.rows[0].window_gwh_reporter_to_neighbour=1;assert.throws(()=>sampleFlow(d,'cbpf'));d.attribution='Unknown';assert.throws(()=>sampleFlow(d,'cbet'));});

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civilization OS | Energy scenarios</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui;background:#08131c;color:#dce7e9}body{max-width:1000px;margin:auto;padding:24px}a{color:#7bd3d2}h1{color:#e4c589;font-size:26px}h2{font-size:16px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}.panel{padding:20px;background:#101f2a;border:1px solid #2b4654;border-radius:8px}label{display:block;margin:14px 0}input,select{display:block;width:100%;box-sizing:border-box;padding:8px;font:inherit;background:#182e3c;color:inherit;border:1px solid #476477;border-radius:4px}.readout{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2b4654}.readout strong{color:#7bd3d2;font-variant-numeric:tabular-nums;text-align:right}small,p{color:#a7bac4}#error{color:#efb39a}output{display:block}footer{margin-top:24px}
+</style></head>
+<body><nav><a href="index.html">World Command</a> · Energy scenarios</nav>
+<h1>Electricity &amp; compute</h1>
+<p>Hypothetical annual energy accounting. Initial numbers are illustrative assumptions, not measurements of any facility or country.</p>
+<main><section class="panel"><h2>Scenario inputs</h2>
+<label>Installed IT capacity (MW)<input id="capacity" type="number" min="0" step="any" value="100"></label>
+<label>Mean IT load / installed IT capacity (%)<input id="util" type="number" min="0" max="100" step="any" value="80"></label>
+<label>Effective annual PUE (facility energy / IT energy)<input id="pue" type="number" min="1" step="any" value="1.2"></label>
+<label>Accounting period<select id="hours"><option value="8760">365 days</option><option value="8784">366 days</option></select></label>
+<label>Optional reference annual generation (TWh)<input id="reference" type="number" min="0" step="any" placeholder="Unknown / not entered"></label>
+<small>Reference is a user-entered comparison denominator, not a verified observation.</small><p id="error" role="alert"></p></section>
+<section class="panel"><h2>Calculated annual demand</h2><output id="result" aria-live="polite"></output><p>Energy = installed IT capacity × mean load fraction × hours × effective annual PUE. Divide MWh by 1,000,000 to obtain TWh.</p><p>Annual generation share does not measure spare capacity, grid congestion, peak demand, connection feasibility, electricity consumption or a forecast. Those require separate data and models.</p></section><section class="panel" style="grid-column:1/-1"><h2>Annual electricity balance · hypothetical</h2><p>All quantities must refer to the same year, accounting boundary and compatible definitions. Enter TWh for each component. Leave a field blank for unknown; enter zero only if explicitly assumed.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px"><label>Generation (excluding storage discharge) (TWh)<input id="balance-generationTWh" type="number" min="0" step="any" value="100"></label><label>Gross imports (TWh)<input id="balance-importsTWh" type="number" min="0" step="any" value="10"></label><label>Gross exports (TWh)<input id="balance-exportsTWh" type="number" min="0" step="any" value="5"></label><label>Final electricity demand (excluding storage charge and losses) (TWh)<input id="balance-finalDemandTWh" type="number" min="0" step="any" value="96"></label><label>Losses (TWh)<input id="balance-lossesTWh" type="number" min="0" step="any" value="6"></label><label>Storage charging (TWh)<input id="balance-storageChargeTWh" type="number" min="0" step="any" value="5"></label><label>Storage discharging (TWh)<input id="balance-storageDischargeTWh" type="number" min="0" step="any" value="2"></label></div><output id="balanceResult" aria-live="polite"></output><p id="balanceStatus" role="status"></p><small>Supply = generation + imports + storage discharge. Uses = final demand + exports + losses + storage charge. Residual is an accounting difference, not available capacity, reliability or a forecast. Do not mix in generation that already includes storage discharge, or demand including losses/charging.</small></section></main>
+<footer><small>Research prototype · Local calculations · No API calls · No facility coordinates or sensitive infrastructure details.</small></footer>
+<script type="module" src="energy-ui.mjs"></script>
+</body><script type="module" src="workspace-embed.mjs"></script>
+</html>
