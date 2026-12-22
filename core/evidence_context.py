@@ -2,7 +2,7 @@
 import hashlib
 import json
 from datetime import datetime
-from math import isfinite
+from evidence_payload import validate_payload
 
 def stamp(value):
     dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -31,7 +31,7 @@ def evidence(*, kind, source_id, url, retrieved_at, published_at, payload, tags,
     row["id"] = hashlib.sha256(canonical(row).encode()).hexdigest()
     return row
 
-def compile_context(records, *, question, tags, as_of, max_bytes):
+def compile_context(records, *, question, tags, as_of, max_bytes, strict_payloads=False):
     """Conservative retrieval-time cutoff; byte cap is not a token estimate."""
     cutoff = stamp(as_of)
     wanted = set(tags)
@@ -40,6 +40,8 @@ def compile_context(records, *, question, tags, as_of, max_bytes):
     selected = {}
     for row in records:
         checked = evidence(**{k: row[k] for k in ("kind","source_id","url","retrieved_at","published_at","payload","tags","raw_sha256")})
+        if strict_payloads:
+            validate_payload(row["kind"], row["payload"])
         if checked != row:
             raise ValueError("invalid evidence envelope")
         if stamp(row["retrieved_at"]) > cutoff or not wanted.intersection(row["tags"]):

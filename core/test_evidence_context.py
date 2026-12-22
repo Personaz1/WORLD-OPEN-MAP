@@ -29,3 +29,8 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(len(self.compile([self.row(),self.row(source_id="other")])["evidence"]),2)
     def test_naive_timestamp(self):
         with self.assertRaises(ValueError): self.row(retrieved_at="2026-01-02")
+    def test_strict_payloads(self):
+        with self.assertRaises(ValueError):
+            self.compile([self.row()], strict_payloads=True)
+        valid = self.row(payload={"publisher":"fixture","claim":"Reported assertion","language":"en"})
+        self.assertEqual(self.compile([valid], strict_payloads=True)["evidence"], [valid])

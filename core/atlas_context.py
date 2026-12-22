@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from evidence_context import evidence, compile_context, canonical, stamp
 from math import isfinite
+from evidence_payload import validate_payload
 
 def atlas_records(raw, *, country, cache_available_at):
     doc = json.loads(raw)
@@ -24,14 +25,16 @@ def atlas_records(raw, *, country, cache_available_at):
         code = meta["code"]
         owid = code.startswith("OWID:")
         url = meta["source_url"] if owid else "https://data.worldbank.org/indicator/" + code
+        payload = dict(entity_namespace="atlas_iso3", entity=country,
+                       indicator=code, year=year, value=value, unit=meta["unit"],
+                       definition=meta["description"], caveat=meta["what_it_misses"],
+                       artifact_kind="derived_atlas_cache", cache_reported_fetch=fetched_at,
+                       original_response_hash=None)
+        validate_payload("observation", payload)
         yield evidence(kind="observation", source_id="owid:"+code[5:] if owid else "wdi:"+code,
                        url=url, retrieved_at=cache_available_at, published_at=None,
                        raw_sha256=digest, tags=[country, key, meta["family"].lower()],
-                       payload=dict(entity_namespace="atlas_iso3", entity=country,
-                                    indicator=code, year=year, value=value, unit=meta["unit"],
-                                    definition=meta["description"], caveat=meta["what_it_misses"],
-                                    artifact_kind="derived_atlas_cache", cache_reported_fetch=fetched_at,
-                                    original_response_hash=None))
+                       payload=payload)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -46,7 +49,7 @@ def main():
     if len(raw)>8*1024*1024: raise ValueError("cache too large")
     try:
         result=compile_context(atlas_records(raw,country=a.country,cache_available_at=a.available_at),
-                               question=a.question,tags=[a.country],as_of=a.as_of,max_bytes=a.max_bytes)
+                               question=a.question,tags=[a.country],as_of=a.as_of,max_bytes=a.max_bytes,strict_payloads=True)
     except ValueError as exc:
         p.error(str(exc))
     print(canonical(result))
