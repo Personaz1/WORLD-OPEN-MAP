@@ -1,9 +1,9 @@
 name: Core regression tests
 on:
   push:
-    branches: [civilization-os/evidence-context]
+    branches: [main, civilization-os/evidence-context]
   pull_request:
-    branches: [civilization-os/evidence-context]
+    branches: [main, civilization-os/evidence-context]
 permissions:
   contents: read
 jobs:

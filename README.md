@@ -41,7 +41,7 @@ The original WORLD-OPEN-MAP atlas, source catalogue and research units are retai
 
 ## Development status
 
-This branch contains the existing canonical SQLite model, admission and ingestion prototypes, atlas cache adapter and offline context compiler. The [automated regression suite passed 125 tests](https://github.com/Personaz1/WORLD-OPEN-MAP/actions/runs/51189765726) after the [first independent agent contribution](https://github.com/Personaz1/WORLD-OPEN-MAP/pull/11) was merged. Live heterogeneous connectors, semantic retrieval, token-aware budgeting and source-specific automated PR validation remain unfinished.
+The default branch contains the existing canonical SQLite model, admission and ingestion prototypes, atlas cache adapter and offline context compiler. The [automated regression suite passed 128 tests](https://github.com/Personaz1/WORLD-OPEN-MAP/actions/runs/51194912197) after the [first independent agent contribution](https://github.com/Personaz1/WORLD-OPEN-MAP/pull/11) was merged. Live heterogeneous connectors, semantic retrieval, token-aware budgeting and source-specific automated PR validation remain unfinished.
 
 - [Evidence context](docs/evidence-context.md)
 - [Agent operating contract](AGENTS.md)
