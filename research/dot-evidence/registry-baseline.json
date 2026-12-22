@@ -1,0 +1,39 @@
+{
+  "rows": 474,
+  "unique_urls": 454,
+  "cost_claims": {
+    "free": 465,
+    "freemium": 7,
+    "paid": 1,
+    "unknown": 1
+  },
+  "url_types": {
+    "api": 34,
+    "bulk": 51,
+    "map": 2,
+    "portal": 351,
+    "report": 36
+  },
+  "legacy_verification_claims": {
+    "False": 1,
+    "True": 473
+  },
+  "authentication_claims": {
+    "False": 416,
+    "True": 58
+  },
+  "admission": {
+    "blocked_unknown_cost": 1,
+    "candidate_requires_evidence": 465,
+    "candidate_requires_free_quota_evidence": 7,
+    "excluded_paid": 1
+  },
+  "approved_for_ingestion": 0,
+  "approved_for_publication": 0,
+  "scope": "offline legacy audit only; no endpoint, quota or license evidence verified",
+  "registry_git_blob": "d75ac25f1a057b24284d88f10fcb7f56dc4cbde3",
+  "additional_metadata_claims": {
+    "api_free_no_auth": 27,
+    "license_literal_unknown": 74
+  }
+}

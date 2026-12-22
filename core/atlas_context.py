@@ -3,11 +3,16 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from evidence_context import evidence, compile_context, canonical
+from evidence_context import evidence, compile_context, canonical, stamp
 from math import isfinite
 
 def atlas_records(raw, *, country, cache_available_at):
     doc = json.loads(raw)
+    fetched_at = doc["meta"]["fetched_at"]
+    if not isinstance(fetched_at, str) or not isinstance(cache_available_at, str):
+        raise ValueError("cache timestamps must be ISO 8601 strings with a timezone")
+    if stamp(cache_available_at) < stamp(fetched_at):
+        raise ValueError("cache availability precedes its declared fetch time")
     digest = hashlib.sha256(raw).hexdigest()
     for key, meta in sorted(doc["indicators"].items()):
         row = doc["values"].get(key, {}).get(country)
@@ -25,7 +30,7 @@ def atlas_records(raw, *, country, cache_available_at):
                        payload=dict(entity_namespace="atlas_iso3", entity=country,
                                     indicator=code, year=year, value=value, unit=meta["unit"],
                                     definition=meta["description"], caveat=meta["what_it_misses"],
-                                    artifact_kind="derived_atlas_cache", cache_reported_fetch=doc["meta"]["fetched_at"],
+                                    artifact_kind="derived_atlas_cache", cache_reported_fetch=fetched_at,
                                     original_response_hash=None))
 
 def main():
@@ -39,8 +44,11 @@ def main():
     a=p.parse_args()
     with a.cache.open("rb") as f: raw=f.read(8*1024*1024+1)
     if len(raw)>8*1024*1024: raise ValueError("cache too large")
-    result=compile_context(atlas_records(raw,country=a.country,cache_available_at=a.available_at),
-                           question=a.question,tags=[a.country],as_of=a.as_of,max_bytes=a.max_bytes)
+    try:
+        result=compile_context(atlas_records(raw,country=a.country,cache_available_at=a.available_at),
+                               question=a.question,tags=[a.country],as_of=a.as_of,max_bytes=a.max_bytes)
+    except ValueError as exc:
+        p.error(str(exc))
     print(canonical(result))
 
 if __name__=="__main__": main()
