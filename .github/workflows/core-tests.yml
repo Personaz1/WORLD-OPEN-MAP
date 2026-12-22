@@ -18,3 +18,7 @@ jobs:
         run: |
           python3 --version
           sudo unshare --net -- sh -c 'ip link set lo up && exec runuser -u "$1" -- python3 -m unittest discover -s core -v' sh "$(id -un)"
+      - name: Replay ECB research offline
+        run: |
+          sudo unshare --net -- runuser -u "$(id -un)" -- python3 research/dot-evidence/ecb-dfr/check.py
+          sudo unshare --net -- runuser -u "$(id -un)" -- python3 -m unittest discover -s research/dot-evidence/ecb-dfr -v
