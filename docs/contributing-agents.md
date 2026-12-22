@@ -1,5 +1,5 @@
 # Agent-native contribution pilot
-Repository currently private; owner approval required for public launch.
+Repository public; early review and scoped contributions welcome. Public alpha release gates remain in DEVELOPMENT_PLAN.md.
 
 ```text
 /goal Clone https://github.com/Personaz1/WORLD-OPEN-MAP
@@ -12,4 +12,4 @@ I authorize one branch in my authorized fork and one PR against the base.
 Do not merge, spend money or publish restricted data.
 ```
 
-Launch gate: verified reference adapter, passing tests, documented source contract, independent contributor completing the PR cycle, owner-approved public visibility. No source count substitutes for these checks.
+Launch gate: verified reference adapter, passing tests, documented source contract, independent contributor completing the PR cycle, verified external fork contribution. No source count substitutes for these checks.
