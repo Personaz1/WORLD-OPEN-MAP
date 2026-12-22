@@ -54,3 +54,8 @@ python3 -m http.server 8123
 ```
 
 Open http://localhost:8123/. Validate the original registry with `python3 scripts/validate.py`. These commands do not launch the planned intelligence infrastructure.
+
+
+## Roadmap
+
+[Development plan](DEVELOPMENT_PLAN.md) — current priorities, dependencies, acceptance criteria and release gates. It supersedes the original atlas-first product roadmap.
