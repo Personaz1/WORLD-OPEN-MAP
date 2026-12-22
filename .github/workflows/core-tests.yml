@@ -17,4 +17,4 @@ jobs:
       - name: Run core tests without network
         run: |
           python3 --version
-          sudo unshare --net -- python3 -m unittest discover -s core -v
+          sudo unshare --net -- runuser -u "$(id -un)" -- python3 -m unittest discover -s core -v
