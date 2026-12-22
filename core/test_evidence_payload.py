@@ -27,3 +27,16 @@ class PayloadTests(unittest.TestCase):
             validate_payload("news_claim", dict(text="unattributed"))
         with self.assertRaises(ValueError):
             validate_payload("official_document", dict(title="unidentified"))
+
+    def test_calendar_observations(self):
+        row = self.observation()
+        del row["year"]
+        for field in ("effective_date", "observation_date"):
+            validate_payload("observation", dict(row, **{field:"2024-02-29"}))
+            for invalid in ("2023-02-29", "20240229", "2024-02-29T00:00:00Z", None):
+                with self.assertRaises(ValueError):
+                    validate_payload("observation", dict(row, **{field:invalid}))
+        with self.assertRaises(ValueError):
+            validate_payload("observation", self.observation(effective_date="2024-09-18"))
+        with self.assertRaises(ValueError):
+            validate_payload("observation", row)
