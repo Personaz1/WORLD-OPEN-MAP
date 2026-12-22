@@ -1,8 +1,11 @@
 # Civilization OS — Development plan
-Version 2.2 | 2026-12-22
+Version 2.3 | 2026-12-22
 
 ## Mission and authority
 Build an open, model-independent evidence infrastructure for human civilization, expanded by independent agents and people. The atlas is a consumer, not the core. This plan supersedes the product priorities and completion criteria of the original atlas SPEC.md; its existing data and atlas requirements remain applicable to that subsystem. Preserve working code. No paid services, public visibility changes or destructive migrations without owner approval.
+
+## Ownership boundary
+Core maintainers implement the protocol, adapter SDK, validation, registry, context compiler and query interface. Independent contributors own source discovery, rights research, source-specific adapters and maintenance. Reference fixtures establish extensibility; source counts are not core completion criteria. A new source must not require changes to core code.
 
 ## Execution rules
 Use scoped branches from main and submit reviewed PRs to main. One scoped PR per task, with acceptance criteria, actual test output, limitations and rollback path. Status is proposed / in progress / blocked / verified; only reproducible evidence permits verified. Maintain a task ledger with owner, dependencies and PR. Prefer existing standards and deterministic code. Do not equate catalogue entries with live connectors. No synthetic data presented as observations.
@@ -25,7 +28,7 @@ Exit: deterministic validated records and round-trip fixtures; versioning and mi
 - P2.2 Verify one statistical API (candidate WDI), one official document feed (candidate EUR-Lex), one news metadata feed (candidate GDELT). Candidates require access/rights checks; substitute if blocked.
 - P2.3 Implement bounded fetch, retry/rate limits, immutable raw hashes, incremental refresh, revision tracking, explicit errors and offline fixtures. Store only permitted content.
 - P2.4 Independently compare sample records with primary sources.
-Exit: three heterogeneous real integrations reproducible end-to-end, with provenance and tests. Existing atlas cache adapter is offline-only until live retrieval is verified.
+Exit: a reusable adapter interface and heterogeneous reference fixtures reproducible end-to-end, with provenance and tests. Independent contributors own live source integrations. Existing atlas cache adapter is offline-only until live retrieval is verified.
 
 ## P3 — Context compiler
 - P3.1 Add entity/time/domain filtering, source diversity, contradiction and gap reporting; preserve evidence IDs.
@@ -42,7 +45,7 @@ Exit: reproducible comparison, not an assumed quality improvement.
 Exit: one independently completed contribution and reproducible acceptance process.
 
 ## P5 — Public alpha
-- Expand to ten verified integrations across several domains, prioritizing usefulness rather than count.
+- Demonstrate an independently authored adapter accepted without changing core; no minimum source count.
 - Publish setup, contribution guide, limitations, licensing and security policy; audit repository history for secrets and restricted data.
 - Repository visibility is already public; owner approves alpha release separately. Tag a reproducible release; invite contributors with the documented agent prompt.
 Exit: P0–P4 gates met, owner approval, public release and working contribution path. No fixed calendar promise.
@@ -56,4 +59,4 @@ Exit: P0–P4 gates met, owner approval, public release and working contribution
 Exit: measured reliability and utility at each scale increment; no arbitrary claim of completeness.
 
 ## Priority order and release metrics
-Critical path P0 -> P1 -> P2 -> P3 -> P5; P4 starts early and gates P5. P6 follows alpha. Track verified live integrations, passing checks, provenance completeness, refresh failures, context citation accuracy, cost per task, reviewer time and independent accepted PRs. Publish actual values, not invented scores. Reassess targets after baseline. Next: close remaining P0 checks and implement P1 typed evidence contract; P4.3 same-repository pilot completed in PR #11, external fork and reviewer metrics pending.
+Critical path P0 -> P1 -> P2 -> P3 -> P5; P4 starts early and gates P5. P6 follows alpha. Track verified live integrations, passing checks, provenance completeness, refresh failures, context citation accuracy, cost per task, reviewer time and independent accepted PRs. Publish actual values, not invented scores. Reassess targets after baseline. Next: implement the adapter SDK and automated contribution acceptance boundary; P4.3 same-repository pilot completed in PR #11, external fork and reviewer metrics pending.
