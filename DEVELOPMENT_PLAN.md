@@ -1,5 +1,5 @@
 # Civilization OS — Development plan
-Version 2.0 | 2026-12-22
+Version 2.1 | 2026-12-22
 
 ## Mission and authority
 Build an open, model-independent evidence infrastructure for human civilization, expanded by independent agents and people. The atlas is a consumer, not the core. This plan supersedes the product priorities and completion criteria of the original atlas SPEC.md; its existing data and atlas requirements remain applicable to that subsystem. Preserve working code. No paid services, public visibility changes or destructive migrations without owner approval.
@@ -11,7 +11,7 @@ Work in civilization-os/evidence-context until reviewed. One scoped PR per task,
 - P0.1 Inventory branch differences, dependencies and existing tests; identify regressions before changes.
 - P0.2 Execute core tests and atlas smoke tests; record exact revision, environment, commands and failures.
 - P0.3 Add least-privilege CI for offline tests, schema validation and fixture checks. No secrets or live network access in untrusted PR jobs.
-Exit: reproducible baseline and passing required checks, or explicit blockers. Current status: unverified.
+Exit: reproducible baseline and passing required checks, or explicit blockers. Current status: core baseline verified (125 tests, run 51189765726); browser smoke remains blocked in contributor environment, schema-specific CI incomplete.
 
 ## P1 — Evidence contract
 - P1.1 Audit canonical.sql, admission, ingestion and evidence_context; retain one authoritative storage model and a versioned exchange projection.
@@ -44,7 +44,7 @@ Exit: one independently completed contribution and reproducible acceptance proce
 ## P5 — Public alpha
 - Expand to ten verified integrations across several domains, prioritizing usefulness rather than count.
 - Publish setup, contribution guide, limitations, licensing and security policy; audit repository history for secrets and restricted data.
-- Owner approves visibility and release. Tag a reproducible release; invite contributors with the documented agent prompt.
+- Repository visibility is already public; owner approves alpha release separately. Tag a reproducible release; invite contributors with the documented agent prompt.
 Exit: P0–P4 gates met, owner approval, public release and working contribution path. No fixed calendar promise.
 
 ## P6 — Scale and applications
@@ -56,4 +56,4 @@ Exit: P0–P4 gates met, owner approval, public release and working contribution
 Exit: measured reliability and utility at each scale increment; no arbitrary claim of completeness.
 
 ## Priority order and release metrics
-Critical path P0 -> P1 -> P2 -> P3 -> P5; P4 starts early and gates P5. P6 follows alpha. Track verified live integrations, passing checks, provenance completeness, refresh failures, context citation accuracy, cost per task, reviewer time and independent accepted PRs. Publish actual values, not invented scores. Reassess targets after baseline. First next action: P0.2, not another architecture rewrite.
+Critical path P0 -> P1 -> P2 -> P3 -> P5; P4 starts early and gates P5. P6 follows alpha. Track verified live integrations, passing checks, provenance completeness, refresh failures, context citation accuracy, cost per task, reviewer time and independent accepted PRs. Publish actual values, not invented scores. Reassess targets after baseline. Next: close remaining P0 checks and implement P1 typed evidence contract; P4.3 same-repository pilot completed in PR #11, external fork and reviewer metrics pending.
