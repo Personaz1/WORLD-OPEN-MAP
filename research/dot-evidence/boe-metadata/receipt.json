@@ -1,0 +1,46 @@
+{
+  "api": {
+    "url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-10565/metadatos",
+    "status": 200,
+    "type": "application/xml",
+    "bytes": 1257,
+    "sha256": "e6c010cfa58029bee414c83cc007bfe92c67e8f855ee3517f203010b528aa6c8",
+    "retrieved_at": "2026-12-22T23:21:54.390067+00:00"
+  },
+  "official": {
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-10565",
+    "status": 200,
+    "type": "text/html",
+    "bytes": 476071,
+    "sha256": "f2a96e6a5f7f70dfb5e018f1702e80e282dd0222a70a80c25b2c2dce5cc2cbda",
+    "retrieved_at": "2026-12-22T23:21:56.056907+00:00"
+  },
+  "original_eli_fields": {
+    "document_id": "BOE-A-2015-10565",
+    "act_date": "2015-10-01",
+    "gazette_publication_date": "2015-10-02"
+  },
+  "pinned_replay": {
+    "payload": {
+      "publisher": "Agencia Estatal Boletín Oficial del Estado",
+      "publisher_home": "https://www.boe.es",
+      "document_id": "BOE-A-2015-10565",
+      "title": "Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas.",
+      "language": "es",
+      "scope": "Estatal",
+      "eli": "https://www.boe.es/eli/es/l/2015/10/01/39",
+      "act_date": "2015-10-01",
+      "gazette_publication_date": "2015-10-02",
+      "gazette_issue": "236",
+      "entry_into_force_date_as_reported": "2016-10-02",
+      "source_update_raw": "20261221T075407Z",
+      "source_update_basis": "consolidation metadata",
+      "source_form": "informative consolidated metadata, not original gazette text",
+      "original_gazette": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-10565",
+      "reuse_terms": "https://www.boe.es/informacion/aviso_legal/index.php"
+    },
+    "before_retrieval": 0,
+    "at_retrieval": 1,
+    "envelope_id": "0074d9670a747d5feb8df40dae10408ecd9391183354b9f3f40a8264154b9a7d"
+  }
+}
