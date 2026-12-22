@@ -5,7 +5,7 @@ GitHub Issues are the reservation mechanism. Comment on an existing issue before
 | Task | State | Evidence |
 |---|---|---|
 | P0 core regression CI | baseline verified | [122 passing tests](https://github.com/Personaz1/WORLD-OPEN-MAP/actions/runs/51189475286) |
-| P1.4 cache chronology | merged; post-merge CI pending | #10, #11 |
+| P1.4 cache chronology | merged; [125 tests passed](https://github.com/Personaz1/WORLD-OPEN-MAP/actions/runs/51189765726) | #10, #11 |
 | P1 typed evidence exchange contract | open | see DEVELOPMENT_PLAN.md |
 | P2 official document reference adapter | open | rights and access verification required |
 | P2 news metadata reference adapter | open | rights and access verification required |
