@@ -55,3 +55,8 @@ python3 -m unittest discover -s core -v
 ```
 
 See the evidence context documentation for the cache demonstration. First release gate: verified reference adapters, passing tests and one independently completed contribution cycle.
+
+
+## Roadmap
+
+[Development plan](DEVELOPMENT_PLAN.md) — current priorities, dependencies, acceptance criteria and release gates. It supersedes the original atlas-first product roadmap.
