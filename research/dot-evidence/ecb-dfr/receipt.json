@@ -1,0 +1,81 @@
+{
+  "projected": {
+    "published_date": "2024-09-12",
+    "announced_percent": "3.50",
+    "effective_date": "2024-09-18",
+    "table_percent": {
+      "2024-06-12": "3.75",
+      "2024-09-18": "3.50"
+    },
+    "unit": "percent",
+    "scope": "euro area"
+  },
+  "receipts": {
+    "decision": {
+      "url": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240912~67cb23badb.en.html",
+      "status": 200,
+      "type": "text/html",
+      "bytes": 110473,
+      "sha256": "df6df025808c73edf26be32ad33cfca02763a71ec5b008c2b48843d0d04cde35",
+      "retrieved_at": "2026-12-22T22:48:13.273504+00:00"
+    },
+    "series": {
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?startPeriod=2024-06-12&endPeriod=2024-09-18&format=csvdata",
+      "error": "The read operation timed out",
+      "outcome": "read_timeout",
+      "socket_timeout_seconds": 15
+    },
+    "table": {
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "status": 200,
+      "type": "text/html",
+      "bytes": 132705,
+      "sha256": "985804336171640a98eb15acb0c9731f69f6f9d83a756e02634927b75aa8c906",
+      "retrieved_at": "2026-12-22T22:48:33.512543+00:00"
+    },
+    "series_retry": {
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?startPeriod=2024-09-18&endPeriod=2024-09-18&format=csvdata",
+      "outcome": "total_timeout",
+      "seconds": 10,
+      "response_bytes": 0
+    }
+  },
+  "contexts": {
+    "historical_without_verified_vintage": {
+      "as_of": "2024-09-18T23:59:59Z",
+      "kinds": [],
+      "source_ids": [],
+      "bytes": 238
+    },
+    "before_first_fetch": {
+      "as_of": "2026-12-22T22:48:13.273503+00:00",
+      "kinds": [],
+      "source_ids": [],
+      "bytes": 250
+    },
+    "decision_captured": {
+      "as_of": "2026-12-22T22:48:13.273504+00:00",
+      "kinds": [
+        "official_document"
+      ],
+      "source_ids": [
+        "ecb:deposit-facility:decision"
+      ],
+      "bytes": 941
+    },
+    "both_captured": {
+      "as_of": "2026-12-22T22:48:33.512543+00:00",
+      "kinds": [
+        "observation",
+        "official_document"
+      ],
+      "source_ids": [
+        "ecb:deposit-facility:decision",
+        "ecb:deposit-facility:table"
+      ],
+      "bytes": 1657
+    }
+  },
+  "same_publisher_agreement": true,
+  "percentage_point_change": "-0.25"
+}
