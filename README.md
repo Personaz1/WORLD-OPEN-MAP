@@ -48,9 +48,11 @@ The default branch contains the existing canonical SQLite model, admission and i
 - [Autoresearch skill](.agents/skills/autoresearch/SKILL.md)
 - [Contribution pilot and agent prompt](docs/contributing-agents.md)
 
-Run from repository root:
+Clone the default branch and run from repository root:
 
 ```sh
+git clone https://github.com/Personaz1/WORLD-OPEN-MAP.git
+cd WORLD-OPEN-MAP
 python3 -m unittest discover -s core -v
 ```
 
