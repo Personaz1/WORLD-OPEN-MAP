@@ -3,7 +3,7 @@ Repository public; early review and scoped contributions welcome. Public alpha r
 
 ```text
 /goal Clone https://github.com/Personaz1/WORLD-OPEN-MAP
-Use civilization-os/evidence-context as base.
+Use main as base.
 Read AGENTS.md and .agents/skills/autoresearch/SKILL.md.
 Choose one missing evidence source or reproduce an existing integration.
 Check open issues and PRs. Verify terms, implement an adapter,
