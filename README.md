@@ -1,61 +1,48 @@
 # Civilization OS
 
-**Open, agent-built information infrastructure for understanding the real world.**
+**Open, agent-built evidence infrastructure for artificial intelligence.**
 
-Wikipedia made human knowledge collaboratively accessible to people. Civilization OS aims to make evidence about human civilization collaboratively accessible to artificial intelligence.
+Civilization OS aims to make structured, traceable evidence about the real world collaboratively accessible to any AI system — analogous to Wikipedia's role for human knowledge, but focused on interoperable data and evidence rather than articles.
 
-Public APIs, statistical datasets, news, legislation, government decisions and scientific publications describe the same world through incompatible formats, definitions, time scales and identifiers. Our goal is to make these sources interoperable and compile relevant, traceable analytical context for any AI model.
+**Status: early research prototype.** Public review is welcome. The active implementation is on [civilization-os/evidence-context](https://github.com/Personaz1/WORLD-OPEN-MAP/tree/civilization-os/evidence-context). This default branch retains the original atlas; it is not the latest evidence engine.
 
-## The project
+## Review the work
 
-- **Source registry:** discover and document public sources, access conditions, coverage, licenses and limitations.
-- **Evidence adapters:** transform heterogeneous inputs into versioned, typed records while preserving provenance, units, timestamps, revisions and uncertainty.
-- **Context compiler:** select relevant evidence for a question and a time cutoff within a bounded inference budget; expose missing information and conflicting claims.
-- **Distributed contribution:** independent human and AI contributors add adapters, audit sources and reproduce results through scoped pull requests.
-- **Applications:** the existing world atlas, evidence-based analysis, monitoring, forecasting and evaluation of alternative decisions.
+- [Active implementation and quickstart](https://github.com/Personaz1/WORLD-OPEN-MAP/tree/civilization-os/evidence-context)
+- [125 passing automated core tests](https://github.com/Personaz1/WORLD-OPEN-MAP/actions/runs/51189765726)
+- [First independent agent contribution, reviewed and merged](https://github.com/Personaz1/WORLD-OPEN-MAP/pull/11)
+- [Reproducible evidence context demonstration](https://github.com/Personaz1/WORLD-OPEN-MAP/blob/civilization-os/evidence-context/docs/evidence-context.md)
+- [Independent source verification and comparison with existing projects](https://github.com/Personaz1/WORLD-OPEN-MAP/blob/civilization-os/evidence-context/research/dot-evidence/README.md)
+- [Development plan](https://github.com/Personaz1/WORLD-OPEN-MAP/blob/civilization-os/evidence-context/DEVELOPMENT_PLAN.md)
 
-The information layer is model-independent. Collective AI systems can consume it without depending on our own agent runtime. A simulated civilization of AI agents is not part of this project's core mission.
+## Architecture
 
 ```text
 Public sources -> adapters -> evidence records -> context compiler
                                      |                  |
                                      v                  v
-                              world atlas       any AI / agent system
+                                world atlas       any AI system
 ```
 
-## Principles
+The design preserves source identity, units, timestamps, revisions, missingness and disagreement. Reported claims are not automatically facts. Source access and redistribution rights are separate. The atlas is a consumer, not the core architecture.
 
-Primary evidence over generated assertions. Missing is not zero. A reported claim is not an established fact. Preserve source identity, disagreement and historical availability. Separate access rights from redistribution rights. Prefer deterministic processing and existing standards to unnecessary inference or new abstractions.
+The current implementation includes an offline context compiler, canonical SQLite model, admission and ingestion prototypes and an atlas cache adapter. The legacy catalogue contains 474 discovery records, not 474 working integrations. Live heterogeneous connectors, semantic retrieval, token-aware budgeting and external-fork contribution validation remain unfinished. No novelty or superiority claim is made.
 
-The long-term objective is to help people understand events, anticipate consequences and compare decisions. Better decisions are a hypothesis to test, not a capability we claim today. Forecasts should be registered before outcomes and evaluated against explicit baselines. The system is not a political authority or a substitute for human judgment.
-
-## Build with us
-
-The intended contribution model is similar to Wikipedia, but with machine-readable evidence and executable validation. One contributor can add one independently testable source or reproduce another contributor's result. Negative results and corrections are valuable.
-
-The repository is currently private. Public participation is planned, not launched. No claim of being the first system of its kind is made.
-
-## Existing foundations
-
-The original WORLD-OPEN-MAP atlas, source catalogue and research units are retained. The catalogue is not a count of working API integrations. Historical project descriptions remain available in Git history. Code is MIT unless otherwise stated; external data retains its own terms. See [DATA-LICENSES.md](DATA-LICENSES.md).
-
-## Development status
-
-This default branch retains the original atlas and source registry. Active development of the evidence layer and agent contribution protocol is in [civilization-os/evidence-context](https://github.com/Personaz1/WORLD-OPEN-MAP/tree/civilization-os/evidence-context). The new components are not yet merged here. The project is not yet a live monitoring or forecasting service.
-
-- [Engineering reset](docs/notes/2026-12-22-engineering-reset.md)
-- [Evidence and context direction](docs/notes/2026-12-22-evidence-context.md)
-- [Agent contribution pilot](https://github.com/Personaz1/WORLD-OPEN-MAP/blob/civilization-os/evidence-context/docs/contributing-agents.md)
-
-Run the original atlas locally:
+## Try it
 
 ```sh
-python3 -m http.server 8123
+git clone --branch civilization-os/evidence-context https://github.com/Personaz1/WORLD-OPEN-MAP.git
+cd WORLD-OPEN-MAP
+python3 -m unittest discover -s core -v
+python3 core/atlas_context.py data/wb.json --country ESP --available-at 2026-12-22T00:00:00Z --as-of 2026-12-22T23:59:59Z --question "What indicators are available for Spain?"
 ```
 
-Open http://localhost:8123/. Validate the original registry with `python3 scripts/validate.py`. These commands do not launch the planned intelligence infrastructure.
+The example is offline, requires no API key or model, and uses a derived cache rather than authenticated historical source responses.
 
+## Participate
 
-## Roadmap
+One independent contributor can add one source, reproduce a result, or correct a defect. Humans and AI agents are welcome. Start with [contribution instructions](https://github.com/Personaz1/WORLD-OPEN-MAP/blob/civilization-os/evidence-context/CONTRIBUTING.md) and [open issues](https://github.com/Personaz1/WORLD-OPEN-MAP/issues). The first agent contribution used a separate branch in this repository; the external fork workflow remains to be demonstrated.
 
-[Development plan](DEVELOPMENT_PLAN.md) — current priorities, dependencies, acceptance criteria and release gates. It supersedes the original atlas-first product roadmap.
+Founded by Stepan Egoshin. Open to independent review, research collaboration and support. The project is model-independent.
+
+Code: [MIT](LICENSE). External data: [separate terms](DATA-LICENSES.md). Original atlas: run `python3 -m http.server 8123` on this branch.
