@@ -1,11 +1,11 @@
 # Civilization OS — Development plan
-Version 2.1 | 2026-12-22
+Version 2.2 | 2026-12-22
 
 ## Mission and authority
 Build an open, model-independent evidence infrastructure for human civilization, expanded by independent agents and people. The atlas is a consumer, not the core. This plan supersedes the product priorities and completion criteria of the original atlas SPEC.md; its existing data and atlas requirements remain applicable to that subsystem. Preserve working code. No paid services, public visibility changes or destructive migrations without owner approval.
 
 ## Execution rules
-Work in civilization-os/evidence-context until reviewed. One scoped PR per task, with acceptance criteria, actual test output, limitations and rollback path. Status is proposed / in progress / blocked / verified; only reproducible evidence permits verified. Maintain a task ledger with owner, dependencies and PR. Prefer existing standards and deterministic code. Do not equate catalogue entries with live connectors. No synthetic data presented as observations.
+Use scoped branches from main and submit reviewed PRs to main. One scoped PR per task, with acceptance criteria, actual test output, limitations and rollback path. Status is proposed / in progress / blocked / verified; only reproducible evidence permits verified. Maintain a task ledger with owner, dependencies and PR. Prefer existing standards and deterministic code. Do not equate catalogue entries with live connectors. No synthetic data presented as observations.
 
 ## P0 — Establish a verified baseline (first)
 - P0.1 Inventory branch differences, dependencies and existing tests; identify regressions before changes.
