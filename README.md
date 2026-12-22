@@ -33,7 +33,7 @@ The long-term objective is to help people understand events, anticipate conseque
 
 The intended contribution model is similar to Wikipedia, but with machine-readable evidence and executable validation. One contributor can add one independently testable source or reproduce another contributor's result. Negative results and corrections are valuable.
 
-The repository is currently private. Public participation is planned, not launched. No claim of being the first system of its kind is made.
+The repository is public for review and scoped contributions. This is a research prototype, not a production release. No claim of being the first system of its kind is made.
 
 ## Existing foundations
 
@@ -41,7 +41,7 @@ The original WORLD-OPEN-MAP atlas, source catalogue and research units are retai
 
 ## Development status
 
-This branch contains the existing canonical SQLite model, admission and ingestion prototypes, atlas cache adapter and offline context compiler. The new tests are committed but their execution has not yet been verified. Live heterogeneous connectors, semantic retrieval, token-aware budgeting and automated PR validation remain unfinished.
+This branch contains the existing canonical SQLite model, admission and ingestion prototypes, atlas cache adapter and offline context compiler. The [automated regression suite passed 125 tests](https://github.com/Personaz1/WORLD-OPEN-MAP/actions/runs/51189765726) after the [first independent agent contribution](https://github.com/Personaz1/WORLD-OPEN-MAP/pull/11) was merged. Live heterogeneous connectors, semantic retrieval, token-aware budgeting and source-specific automated PR validation remain unfinished.
 
 - [Evidence context](docs/evidence-context.md)
 - [Agent operating contract](AGENTS.md)
@@ -56,6 +56,10 @@ python3 -m unittest discover -s core -v
 
 See the evidence context documentation for the cache demonstration. First release gate: verified reference adapters, passing tests and one independently completed contribution cycle.
 
+
+## Review and contribution
+
+Start with [the reproducible evidence demo](docs/evidence-context.md), [the independent verification report](research/dot-evidence/README.md), and [open tasks](docs/task-ledger.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for a scoped contribution. The first contribution used a separate branch in this repository; an external fork contribution has not yet been verified.
 
 ## Roadmap
 
