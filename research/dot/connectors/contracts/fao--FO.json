@@ -1,0 +1,100 @@
+{
+  "id": "fao:FO",
+  "rank": 40,
+  "dataset_title": "Forestry: Forestry Production and Trade",
+  "provider": "FAOSTAT",
+  "independent_provider_family": "FAOSTAT",
+  "theme": "Продовольствие, сельское хозяйство и ресурсы",
+  "data": "The database contains data on the production and trade in roundwood and in primary wood and paper products for all countries and territories in the world.The main types of primary forest products included in this database are roundwood, sawnwood, wood-based panels, pulp, and paper and paperboard. These products are detailed further and defined in the Joint Forest Sector Questionnaire (JFSQ) (https://www.fao.org/statistics/data-collection/forestry/en). The database contains details of the following topics: - roundwood removals (production) by coniferous and non-coniferous wood and assortments, - production and trade in industrial roundwood, sawnwood, wood-based panels, wood charcoal, pulp,…",
+  "source_urls": {
+    "official": "https://www.fao.org/faostat/en/#data/FO",
+    "api_documentation": "https://bulks-faostat.fao.org/production/datasets_E.json"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip",
+      "base_url": "https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP с нормализованным CSV; колонки и период уточнить в файле",
+    "transport_mime": "application/x-zip-compressed",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Прямая бесплатная ZIP-выгрузка; квота не заявлена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Частота выпуска не указана в bulk index; период наблюдения см. домен",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Опрос bulk index по DateUpdate; при изменении скачать ZIP, проверить архив и заменить версию после полного импорта.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "FAOSTAT: страны и территории мира по наличию данных; точный состав в CSV",
+    "temporal": "Годы находятся в измерении Year; полный временной диапазон не прочитан из ZIP. Forestry: Forestry Production and Trade",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/18122620",
+    "file_total_bytes_if_disclosed": 18122620,
+    "provider_dataset_rows": 2457869,
+    "provider_size_label": "17698KB",
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 + условия FAO, если в наборе не указано иное",
+    "terms_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "FAOSTAT; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Рабочая лицензия семейства с оговорками; сверить исключения набора перед выпуском слоя."
+  },
+  "keys": {
+    "provider_dataset_key": "FO",
+    "entity_or_observation_key": "dataset_code+Area Code+Item Code+Element Code+Year Code+Unit"
+  },
+  "normalization": "Сохранять флаг, quality, единицы и кодировку; area не всегда ISO; отличать товарные балансировки и физическое производство.",
+  "limitations": [
+    "Кредит FAO/база/набор; не подразумевать одобрение FAO; отметить преобразования и проверить исключения.",
+    "Загружать снапшот; сводить элементы/единицы и флаги качества; кэшировать по версии.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip",
+    "checked_at_utc": "2026-12-06T15:54:46.594571+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/x-zip-compressed",
+    "content_range": "bytes 0-65535/18122620",
+    "etag": "\"b449310711276ad0ebc202dc41b496b6-3\"",
+    "last_modified": "Wed, 01 Apr 2026 09:11:32 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "FAOSTAT"
+}

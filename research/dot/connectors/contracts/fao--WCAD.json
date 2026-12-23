@@ -1,0 +1,100 @@
+{
+  "id": "fao:WCAD",
+  "rank": 47,
+  "dataset_title": "World Census of Agriculture: Structural data from agricultural censuses",
+  "provider": "FAOSTAT",
+  "independent_provider_family": "FAOSTAT",
+  "theme": "Продовольствие, сельское хозяйство и ресурсы",
+  "data": "Data from censuses of agriculture are collected at the holding level and provide information about the structure of agriculture of a country or a territory (e.g. size and number of holdings, land tenure, legal status, and sex of the holder). However, countries may apply their own definitions of agricultural holdings, which could affect the international comparability of census data. National censuses are conducted at least once every ten years. The \"Structural data from agricultural censuses\" domain in FAOSTAT provides structural data from the WCA rounds (WCA 1930, 1950, 1960, 1970, 1980, 1990, 2000, 2010 and 2020) for each participating country and territory, to the extent possible. The…",
+  "source_urls": {
+    "official": "https://www.fao.org/faostat/en/#data/WCAD",
+    "api_documentation": "https://bulks-faostat.fao.org/production/datasets_E.json"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://bulks-faostat.fao.org/production/World_Census_Agriculture_E_All_Data_(Normalized).zip",
+      "base_url": "https://bulks-faostat.fao.org/production/World_Census_Agriculture_E_All_Data_(Normalized).zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP с нормализованным CSV; колонки и период уточнить в файле",
+    "transport_mime": "application/x-zip-compressed",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Прямая бесплатная ZIP-выгрузка; квота не заявлена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Частота выпуска не указана в bulk index; период наблюдения см. домен",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Опрос bulk index по DateUpdate; при изменении скачать ZIP, проверить архив и заменить версию после полного импорта.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "This domain provides access to structural data from censuses of agriculture conducted by FAO member countries and territories during various WCA rounds (WCA 1930, 1950, 1960, 1970, 1980, 1990, 2000, 2010 and 2020). Disseminated indicators…",
+    "temporal": "Годы находятся в измерении Year; полный временной диапазон не прочитан из ZIP. World Census of Agriculture: Structural data from agricultural censuses",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/387051",
+    "file_total_bytes_if_disclosed": 387051,
+    "provider_dataset_rows": 28565,
+    "provider_size_label": "378KB",
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 + условия FAO, если в наборе не указано иное",
+    "terms_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "FAOSTAT; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Рабочая лицензия семейства с оговорками; сверить исключения набора перед выпуском слоя."
+  },
+  "keys": {
+    "provider_dataset_key": "WCAD",
+    "entity_or_observation_key": "dataset_code+Area Code+Item Code+Element Code+Year Code+Unit"
+  },
+  "normalization": "Сохранять флаг, quality, единицы и кодировку; area не всегда ISO; отличать товарные балансировки и физическое производство.",
+  "limitations": [
+    "Кредит FAO/база/набор; не подразумевать одобрение FAO; отметить преобразования и проверить исключения.",
+    "Загружать снапшот; сводить элементы/единицы и флаги качества; кэшировать по версии.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://bulks-faostat.fao.org/production/World_Census_Agriculture_E_All_Data_(Normalized).zip",
+    "checked_at_utc": "2026-12-06T15:54:49.229988+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/x-zip-compressed",
+    "content_range": "bytes 0-65535/387051",
+    "etag": "\"85ad313d5fb467b48f0e443e4f3d6938\"",
+    "last_modified": "Fri, 19 Jun 2026 13:54:45 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "FAOSTAT"
+}

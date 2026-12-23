@@ -1,0 +1,125 @@
+{
+  "id": "core:nasa-power-daily-api",
+  "rank": 11,
+  "dataset_title": "NASA POWER Daily API",
+  "provider": "NASA / POWER",
+  "independent_provider_family": "NASA / POWER",
+  "theme": "Климат",
+  "data": "Метеорология и солнечная радиация",
+  "source_urls": {
+    "official": "https://power.larc.nasa.gov/",
+    "api_documentation": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M&community=AG&longitude=-0.68&latitude=37.97&start=20240101&end=20240103&format=JSON",
+      "base_url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "parameters": {
+        "parameters": "T2M",
+        "community": "AG",
+        "longitude": "-0.68",
+        "latitude": "37.97",
+        "start": "20240101",
+        "end": "20240103",
+        "format": "JSON"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON properties.parameter keyed by YYYYMMDD",
+    "transport_mime": "application/json",
+    "observed_top_level": [
+      "type",
+      "geometry",
+      "properties",
+      "header",
+      "messages",
+      "parameters",
+      "times"
+    ],
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный API; лимиты параметров и запросов на сервис",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Часовые, дневные, месячные ряды; задержка по потоку",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Кэш по точке/ячейке, переменной и интервалу; перекрывать недавние дни; не выдавать один upstream-вызов на клиента.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Глобальная сетка; зависит от параметра",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 512,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 7,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "NASA POWER acknowledgement / данные по источнику",
+    "terms_url": "https://power.larc.nasa.gov/docs/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "NASA / POWER; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Сверить цитирование и условия входных наборов POWER."
+  },
+  "keys": {
+    "provider_dataset_key": "core:nasa-power-daily-api",
+    "entity_or_observation_key": "lat/lon/source grid+parameter+YYYYMMDD"
+  },
+  "normalization": "Сохранять единицы, fill value, time standard и модель; не приравнивать к наблюдению ближайшей станции.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Кэш по тайлам и датам; цитировать реанализ",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M&community=AG&longitude=-0.68&latitude=37.97&start=20240101&end=20240103&format=JSON",
+    "checked_at_utc": "2026-12-06T15:54:37.479297+00:00",
+    "http": 200,
+    "observed_bytes": 512,
+    "content_type": "application/json",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "type",
+      "geometry",
+      "properties",
+      "header",
+      "messages",
+      "parameters",
+      "times"
+    ],
+    "records_or_count": 7
+  },
+  "publisher_group": "NASA"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "new:usgs-fdsn-event",
+  "rank": 98,
+  "dataset_title": "USGS FDSN historical earthquake event API",
+  "provider": "USGS / ComCat",
+  "independent_provider_family": "USGS / ComCat",
+  "theme": "Катастрофы",
+  "data": "Исторический поиск землетрясений и решения каталога ComCat",
+  "source_urls": {
+    "official": "https://earthquake.usgs.gov/data/comcat/",
+    "api_documentation": "https://earthquake.usgs.gov/fdsnws/event/1/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01&endtime=2024-01-02&limit=2",
+      "base_url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "parameters": {
+        "format": "geojson",
+        "starttime": "2024-01-01",
+        "endtime": "2024-01-02",
+        "limit": "2"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "GeoJSON FeatureCollection",
+    "transport_mime": "application/json; charset=utf-8",
+    "observed_top_level": [
+      "type",
+      "metadata",
+      "features",
+      "bbox"
+    ],
+    "observed_fields": [
+      "type",
+      "properties",
+      "geometry",
+      "id"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "Проверенный путь доступен без оплаты. Фиксированная квота или SLA не подтверждены; смотреть правила провайдера.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Событийно; ревизии",
+    "proposed_cache_ttl_seconds": 180,
+    "incremental_strategy": "Один опрос сервера; upsert по feature.id и properties.updated; хранить пересмотры; stale на сбое.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; полнота зависит от региона/магнитуды",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 1734,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 2,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "USGS public domain при отсутствии оговорки",
+    "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "USGS / ComCat; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "То же семейство USGS, но API исторического поиска, дедуп по event ID с live feed."
+  },
+  "keys": {
+    "provider_dataset_key": "usgs-fdsn-event",
+    "entity_or_observation_key": "USGS feature.id"
+  },
+  "normalization": "lon/lat/depth; depth km, magType и статус preliminary/reviewed не терять.",
+  "limitations": [
+    "То же семейство USGS, но API исторического поиска, дедуп по event ID с live feed.",
+    "То же семейство USGS, но API исторического поиска, дедуп по event ID с live feed.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01&endtime=2024-01-02&limit=2",
+    "checked_at_utc": "2026-12-06T15:55:12.559679+00:00",
+    "http": 200,
+    "observed_bytes": 1734,
+    "content_type": "application/json; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": "Sun, 06 Dec 2026 15:55:15 GMT",
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "type",
+      "metadata",
+      "features",
+      "bbox"
+    ],
+    "item_fields": [
+      "type",
+      "properties",
+      "geometry",
+      "id"
+    ],
+    "records_or_count": 2
+  },
+  "publisher_group": "U.S. Geological Survey",
+  "sample_path": "../samples/new--usgs-fdsn-event.json"
+}

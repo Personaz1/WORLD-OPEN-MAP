@@ -1,0 +1,113 @@
+{
+  "id": "core:crossref-works-rest",
+  "rank": 33,
+  "dataset_title": "Crossref Works REST",
+  "provider": "Crossref Works REST",
+  "independent_provider_family": "Crossref Works REST",
+  "theme": "Наука",
+  "data": "Библиографические метаданные и ссылки",
+  "source_urls": {
+    "official": "https://www.crossref.org/",
+    "api_documentation": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://api.crossref.org/works?rows=1",
+      "base_url": "https://api.crossref.org/works",
+      "parameters": {
+        "rows": "1"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "REST JSON message.items",
+    "transport_mime": "application/json",
+    "observed_top_level": [
+      "status",
+      "message-type",
+      "message-version",
+      "message"
+    ],
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для публичного"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный API; лимиты в заголовках и polite pool",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Непрерывно, зависит от депозитов",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Cursor pagination с since-update/уточнением filter по документации; уменьшать запросы и уважать headers.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; DOI Crossref",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 1416,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 4,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Библиографические факты; abstracts и сторонний текст не считать открытыми",
+    "terms_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Crossref Works REST; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Разрешать факты/идентификаторы; исключить полнотекст, аннотации и сторонние материалы."
+  },
+  "keys": {
+    "provider_dataset_key": "core:crossref-works-rest",
+    "entity_or_observation_key": "DOI canonical lowercase resolver form"
+  },
+  "normalization": "Кэшировать фактические поля, не abstracts; даты publication/deposit/updated разные.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Сохранять DOI и фактические поля; не зеркало аннотаций",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://api.crossref.org/works?rows=1",
+    "checked_at_utc": "2026-12-06T15:54:42.428697+00:00",
+    "http": 200,
+    "observed_bytes": 1416,
+    "content_type": "application/json",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "status",
+      "message-type",
+      "message-version",
+      "message"
+    ],
+    "records_or_count": 4
+  },
+  "publisher_group": "Crossref Works REST"
+}

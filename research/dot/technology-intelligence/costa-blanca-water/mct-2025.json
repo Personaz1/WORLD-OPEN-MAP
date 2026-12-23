@@ -1,0 +1,71 @@
+{
+  "source": {
+    "publisher": "Mancomunidad de los Canales del Taibilla",
+    "url": "https://www.mct.es/documents/74411/0/Memoria%2Bde%2BGesti%C3%B3n%2Bdel%2BServicio%2Bde%2Bla%2BMCT%2B2025/62d54914-36d5-45b6-8b66-25ad9d30a8bb#page=89",
+    "table": "§4.2.1 / §4.2.2, ACUAMED Torrevieja",
+    "page": 89,
+    "sha256": "f3f57add6030c536e7488adbfeb9b770c32825be17752f8c2beb8ea5698bc16d",
+    "bytes": 17996306,
+    "reuse_terms": "Report legal notice on PDF page 2: cite source and last update date if applicable; no SPDX license claimed.",
+    "columns": [
+      "torrevieja_volume_in_mct_report"
+    ]
+  },
+  "unit": "m3",
+  "year": 2025,
+  "status": "reported_historical",
+  "transformation": "Selected 2025 calendar-month observations, normalized to integer cubic metres.",
+  "months": [
+    {
+      "period": "2025-01",
+      "torrevieja_volume_in_mct_report": 1074560
+    },
+    {
+      "period": "2025-02",
+      "torrevieja_volume_in_mct_report": 516810
+    },
+    {
+      "period": "2025-03",
+      "torrevieja_volume_in_mct_report": 204120
+    },
+    {
+      "period": "2025-04",
+      "torrevieja_volume_in_mct_report": 890520
+    },
+    {
+      "period": "2025-05",
+      "torrevieja_volume_in_mct_report": 748800
+    },
+    {
+      "period": "2025-06",
+      "torrevieja_volume_in_mct_report": 654610
+    },
+    {
+      "period": "2025-07",
+      "torrevieja_volume_in_mct_report": 1037590
+    },
+    {
+      "period": "2025-08",
+      "torrevieja_volume_in_mct_report": 1508920
+    },
+    {
+      "period": "2025-09",
+      "torrevieja_volume_in_mct_report": 1224400
+    },
+    {
+      "period": "2025-10",
+      "torrevieja_volume_in_mct_report": 378320
+    },
+    {
+      "period": "2025-11",
+      "torrevieja_volume_in_mct_report": 720720
+    },
+    {
+      "period": "2025-12",
+      "torrevieja_volume_in_mct_report": 433200
+    }
+  ],
+  "published_annual": {
+    "torrevieja_volume_in_mct_report": 9392570
+  }
+}

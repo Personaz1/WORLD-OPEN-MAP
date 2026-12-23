@@ -1,0 +1,101 @@
+{
+  "id": "new:geonames-admin1",
+  "rank": 95,
+  "dataset_title": "GeoNames Admin1 codes",
+  "provider": "GeoNames",
+  "independent_provider_family": "GeoNames",
+  "theme": "География",
+  "data": "Коды и имена подразделений, связка GeoNames",
+  "source_urls": {
+    "official": "https://www.geonames.org/",
+    "api_documentation": "https://download.geonames.org/export/dump/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "base_url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "TSV",
+    "transport_mime": "text/plain; charset=utf-8",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "Проверенный путь доступен без оплаты. Фиксированная квота или SLA не подтверждены; смотреть правила провайдера.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Обновляемый дамп",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Хэш/Last-Modified и полный атомарный reload небольшого TSV.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир, доступность по стране",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/151571",
+    "file_total_bytes_if_disclosed": 151571,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0",
+    "terms_url": "https://www.geonames.org/export/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "GeoNames; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Не считать GeoNames код официальным ISO, вести отдельный namespace."
+  },
+  "keys": {
+    "provider_dataset_key": "geonames-admin1",
+    "entity_or_observation_key": "Composite GeoNames admin1 key"
+  },
+  "normalization": "Это GeoNames namespace, не ISO 3166-2.",
+  "limitations": [
+    "Не считать GeoNames код официальным ISO, вести отдельный namespace.",
+    "Не считать GeoNames код официальным ISO, вести отдельный namespace.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+    "checked_at_utc": "2026-12-06T15:55:11.596899+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "text/plain; charset=utf-8",
+    "content_range": "bytes 0-65535/151571",
+    "etag": "\"25013-661ef009922df\"",
+    "last_modified": "Sun, 06 Dec 2026 03:49:55 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none"
+  },
+  "publisher_group": "GeoNames",
+  "sample_path": "../samples/new--geonames-admin1.json"
+}

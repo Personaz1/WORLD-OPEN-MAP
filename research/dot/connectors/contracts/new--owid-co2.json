@@ -1,0 +1,175 @@
+{
+  "id": "new:owid-co2",
+  "rank": 97,
+  "dataset_title": "Our World in Data CO2 and Greenhouse Gas Emissions",
+  "provider": "Our World in Data",
+  "independent_provider_family": "Our World in Data",
+  "theme": "Климат и энергетика",
+  "data": "Парниковые газы, энергетические и экономические показатели по странам",
+  "source_urls": {
+    "official": "https://github.com/owid/co2-data",
+    "api_documentation": "https://github.com/owid/co2-data"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+      "base_url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "CSV",
+    "transport_mime": "text/plain; charset=utf-8",
+    "observed_top_level": null,
+    "observed_fields": [
+      "country",
+      "year",
+      "iso_code",
+      "population",
+      "gdp",
+      "cement_co2",
+      "cement_co2_per_capita",
+      "co2",
+      "co2_growth_abs",
+      "co2_growth_prct",
+      "co2_including_luc",
+      "co2_including_luc_growth_abs",
+      "co2_including_luc_growth_prct",
+      "co2_including_luc_per_capita",
+      "co2_including_luc_per_gdp",
+      "co2_including_luc_per_unit_energy",
+      "co2_per_capita",
+      "co2_per_gdp",
+      "co2_per_unit_energy",
+      "coal_co2",
+      "coal_co2_per_capita",
+      "consumption_co2",
+      "consumption_co2_per_capita",
+      "consumption_co2_per_gdp",
+      "cumulative_cement_co2",
+      "cumulative_co2",
+      "cumulative_co2_including_luc",
+      "cumulative_coal_co2",
+      "cumulative_flaring_co2",
+      "cumulative_gas_co2",
+      "cumulative_luc_co2",
+      "cumulative_oil_co2",
+      "cumulative_other_co2",
+      "energy_per_capita",
+      "energy_per_gdp",
+      "flaring_co2"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "Проверенный путь доступен без оплаты. Фиксированная квота или SLA не подтверждены; смотреть правила провайдера.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Релизы; годовые наблюдения",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Фиксировать commit и проверять codebook при изменении.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; покрытие и историческая глубина зависят от ряда",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/15242657",
+    "file_total_bytes_if_disclosed": 15242657,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 для OWID, отдельные права сторонних рядов",
+    "terms_url": "https://github.com/owid/co2-data",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Our World in Data; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверить издателя и лицензию каждой колонки перед показом."
+  },
+  "keys": {
+    "provider_dataset_key": "owid-co2",
+    "entity_or_observation_key": "iso_code/country+year+publisher column"
+  },
+  "normalization": "Не объединять production с consumption CO2; GHG/CO2e, источники и единицы явно.",
+  "limitations": [
+    "Не сопоставлять территориальные и потребительские выбросы; для публичного слоя проверять codebook конкретной колонки.",
+    "Не сопоставлять территориальные и потребительские выбросы; для публичного слоя проверять codebook конкретной колонки.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+    "checked_at_utc": "2026-12-06T15:55:12.534160+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "text/plain; charset=utf-8",
+    "content_range": "bytes 0-65535/15242657",
+    "etag": "\"1fb3ef0776f9ad63c6b98c7cd00bcf593719267a73c2718ecb6846968051e690\"",
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none",
+    "observed_columns": [
+      "country",
+      "year",
+      "iso_code",
+      "population",
+      "gdp",
+      "cement_co2",
+      "cement_co2_per_capita",
+      "co2",
+      "co2_growth_abs",
+      "co2_growth_prct",
+      "co2_including_luc",
+      "co2_including_luc_growth_abs",
+      "co2_including_luc_growth_prct",
+      "co2_including_luc_per_capita",
+      "co2_including_luc_per_gdp",
+      "co2_including_luc_per_unit_energy",
+      "co2_per_capita",
+      "co2_per_gdp",
+      "co2_per_unit_energy",
+      "coal_co2",
+      "coal_co2_per_capita",
+      "consumption_co2",
+      "consumption_co2_per_capita",
+      "consumption_co2_per_gdp",
+      "cumulative_cement_co2",
+      "cumulative_co2",
+      "cumulative_co2_including_luc",
+      "cumulative_coal_co2",
+      "cumulative_flaring_co2",
+      "cumulative_gas_co2",
+      "cumulative_luc_co2",
+      "cumulative_oil_co2",
+      "cumulative_other_co2",
+      "energy_per_capita",
+      "energy_per_gdp",
+      "flaring_co2"
+    ]
+  },
+  "publisher_group": "Our World in Data"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "mpc:io-lulc-annual-v02",
+  "rank": 70,
+  "dataset_title": "10m Annual Land Use Land Cover (9-class) V2",
+  "provider": "Microsoft Planetary Computer / STAC",
+  "independent_provider_family": "Microsoft Planetary Computer / STAC",
+  "theme": "Спутники, климат и география",
+  "data": "Time series of annual global maps of land use and land cover (LULC). It currently has data from 2017-2023. The maps are derived from ESA Sentinel-2 imagery at 10m resolution. Each map is a composite of LULC predictions for 9 classes throughout the year in order to generate a representative snapshot of each year. This dataset, produced by [Impact Observatory](http://impactobservatory.com/), Microsoft, and Esri, displays a global map of land use and land cover (LULC) derived from ESA Sentinel-2 imagery at 10 meter resolution for the years 2017 - 2023. Each map is a composite of LULC predictions for 9 classes throughout the year in order to generate a representative snapshot of each year. This…",
+  "source_urls": {
+    "official": "https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02",
+    "api_documentation": "https://planetarycomputer.microsoft.com/docs/concepts/sas/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested stac-items",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items?limit=1",
+      "base_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items",
+      "parameters": {
+        "limit": "1"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    },
+    {
+      "method": "GET",
+      "role": "tested asset prefix; unsigned locator; signing if required",
+      "url": "https://ai4edataeuwest.blob.core.windows.net/io-lulc/io-annual-lulc-v02/60W_20230101-20240101.tif",
+      "parameters": {},
+      "profile": "asset selected from tested index; do not persist signed query"
+    }
+  ],
+  "formats": {
+    "contract": "STAC ItemCollection JSON/GeoJSON, assets описаны в ответе",
+    "transport_mime": "application/geo+json; charset=utf-8",
+    "observed_top_level": [
+      "type",
+      "links",
+      "features",
+      "numberReturned"
+    ],
+    "observed_fields": [
+      "id",
+      "bbox",
+      "type",
+      "links",
+      "assets",
+      "_msft:ts",
+      "geometry",
+      "_msft:etag",
+      "collection",
+      "properties",
+      "stac_extensions",
+      "stac_version"
+    ],
+    "observed_dimensions": [],
+    "asset_prefix_format": "TIFF"
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Каталог без аккаунта; SAS signing в рамках условий"
+  },
+  "free_quota": {
+    "provider_rule": "Данные каталога бесплатно; подписанные SAS URL с истечением; вычисления и хостинг отдельно",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "По коллекции; диапазон STAC [['2017-01-01T00:00:00Z', '2024-01-01T00:00:00Z']]",
+    "proposed_cache_ttl_seconds": 21600,
+    "incremental_strategy": "Ограничивать коллекцию, AOI, datetime; следовать next; сохранять Item ID и версию; не хранить SAS URL.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "STAC bbox [[-180, -90, 180, 90]]",
+    "temporal": "{\"spatial\": {\"bbox\": [[-180, -90, 180, 90]]}, \"temporal\": {\"interval\": [[\"2017-01-01T00:00:00Z\", \"2024-01-01T00:00:00Z\"]]}}",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 7113,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 1,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC-BY-4.0",
+    "terms_url": "https://planetarycomputer.microsoft.com/docs/concepts/data-catalog/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Microsoft Planetary Computer / STAC; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Сверять лицензию конкретного актива и условия хранения; STAC Item не доказывает чтение файла."
+  },
+  "keys": {
+    "provider_dataset_key": "io-lulc-annual-v02",
+    "entity_or_observation_key": "collection+item_id+asset_key+version"
+  },
+  "normalization": "Сохранять STAC proj, bbox, datetime, bands; отличать облачность, степень обработки, классификацию и no-data.",
+  "limitations": [
+    "Лицензия STAC на уровне коллекции; сверять исключения ассетов и атрибуцию",
+    "Не сохранять SAS-токены; использовать STAC -> COG -> собственные тайлы.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": true,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items?limit=1",
+    "checked_at_utc": "2026-12-06T15:54:58.486326+00:00",
+    "http": 200,
+    "observed_bytes": 7113,
+    "content_type": "application/geo+json; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "stac-items",
+    "success": true,
+    "response_top_level": [
+      "type",
+      "links",
+      "features",
+      "numberReturned"
+    ],
+    "item_fields": [
+      "id",
+      "bbox",
+      "type",
+      "links",
+      "assets",
+      "_msft:ts",
+      "geometry",
+      "_msft:etag",
+      "collection",
+      "properties",
+      "stac_extensions",
+      "stac_version"
+    ],
+    "asset_keys": [
+      "data",
+      "tilejson",
+      "rendered_preview"
+    ],
+    "observed_item_id": "60W-2023",
+    "records_or_count": 1,
+    "asset_probe": {
+      "id": "mpc:io-lulc-annual-v02",
+      "checked_at_utc": "2026-12-06T15:58:44.537095+00:00",
+      "index_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/io-lulc-annual-v02/items?limit=1",
+      "success": true,
+      "kind": "asset-prefix",
+      "http": 206,
+      "observed_bytes": 8192,
+      "asset_url": "https://ai4edataeuwest.blob.core.windows.net/io-lulc/io-annual-lulc-v02/60W_20230101-20240101.tif",
+      "asset_host": "ai4edataeuwest.blob.core.windows.net",
+      "format": "TIFF",
+      "asset_key": "data",
+      "item_id": "60W-2023",
+      "content_range": "bytes 0-8191/71713777"
+    }
+  },
+  "publisher_group": "Microsoft Planetary Computer / STAC"
+}

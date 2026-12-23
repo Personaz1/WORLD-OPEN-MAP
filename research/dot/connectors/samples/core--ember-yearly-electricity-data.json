@@ -1,0 +1,13 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "core:ember-yearly-electricity-data",
+  "probe_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+  "checked_at_utc": "2026-12-06T15:54:32.551881+00:00",
+  "license": "CC BY 4.0",
+  "license_url": "https://ember-energy.org/creative-commons/",
+  "attribution": "Ember",
+  "data": {
+    "Area": "ASEAN",
+    "Year": "2000"
+  }
+}

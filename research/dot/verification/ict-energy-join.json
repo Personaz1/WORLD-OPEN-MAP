@@ -1,0 +1,19 @@
+{
+  "ember_records_selected": 20,
+  "ember_sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+  "expected_country_years_per_indicator": 20,
+  "wdi": {
+    "TM.VAL.ICTG.ZS.UN": {
+      "paired": 20,
+      "paired_numeric": 20,
+      "release": "2026-11-11",
+      "wdi_country_years": 20
+    },
+    "TX.VAL.ICTG.ZS.UN": {
+      "paired": 20,
+      "paired_numeric": 20,
+      "release": "2026-11-11",
+      "wdi_country_years": 20
+    }
+  }
+}

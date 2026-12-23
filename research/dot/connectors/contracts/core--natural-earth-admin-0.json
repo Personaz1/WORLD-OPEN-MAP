@@ -1,0 +1,100 @@
+{
+  "id": "core:natural-earth-admin-0",
+  "rank": 1,
+  "dataset_title": "Natural Earth Admin 0",
+  "provider": "Natural Earth",
+  "independent_provider_family": "Natural Earth",
+  "theme": "География",
+  "data": "Границы стран, подписи и атрибуты",
+  "source_urls": {
+    "official": "https://www.naturalearthdata.com/",
+    "api_documentation": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+      "base_url": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "Shapefile inside ZIP",
+    "transport_mime": "application/zip",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный файл; квота не заявлена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версии",
+    "proposed_cache_ttl_seconds": 2592000,
+    "incremental_strategy": "Фиксировать версию Natural Earth и контрольную сумму ZIP; перегенерировать тайлы при обновлении.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир, 1:110m",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/214976",
+    "file_total_bytes_if_disclosed": 214976,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Public domain",
+    "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Natural Earth; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:natural-earth-admin-0",
+    "entity_or_observation_key": "NE_ID (если есть), ADM0_A3 и версия границ"
+  },
+  "normalization": "Хранить disputed codes и source policy; ADM0_A3 не универсальный ISO; отдельно картографический и статистический охват.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Хостить свои тайлы; учесть спорные границы",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+    "checked_at_utc": "2026-12-06T15:54:32.543740+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/zip",
+    "content_range": "bytes 0-65535/214976",
+    "etag": "\"374f5381a2ff702d3d79d345a9e5f65c\"",
+    "last_modified": "Fri, 13 May 2022 05:42:20 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "Natural Earth"
+}

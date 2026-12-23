@@ -1,0 +1,162 @@
+{
+  "id": "core:obis-occurrence-api",
+  "rank": 36,
+  "dataset_title": "OBIS Occurrence API",
+  "provider": "OBIS Occurrence API",
+  "independent_provider_family": "OBIS Occurrence API",
+  "theme": "Дополнительно: экология",
+  "data": "Наблюдения морских видов и измерения",
+  "source_urls": {
+    "official": "https://obis.org/",
+    "api_documentation": "https://api.obis.org/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://api.obis.org/v3/occurrence?size=1",
+      "base_url": "https://api.obis.org/v3/occurrence",
+      "parameters": {
+        "size": "1"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON occurrence records",
+    "transport_mime": "application/json; charset=utf-8",
+    "observed_top_level": [
+      "total",
+      "results"
+    ],
+    "observed_fields": [
+      "basisOfRecord",
+      "brackish",
+      "class",
+      "classid",
+      "collectionCode",
+      "coordinateUncertaintyInMeters",
+      "country",
+      "date_end",
+      "date_mid",
+      "date_start",
+      "date_year",
+      "decimalLatitude",
+      "decimalLongitude",
+      "eventDate",
+      "family",
+      "familyid",
+      "fieldNumber",
+      "footprintWKT",
+      "genus",
+      "genusid",
+      "gigaclass",
+      "gigaclassid",
+      "infraphylum",
+      "infraphylumid",
+      "institutionCode"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для GET"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный API; bulk предпочтителен для большого объема",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "По индексации вкладов",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Снимки по dataset_id или подготовленные выгрузки; повторно проверять область лицензии.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мировой океан; покрытие зависит от исследовательских программ",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 1719,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 1,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "По dataset; не подменять CC-BY/CC0 общей лицензией",
+    "terms_url": "https://manual.obis.org/policy.html",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "OBIS Occurrence API; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверять лицензию набора/наблюдения, чувствительный вид, географическое обобщение."
+  },
+  "keys": {
+    "provider_dataset_key": "core:obis-occurrence-api",
+    "entity_or_observation_key": "OBIS occurrence ID+dataset_id"
+  },
+  "normalization": "Агрегировать до безопасной сетки, не присваивать случайный CRS, помечать uncertainty.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Агрегировать; защищать чувствительные места; сохранять лицензии",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://api.obis.org/v3/occurrence?size=1",
+    "checked_at_utc": "2026-12-06T15:54:43.901930+00:00",
+    "http": 200,
+    "observed_bytes": 1719,
+    "content_type": "application/json; charset=utf-8",
+    "content_range": null,
+    "etag": "W/\"6b7-dXQkp0ViVihfmVbj+tbyFOe8FMU\"",
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "total",
+      "results"
+    ],
+    "item_fields": [
+      "basisOfRecord",
+      "brackish",
+      "class",
+      "classid",
+      "collectionCode",
+      "coordinateUncertaintyInMeters",
+      "country",
+      "date_end",
+      "date_mid",
+      "date_start",
+      "date_year",
+      "decimalLatitude",
+      "decimalLongitude",
+      "eventDate",
+      "family",
+      "familyid",
+      "fieldNumber",
+      "footprintWKT",
+      "genus",
+      "genusid",
+      "gigaclass",
+      "gigaclassid",
+      "infraphylum",
+      "infraphylumid",
+      "institutionCode"
+    ],
+    "records_or_count": 1
+  },
+  "publisher_group": "OBIS Occurrence API"
+}

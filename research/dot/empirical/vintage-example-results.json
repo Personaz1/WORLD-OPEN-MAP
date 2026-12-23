@@ -1,0 +1,89 @@
+{
+  "series": "GDPC1",
+  "publisher": "BEA via ALFRED",
+  "license": "Public Domain: Citation Requested",
+  "analysis_class": "retrospective_asof_nowcast",
+  "representative": false,
+  "unit": "quarter-over-quarter nonannualized percent",
+  "sources": [
+    {
+      "snapshot_date": "2021-02-01",
+      "sha256": "63a3820613da59675908e823c710bf94a52e07a69fa0c9c3c919df36281ca309",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&cosd=2020-04-01&coed=2021-04-01&vintage_date=2021-02-01"
+    },
+    {
+      "snapshot_date": "2021-05-01",
+      "sha256": "f8bafe05034d85eabc3fce47f2c3ef14a37a74f54f26eed926c669ae85e454ec",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&cosd=2020-04-01&coed=2021-04-01&vintage_date=2021-05-01"
+    },
+    {
+      "snapshot_date": "2021-08-01",
+      "sha256": "5862d2a458e3ceb138a26a0dc726bb11b4675a3b52791fc7004ea5b18ffdc4b9",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&cosd=2020-04-01&coed=2021-04-01&vintage_date=2021-08-01"
+    },
+    {
+      "snapshot_date": "2024-02-01",
+      "sha256": "75b176bca2eca04fd9b3628acda652ca1fff6316c965812cd05432619b97c523",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&cosd=2020-04-01&coed=2021-04-01&vintage_date=2024-02-01"
+    }
+  ],
+  "next_fixed_snapshot": {
+    "n_attempted": 2,
+    "n_pair_scored": 2,
+    "n_excluded": 0,
+    "mae_percentage_points": {
+      "carry_last_growth_pct": 0.2995935291540741,
+      "zero_growth_pct": 1.573646938147455
+    },
+    "folds": [
+      {
+        "origin_snapshot_date": "2021-02-01",
+        "target_quarter_start": "2021-01-01",
+        "truth_vintage": "2021-05-01",
+        "carry_last_growth_pct": 0.9883784176621058,
+        "zero_growth_pct": 0.0,
+        "observed_growth_pct": 1.5597284003246559,
+        "eligible_for_pair": true
+      },
+      {
+        "origin_snapshot_date": "2021-05-01",
+        "target_quarter_start": "2021-04-01",
+        "truth_vintage": "2021-08-01",
+        "carry_last_growth_pct": 1.5597284003246559,
+        "zero_growth_pct": 0.0,
+        "observed_growth_pct": 1.587565475970254,
+        "eligible_for_pair": true
+      }
+    ]
+  },
+  "mature_fixed_snapshot": {
+    "n_attempted": 2,
+    "n_pair_scored": 2,
+    "n_excluded": 0,
+    "mae_percentage_points": {
+      "carry_last_growth_pct": 0.16856222810300858,
+      "zero_growth_pct": 1.4026336787524296
+    },
+    "folds": [
+      {
+        "origin_snapshot_date": "2021-02-01",
+        "target_quarter_start": "2021-01-01",
+        "truth_vintage": "2024-02-01",
+        "carry_last_growth_pct": 0.9883784176621058,
+        "zero_growth_pct": 0.0,
+        "observed_growth_pct": 1.2855209155241631,
+        "eligible_for_pair": true
+      },
+      {
+        "origin_snapshot_date": "2021-05-01",
+        "target_quarter_start": "2021-04-01",
+        "truth_vintage": "2024-02-01",
+        "carry_last_growth_pct": 1.5597284003246559,
+        "zero_growth_pct": 0.0,
+        "observed_growth_pct": 1.519746441980696,
+        "eligible_for_pair": true
+      }
+    ]
+  },
+  "interval_calibration": "not estimated: two related folds and no prefit intervals"
+}

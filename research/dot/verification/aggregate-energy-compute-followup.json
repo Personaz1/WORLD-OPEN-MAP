@@ -1,0 +1,47 @@
+{
+  "checked_date_utc": "2026-12-07",
+  "eia930_balance": {
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv",
+    "checked_at_utc": "2026-12-07T14:58:40.661070Z",
+    "http": 200,
+    "status": "verified_csv_prefix",
+    "bytes_read": 2048,
+    "content_range": null,
+    "last_modified": "Sun, 06 Dec 2026 15:44:43 GMT",
+    "prefix_sha256": "81feccd46e177a45bffe9275b56320340f4f983b1f03fbd7465d60bf57c0573f",
+    "first_two_complete_rows_zero_accounting_residual": true
+  },
+  "cso_mec02": {
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MEC02/JSON-stat/2.0/en",
+    "http": 200,
+    "status": "verified_json_stat",
+    "bytes_read": 4185,
+    "payload_sha256": "94ef02b160d08fa977a211d56659c18c70aaf8aa7e7187d2b066fe98f94dc219",
+    "updated_utc": "2026-07-07T11:00:00Z",
+    "shape": [1, 44, 3],
+    "category_code": "10",
+    "periods_with_values_for_category": 44,
+    "unit": "GWh"
+  },
+  "iea_regional_chart": {
+    "url": "https://www.iea.org/data-and-statistics/charts/data-centre-electricity-consumption-by-region-base-case-2020-2030",
+    "http": 200,
+    "bytes_read": 244759,
+    "status": "html_verified_csv_explicitly_unavailable"
+  },
+  "iea_annex": {
+    "url": "https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf#page=110",
+    "http": 200,
+    "bytes_read": 6135548,
+    "status": "document_license_verified_no_data_import",
+    "specific_license": "CC-BY-NC-SA-4.0"
+  },
+  "eurostat_grid_metered": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_env_ict_nrg?lang=en&geo=EU27_2020&time=2023&time=2024",
+    "http": 200,
+    "bytes_read": 4462,
+    "status": "json_stat_verified_no_observation",
+    "numeric_observation_count": 0,
+    "unit_code": "GWH"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "core:ucdp-peace-agreement-dataset",
+  "rank": 38,
+  "dataset_title": "UCDP Peace Agreement Dataset",
+  "provider": "UCDP",
+  "independent_provider_family": "UCDP",
+  "theme": "История",
+  "data": "Мирные соглашения, даты, типы и связь с конфликтом",
+  "source_urls": {
+    "official": "https://ucdp.uu.se/downloads/",
+    "api_documentation": "https://ucdp.uu.se/downloads/peace/ucdp-codebook-peace-agreements-221.pdf"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://ucdp.uu.se/downloads/peace/ucdp-peace-agreements-222.xlsx",
+      "base_url": "https://ucdp.uu.se/downloads/peace/ucdp-peace-agreements-222.xlsx",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "CSV ZIP/XLSX; publisher codebook",
+    "transport_mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный XLSX",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версионные релизы",
+    "proposed_cache_ttl_seconds": 604800,
+    "incremental_strategy": "Версия UCDP отдельно от incident time; загрузить новый ZIP/XLSX и сверить кодбук, не смешивать версии.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; соглашения по критериям UCDP",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/384518",
+    "file_total_bytes_if_disclosed": 384518,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0; обязательна ссылка на публикацию из codebook",
+    "terms_url": "https://ucdp.uu.se/downloads/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "UCDP; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:ucdp-peace-agreement-dataset",
+    "entity_or_observation_key": "UCDP dataset native id + release"
+  },
+  "normalization": "Методология, даты, uncertainty и тип события; публиковать исторические агрегаты, не индивидуальные записи по умолчанию.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Историческая шкала событий, без копирования внешних текстов соглашений",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://ucdp.uu.se/downloads/peace/ucdp-peace-agreements-222.xlsx",
+    "checked_at_utc": "2026-12-06T15:54:44.607091+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "content_range": "bytes 0-65535/384518",
+    "etag": "\"1dcef524fd0f006\"",
+    "last_modified": "Fri, 29 May 2026 10:02:52 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "UCDP"
+}

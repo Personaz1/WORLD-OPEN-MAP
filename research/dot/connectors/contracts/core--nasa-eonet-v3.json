@@ -1,0 +1,132 @@
+{
+  "id": "core:nasa-eonet-v3",
+  "rank": 10,
+  "dataset_title": "NASA EONET v3",
+  "provider": "NASA / EONET",
+  "independent_provider_family": "NASA / EONET",
+  "theme": "Катастрофы",
+  "data": "Пожары, циклоны, вулканы, наводнения и другие события",
+  "source_urls": {
+    "official": "https://eonet.gsfc.nasa.gov/",
+    "api_documentation": "https://eonet.gsfc.nasa.gov/docs/v3"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://eonet.gsfc.nasa.gov/api/v3/events?limit=5",
+      "base_url": "https://eonet.gsfc.nasa.gov/api/v3/events",
+      "parameters": {
+        "limit": "5"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON events array",
+    "transport_mime": "application/json; charset=utf-8",
+    "observed_top_level": [
+      "title",
+      "description",
+      "link",
+      "events"
+    ],
+    "observed_fields": [
+      "id",
+      "title",
+      "description",
+      "link",
+      "closed",
+      "categories",
+      "sources",
+      "geometry"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный API; квота не заявлена",
+    "observed_header": "60",
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Событийно; не официальный emergency feed",
+    "proposed_cache_ttl_seconds": 600,
+    "incremental_strategy": "Хранить открытую выборку и отдельный запрос закрытых событий по периоду; дедуп по id.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; покрытие зависит от источника",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 6665,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 5,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Событийные метаданные NASA; условия внешних источников отдельно",
+    "terms_url": "https://eonet.gsfc.nasa.gov/what-is-eonet",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "NASA / EONET; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Показывать на карте метаданные с первичными ссылками; не считать сторонние активы свободными."
+  },
+  "keys": {
+    "provider_dataset_key": "core:nasa-eonet-v3",
+    "entity_or_observation_key": "EONET event.id+geometry.date"
+  },
+  "normalization": "Категории и источники сохранять, geometry бывает разного типа и меняется; не считать оф. предупреждением.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Кэш и ссылки на первоисточники",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://eonet.gsfc.nasa.gov/api/v3/events?limit=5",
+    "checked_at_utc": "2026-12-06T15:54:38.484662+00:00",
+    "http": 200,
+    "observed_bytes": 6665,
+    "content_type": "application/json; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": "60",
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "title",
+      "description",
+      "link",
+      "events"
+    ],
+    "item_fields": [
+      "id",
+      "title",
+      "description",
+      "link",
+      "closed",
+      "categories",
+      "sources",
+      "geometry"
+    ],
+    "records_or_count": 5
+  },
+  "publisher_group": "NASA"
+}

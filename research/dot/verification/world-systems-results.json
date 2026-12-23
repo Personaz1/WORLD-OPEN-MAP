@@ -1,0 +1,430 @@
+{
+  "electricity_windows": [
+    {
+      "assumption": "Reported signed power represents the following 15-minute interval. Uses a rectangle integral; never equate physical and commercial series.",
+      "attribution": "Energy-Charts.info / Fraunhofer ISE; CC BY 4.0; integrated at 15-min resolution, partial coverage kept separate",
+      "endpoint": "cbpf",
+      "excluded_outside_including_endpoint": 1,
+      "expected_intervals": 8,
+      "kind": "derived",
+      "missing_intervals": 0,
+      "neighbour": "FR",
+      "null_intervals": 0,
+      "numeric_intervals": 8,
+      "observed_coverage_fraction": 1.0,
+      "partial_observed_gwh_neighbour_to_reporter": 3.54775,
+      "partial_observed_gwh_reporter_to_neighbour": 0.0,
+      "reporter": "ES",
+      "time_rule": "half_open",
+      "time_window_utc": [
+        "2025-01-15T00:00:00Z",
+        "2025-01-15T02:00:00Z"
+      ],
+      "underlying": "provider_observed_physical_power",
+      "window_gwh_neighbour_to_reporter": 3.54775,
+      "window_gwh_reporter_to_neighbour": 0.0
+    },
+    {
+      "assumption": "Reported signed power represents the following 15-minute interval. Uses a rectangle integral; never equate physical and commercial series.",
+      "attribution": "Energy-Charts.info / Fraunhofer ISE; CC BY 4.0; integrated at 15-min resolution, partial coverage kept separate",
+      "endpoint": "cbpf",
+      "excluded_outside_including_endpoint": 1,
+      "expected_intervals": 8,
+      "kind": "derived",
+      "missing_intervals": 0,
+      "neighbour": "PT",
+      "null_intervals": 0,
+      "numeric_intervals": 8,
+      "observed_coverage_fraction": 1.0,
+      "partial_observed_gwh_neighbour_to_reporter": 0.0,
+      "partial_observed_gwh_reporter_to_neighbour": 5.393,
+      "reporter": "ES",
+      "time_rule": "half_open",
+      "time_window_utc": [
+        "2025-01-15T00:00:00Z",
+        "2025-01-15T02:00:00Z"
+      ],
+      "underlying": "provider_observed_physical_power",
+      "window_gwh_neighbour_to_reporter": 0.0,
+      "window_gwh_reporter_to_neighbour": 5.393
+    },
+    {
+      "assumption": "Reported signed power represents the following 15-minute interval. Uses a rectangle integral; never equate physical and commercial series.",
+      "attribution": "Energy-Charts.info / Fraunhofer ISE; CC BY 4.0; integrated at 15-min resolution, partial coverage kept separate",
+      "endpoint": "cbet",
+      "excluded_outside_including_endpoint": 1,
+      "expected_intervals": 8,
+      "kind": "derived",
+      "missing_intervals": 0,
+      "neighbour": "FR",
+      "null_intervals": 0,
+      "numeric_intervals": 8,
+      "observed_coverage_fraction": 1.0,
+      "partial_observed_gwh_neighbour_to_reporter": 3.753,
+      "partial_observed_gwh_reporter_to_neighbour": 0.0,
+      "reporter": "ES",
+      "time_rule": "half_open",
+      "time_window_utc": [
+        "2025-01-15T00:00:00Z",
+        "2025-01-15T02:00:00Z"
+      ],
+      "underlying": "provider_scheduled_commercial_exchange",
+      "window_gwh_neighbour_to_reporter": 3.753,
+      "window_gwh_reporter_to_neighbour": 0.0
+    },
+    {
+      "assumption": "Reported signed power represents the following 15-minute interval. Uses a rectangle integral; never equate physical and commercial series.",
+      "attribution": "Energy-Charts.info / Fraunhofer ISE; CC BY 4.0; integrated at 15-min resolution, partial coverage kept separate",
+      "endpoint": "cbet",
+      "excluded_outside_including_endpoint": 1,
+      "expected_intervals": 8,
+      "kind": "derived",
+      "missing_intervals": 0,
+      "neighbour": "PT",
+      "null_intervals": 0,
+      "numeric_intervals": 8,
+      "observed_coverage_fraction": 1.0,
+      "partial_observed_gwh_neighbour_to_reporter": 0.0,
+      "partial_observed_gwh_reporter_to_neighbour": 4.93,
+      "reporter": "ES",
+      "time_rule": "half_open",
+      "time_window_utc": [
+        "2025-01-15T00:00:00Z",
+        "2025-01-15T02:00:00Z"
+      ],
+      "underlying": "provider_scheduled_commercial_exchange",
+      "window_gwh_neighbour_to_reporter": 0.0,
+      "window_gwh_reporter_to_neighbour": 4.93
+    }
+  ],
+  "energy_per_person": [
+    {
+      "economy": "BRA",
+      "generation_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Consumption, access, affordability or an individual's power use.",
+      "population_status": "numeric",
+      "scope": "Same publisher economy label/code and year; comparability limited to pilot allowlist, not proof of exact footprint.",
+      "source_formula": "total generation TWh * 1e9 / WDI midyear persons",
+      "status": "qualified_derived",
+      "unit": "kWh_per_person_year",
+      "value": 3544.057,
+      "year": 2024
+    },
+    {
+      "economy": "ESP",
+      "generation_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Consumption, access, affordability or an individual's power use.",
+      "population_status": "numeric",
+      "scope": "Same publisher economy label/code and year; comparability limited to pilot allowlist, not proof of exact footprint.",
+      "source_formula": "total generation TWh * 1e9 / WDI midyear persons",
+      "status": "qualified_derived",
+      "unit": "kWh_per_person_year",
+      "value": 5750.843,
+      "year": 2024
+    },
+    {
+      "economy": "FRA",
+      "kind": "derived",
+      "scope": "No unreviewed same-code geometry or territory match.",
+      "status": "geography_on_hold",
+      "year": 2024
+    },
+    {
+      "economy": "IND",
+      "generation_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Consumption, access, affordability or an individual's power use.",
+      "population_status": "numeric",
+      "scope": "Same publisher economy label/code and year; comparability limited to pilot allowlist, not proof of exact footprint.",
+      "source_formula": "total generation TWh * 1e9 / WDI midyear persons",
+      "status": "qualified_derived",
+      "unit": "kWh_per_person_year",
+      "value": 1414.719,
+      "year": 2024
+    },
+    {
+      "economy": "NOR",
+      "kind": "derived",
+      "scope": "No unreviewed same-code geometry or territory match.",
+      "status": "geography_on_hold",
+      "year": 2024
+    },
+    {
+      "economy": "XKX",
+      "kind": "derived",
+      "scope": "No unreviewed same-code geometry or territory match.",
+      "status": "geography_on_hold",
+      "year": 2024
+    },
+    {
+      "economy": "ZAF",
+      "generation_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Consumption, access, affordability or an individual's power use.",
+      "population_status": "numeric",
+      "scope": "Same publisher economy label/code and year; comparability limited to pilot allowlist, not proof of exact footprint.",
+      "source_formula": "total generation TWh * 1e9 / WDI midyear persons",
+      "status": "qualified_derived",
+      "unit": "kWh_per_person_year",
+      "value": 3868.534,
+      "year": 2024
+    }
+  ],
+  "exploratory_probes_outside_verified_payloads": [
+    {
+      "result": "HTTP 200 count=0 on exploratory rows; do not treat as zero trade; 250 is not the selected customs-area code",
+      "scenario": "UN Comtrade initial 250/country-M49 scope with optional filters"
+    },
+    {
+      "result": "HTTP 429 recorded; observed Retry-After: 2 seconds on one reverse request; later bounded simplified query returned 200",
+      "scenario": "UN Comtrade optional-filter/reverse exploratory query"
+    },
+    {
+      "result": "Replayed SHA-verified existing full data in local cache; no new bulk retrieval or natural TTL test in this issue.",
+      "scenario": "Ember/WDI numerator/denominator and paired WDI"
+    }
+  ],
+  "flow_requests": {
+    "cbet": {
+      "bytes": 1594,
+      "hash_scope": "exact HTTP body, retrieval timestamps/elapsed may differ",
+      "http": 200,
+      "local_capture_observed_at_utc": "2026-12-06T16:53:29.743962+00:00",
+      "raw_body_committed": false,
+      "sha256": "ceddeb5f3ea24825b74ae341d83aa0864c40f4ea3a394f43656bd658cef2c37f",
+      "url": "https://api.energy-charts.info/v2/cbet?country=es&start=2025-01-15T00%3A00Z&end=2025-01-15T02%3A00Z",
+      "verified_http_payload": true
+    },
+    "cbpf": {
+      "bytes": 1593,
+      "hash_scope": "exact HTTP body, retrieval timestamps/elapsed may differ",
+      "http": 200,
+      "local_capture_observed_at_utc": "2026-12-06T16:52:55.823060+00:00",
+      "raw_body_committed": false,
+      "sha256": "d6e312a4a91894e9826dd130497599c723dd9974bf2dd10afc5d6be0ab209dc2",
+      "url": "https://api.energy-charts.info/v2/cbpf?country=es&start=2025-01-15T00%3A00Z&end=2025-01-15T02%3A00Z",
+      "verified_http_payload": true
+    },
+    "esp251-simple": {
+      "bytes": 959,
+      "hash_scope": "exact HTTP body, retrieval timestamps/elapsed may differ",
+      "http": 200,
+      "local_capture_observed_at_utc": "2026-12-06T16:54:38.055640+00:00",
+      "raw_body_committed": false,
+      "sha256": "947a44b9b8ab489977357bd0b47cfa54416dd6f6432d045fd005e7a5271b7124",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=724&period=2023&partnerCode=251&cmdCode=TOTAL&flowCode=X",
+      "verified_http_payload": true
+    },
+    "fra724-simple": {
+      "bytes": 959,
+      "hash_scope": "exact HTTP body, retrieval timestamps/elapsed may differ",
+      "http": 200,
+      "local_capture_observed_at_utc": "2026-12-06T16:54:54.756486+00:00",
+      "raw_body_committed": false,
+      "sha256": "dced7db41407598afd14cabc91e23326d8a19186915ad84157cd384d4aa6f716",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2023&partnerCode=724&cmdCode=TOTAL&flowCode=X",
+      "verified_http_payload": true
+    }
+  },
+  "hypothetical_model": {
+    "accounting_gap_if_negative_twh": 12.0,
+    "assumption_set": "Annual TWh, delivered demand excludes explicit losses; imports/exports held exogenous.",
+    "balance_delta_twh": -12.0,
+    "balance_twh": -12.0,
+    "baseline_balance_twh": 0.0,
+    "delivered_demand_twh": 102.0,
+    "generation_kwh_per_person": 9000.0,
+    "generation_twh": 90.0,
+    "kind": "hypothetical",
+    "not_a_model_of": "Network constraints, response elasticities, prices, outage duration, human behaviour or geopolitical outcomes.",
+    "two_area_transfer_example": {
+      "assumption": "capacity and loss factor are exogenous, not inferred from observed flows",
+      "destination_after_twh": -7.5,
+      "kind": "hypothetical",
+      "origin_after_twh": 3.0,
+      "received_twh": 4.5,
+      "sent_twh": 5.0,
+      "transport_loss_twh": 0.5
+    }
+  },
+  "input_hashes": {
+    "ember": {
+      "measured_records": 194,
+      "normalized_sha256": "8b2d61cd9ead5727125139d6a123fbec5da5e7520dd99c56aa41c7d028e49717",
+      "observed_snapshot_utc": "2026-12-06T16:04:40.868174+00:00",
+      "source_sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+      "source_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv"
+    },
+    "wdi_paired": {
+      "normalized_sha256": "19971f1d49bd1c885b8545e0a9716734e5e519c6953b4d041983652be0b46ea3",
+      "reported_vintage": "2026-11-11",
+      "sources": {
+        "IT.NET.USER.ZS": "The World Bank: World Development Indicators, Individuals using the Internet (% of population) (IT.NET.USER.ZS): World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+        "SP.URB.TOTL.IN.ZS": "The World Bank: World Development Indicators, Urban population (% of total population) (SP.URB.TOTL.IN.ZS): World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division"
+      }
+    },
+    "wdi_population": {
+      "attribution": "The World Bank: World Development Indicators, Population, total (SP.POP.TOTL): UN Population Division, national statistical offices, Eurostat and UN Statistics Division, as listed in indicator metadata.",
+      "indicator": "SP.POP.TOTL",
+      "normalized_sha256": "07bebd8c27f7e7f30385a21c92a42450fad073cce7f1070487ea5608b1963744",
+      "reported_vintage": "2026-11-11"
+    }
+  },
+  "limitations": [
+    "None of the sample n or windows is global.",
+    "Do not join a customs area or bidding-zone code to a political polygon by name.",
+    "No operational routing or plant data is used."
+  ],
+  "raw_comtrade_values_committed": false,
+  "run_kind": "verified cached WDI/Ember publications, bounded keyless HTTP flow captures and local scenario arithmetic",
+  "run_utc": "2026-12-06T16:55:26.129251+00:00",
+  "trade_edges_validation_only": [
+    {
+      "classification_code": "H6",
+      "commodity": "TOTAL",
+      "direction": [
+        724,
+        251
+      ],
+      "flow_code": "X",
+      "kind": "provider_reported_or_estimated_edge",
+      "note": "Reporter exports to partner; mirrored imports are not this row; missing edge != zero.",
+      "partner_comtrade_code": 251,
+      "provider_estimation_flag": 4,
+      "raw_value_exported": false,
+      "reporter_comtrade_code": 724,
+      "source_aggregate_flag": true,
+      "source_customs_code": "C00",
+      "source_mode_code": 0,
+      "source_partner2_code": 0,
+      "source_reported_flag": false,
+      "status": "payload_verified_value_withheld",
+      "valuation_unit": "nominal_USD_primaryValue_not_physical_weight",
+      "verified_rows": 1,
+      "year": 2023
+    },
+    {
+      "classification_code": "H6",
+      "commodity": "TOTAL",
+      "direction": [
+        251,
+        724
+      ],
+      "flow_code": "X",
+      "kind": "provider_reported_or_estimated_edge",
+      "note": "Reporter exports to partner; mirrored imports are not this row; missing edge != zero.",
+      "partner_comtrade_code": 724,
+      "provider_estimation_flag": 4,
+      "raw_value_exported": false,
+      "reporter_comtrade_code": 251,
+      "source_aggregate_flag": true,
+      "source_customs_code": "C00",
+      "source_mode_code": 0,
+      "source_partner2_code": 0,
+      "source_reported_flag": false,
+      "status": "payload_verified_value_withheld",
+      "valuation_unit": "nominal_USD_primaryValue_not_physical_weight",
+      "verified_rows": 1,
+      "year": 2023
+    }
+  ],
+  "transport_status": "Not selected: OurAirports positions and Eurostat reporting-country totals do not establish bilateral routes.",
+  "urban_internet_pairs": [
+    {
+      "economy": "BRA",
+      "internet_pct": 84.46347227,
+      "internet_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Urban-vs-rural connectivity, a cross-tab, probability, or causal effect.",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "descriptive_pair",
+      "urban_pct": 87.8958549533146,
+      "urban_status": "numeric",
+      "year": 2024
+    },
+    {
+      "economy": "ESP",
+      "internet_pct": 95.7574516,
+      "internet_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Urban-vs-rural connectivity, a cross-tab, probability, or causal effect.",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "descriptive_pair",
+      "urban_pct": 80.315199821207,
+      "urban_status": "numeric",
+      "year": 2024
+    },
+    {
+      "economy": "IND",
+      "internet_pct": 64.9434967,
+      "internet_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Urban-vs-rural connectivity, a cross-tab, probability, or causal effect.",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "descriptive_pair",
+      "urban_pct": 35.3788972368389,
+      "urban_status": "numeric",
+      "year": 2024
+    },
+    {
+      "economy": "KIR",
+      "internet_pct": 89.44029999,
+      "internet_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Urban-vs-rural connectivity, a cross-tab, probability, or causal effect.",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "descriptive_pair",
+      "urban_pct": 62.4620431275642,
+      "urban_status": "numeric",
+      "year": 2024
+    },
+    {
+      "economy": "NOR",
+      "internet_pct": 99,
+      "internet_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Urban-vs-rural connectivity, a cross-tab, probability, or causal effect.",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "descriptive_pair",
+      "urban_pct": 83.3293737928469,
+      "urban_status": "numeric",
+      "year": 2024
+    },
+    {
+      "economy": "PSE",
+      "internet_pct": null,
+      "internet_status": "explicit_null",
+      "kind": "derived",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "unpaired_missing_or_forecast",
+      "urban_pct": null,
+      "urban_status": "numeric",
+      "year": 2024
+    },
+    {
+      "economy": "XKX",
+      "internet_pct": null,
+      "internet_status": "explicit_null",
+      "kind": "derived",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "unpaired_missing_or_forecast",
+      "urban_pct": null,
+      "urban_status": "numeric",
+      "year": 2024
+    },
+    {
+      "economy": "ZAF",
+      "internet_pct": 78.35759735,
+      "internet_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Urban-vs-rural connectivity, a cross-tab, probability, or causal effect.",
+      "scope": "Two published shares; different reference populations and national definitions.",
+      "status": "descriptive_pair",
+      "urban_pct": 63.6917984858172,
+      "urban_status": "numeric",
+      "year": 2024
+    }
+  ]
+}

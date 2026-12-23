@@ -1,0 +1,61 @@
+{
+  "attribution": "Energy-Charts.info / Fraunhofer ISE",
+  "licence": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "rows": [
+    {
+      "assumption": "Reported signed power represents the following 15-minute interval. Uses a rectangle integral; never equate physical and commercial series.",
+      "attribution": "Energy-Charts.info / Fraunhofer ISE; CC BY 4.0; integrated at 15-min resolution, partial coverage kept separate",
+      "endpoint": "cbpf",
+      "excluded_outside_including_endpoint": 1,
+      "expected_intervals": 8,
+      "kind": "derived",
+      "missing_intervals": 0,
+      "neighbour": "FR",
+      "null_intervals": 0,
+      "numeric_intervals": 8,
+      "observed_coverage_fraction": 1.0,
+      "partial_observed_gwh_neighbour_to_reporter": 3.54775,
+      "partial_observed_gwh_reporter_to_neighbour": 0.0,
+      "reporter": "ES",
+      "time_rule": "half_open",
+      "time_window_utc": [
+        "2025-01-15T00:00:00Z",
+        "2025-01-15T02:00:00Z"
+      ],
+      "underlying": "provider_observed_physical_power",
+      "window_gwh_neighbour_to_reporter": 3.54775,
+      "window_gwh_reporter_to_neighbour": 0.0
+    },
+    {
+      "assumption": "Reported signed power represents the following 15-minute interval. Uses a rectangle integral; never equate physical and commercial series.",
+      "attribution": "Energy-Charts.info / Fraunhofer ISE; CC BY 4.0; integrated at 15-min resolution, partial coverage kept separate",
+      "endpoint": "cbet",
+      "excluded_outside_including_endpoint": 1,
+      "expected_intervals": 8,
+      "kind": "derived",
+      "missing_intervals": 0,
+      "neighbour": "FR",
+      "null_intervals": 0,
+      "numeric_intervals": 8,
+      "observed_coverage_fraction": 1.0,
+      "partial_observed_gwh_neighbour_to_reporter": 3.753,
+      "partial_observed_gwh_reporter_to_neighbour": 0.0,
+      "reporter": "ES",
+      "time_rule": "half_open",
+      "time_window_utc": [
+        "2025-01-15T00:00:00Z",
+        "2025-01-15T02:00:00Z"
+      ],
+      "underlying": "provider_scheduled_commercial_exchange",
+      "window_gwh_neighbour_to_reporter": 3.753,
+      "window_gwh_reporter_to_neighbour": 0.0
+    }
+  ],
+  "source_credentials_used": false,
+  "source_urls": [
+    "https://api.energy-charts.info/v2/cbpf?country=es&start=2025-01-15T00%3A00Z&end=2025-01-15T02%3A00Z",
+    "https://api.energy-charts.info/v2/cbet?country=es&start=2025-01-15T00%3A00Z&end=2025-01-15T02%3A00Z"
+  ],
+  "transforms": "Derived GWh from 8 quarter-hour intervals; endpoint and non-bilateral sum excluded."
+}

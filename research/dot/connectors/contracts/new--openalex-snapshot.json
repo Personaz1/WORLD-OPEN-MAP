@@ -1,0 +1,122 @@
+{
+  "id": "new:openalex-snapshot",
+  "rank": 91,
+  "dataset_title": "OpenAlex Public Snapshot",
+  "provider": "OurResearch OpenAlex",
+  "independent_provider_family": "OurResearch OpenAlex",
+  "theme": "Наука",
+  "data": "Библиографические сущности и связи; проба манифеста",
+  "source_urls": {
+    "official": "https://openalex.org/",
+    "api_documentation": "https://help.openalex.org/access/snapshot/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested catalog-only",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/manifest.json",
+      "base_url": "https://openalex.s3.amazonaws.com/data/jsonl/manifest.json",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "Manifest JSON, snapshot JSON Lines compressed as documented",
+    "transport_mime": "binary/octet-stream",
+    "observed_top_level": [
+      "date",
+      "format",
+      "meta",
+      "entities"
+    ],
+    "observed_fields": [
+      "entity",
+      "record_count",
+      "content_length",
+      "files"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный S3 snapshot бесплатно и без аккаунта; платные sync/content/API не использовать.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Публичный снимок поквартально",
+    "proposed_cache_ttl_seconds": 604800,
+    "incremental_strategy": "Следить за public snapshot manifest; импортировать только нужные партиции, не использовать платные пути.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Глобальный; определяется библиографическим индексом",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 671964,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 21,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC0 метаданные; права на опубликованные статьи отдельно",
+    "terms_url": "https://help.openalex.org/data/licenses/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "OurResearch OpenAlex; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверена выдача индекса, не полная полезная нагрузка; нужен asset probe перед production."
+  },
+  "keys": {
+    "provider_dataset_key": "openalex-snapshot",
+    "entity_or_observation_key": "OpenAlex ID + entity type + snapshot"
+  },
+  "normalization": "RORS/DOIs как внешние ключи; не копировать тексты и не считать охват полным.",
+  "limitations": [
+    "Не включать платный API; выборочно импортировать partitions, глобальный дамп тяжёлый.",
+    "Не включать платный API; выборочно импортировать partitions, глобальный дамп тяжёлый.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://openalex.s3.amazonaws.com/data/jsonl/manifest.json",
+    "checked_at_utc": "2026-12-06T15:55:10.277221+00:00",
+    "http": 200,
+    "observed_bytes": 671964,
+    "content_type": "binary/octet-stream",
+    "content_range": null,
+    "etag": "\"4ecfe2f04ba8ca8b9026f1b86b54fbcc\"",
+    "last_modified": "Wed, 14 Oct 2026 18:27:44 GMT",
+    "rate_limit": null,
+    "kind": "catalog-only",
+    "success": true,
+    "response_top_level": [
+      "date",
+      "format",
+      "meta",
+      "entities"
+    ],
+    "item_fields": [
+      "entity",
+      "record_count",
+      "content_length",
+      "files"
+    ],
+    "records_or_count": 21
+  },
+  "publisher_group": "OurResearch OpenAlex"
+}

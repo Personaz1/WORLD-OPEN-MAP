@@ -1,0 +1,153 @@
+{
+  "id": "core:ember-yearly-electricity-data",
+  "rank": 6,
+  "dataset_title": "Ember Yearly Electricity Data",
+  "provider": "Ember",
+  "independent_provider_family": "Ember",
+  "theme": "Энергетика",
+  "data": "Выработка, спрос, мощности, выбросы по технологиям",
+  "source_urls": {
+    "official": "https://ember-energy.org/data/yearly-electricity-data/",
+    "api_documentation": "https://ember-energy.org/data/electricity-data-explorer/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+      "base_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "CSV",
+    "transport_mime": "text/csv;charset=utf-8",
+    "observed_top_level": null,
+    "observed_fields": [
+      "Area",
+      "ISO 3 code",
+      "Year",
+      "Area type",
+      "Electricity source",
+      "Is aggregated source",
+      "Generation (TWh)",
+      "Generation YoY change (TWh)",
+      "Generation YoY change (%)",
+      "Share of generation (%)",
+      "Share of generation YoY change (% points)",
+      "Capacity (GW)",
+      "Emissions (MtCO2e)",
+      "Emissions YoY change (MtCO2e)",
+      "Emissions YoY change (%)",
+      "Share of emissions (%)",
+      "Emissions intensity (gCO2e/kWh)",
+      "Continent",
+      "Ember region",
+      "EU member",
+      "OECD member",
+      "G20 member",
+      "G7 member",
+      "ASEAN member"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет для файла"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатная CSV выгрузка",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Годовые наблюдения; обновления по релизам Ember",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Сравнивать хэш CSV; пересчитывать по country/year и хранить vintages.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир, доступность по стране и году",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0",
+    "terms_url": "https://ember-energy.org/creative-commons/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Ember; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:ember-yearly-electricity-data",
+    "entity_or_observation_key": "Area/ISO3+Year+Variable+Unit"
+  },
+  "normalization": "Не складывать страны с World/EU; доля и выработка отличаются, TWh/GWh в явные единицы.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Слой electricity mix и интенсивности с атрибуцией",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+    "checked_at_utc": "2026-12-06T15:54:32.551881+00:00",
+    "http": 200,
+    "observed_bytes": 65536,
+    "content_type": "text/csv;charset=utf-8",
+    "content_range": null,
+    "etag": "W/\"64dd070ac63653d81fc597a1871540f8\"",
+    "last_modified": "Tue, 01 Dec 2026 19:21:39 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none",
+    "observed_columns": [
+      "Area",
+      "ISO 3 code",
+      "Year",
+      "Area type",
+      "Electricity source",
+      "Is aggregated source",
+      "Generation (TWh)",
+      "Generation YoY change (TWh)",
+      "Generation YoY change (%)",
+      "Share of generation (%)",
+      "Share of generation YoY change (% points)",
+      "Capacity (GW)",
+      "Emissions (MtCO2e)",
+      "Emissions YoY change (MtCO2e)",
+      "Emissions YoY change (%)",
+      "Share of emissions (%)",
+      "Emissions intensity (gCO2e/kWh)",
+      "Continent",
+      "Ember region",
+      "EU member",
+      "OECD member",
+      "G20 member",
+      "G7 member",
+      "ASEAN member"
+    ],
+    "fixture": "core--ember-yearly-electricity-data.json"
+  },
+  "publisher_group": "Ember",
+  "sample_path": "../samples/core--ember-yearly-electricity-data.json"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "core:geonames-countryinfo",
+  "rank": 26,
+  "dataset_title": "GeoNames countryInfo",
+  "provider": "GeoNames",
+  "independent_provider_family": "GeoNames",
+  "theme": "География",
+  "data": "Страны, ISO, население, столицы",
+  "source_urls": {
+    "official": "https://www.geonames.org/",
+    "api_documentation": "https://www.geonames.org/export/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "base_url": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "TSV with comments",
+    "transport_mime": "text/plain; charset=utf-8",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для дампа нет; web services требуют username"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатный дамп; web services имеют отдельные кредитные квоты",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Дампы регулярно; дату страны перепроверять",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Хэш/Last-Modified и полный атомарный reload небольшого TSV.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 32112,
+    "content_range": "bytes 0-32111/32112",
+    "file_total_bytes_if_disclosed": 32112,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0",
+    "terms_url": "https://www.geonames.org/export/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "GeoNames; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:geonames-countryinfo",
+    "entity_or_observation_key": "ISO2/ISO3/M49+geonameid+version"
+  },
+  "normalization": "Ведущие нули numeric и отдельные агрегаты; проверять список соседей на точные определения.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Локальный геокодер с атрибуцией",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+    "checked_at_utc": "2026-12-06T15:54:32.546555+00:00",
+    "http": 206,
+    "observed_bytes": 32112,
+    "content_type": "text/plain; charset=utf-8",
+    "content_range": "bytes 0-32111/32112",
+    "etag": "\"7d70-661ef16d3761f\"",
+    "last_modified": "Sun, 06 Dec 2026 03:56:08 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none"
+  },
+  "publisher_group": "GeoNames",
+  "sample_path": "../samples/core--geonames-countryinfo.json"
+}

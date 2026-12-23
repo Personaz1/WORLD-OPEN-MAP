@@ -1,0 +1,189 @@
+{
+  "observed_elapsed_seconds_at_precheck": {
+    "airports": {
+      "validated_at_epoch": 1796573081.2107356,
+      "elapsed_seconds": 609.3357725143433,
+      "normalized_sha256": "6e0192da5eee1f388b1840e683bb3ca54b896dec10ed97b3b33ef3f07221e804",
+      "configured_ttl_seconds": 86400,
+      "naturally_expired": false
+    },
+    "earthquakes": {
+      "validated_at_epoch": 1796573081.224233,
+      "elapsed_seconds": 609.3222780227661,
+      "normalized_sha256": "4dc92944b2728a956fc3f927e327ddead5f153160ae1eadba425d56f29ad30c7",
+      "configured_ttl_seconds": 180,
+      "naturally_expired": true
+    },
+    "energy": {
+      "validated_at_epoch": 1796573081.2103875,
+      "elapsed_seconds": 609.3361241817474,
+      "normalized_sha256": "8b2d61cd9ead5727125139d6a123fbec5da5e7520dd99c56aa41c7d028e49717",
+      "configured_ttl_seconds": 86400,
+      "naturally_expired": false
+    },
+    "history": {
+      "validated_at_epoch": 1796573081.2254508,
+      "elapsed_seconds": 609.321061372757,
+      "normalized_sha256": "fdb6d7e70d5f268bf7ad804c7bde75d4463632df339f8f554b431eb21ebff231",
+      "configured_ttl_seconds": 86400,
+      "naturally_expired": false
+    },
+    "boundaries": {
+      "validated_at_epoch": 1796573081.2098367,
+      "elapsed_seconds": 609.3366758823395,
+      "normalized_sha256": "611d032dbf373b35197ca795974402f3d477cb05249f7e5911d5636c60ca9557",
+      "configured_ttl_seconds": 604800,
+      "naturally_expired": false
+    }
+  },
+  "live_runs": {
+    "normal": {
+      "run_time_utc": "2026-12-06T16:14:52.992729+00:00",
+      "mode": "normal",
+      "sources": {
+        "airports": {
+          "cache_status": "ttl_hit",
+          "fresh_at_check": true,
+          "network_attempted": false,
+          "source_bytes_received": 0
+        },
+        "boundaries": {
+          "cache_status": "ttl_hit",
+          "fresh_at_check": true,
+          "network_attempted": false,
+          "source_bytes_received": 0
+        },
+        "earthquakes": {
+          "cache_status": "downloaded",
+          "fresh_at_check": true,
+          "network_attempted": true,
+          "http": 200,
+          "source_bytes_received": 166524,
+          "conditional_requested": [
+            "If-Modified-Since"
+          ]
+        },
+        "energy": {
+          "cache_status": "ttl_hit",
+          "fresh_at_check": true,
+          "network_attempted": false,
+          "source_bytes_received": 0
+        },
+        "history": {
+          "cache_status": "ttl_hit",
+          "fresh_at_check": true,
+          "network_attempted": false,
+          "source_bytes_received": 0
+        }
+      }
+    },
+    "forced": {
+      "run_time_utc": "2026-12-06T16:14:56.923208+00:00",
+      "mode": "revalidate",
+      "sources": {
+        "airports": {
+          "cache_status": "revalidated_304",
+          "fresh_at_check": true,
+          "network_attempted": true,
+          "http": 304,
+          "source_bytes_received": 0,
+          "conditional_requested": [
+            "If-Modified-Since",
+            "If-None-Match"
+          ]
+        },
+        "boundaries": {
+          "cache_status": "revalidated_304",
+          "fresh_at_check": true,
+          "network_attempted": true,
+          "http": 304,
+          "source_bytes_received": 0,
+          "conditional_requested": [
+            "If-None-Match"
+          ]
+        },
+        "earthquakes": {
+          "cache_status": "revalidated_304",
+          "fresh_at_check": true,
+          "network_attempted": true,
+          "http": 304,
+          "source_bytes_received": 0,
+          "conditional_requested": [
+            "If-Modified-Since"
+          ]
+        },
+        "energy": {
+          "cache_status": "unchanged_hash_200",
+          "fresh_at_check": true,
+          "network_attempted": true,
+          "http": 200,
+          "source_bytes_received": 16149413,
+          "conditional_requested": [
+            "If-Modified-Since",
+            "If-None-Match"
+          ]
+        },
+        "history": {
+          "cache_status": "revalidated_304",
+          "fresh_at_check": true,
+          "network_attempted": true,
+          "http": 304,
+          "source_bytes_received": 0,
+          "conditional_requested": [
+            "If-Modified-Since",
+            "If-None-Match"
+          ]
+        }
+      }
+    }
+  },
+  "daily_or_weekly_ttl_expired": false,
+  "last_good_verified": "offline regression, simulated HTTP 503 and malformed body, no live provider outage claimed",
+  "unchanged_exporter": {
+    "schema": "civilization-os-research-static-v1",
+    "snapshot_id": "58587db72e953dcbd80974",
+    "roundtrip_hashes_and_record_counts": true,
+    "layer_count": 5
+  },
+  "preferred_pleiades_prefix_and_deprecation": [
+    {
+      "url": "https://atlantides.org/downloads/pleiades/json/pleiades-places-latest.json.gz",
+      "checked_at_utc": "2026-12-06T16:17:33.486874+00:00",
+      "http": 206,
+      "type": "application/x-gzip",
+      "range": "bytes 0-2047/136745797",
+      "gzip_magic": true
+    },
+    {
+      "url": "https://atlantides.org/downloads/pleiades/json/",
+      "checked_at_utc": "2026-12-06T16:17:33.487866+00:00",
+      "http": 200,
+      "type": "text/html;charset=UTF-8",
+      "range": null,
+      "gzip_magic": false,
+      "links": [
+        "pleiades-errata-20261129.json.gz",
+        "pleiades-errata-20261130.json.gz",
+        "pleiades-errata-20261201.json.gz",
+        "pleiades-errata-20261202.json.gz",
+        "pleiades-errata-20261203.json.gz",
+        "pleiades-errata-20261204.json.gz",
+        "pleiades-errata-20261205.json.gz",
+        "pleiades-errata-20261206.json.gz",
+        "pleiades-errata-latest.json.gz",
+        "pleiades-places-20261129.json.gz",
+        "pleiades-places-20261130.json.gz",
+        "pleiades-places-20261201.json.gz"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/isawnyu/pleiades.datasets/releases/tags/v4.1",
+      "checked_at_utc": "2026-12-06T16:17:33.488454+00:00",
+      "http": 200,
+      "type": "application/json; charset=utf-8",
+      "range": null,
+      "gzip_magic": false
+    }
+  ],
+  "scheduled_post_day_check": "Pending (2026-12-07); not represented as a result here."
+}

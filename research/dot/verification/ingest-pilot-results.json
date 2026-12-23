@@ -1,0 +1,535 @@
+{
+  "run_kind": "live on Dot cloud only; no deploy; local single run per mode",
+  "outage_test_kind": "13 offline synthetic unit tests incl 503, invalid body, 304, corruption and join ambiguity",
+  "measurements": {
+    "cold": {
+      "elapsed_seconds": 4.80787,
+      "max_rss_kib": 168932,
+      "exit_code": 0,
+      "observed_at_utc": "2026-12-06T16:04:40.868174+00:00",
+      "network_attempts": 5,
+      "source_bytes_received": 36784664,
+      "sources": {
+        "airports": {
+          "cache_status": "downloaded",
+          "source_bytes_received": 12775730,
+          "http": 200,
+          "conditional_requested": [],
+          "fresh_at_check": true
+        },
+        "boundaries": {
+          "cache_status": "downloaded",
+          "source_bytes_received": 838726,
+          "http": 200,
+          "conditional_requested": [],
+          "fresh_at_check": true
+        },
+        "earthquakes": {
+          "cache_status": "downloaded",
+          "source_bytes_received": 168645,
+          "http": 200,
+          "conditional_requested": [],
+          "fresh_at_check": true
+        },
+        "energy": {
+          "cache_status": "downloaded",
+          "source_bytes_received": 16149413,
+          "http": 200,
+          "conditional_requested": [],
+          "fresh_at_check": true
+        },
+        "history": {
+          "cache_status": "downloaded",
+          "source_bytes_received": 6852150,
+          "http": 200,
+          "conditional_requested": [],
+          "fresh_at_check": true
+        }
+      }
+    },
+    "warm": {
+      "elapsed_seconds": 0.24968,
+      "max_rss_kib": 115764,
+      "exit_code": 0,
+      "observed_at_utc": "2026-12-06T16:04:41.117845+00:00",
+      "network_attempts": 0,
+      "source_bytes_received": 0,
+      "sources": {
+        "airports": {
+          "cache_status": "ttl_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": true
+        },
+        "boundaries": {
+          "cache_status": "ttl_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": true
+        },
+        "earthquakes": {
+          "cache_status": "ttl_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": true
+        },
+        "energy": {
+          "cache_status": "ttl_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": true
+        },
+        "history": {
+          "cache_status": "ttl_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": true
+        }
+      }
+    },
+    "revalidate": {
+      "elapsed_seconds": 4.31121,
+      "max_rss_kib": 120992,
+      "exit_code": 0,
+      "observed_at_utc": "2026-12-06T16:04:45.431874+00:00",
+      "network_attempts": 5,
+      "source_bytes_received": 16149413,
+      "sources": {
+        "airports": {
+          "cache_status": "revalidated_304",
+          "source_bytes_received": 0,
+          "http": 304,
+          "conditional_requested": [
+            "If-Modified-Since",
+            "If-None-Match"
+          ],
+          "fresh_at_check": true
+        },
+        "boundaries": {
+          "cache_status": "revalidated_304",
+          "source_bytes_received": 0,
+          "http": 304,
+          "conditional_requested": [
+            "If-None-Match"
+          ],
+          "fresh_at_check": true
+        },
+        "earthquakes": {
+          "cache_status": "revalidated_304",
+          "source_bytes_received": 0,
+          "http": 304,
+          "conditional_requested": [
+            "If-Modified-Since"
+          ],
+          "fresh_at_check": true
+        },
+        "energy": {
+          "cache_status": "unchanged_hash_200",
+          "source_bytes_received": 16149413,
+          "http": 200,
+          "conditional_requested": [
+            "If-Modified-Since",
+            "If-None-Match"
+          ],
+          "fresh_at_check": true
+        },
+        "history": {
+          "cache_status": "revalidated_304",
+          "source_bytes_received": 0,
+          "http": 304,
+          "conditional_requested": [
+            "If-Modified-Since",
+            "If-None-Match"
+          ],
+          "fresh_at_check": true
+        }
+      }
+    },
+    "offline": {
+      "elapsed_seconds": 0.25405,
+      "max_rss_kib": 115660,
+      "exit_code": 0,
+      "observed_at_utc": "2026-12-06T16:04:45.690313+00:00",
+      "network_attempts": 0,
+      "source_bytes_received": 0,
+      "sources": {
+        "airports": {
+          "cache_status": "offline_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": false
+        },
+        "boundaries": {
+          "cache_status": "offline_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": false
+        },
+        "earthquakes": {
+          "cache_status": "offline_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": false
+        },
+        "energy": {
+          "cache_status": "offline_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": false
+        },
+        "history": {
+          "cache_status": "offline_hit",
+          "source_bytes_received": 0,
+          "fresh_at_check": false
+        }
+      }
+    }
+  },
+  "cold_manifests": {
+    "airports": {
+      "created_at_epoch": 1796573076.1814585,
+      "etag": "\"6b14ce44-c2f132\"",
+      "last_modified": "Sun, 06 Dec 2026 02:53:56 GMT",
+      "license": "Public domain",
+      "license_url": "https://ourairports.com/data/",
+      "normalized_bytes": 858220,
+      "normalized_sha256": "6e0192da5eee1f388b1840e683bb3ca54b896dec10ed97b3b33ef3f07221e804",
+      "records": 4224,
+      "source_bytes": 12775730,
+      "source_name": "airports",
+      "source_sha256": "cf0931a63cfc64146c6bc736897b62f52e71c60dfbb354d9f97bff884a07341f",
+      "source_url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+      "stats": {
+        "csv_rows": 86483,
+        "filter": "scheduled_service=yes; closed, heliport and balloonport excluded",
+        "invalid_selected_rows": 0
+      },
+      "upstream_content_type": "text/csv; charset=utf-8",
+      "validated_at_epoch": 1796573076.1814585,
+      "version": "pilot-1"
+    },
+    "boundaries": {
+      "created_at_epoch": 1796573076.1801193,
+      "etag": "\"e2d9d73e03bb65f28bbc4b83cc136b667337ec9e6316d7e58d6334916b70dacb\"",
+      "last_modified": null,
+      "license": "Public domain",
+      "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "normalized_bytes": 280371,
+      "normalized_sha256": "611d032dbf373b35197ca795974402f3d477cb05249f7e5911d5636c60ca9557",
+      "records": 177,
+      "source_bytes": 838726,
+      "source_name": "boundaries",
+      "source_sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+      "stats": {
+        "missing_iso_pair": 6,
+        "selected": 177
+      },
+      "upstream_content_type": "text/plain; charset=utf-8",
+      "validated_at_epoch": 1796573076.1801193,
+      "version": "pilot-1"
+    },
+    "earthquakes": {
+      "created_at_epoch": 1796573076.1821392,
+      "etag": null,
+      "last_modified": "Sun, 06 Dec 2026 16:04:20 GMT",
+      "license": "USGS public domain unless otherwise indicated",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "normalized_bytes": 72065,
+      "normalized_sha256": "4dc92944b2728a956fc3f927e327ddead5f153160ae1eadba425d56f29ad30c7",
+      "records": 236,
+      "source_bytes": 168645,
+      "source_name": "earthquakes",
+      "source_sha256": "576946c452e8cbae6408947b501b58514ab95bc9c0410739b3429533c5a58411",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+      "stats": {
+        "coverage": "rolling previous day; not a historical archive",
+        "feed_features": 236
+      },
+      "upstream_content_type": "application/json; charset=utf-8",
+      "validated_at_epoch": 1796573076.1821392,
+      "version": "pilot-1"
+    },
+    "energy": {
+      "created_at_epoch": 1796573076.1808195,
+      "etag": "W/\"64dd070ac63653d81fc597a1871540f8\"",
+      "last_modified": "Tue, 01 Dec 2026 19:21:39 GMT",
+      "license": "CC BY 4.0",
+      "license_url": "https://ember-energy.org/creative-commons/",
+      "normalized_bytes": 29803,
+      "normalized_sha256": "8b2d61cd9ead5727125139d6a123fbec5da5e7520dd99c56aa41c7d028e49717",
+      "records": 194,
+      "source_bytes": 16149413,
+      "source_name": "energy",
+      "source_sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+      "source_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+      "stats": {
+        "csv_rows": 104169,
+        "observation_year": 2024,
+        "removed_for_missing_or_invalid": 0
+      },
+      "upstream_content_type": "text/csv;charset=utf-8",
+      "validated_at_epoch": 1796573076.1808195,
+      "version": "pilot-1"
+    },
+    "history": {
+      "created_at_epoch": 1796573076.1831553,
+      "etag": "\"688e36-661f5ffee941f\"",
+      "last_modified": "Sun, 06 Dec 2026 12:10:48 GMT",
+      "license": "CC BY 3.0",
+      "license_url": "https://pleiades.stoa.org/help/using-pleiades-data",
+      "normalized_bytes": 14632209,
+      "normalized_sha256": "fdb6d7e70d5f268bf7ad804c7bde75d4463632df339f8f554b431eb21ebff231",
+      "records": 34950,
+      "source_bytes": 6852150,
+      "source_name": "history",
+      "source_sha256": "d461f2f9ba071adf7b12749bd677cb6d59926ef7dd455c0cd4761a4c01c808db",
+      "source_url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+      "stats": {
+        "csv_rows": 42545,
+        "decompressed_bytes": 26507954,
+        "without_representative_point": 7595
+      },
+      "upstream_content_type": "application/x-gzip",
+      "validated_at_epoch": 1796573076.1831553,
+      "version": "pilot-1"
+    }
+  },
+  "strict_iso_crosswalk_110m": {
+    "energy": {
+      "matched": 164,
+      "matching_boundary_ids": 164,
+      "unmatched": 30,
+      "unmatched_by_source_code": {
+        "ABW": 1,
+        "ASM": 1,
+        "ATG": 1,
+        "BHR": 1,
+        "BRB": 1,
+        "COK": 1,
+        "CPV": 1,
+        "CYM": 1,
+        "FRA": 1,
+        "GRD": 1,
+        "GUM": 1,
+        "HKG": 1,
+        "KIR": 1,
+        "KNA": 1,
+        "LCA": 1,
+        "MAC": 1,
+        "MDV": 1,
+        "MLT": 1,
+        "MSR": 1,
+        "MUS": 1,
+        "NOR": 1,
+        "NRU": 1,
+        "PYF": 1,
+        "SGP": 1,
+        "SYC": 1,
+        "TCA": 1,
+        "TON": 1,
+        "VCT": 1,
+        "WSM": 1,
+        "XKX": 1
+      }
+    },
+    "airports": {
+      "matched": 3923,
+      "matching_boundary_ids": 167,
+      "unmatched": 301,
+      "unmatched_by_source_code": {
+        "AG": 2,
+        "AI": 1,
+        "AS": 3,
+        "AW": 1,
+        "BB": 1,
+        "BH": 1,
+        "BL": 1,
+        "BM": 1,
+        "BQ": 3,
+        "CC": 1,
+        "CK": 6,
+        "CV": 7,
+        "CW": 1,
+        "CX": 1,
+        "DM": 2,
+        "FM": 4,
+        "FO": 1,
+        "FR": 49,
+        "GD": 2,
+        "GF": 3,
+        "GG": 2,
+        "GI": 1,
+        "GP": 5,
+        "GU": 1,
+        "HK": 1,
+        "IM": 1,
+        "JE": 1,
+        "KI": 4,
+        "KM": 2,
+        "KN": 2,
+        "KY": 2,
+        "LC": 2,
+        "MF": 1,
+        "MH": 16,
+        "MO": 1,
+        "MP": 3,
+        "MQ": 1,
+        "MS": 1,
+        "MT": 1,
+        "MU": 2,
+        "MV": 15,
+        "NF": 1,
+        "NO": 46,
+        "NR": 1,
+        "NU": 1,
+        "PF": 38,
+        "PM": 2,
+        "PW": 1,
+        "RE": 2,
+        "SC": 3,
+        "SG": 2,
+        "SH": 2,
+        "ST": 2,
+        "SX": 1,
+        "TC": 5,
+        "TO": 5,
+        "TV": 1,
+        "TW": 14,
+        "UM": 1,
+        "VC": 5,
+        "VG": 2,
+        "VI": 4,
+        "WF": 2,
+        "WS": 1,
+        "XK": 1,
+        "XP": 1,
+        "YT": 1
+      }
+    }
+  },
+  "additional_geometry_probes": [
+    {
+      "scale": "50m",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+      "bytes": 3083490,
+      "http": 200,
+      "source_sha256": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "boundary_features": 242,
+      "missing_iso_pairs": 9,
+      "airports": {
+        "matched": 4094,
+        "unmatched": 130,
+        "unmatched_by_source_code": {
+          "XK": 1,
+          "NO": 46,
+          "YT": 1,
+          "RE": 2,
+          "FR": 49,
+          "GI": 1,
+          "UM": 1,
+          "TW": 14,
+          "GF": 3,
+          "GP": 5,
+          "MQ": 1,
+          "BQ": 3,
+          "XP": 1,
+          "CC": 1,
+          "CX": 1
+        }
+      },
+      "energy": {
+        "matched": 191,
+        "unmatched": 3,
+        "unmatched_by_source_code": {
+          "FRA": 1,
+          "XKX": 1,
+          "NOR": 1
+        }
+      }
+    },
+    {
+      "scale": "10m",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "bytes": 13287234,
+      "http": 200,
+      "source_sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "boundary_features": 258,
+      "missing_iso_pairs": 23,
+      "airports": {
+        "matched": 4096,
+        "unmatched": 128,
+        "unmatched_by_source_code": {
+          "XK": 1,
+          "NO": 46,
+          "YT": 1,
+          "RE": 2,
+          "FR": 49,
+          "TW": 14,
+          "GF": 3,
+          "GP": 5,
+          "MQ": 1,
+          "BQ": 3,
+          "XP": 1,
+          "CC": 1,
+          "CX": 1
+        }
+      },
+      "energy": {
+        "matched": 191,
+        "unmatched": 3,
+        "unmatched_by_source_code": {
+          "FRA": 1,
+          "XKX": 1,
+          "NOR": 1
+        }
+      }
+    }
+  ],
+  "ember_head_probe": {
+    "http": 200,
+    "etag_matches_get": true,
+    "last_modified_matches_get": true,
+    "length_matches_get": false,
+    "content_length": null,
+    "head_reported_last_modified": "Tue, 01 Dec 2026 19:21:39 GMT"
+  },
+  "export_verification": {
+    "files": 5,
+    "gzip_bytes": 1502944,
+    "uncompressed_bytes": 15872668,
+    "snapshot_id": "d34b7ef4b34df485a56f88",
+    "all_gzip_roundtrip": true,
+    "all_sha256_match": true,
+    "all_counts_match": true,
+    "published_bulk_payloads": false,
+    "by_layer": {
+      "airports": {
+        "records": 4224,
+        "bytes": 858220,
+        "gzip_bytes": 125026,
+        "sha256": "6e0192da5eee1f388b1840e683bb3ca54b896dec10ed97b3b33ef3f07221e804",
+        "gzip_sha256": "38b7b7105664c53c77ed246d82d609f462164a8e93f3cfa8d5b30b51b131323e"
+      },
+      "boundaries": {
+        "records": 177,
+        "bytes": 280371,
+        "gzip_bytes": 97974,
+        "sha256": "611d032dbf373b35197ca795974402f3d477cb05249f7e5911d5636c60ca9557",
+        "gzip_sha256": "3f9d33dd94a8dbaa81399509604b909319daca485064348811db748d371a5375"
+      },
+      "earthquakes": {
+        "records": 236,
+        "bytes": 72065,
+        "gzip_bytes": 10060,
+        "sha256": "4dc92944b2728a956fc3f927e327ddead5f153160ae1eadba425d56f29ad30c7",
+        "gzip_sha256": "108e673738b27ea973f329caa709b534db8f44f2d8a51ad1aa690c9528c8e9a0"
+      },
+      "energy": {
+        "records": 194,
+        "bytes": 29803,
+        "gzip_bytes": 3836,
+        "sha256": "8b2d61cd9ead5727125139d6a123fbec5da5e7520dd99c56aa41c7d028e49717",
+        "gzip_sha256": "3eeb57157b36a1f4ad8345a75ec7a0543c686cb54aec81dfab810cb2a3185cd7"
+      },
+      "history": {
+        "records": 34950,
+        "bytes": 14632209,
+        "gzip_bytes": 1266048,
+        "sha256": "fdb6d7e70d5f268bf7ad804c7bde75d4463632df339f8f554b431eb21ebff231",
+        "gzip_sha256": "56029295b7b598bfdfb9da5e694a06e814d20895ce0abb90a8eb4c478edbc493"
+      }
+    }
+  }
+}

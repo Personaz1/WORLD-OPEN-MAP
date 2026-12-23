@@ -1,0 +1,4 @@
+{"COD":"DPOP466", "Nombre":"Alacant/Alicante. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2025, "Valor":366221.0, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":372249.0, "Secreto":false}
+]
+}

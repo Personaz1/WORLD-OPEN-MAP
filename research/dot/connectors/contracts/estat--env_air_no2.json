@@ -1,0 +1,146 @@
+{
+  "id": "estat:env_air_no2",
+  "rank": 80,
+  "dataset_title": "Nitrogen dioxide concentrations in European capital cities - monthly averages",
+  "provider": "Eurostat",
+  "independent_provider_family": "Eurostat",
+  "theme": "Климат и экология",
+  "data": "Nitrogen dioxide concentrations in European capital cities - monthly averages",
+  "source_urls": {
+    "official": "https://ec.europa.eu/eurostat/databrowser/view/env_air_no2/default/table?lang=en",
+    "api_documentation": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_no2?lang=en&lastTimePeriod=1",
+      "base_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_no2",
+      "parameters": {
+        "lang": "en",
+        "lastTimePeriod": "1"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON-stat: dimension/category/value/status",
+    "transport_mime": "application/json",
+    "observed_top_level": [
+      "version",
+      "class",
+      "label",
+      "source",
+      "updated",
+      "value",
+      "id",
+      "size",
+      "dimension",
+      "extension"
+    ],
+    "observed_fields": [],
+    "observed_dimensions": [
+      "freq",
+      "airpol",
+      "unit",
+      "geo",
+      "time"
+    ]
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "API бесплатный; небольшие запросы синхронные, большие разбивать/проверять асинхронный ответ; фиксированная квота не подтверждена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Monthly (периодичность наблюдений, не SLA)",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Сверять поле updated/структуру и запрашивать последние периоды с перекрытием; backfill по годам.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Географии из измерения geo",
+    "temporal": "31 кодов geo из измерения, не число непустых географий. EU27_2020: European Union - 27 countries (from 2020); BE_CAP: Bruxelles/Brussel; BG_CAP: Sofia; CZ_CAP: Praha; DK_CAP: København; DE_CAP: Berlin; EE_CAP: Tallinn; IE_CAP: Dublin; EL_CAP: Athina; ES_CAP: Madrid; FR_CAP: Paris; HR_CAP: Zagreb; IT_CAP: Roma; CY_CAP: Lefkosia; LV_CAP: Riga; LT_CAP: Vilnius; LU_CAP: Luxembourg; HU_CAP: Budapest; MT_CAP: Valletta; NL_CAP: Amsterdam; AT_CAP: Wien; PL_CAP: Warszawa; PT_CAP: Lisboa; RO_CAP: Bucuresti; SI_CAP: Ljubljana",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 3922,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 29,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 / политика Eurostat, за исключением помеченных материалов",
+    "terms_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Eurostat; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Рабочая лицензия семейства с оговорками; сверить исключения набора перед выпуском слоя."
+  },
+  "keys": {
+    "provider_dataset_key": "env_air_no2",
+    "entity_or_observation_key": "code+dataflow/version+полный ключ измерений+time"
+  },
+  "normalization": "Сохранять freq, geo, unit, флаги статуса; нормализовать missing и ревизии без обнуления.",
+  "limitations": [
+    "Атрибуция; отметить изменения; проверить исключения и права третьих лиц.",
+    "Кэшировать таблицы; фильтр по периоду; не заменять NA нулем.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_no2?lang=en&lastTimePeriod=1",
+    "checked_at_utc": "2026-12-06T15:55:01.552121+00:00",
+    "http": 200,
+    "observed_bytes": 3922,
+    "content_type": "application/json",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "version",
+      "class",
+      "label",
+      "source",
+      "updated",
+      "value",
+      "id",
+      "size",
+      "dimension",
+      "extension"
+    ],
+    "dimensions": [
+      "freq",
+      "airpol",
+      "unit",
+      "geo",
+      "time"
+    ],
+    "dimension_sizes": [
+      1,
+      1,
+      1,
+      31,
+      1
+    ],
+    "records_or_count": 29
+  },
+  "publisher_group": "Eurostat"
+}

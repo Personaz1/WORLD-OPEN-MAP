@@ -1,0 +1,144 @@
+{
+  "id": "core:ourairports-runways",
+  "rank": 27,
+  "dataset_title": "OurAirports Runways",
+  "provider": "OurAirports",
+  "independent_provider_family": "OurAirports",
+  "theme": "Авиация",
+  "data": "Взлетно-посадочные полосы и характеристики",
+  "source_urls": {
+    "official": "https://ourairports.com/data/",
+    "api_documentation": "https://ourairports.com/help/data-dictionary.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-sample",
+      "url": "https://ourairports.com/data/runways.csv",
+      "base_url": "https://ourairports.com/data/runways.csv",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "CSV",
+    "transport_mime": "text/csv; charset=utf-8",
+    "observed_top_level": null,
+    "observed_fields": [
+      "id",
+      "airport_ref",
+      "airport_ident",
+      "length_ft",
+      "width_ft",
+      "surface",
+      "lighted",
+      "closed",
+      "le_ident",
+      "le_latitude_deg",
+      "le_longitude_deg",
+      "le_elevation_ft",
+      "le_heading_degT",
+      "le_displaced_threshold_ft",
+      "he_ident",
+      "he_latitude_deg",
+      "he_longitude_deg",
+      "he_elevation_ft",
+      "he_heading_degT",
+      "he_displaced_threshold_ft"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатные CSV",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Ночные выгрузки по издателю",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Сверять дату airports.csv и runways.csv; публиковать одним снапшотом.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/4092705",
+    "file_total_bytes_if_disclosed": 4092705,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "Public domain",
+    "terms_url": "https://ourairports.com/data/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "OurAirports; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:ourairports-runways",
+    "entity_or_observation_key": "runway id + airport_ref"
+  },
+  "normalization": "Связь через airport_ref; длина/ширина в исходных единицах, нормализовать ft -> m; не для навигации.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Публичный справочный слой, не для навигации",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://ourairports.com/data/runways.csv",
+    "checked_at_utc": "2026-12-06T15:54:32.548568+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "text/csv; charset=utf-8",
+    "content_range": "bytes 0-65535/4092705",
+    "etag": "\"6b14ce44-3e7321\"",
+    "last_modified": "Sun, 06 Dec 2026 02:53:56 GMT",
+    "rate_limit": null,
+    "kind": "file-sample",
+    "success": true,
+    "signature": "none",
+    "observed_columns": [
+      "id",
+      "airport_ref",
+      "airport_ident",
+      "length_ft",
+      "width_ft",
+      "surface",
+      "lighted",
+      "closed",
+      "le_ident",
+      "le_latitude_deg",
+      "le_longitude_deg",
+      "le_elevation_ft",
+      "le_heading_degT",
+      "le_displaced_threshold_ft",
+      "he_ident",
+      "he_latitude_deg",
+      "he_longitude_deg",
+      "he_elevation_ft",
+      "he_heading_degT",
+      "he_displaced_threshold_ft"
+    ]
+  },
+  "publisher_group": "OurAirports",
+  "sample_path": "../samples/core--ourairports-runways.json"
+}

@@ -1,0 +1,171 @@
+{
+  "api_documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
+  "api_total": 396,
+  "attribution": "The World Bank: World Development Indicators, Population, total (SP.POP.TOTL): UN Population Division, national statistical offices, Eurostat and UN Statistics Division, as listed in indicator metadata.",
+  "binding_terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "committed_numeric_values": false,
+  "coverage": {
+    "ESP": {
+      "actual_zero_rows": 0,
+      "first_present_year": 1960,
+      "last_present_year": 2025,
+      "not_returned_years": [
+        2026
+      ],
+      "reported_null_years": [],
+      "returned_rows": 66
+    },
+    "FRA": {
+      "actual_zero_rows": 0,
+      "first_present_year": 1960,
+      "last_present_year": 2025,
+      "not_returned_years": [
+        2026
+      ],
+      "reported_null_years": [],
+      "returned_rows": 66
+    },
+    "IND": {
+      "actual_zero_rows": 0,
+      "first_present_year": 1960,
+      "last_present_year": 2025,
+      "not_returned_years": [
+        2026
+      ],
+      "reported_null_years": [],
+      "returned_rows": 66
+    },
+    "KIR": {
+      "actual_zero_rows": 0,
+      "first_present_year": 1960,
+      "last_present_year": 2025,
+      "not_returned_years": [
+        2026
+      ],
+      "reported_null_years": [],
+      "returned_rows": 66
+    },
+    "NOR": {
+      "actual_zero_rows": 0,
+      "first_present_year": 1960,
+      "last_present_year": 2025,
+      "not_returned_years": [
+        2026
+      ],
+      "reported_null_years": [],
+      "returned_rows": 66
+    },
+    "XKX": {
+      "actual_zero_rows": 0,
+      "first_present_year": 1960,
+      "last_present_year": 2025,
+      "not_returned_years": [
+        2026
+      ],
+      "reported_null_years": [],
+      "returned_rows": 66
+    }
+  },
+  "http_pages": [
+    {
+      "bytes": 16211,
+      "page": 1,
+      "rows": 83,
+      "sha256": "55e7d71671f11c044c598a585f591987b93f9834ed991cf2c85ab60c36508c22",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;XKX;KIR;FRA;NOR/indicator/SP.POP.TOTL?source=2&date=1960:2026&format=json&per_page=83&page=1"
+    },
+    {
+      "bytes": 17467,
+      "page": 2,
+      "rows": 83,
+      "sha256": "7486a5bebb35e66b6ad9a4b78c8ee389ace12c8bd8cb809f583be2f835120a78",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;XKX;KIR;FRA;NOR/indicator/SP.POP.TOTL?source=2&date=1960:2026&format=json&per_page=83&page=2"
+    },
+    {
+      "bytes": 16246,
+      "page": 3,
+      "rows": 83,
+      "sha256": "5628dd93c24896eb1fbae4c182ca3670bab4551d03c0a88a94a1414bc395a0a0",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;XKX;KIR;FRA;NOR/indicator/SP.POP.TOTL?source=2&date=1960:2026&format=json&per_page=83&page=3"
+    },
+    {
+      "bytes": 17356,
+      "page": 4,
+      "rows": 83,
+      "sha256": "a2c7ba8bdf747deac61cf3e966fb360eddfbc1c44da6a15cdd5c61de89c02391",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;XKX;KIR;FRA;NOR/indicator/SP.POP.TOTL?source=2&date=1960:2026&format=json&per_page=83&page=4"
+    },
+    {
+      "bytes": 13403,
+      "page": 5,
+      "rows": 64,
+      "sha256": "8f2bdbe662b1585c2221393ad774c9f3c370e6cc0e68e13a8c7d0ab642890ffd",
+      "url": "https://api.worldbank.org/v2/country/ESP;IND;XKX;KIR;FRA;NOR/indicator/SP.POP.TOTL?source=2&date=1960:2026&format=json&per_page=83&page=5"
+    }
+  ],
+  "indicator_definition": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+  "indicator_glossary_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL",
+  "indicator_id": "SP.POP.TOTL",
+  "indicator_metadata": {
+    "sha256": "2f8491efc00bf2c0995112ff8e87aba69e5e9d22d0880b22f7e3a4ec757ba05c",
+    "url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?source=2&format=json"
+  },
+  "last_updated_as_reported": "2026-11-11",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "listed_providers": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division",
+  "normalized_sha256": "06728a4decc38be866f91186a4c6a08f78312938aa3294a12d2b6f2e59d1e5fd",
+  "projection_semantics": "WDI midyear estimates; no projection variant exposed in this response. WPP forecasts are a separate series.",
+  "raw_units": {
+    "": 396
+  },
+  "request": {
+    "economies": [
+      "ESP",
+      "IND",
+      "XKX",
+      "KIR",
+      "FRA",
+      "NOR"
+    ],
+    "first_year": 1960,
+    "footnote_requested": false,
+    "last_year": 2026,
+    "per_page": 83
+  },
+  "retrieved_at_utc": "2026-12-06T16:17:23.634535+00:00",
+  "reuse_scope": "Exact WDI indicator marked CC BY 4.0; provider restrictions and supplemental terms still apply to exceptional/source-native materials. Do not mix raw upstream data.",
+  "revision_evidence_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/114939-how-are-revisions-managed",
+  "revision_semantics": "Store immutable retrieval vintages; reread all years, compare hashes and values; nulls and disappearing years remain gaps.",
+  "source_id": "2",
+  "unit_basis": "count of persons per World Bank indicator definition; API unit may be blank",
+  "raw_observation_statuses": {
+    "": 396
+  },
+  "diagnostics": {
+    "live_explicit_null_witness": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&date=1960&format=json&per_page=350&page=1",
+      "checked_at_utc": "2026-12-06T16:18:27.042804+00:00",
+      "response_sha256": "f72e1d65717e814b02975717fa633c7ff28b97a73b37bb37a365550f4b0d51ba",
+      "total_rows": 266,
+      "total_explicit_json_null": 2,
+      "example_code_year": [
+        {
+          "provider_code": "",
+          "year": 1960
+        },
+        {
+          "provider_code": "PSE",
+          "year": 1960
+        }
+      ],
+      "note": "all includes aggregate geographies; diagnostics only, not part of the six-economy sample"
+    },
+    "initial_optional_footnote_attempt": "timeout; successful pages did not request footnotes",
+    "invalid_provider_code_negative_control": {
+      "provider_code": "XYQ",
+      "api_error_id": "120",
+      "meaning": "Invalid value"
+    },
+    "short_range_variant_attempts": "some requests timed out; do not use workflow failures as evidence of absent observation."
+  }
+}

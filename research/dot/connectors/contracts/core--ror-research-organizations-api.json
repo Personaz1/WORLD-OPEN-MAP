@@ -1,0 +1,139 @@
+{
+  "id": "core:ror-research-organizations-api",
+  "rank": 17,
+  "dataset_title": "ROR Research Organizations API",
+  "provider": "ROR Research Organizations API",
+  "independent_provider_family": "ROR Research Organizations API",
+  "theme": "Наука",
+  "data": "Идентификаторы научных организаций, местоположения",
+  "source_urls": {
+    "official": "https://ror.org/",
+    "api_documentation": "https://ror.readme.io/docs/rest-api"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://api.ror.org/v2/organizations?query=CSIC",
+      "base_url": "https://api.ror.org/v2/organizations",
+      "parameters": {
+        "query": "CSIC"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON items",
+    "transport_mime": "application/json",
+    "observed_top_level": [
+      "number_of_results",
+      "time_taken",
+      "items",
+      "meta"
+    ],
+    "observed_fields": [
+      "admin",
+      "domains",
+      "established",
+      "external_ids",
+      "id",
+      "links",
+      "locations",
+      "names",
+      "relationships",
+      "status",
+      "types"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Публичный GET; требования по частоте могут отличаться"
+  },
+  "free_quota": {
+    "provider_rule": "Бесплатный публичный API; текущие лимиты проверять в документации",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версии регистра, поиск актуального индекса",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Малые запросы или версионный dump; следовать ссылкам predecessor/successor.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мир; отбор ROR",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 40375,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 20,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC0 для registry data",
+    "terms_url": "https://ror.org/terms/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "ROR Research Organizations API; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:ror-research-organizations-api",
+    "entity_or_observation_key": "ROR URI"
+  },
+  "normalization": "Не связывать только по имени; публиковать страну и тип, не персональные данные.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Страновой слой организаций; fallback на dump",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://api.ror.org/v2/organizations?query=CSIC",
+    "checked_at_utc": "2026-12-06T15:54:40.574639+00:00",
+    "http": 200,
+    "observed_bytes": 40375,
+    "content_type": "application/json",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "number_of_results",
+      "time_taken",
+      "items",
+      "meta"
+    ],
+    "item_fields": [
+      "admin",
+      "domains",
+      "established",
+      "external_ids",
+      "id",
+      "links",
+      "locations",
+      "names",
+      "relationships",
+      "status",
+      "types"
+    ],
+    "records_or_count": 20
+  },
+  "publisher_group": "ROR Research Organizations API",
+  "sample_path": "../samples/core--ror-research-organizations-api.json"
+}

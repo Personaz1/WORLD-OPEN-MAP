@@ -1,0 +1,120 @@
+{
+  "id": "new:worldbank-wdi",
+  "rank": 8,
+  "dataset_title": "World Development Indicators",
+  "provider": "World Bank WDI",
+  "independent_provider_family": "World Bank WDI",
+  "theme": "Экономика, демография и связь",
+  "data": "ВВП, население и использование интернета, сгруппированные в одном контракте",
+  "source_urls": {
+    "official": "https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators",
+    "api_documentation": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://api.worldbank.org/v2/country/ESP/indicator/NY.GDP.MKTP.CD;SP.POP.TOTL;IT.NET.USER.ZS?source=2&format=json&mrv=1",
+      "base_url": "https://api.worldbank.org/v2/country/ESP/indicator/NY.GDP.MKTP.CD;SP.POP.TOTL;IT.NET.USER.ZS",
+      "parameters": {
+        "source": "2",
+        "format": "json",
+        "mrv": "1"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON [paging metadata, observations]",
+    "transport_mime": "application/json;charset=utf-8",
+    "observed_top_level": "array",
+    "observed_fields": [
+      "page",
+      "pages",
+      "per_page",
+      "total",
+      "sourceid",
+      "lastupdated"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "Проверенный путь доступен без оплаты. Фиксированная квота или SLA не подтверждены; смотреть правила провайдера.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Годовые наблюдения; обновления зависят от ряда",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Пакетный запрос нескольких серий с перекрытием лет; сверять revisions и sourceOrganization.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Мировой охват, доступность по ряду",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 725,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 3,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 по общему правилу, исключения поставщиков",
+    "terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "World Bank WDI; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Проверить исключения первичных поставщиков и отдельные ряды."
+  },
+  "keys": {
+    "provider_dataset_key": "worldbank-wdi",
+    "entity_or_observation_key": "indicator code+economy code+year"
+  },
+  "normalization": "Удалять нецелевые агрегаты, фиксировать ISO/агрегат, единицы и null.",
+  "limitations": [
+    "Проверить каждой серии sourceOrganization; не сводить номинал с PPP.",
+    "Проверить каждой серии sourceOrganization; не сводить номинал с PPP.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://api.worldbank.org/v2/country/ESP/indicator/NY.GDP.MKTP.CD;SP.POP.TOTL;IT.NET.USER.ZS?source=2&format=json&mrv=1",
+    "checked_at_utc": "2026-12-06T15:55:06.421518+00:00",
+    "http": 200,
+    "observed_bytes": 725,
+    "content_type": "application/json;charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": "Sun, 06 Dec 2026 15:55:12 GMT",
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": "array",
+    "item_fields": [
+      "page",
+      "pages",
+      "per_page",
+      "total",
+      "sourceid",
+      "lastupdated"
+    ],
+    "records_or_count": 3
+  },
+  "publisher_group": "World Bank WDI"
+}

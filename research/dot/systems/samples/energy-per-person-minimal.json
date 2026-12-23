@@ -1,0 +1,29 @@
+{
+  "attribution": [
+    "Ember — Yearly Electricity Data, annual generation",
+    "The World Bank: World Development Indicators, Population, total — UN Population Division, national statistical offices, Eurostat and UN Statistics Division"
+  ],
+  "licence": "CC BY 4.0 with publisher exceptions; no claims about independently fetched upstream files",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "rows": [
+    {
+      "economy": "ESP",
+      "generation_status": "numeric",
+      "kind": "derived",
+      "not_a_measure_of": "Consumption, access, affordability or an individual's power use.",
+      "population_status": "numeric",
+      "scope": "Same publisher economy label/code and year; comparability limited to pilot allowlist, not proof of exact footprint.",
+      "source_formula": "total generation TWh * 1e9 / WDI midyear persons",
+      "status": "qualified_derived",
+      "unit": "kWh_per_person_year",
+      "value": 5750.843,
+      "year": 2024
+    }
+  ],
+  "source_credentials_used": false,
+  "source_urls": [
+    "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+    "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  ],
+  "transforms": "Pilot totals / midyear estimate; rounded to 3 decimals; same years."
+}

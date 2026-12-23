@@ -1,0 +1,44 @@
+{
+  "archive_deployed": false,
+  "crosswalk_bytes": 7287,
+  "crosswalk_sha256": "d50188afee7fcd978fd81e666a7b0ca8475961f3264ef7b6a3f44465b914bb1b",
+  "execution": "offline replay of Issue #3 local object cache, no natural TTL or network probe here",
+  "format": "civilization-os-research-static-v1",
+  "layers": {
+    "airports": {
+      "gzip_bytes": 125026,
+      "plain_bytes": 858220,
+      "records": 4224
+    },
+    "boundaries": {
+      "gzip_bytes": 97974,
+      "plain_bytes": 280371,
+      "records": 177
+    },
+    "earthquakes": {
+      "gzip_bytes": 9957,
+      "plain_bytes": 71138,
+      "records": 233
+    },
+    "energy": {
+      "gzip_bytes": 3836,
+      "plain_bytes": 29803,
+      "records": 194
+    },
+    "history": {
+      "gzip_bytes": 1266048,
+      "plain_bytes": 14632209,
+      "records": 34950
+    }
+  },
+  "manifest_bytes": 4040,
+  "manifest_sha256": "48539f408319b1cc570de8f2e34f98241aede0e7002fcc77da707a2fe0e1d1ae",
+  "python_version": "3.12.16",
+  "report_sha256": "7c8c16c87bcb259f8185533db2b9d41c564729d78d7ddf02fd02e5fb49976a45",
+  "snapshot": "58587db72e953dcbd80974",
+  "source_git_inherited_pilot": "918fdaf4d7ac12ea0255083b9cdff83fee7e97bc",
+  "source_http_requests_this_replay": 0,
+  "total_gzip_layer_bytes": 1502841,
+  "total_plain_layer_bytes": 15871741,
+  "zlib_runtime_version": "1.3.2"
+}

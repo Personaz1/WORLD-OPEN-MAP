@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "frozen_at_utc": "2026-12-18T16:48:36Z",
+  "latest_input_release_date": "2026-12-14",
+  "target": {
+    "airport": "ALC",
+    "period": "2026-12",
+    "period_type": "monthly",
+    "measure": "Aena statistical table, ALICANTE-ELCHE MIGUEL HDEZ., total passengers; passenger movements, not unique travelers",
+    "unit": "passenger movements",
+    "vintage": "first provisional December 2026 monthly release"
+  },
+  "inputs": {
+    "prev_december": 1318828,
+    "prev_november": 1411496,
+    "prev_jan_nov": 18631566,
+    "november": 1425962,
+    "jan_nov": 20388419
+  },
+  "forecasts": {
+    "seasonal_naive": 1318828,
+    "november_yoy": 1332344,
+    "jan_nov_yoy": 1443186
+  },
+  "formulas": {
+    "seasonal_naive": "prev_december",
+    "november_yoy": "prev_december * november / prev_november",
+    "jan_nov_yoy": "prev_december * jan_nov / prev_jan_nov"
+  },
+  "rounding": "nearest whole passenger, ties up",
+  "metric": "absolute error in passenger movements; score all three, retain ties",
+  "outcome": {
+    "status": "pending",
+    "value": null
+  },
+  "scoring_rules": [
+    "Require ALC, December 2026, passenger total and MONTHLY table heading; reject cumulative, commercial-only, or airline operations counts.",
+    "Use the first provisional statistical row, not press headlines or a year-to-date subtraction. Pin dated release URL, page and retrieval UTC. If the first vintage cannot be confirmed, keep pending. Never treat missing as zero.",
+    "Preserve first-release score; record any revised release separately. A single month does not establish a robust winner or a causal effect."
+  ],
+  "provenance_note": "November 2026 local release bullet 1,425,692 conflicts with table and body 1,425,962; adopted table/body total. October cumulative 18,962,457 plus November 1,425,962 reconciles to 20,388,419. These selected evidence values do not mirror Aena tables or imply an open reuse license. No Torrevieja visitor attribution.",
+  "sources": {
+    "november_2026_table": "https://www.aena.es/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576875907199&ssbinary=true",
+    "november_2026_release": "https://www.aena.es/es/prensa/el-aeropuerto-de-alicante-elche-miguel-hernandez-supera-los-20-millones---de-pasajeros-a-un-mes-de-finalizar-el-ano.html",
+    "november_2025": "https://www.aena.es/es/prensa/el-aeropuerto-de-alicante-elche-miguel-hernandez-ya-supera-los-pasajeros---de-2024-con-mas-de-186-millones-de-viajeros-registrados-hasta---noviembre.html",
+    "december_2025": "https://www.aena.es/sites/Satellite%3Fblobcol%3Durldata%26blobkey%3Did%26blobtable%3DMungoBlobs%26blobwhere%3D1576873056455%26ssbinary%3Dtrue#page=1",
+    "publisher_notice": "https://www.aena.es/es/aviso-legal.html"
+  }
+}

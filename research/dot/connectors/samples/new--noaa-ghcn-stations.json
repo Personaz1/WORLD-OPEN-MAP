@@ -1,0 +1,13 @@
+{
+  "sample_type": "live response, curated projection",
+  "source_id": "new:noaa-ghcn-stations",
+  "probe_url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
+  "checked_at_utc": "2026-12-06T15:59:32.082412+00:00",
+  "license": "NOAA data, public use unless marked",
+  "license_url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+  "attribution": "NOAA NCEI",
+  "data": {
+    "station_id": "ACW00011604",
+    "country_code": "AC"
+  }
+}

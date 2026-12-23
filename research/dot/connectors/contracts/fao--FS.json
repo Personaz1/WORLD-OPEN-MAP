@@ -1,0 +1,100 @@
+{
+  "id": "fao:FS",
+  "rank": 23,
+  "dataset_title": "Food Security and Nutrition: Suite of Food Security Indicators",
+  "provider": "FAOSTAT",
+  "independent_provider_family": "FAOSTAT",
+  "theme": "Продовольствие, сельское хозяйство и ресурсы",
+  "data": "The Suite of Food Security Indicators presents the core set of food security indicators. Following the recommendation of experts gathered in the Committee on World Food Security (CFS) Round Table on hunger measurement, hosted at FAO headquarters in September 2011, an initial set of indicators aiming to capture various aspects of food insecurity is presented here. The choice of the indicators has been informed by expert judgement and the availability of data with sufficient coverage to enable comparisons across regions and over time. Many of these indicators are produced and published elsewhere by FAO and other international organizations. They are reported here in a single database with the…",
+  "source_urls": {
+    "official": "https://www.fao.org/faostat/en/#data/FS",
+    "api_documentation": "https://bulks-faostat.fao.org/production/datasets_E.json"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://bulks-faostat.fao.org/production/Food_Security_Data_E_All_Data_(Normalized).zip",
+      "base_url": "https://bulks-faostat.fao.org/production/Food_Security_Data_E_All_Data_(Normalized).zip",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "ZIP с нормализованным CSV; колонки и период уточнить в файле",
+    "transport_mime": "application/x-zip-compressed",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Прямая бесплатная ZIP-выгрузка; квота не заявлена",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Частота выпуска не указана в bulk index; период наблюдения см. домен",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Опрос bulk index по DateUpdate; при изменении скачать ZIP, проверить архив и заменить версию после полного импорта.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Varies depending on indicator. In many cases, the target is the total population of countries, sub-regions, regions and the World.",
+    "temporal": "Годы находятся в измерении Year; полный временной диапазон не прочитан из ZIP. Food Security and Nutrition: Suite of Food Security Indicators",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/2199068",
+    "file_total_bytes_if_disclosed": 2199068,
+    "provider_dataset_rows": 286185,
+    "provider_size_label": "2148KB",
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 + условия FAO, если в наборе не указано иное",
+    "terms_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "FAOSTAT; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Рабочая лицензия семейства с оговорками; сверить исключения набора перед выпуском слоя."
+  },
+  "keys": {
+    "provider_dataset_key": "FS",
+    "entity_or_observation_key": "dataset_code+Area Code+Item Code+Element Code+Year Code+Unit"
+  },
+  "normalization": "Сохранять флаг, quality, единицы и кодировку; area не всегда ISO; отличать товарные балансировки и физическое производство.",
+  "limitations": [
+    "Кредит FAO/база/набор; не подразумевать одобрение FAO; отметить преобразования и проверить исключения.",
+    "Загружать снапшот; сводить элементы/единицы и флаги качества; кэшировать по версии.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://bulks-faostat.fao.org/production/Food_Security_Data_E_All_Data_(Normalized).zip",
+    "checked_at_utc": "2026-12-06T15:54:46.062320+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/x-zip-compressed",
+    "content_range": "bytes 0-65535/2199068",
+    "etag": "\"5df73328c3dba1a89531cf8696d14023\"",
+    "last_modified": "Mon, 23 Nov 2026 10:39:59 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "zip"
+  },
+  "publisher_group": "FAOSTAT"
+}

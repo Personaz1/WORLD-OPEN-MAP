@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "publisher": "Instituto Nacional de Estadística (INE)",
+  "data_operation": "Official figures from revision of municipal register",
+  "licence_terms": "https://www.ine.es/aviso_legal/",
+  "checked_at_date_utc": "2026-12-09",
+  "modification": "Selected levels/series, extracted Anyo and population, computed change",
+  "observations": [
+    {
+      "series": "DPOP814",
+      "source_url": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/DPOP814?nult=2",
+      "sha256": "2fe8258ce4881a9f7b862fe5fe259d68246152089ba07094cb6155920a84bc26",
+      "geography_level": "municipality",
+      "ine_code": "03133",
+      "name": "Torrevieja",
+      "unit": "persons",
+      "period": "1 January each year",
+      "values": {
+        "2025": 98533,
+        "2026": 103514
+      },
+      "delta": 4981,
+      "change_pct": 5.055159185247582,
+      "net_migration": null,
+      "flow_decomposition": "not_observed"
+    },
+    {
+      "series": "DPOP466",
+      "source_url": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/DPOP466?nult=2",
+      "sha256": "b579dda3e0ce1108cb243cb59a8e7a9dd7f327a0f9e6e0559c2c1f598dc1686c",
+      "geography_level": "municipality",
+      "ine_code": "03014",
+      "name": "Alacant/Alicante",
+      "unit": "persons",
+      "period": "1 January each year",
+      "values": {
+        "2025": 366221,
+        "2026": 372249
+      },
+      "delta": 6028,
+      "change_pct": 1.6460006389584432,
+      "net_migration": null,
+      "flow_decomposition": "not_observed"
+    },
+    {
+      "series": "DPOP424",
+      "source_url": "https://servicios.ine.es/wstempus/js/es/DATOS_SERIE/DPOP424?nult=2",
+      "sha256": "53bca36b079061e5f3acd3c81b5973ca8db5bebd431a8d8f405ae5f871e43a02",
+      "geography_level": "province",
+      "ine_code": "03",
+      "name": "Alicante/Alacant",
+      "unit": "persons",
+      "period": "1 January each year",
+      "values": {
+        "2025": 2030037,
+        "2026": 2078737
+      },
+      "delta": 48700,
+      "change_pct": 2.3989710532369606,
+      "net_migration": null,
+      "flow_decomposition": "not_observed"
+    }
+  ]
+}

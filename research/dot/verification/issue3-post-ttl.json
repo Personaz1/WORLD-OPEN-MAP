@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "issue": 3,
+  "purpose": "Single scheduled natural TTL check on retained December 6 cache",
+  "script_git_blob_sha1": "ac96cb4ac85ab6ad540f338f9b79c664e4e3bb37",
+  "baseline": "Previous cache validations from 2026-12-06; historical baseline verification/issue3-pilot-recheck.json remains unmodified",
+  "observed_at_utc": "2026-12-07T17:09:52.660830+00:00",
+  "mode": "normal",
+  "wall_seconds": 5.423,
+  "process_exit_code": 0,
+  "scope": "Required input keys accepted by existing parser; compared normalized shape and checked official terms. No byte-for-byte raw schema guarantee for accepted updates; Natural Earth data not fetched because its TTL had not expired.",
+  "sources": {
+    "airports": {
+      "ttl_seconds": 86400,
+      "age_seconds_at_start": 89699.589,
+      "expired_at_start": true,
+      "validated_at_before_utc": "2026-12-06T16:14:53.072281+00:00",
+      "validated_at_after_utc": "2026-12-07T17:09:47.342523+00:00",
+      "cache_status": "downloaded",
+      "network_attempted": true,
+      "http": 200,
+      "conditional_headers": [
+        "If-Modified-Since",
+        "If-None-Match"
+      ],
+      "downloaded_bytes": 12776833,
+      "source_size_before_bytes": 12775730,
+      "source_size_after_bytes": 12776833,
+      "records_before": 4224,
+      "records_after": 4224,
+      "normalized_schema_changed": false,
+      "normalized_bytes_changed": true,
+      "source_sha256_before": "cf0931a63cfc64146c6bc736897b62f52e71c60dfbb354d9f97bff884a07341f",
+      "source_sha256_after": "9cd57b5d5553a332a43d44e69eb2f0c893c64cc8a0d19c8391b912c5d4783f39",
+      "license_terms_url": "https://ourairports.com/data/",
+      "license_or_rights_notice_change_observed": false
+    },
+    "boundaries": {
+      "ttl_seconds": 604800,
+      "age_seconds_at_start": 89699.59,
+      "expired_at_start": false,
+      "validated_at_before_utc": "2026-12-06T16:14:53.071160+00:00",
+      "validated_at_after_utc": "2026-12-06T16:14:53.071160+00:00",
+      "cache_status": "ttl_hit",
+      "network_attempted": false,
+      "http": null,
+      "conditional_headers": [],
+      "downloaded_bytes": 0,
+      "source_size_before_bytes": 838726,
+      "source_size_after_bytes": 838726,
+      "records_before": 177,
+      "records_after": 177,
+      "normalized_schema_changed": false,
+      "normalized_bytes_changed": false,
+      "source_sha256_before": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "source_sha256_after": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "license_terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_or_rights_notice_change_observed": false
+    },
+    "earthquakes": {
+      "ttl_seconds": 180,
+      "age_seconds_at_start": 89699.588,
+      "expired_at_start": true,
+      "validated_at_before_utc": "2026-12-06T16:14:53.072512+00:00",
+      "validated_at_after_utc": "2026-12-07T17:09:47.343461+00:00",
+      "cache_status": "downloaded",
+      "network_attempted": true,
+      "http": 200,
+      "conditional_headers": [
+        "If-Modified-Since"
+      ],
+      "downloaded_bytes": 166979,
+      "source_size_before_bytes": 166524,
+      "source_size_after_bytes": 166979,
+      "records_before": 233,
+      "records_after": 234,
+      "normalized_schema_changed": false,
+      "normalized_bytes_changed": true,
+      "source_sha256_before": "c3d0519ca261e2f3902b73ddb598aa3e45703bd12690dc4fbf797f05ee2e56ca",
+      "source_sha256_after": "49ac141cf07e39ef192e8b6d47cc749b146d31d8f5ff2f31398069740d664dd2",
+      "license_terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "license_or_rights_notice_change_observed": false
+    },
+    "energy": {
+      "ttl_seconds": 86400,
+      "age_seconds_at_start": 89699.589,
+      "expired_at_start": true,
+      "validated_at_before_utc": "2026-12-06T16:14:53.071500+00:00",
+      "validated_at_after_utc": "2026-12-07T17:09:47.342117+00:00",
+      "cache_status": "unchanged_hash_200",
+      "network_attempted": true,
+      "http": 200,
+      "conditional_headers": [
+        "If-Modified-Since",
+        "If-None-Match"
+      ],
+      "downloaded_bytes": 16149413,
+      "source_size_before_bytes": 16149413,
+      "source_size_after_bytes": 16149413,
+      "records_before": 194,
+      "records_after": 194,
+      "normalized_schema_changed": false,
+      "normalized_bytes_changed": false,
+      "source_sha256_before": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+      "source_sha256_after": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+      "license_terms_url": "https://ember-energy.org/creative-commons/",
+      "license_or_rights_notice_change_observed": false
+    },
+    "history": {
+      "ttl_seconds": 86400,
+      "age_seconds_at_start": 89699.588,
+      "expired_at_start": true,
+      "validated_at_before_utc": "2026-12-06T16:14:53.072679+00:00",
+      "validated_at_after_utc": "2026-12-07T17:09:47.344284+00:00",
+      "cache_status": "downloaded",
+      "network_attempted": true,
+      "http": 200,
+      "conditional_headers": [
+        "If-Modified-Since",
+        "If-None-Match"
+      ],
+      "downloaded_bytes": 6852210,
+      "source_size_before_bytes": 6852150,
+      "source_size_after_bytes": 6852210,
+      "records_before": 34950,
+      "records_after": 34950,
+      "normalized_schema_changed": false,
+      "normalized_bytes_changed": true,
+      "source_sha256_before": "d461f2f9ba071adf7b12749bd677cb6d59926ef7dd455c0cd4761a4c01c808db",
+      "source_sha256_after": "e337fe42e1af5eab126c31a534796988c4ca2b304d905c4e618ee1f0998e12e5",
+      "license_terms_url": "https://pleiades.stoa.org/help/using-pleiades-data",
+      "license_or_rights_notice_change_observed": false
+    }
+  },
+  "matching_geography_counts": {
+    "airports": {
+      "matched": 3923,
+      "matching_boundary_ids": 167,
+      "unmatched": 301
+    },
+    "energy": {
+      "matched": 164,
+      "matching_boundary_ids": 164,
+      "unmatched": 30
+    }
+  },
+  "network_bytes_total": 35945435,
+  "result": "passed",
+  "operational_notes": [
+    "Natural Earth weekly TTL hit is not a network reachability observation.",
+    "All four eligible conditional requests returned 200; no 304 in this run.",
+    "Ember returned the identical full payload; bytes transferred despite validators, matching prior forced-check behavior.",
+    "USGS rolling count change is routine; OurAirports and Pleiades count unchanged with modest revisions."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "new:unhcr-population",
+  "rank": 14,
+  "dataset_title": "UNHCR Refugee Data Finder Population",
+  "provider": "UNHCR",
+  "independent_provider_family": "UNHCR",
+  "theme": "Миграция",
+  "data": "Страновые агрегаты по происхождению, убежищу и категории",
+  "source_urls": {
+    "official": "https://www.unhcr.org/refugee-statistics/",
+    "api_documentation": "https://api.unhcr.org/docs/refugee-statistics.html"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested data",
+      "url": "https://api.unhcr.org/population/v1/population/?limit=5&page=1&yearFrom=2023&yearTo=2023&coo=SYR",
+      "base_url": "https://api.unhcr.org/population/v1/population/",
+      "parameters": {
+        "limit": "5",
+        "page": "1",
+        "yearFrom": "2023",
+        "yearTo": "2023",
+        "coo": "SYR"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "JSON paginated items",
+    "transport_mime": "application/json",
+    "observed_top_level": [
+      "page",
+      "short-url",
+      "maxPages",
+      "total",
+      "items"
+    ],
+    "observed_fields": [
+      "year",
+      "coo_id",
+      "coo_name",
+      "coo",
+      "coo_iso",
+      "coa_id",
+      "coa_name",
+      "coa",
+      "coa_iso",
+      "refugees",
+      "asylum_seekers",
+      "returned_refugees",
+      "idps",
+      "returned_idps",
+      "stateless",
+      "ooc",
+      "oip",
+      "hst"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Для проверенного публичного чтения не требовалась; production permissions проверить отдельно"
+  },
+  "free_quota": {
+    "provider_rule": "API публичен; запрашивать страницы последовательно с паузой; использовать export для полного ряда. Числовая квота не подтверждена.",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Годовой и mid-year релиз",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Опрос малых страниц с паузой; скачивать documented export для полной серии, сверять каждый релиз.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Глобальный; coverage по году",
+    "temporal": "См. дата, release или период запроса; полный диапазон не утверждается.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 361,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 1,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 4.0 с дополнительными условиями UNHCR и исключениями",
+    "terms_url": "https://www.unhcr.org/terms-use-datasets",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "UNHCR; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Не смешивать беженцев с миграционным потоком; не сохранять микроданные."
+  },
+  "keys": {
+    "provider_dataset_key": "unhcr-population",
+    "entity_or_observation_key": "year+coo+coa+population type+vintage"
+  },
+  "normalization": "Различать host/origin/asylum и тип лица; хранить missing/withheld, не публиковать малые группы.",
+  "limitations": [
+    "Не смешивать беженцев с миграционным потоком; не сохранять микроданные.",
+    "Не смешивать беженцев с миграционным потоком; не сохранять микроданные.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://api.unhcr.org/population/v1/population/?limit=5&page=1&yearFrom=2023&yearTo=2023&coo=SYR",
+    "checked_at_utc": "2026-12-06T15:56:18.661289+00:00",
+    "http": 200,
+    "observed_bytes": 361,
+    "content_type": "application/json",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "data",
+    "success": true,
+    "response_top_level": [
+      "page",
+      "short-url",
+      "maxPages",
+      "total",
+      "items"
+    ],
+    "item_fields": [
+      "year",
+      "coo_id",
+      "coo_name",
+      "coo",
+      "coo_iso",
+      "coa_id",
+      "coa_name",
+      "coa",
+      "coa_iso",
+      "refugees",
+      "asylum_seekers",
+      "returned_refugees",
+      "idps",
+      "returned_idps",
+      "stateless",
+      "ooc",
+      "oip",
+      "hst"
+    ],
+    "records_or_count": 1
+  },
+  "publisher_group": "UNHCR"
+}

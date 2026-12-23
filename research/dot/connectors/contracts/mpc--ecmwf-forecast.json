@@ -1,0 +1,145 @@
+{
+  "id": "mpc:ecmwf-forecast",
+  "rank": 69,
+  "dataset_title": "ECMWF Open Data (real-time)",
+  "provider": "Microsoft Planetary Computer / STAC",
+  "independent_provider_family": "Microsoft Planetary Computer / STAC",
+  "theme": "Спутники, климат и география",
+  "data": "The [ECMWF catalog of real-time products](https://www.ecmwf.int/en/forecasts/datasets/catalogue-ecmwf-real-time-products) offers real-time meterological and oceanographic productions from the ECMWF forecast system. Users should consult the [ECMWF Forecast User Guide](https://confluence.ecmwf.int/display/FUG/1+Introduction) for detailed information on each of the products. ## Overview of products The following diagram shows the publishing schedule of the various products. The vertical axis shows the various products, defined below, which are grouped by combinations of `stream`, `forecast type`, and `reference time`. The horizontal axis shows *forecast times* in 3-hour intervals out from the…",
+  "source_urls": {
+    "official": "https://planetarycomputer.microsoft.com/dataset/ecmwf-forecast",
+    "api_documentation": "https://planetarycomputer.microsoft.com/docs/concepts/sas/"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested stac-items",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/ecmwf-forecast/items?limit=1",
+      "base_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/ecmwf-forecast/items",
+      "parameters": {
+        "limit": "1"
+      },
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "STAC ItemCollection JSON/GeoJSON, assets описаны в ответе",
+    "transport_mime": "application/geo+json; charset=utf-8",
+    "observed_top_level": [
+      "type",
+      "links",
+      "features",
+      "numberReturned"
+    ],
+    "observed_fields": [
+      "id",
+      "bbox",
+      "type",
+      "links",
+      "assets",
+      "_msft:ts",
+      "geometry",
+      "_msft:etag",
+      "collection",
+      "properties",
+      "stac_extensions",
+      "stac_version"
+    ],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Каталог без аккаунта; SAS signing в рамках условий"
+  },
+  "free_quota": {
+    "provider_rule": "Данные каталога бесплатно; подписанные SAS URL с истечением; вычисления и хостинг отдельно",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "По коллекции; диапазон STAC [[None, None]]",
+    "proposed_cache_ttl_seconds": 21600,
+    "incremental_strategy": "Ограничивать коллекцию, AOI, datetime; следовать next; сохранять Item ID и версию; не хранить SAS URL.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "STAC bbox [[-180, 90, 180, -90]]",
+    "temporal": "{\"spatial\": {\"bbox\": [[-180, 90, 180, -90]]}, \"temporal\": {\"interval\": [[null, null]]}}",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 2561,
+    "content_range": null,
+    "file_total_bytes_if_disclosed": null,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": 1,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC-BY-4.0",
+    "terms_url": "https://planetarycomputer.microsoft.com/docs/concepts/data-catalog/",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "review_or_scope_before_publish",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Microsoft Planetary Computer / STAC; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "Сверять лицензию конкретного актива и условия хранения; STAC Item не доказывает чтение файла."
+  },
+  "keys": {
+    "provider_dataset_key": "ecmwf-forecast",
+    "entity_or_observation_key": "collection+item_id+asset_key+version"
+  },
+  "normalization": "Сохранять STAC proj, bbox, datetime, bands; отличать облачность, степень обработки, классификацию и no-data.",
+  "limitations": [
+    "Лицензия STAC на уровне коллекции; сверять исключения ассетов и атрибуцию",
+    "Не сохранять SAS-токены; использовать STAC -> COG -> собственные тайлы.",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": true,
+    "mvp_candidate": false
+  },
+  "verification": {
+    "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/ecmwf-forecast/items?limit=1",
+    "checked_at_utc": "2026-12-06T15:54:58.457542+00:00",
+    "http": 200,
+    "observed_bytes": 2561,
+    "content_type": "application/geo+json; charset=utf-8",
+    "content_range": null,
+    "etag": null,
+    "last_modified": null,
+    "rate_limit": null,
+    "kind": "stac-items",
+    "success": true,
+    "response_top_level": [
+      "type",
+      "links",
+      "features",
+      "numberReturned"
+    ],
+    "item_fields": [
+      "id",
+      "bbox",
+      "type",
+      "links",
+      "assets",
+      "_msft:ts",
+      "geometry",
+      "_msft:etag",
+      "collection",
+      "properties",
+      "stac_extensions",
+      "stac_version"
+    ],
+    "asset_keys": [
+      "data",
+      "index"
+    ],
+    "observed_item_id": "ecmwf-2026-12-06T00-wave-fc-360h-0.25",
+    "records_or_count": 1
+  },
+  "publisher_group": "Microsoft Planetary Computer / STAC"
+}

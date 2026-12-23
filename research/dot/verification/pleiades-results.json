@@ -1,0 +1,176 @@
+{
+  "changes": "Field projection with original credit names, time bounds/attestations per resource and null/uncertainty; no modern country.",
+  "citation_guidance_url": "https://pleiades.stoa.org/help/how-to-cite-pleiades",
+  "data_model_url": "https://pleiades.stoa.org/help/pleiades-data-model",
+  "decoded_json_bytes": 265847,
+  "elapsed_seconds": 10.674,
+  "full_archive_retrieved": false,
+  "http_calls": 6,
+  "license_evidence_url": "https://raw.githubusercontent.com/isawnyu/pleiades.datasets/b6a6790f71c45e4a4ef60fce296c506f28f458bf/LICENSE",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "max_expanded_record_bytes": 8388608,
+  "max_http_record_bytes": 2097152,
+  "official_full_release": {
+    "archive_provider_size": "286.6 MB",
+    "doi": "https://doi.org/10.5281/zenodo.15540082",
+    "provider_md5": "ad339c92c6b895f0eb9a52228da498c4",
+    "reason": "over bounded pilot scope; explicit ID reads met validation use case",
+    "retrieved": false
+  },
+  "offline_projection_replay": {
+    "elapsed_seconds": 0.06533,
+    "exit_code": 0,
+    "max_rss_kib": 14380,
+    "mode": "offline replay of six earlier measured gzip response bodies, not live transport or whole archive"
+  },
+  "out_normalized_bytes": 73866,
+  "out_normalized_sha256": "b8fbbfcbb2507d6d9ff1c4db51205814b71817f4c4386702ff71313feb44a40d",
+  "records": [
+    {
+      "canonical_uri": "https://pleiades.stoa.org/places/423025",
+      "credits_without_display_name": 23,
+      "decoded_json_bytes": 152547,
+      "http_content_encoding": "gzip",
+      "id": "423025",
+      "json_sha256": "161eba49039c91fa0f3ef21caed4b627e464f78891ac9290878e9d45c8dee01b",
+      "place_contributor_count": 12,
+      "place_creator_count": 2,
+      "repr_point_status": "present_not_exact",
+      "resource_counts": {
+        "connections": 25,
+        "locations": 0,
+        "names": 7
+      },
+      "resource_credit_roles": 40,
+      "scoped_attestations": 15,
+      "source_location_geometry_types": [],
+      "url": "https://raw.githubusercontent.com/isawnyu/pleiades.datasets/b6a6790f71c45e4a4ef60fce296c506f28f458bf/data/json/4/2/3/0/423025.json",
+      "wire_body_bytes": 17203,
+      "wire_sha256": "92fa391fd65cbbad69b136a9acdb16849437764754b717f6bda35371bd7f49b1"
+    },
+    {
+      "canonical_uri": "https://pleiades.stoa.org/places/579885",
+      "credits_without_display_name": 0,
+      "decoded_json_bytes": 62919,
+      "http_content_encoding": "gzip",
+      "id": "579885",
+      "json_sha256": "002af0c2689d602b0e3fc4660dcd525c2f1a30db91b827e4850f305d106d3a9c",
+      "place_contributor_count": 16,
+      "place_creator_count": 1,
+      "repr_point_status": "present_not_exact",
+      "resource_counts": {
+        "connections": 1,
+        "locations": 0,
+        "names": 5
+      },
+      "resource_credit_roles": 13,
+      "scoped_attestations": 11,
+      "source_location_geometry_types": [],
+      "url": "https://raw.githubusercontent.com/isawnyu/pleiades.datasets/b6a6790f71c45e4a4ef60fce296c506f28f458bf/data/json/5/7/9/8/579885.json",
+      "wire_body_bytes": 9113,
+      "wire_sha256": "d55e246bbe6205b16aa9ed1b58aa7d26d5d0e370d9231762ce30f2cb462e9564"
+    },
+    {
+      "canonical_uri": "https://pleiades.stoa.org/places/118731",
+      "credits_without_display_name": 0,
+      "decoded_json_bytes": 15800,
+      "http_content_encoding": "gzip",
+      "id": "118731",
+      "json_sha256": "ee94b602f5ecef981457ff5aedb7e0046accb58dd850d75db2df2054fc20fcff",
+      "place_contributor_count": 8,
+      "place_creator_count": 1,
+      "repr_point_status": "present_not_exact",
+      "resource_counts": {
+        "connections": 0,
+        "locations": 1,
+        "names": 1
+      },
+      "resource_credit_roles": 2,
+      "scoped_attestations": 2,
+      "source_location_geometry_types": [
+        "Point"
+      ],
+      "url": "https://raw.githubusercontent.com/isawnyu/pleiades.datasets/b6a6790f71c45e4a4ef60fce296c506f28f458bf/data/json/1/1/8/7/118731.json",
+      "wire_body_bytes": 3318,
+      "wire_sha256": "0f03444ab1bf09b22452ec4f066482a5b9785d7e2c5fca13be1224234d2ae7ad"
+    },
+    {
+      "canonical_uri": "https://pleiades.stoa.org/places/594964",
+      "credits_without_display_name": 0,
+      "decoded_json_bytes": 11395,
+      "http_content_encoding": "gzip",
+      "id": "594964",
+      "json_sha256": "a4020717c4f0aef20045111f114cdd216f9d2bca29e9d73b863d6e759648cf34",
+      "place_contributor_count": 3,
+      "place_creator_count": 2,
+      "repr_point_status": "present_not_exact",
+      "resource_counts": {
+        "connections": 1,
+        "locations": 0,
+        "names": 1
+      },
+      "resource_credit_roles": 7,
+      "scoped_attestations": 4,
+      "source_location_geometry_types": [],
+      "url": "https://raw.githubusercontent.com/isawnyu/pleiades.datasets/b6a6790f71c45e4a4ef60fce296c506f28f458bf/data/json/5/9/4/9/594964.json",
+      "wire_body_bytes": 2215,
+      "wire_sha256": "ffcd57c60dfe43b57e7114bac18a93ce201bf16b3f846aba3f26769edd9dad4a"
+    },
+    {
+      "canonical_uri": "https://pleiades.stoa.org/places/329215",
+      "credits_without_display_name": 0,
+      "decoded_json_bytes": 10586,
+      "http_content_encoding": "gzip",
+      "id": "329215",
+      "json_sha256": "1548374351d3fe55d4e21b5b3d4d86a4273f4d85515e9e8aa8eb65f249eb0f28",
+      "place_contributor_count": 4,
+      "place_creator_count": 1,
+      "repr_point_status": "null",
+      "resource_counts": {
+        "connections": 0,
+        "locations": 1,
+        "names": 1
+      },
+      "resource_credit_roles": 10,
+      "scoped_attestations": 4,
+      "source_location_geometry_types": [
+        "null"
+      ],
+      "url": "https://raw.githubusercontent.com/isawnyu/pleiades.datasets/b6a6790f71c45e4a4ef60fce296c506f28f458bf/data/json/3/2/9/2/329215.json",
+      "wire_body_bytes": 1779,
+      "wire_sha256": "af637e1700640cae9ffb6b79f764d9fd312cbd9bce9f25a7eb9385fa796c09ac"
+    },
+    {
+      "canonical_uri": "https://pleiades.stoa.org/places/930193",
+      "credits_without_display_name": 0,
+      "decoded_json_bytes": 12600,
+      "http_content_encoding": "gzip",
+      "id": "930193",
+      "json_sha256": "fdff0f863b7d3e58f74f1146303e91d2c63ef77d1994d1ce2f16875c9d2d71a2",
+      "place_contributor_count": 5,
+      "place_creator_count": 3,
+      "repr_point_status": "null",
+      "resource_counts": {
+        "connections": 0,
+        "locations": 1,
+        "names": 1
+      },
+      "resource_credit_roles": 14,
+      "scoped_attestations": 2,
+      "source_location_geometry_types": [
+        "null"
+      ],
+      "url": "https://raw.githubusercontent.com/isawnyu/pleiades.datasets/b6a6790f71c45e4a4ef60fce296c506f28f458bf/data/json/9/3/0/1/930193.json",
+      "wire_body_bytes": 2245,
+      "wire_sha256": "f9ab220a6060bf2044729ce031cd9b320373443c6ceadb91eb27e460a3aa23bb"
+    }
+  ],
+  "release_commit": "b6a6790f71c45e4a4ef60fce296c506f28f458bf",
+  "release_tag": "v4.1",
+  "release_version_doi": "https://doi.org/10.5281/zenodo.15540082",
+  "representative_points_url": "https://pleiades.stoa.org/help/representative-points",
+  "retrieved_at_utc": "2026-12-06T16:32:08.746277+00:00",
+  "rollout_gate": "Resolve credits without named author and preserve publisher record-level notice; no blanket public deployment approved.",
+  "run_kind": "live bounded explicit ID selection; not a regional census",
+  "wire_body_bytes": 35873
+}

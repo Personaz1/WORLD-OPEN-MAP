@@ -1,0 +1,100 @@
+{
+  "id": "core:pleiades-ancient-places",
+  "rank": 12,
+  "dataset_title": "Pleiades ancient places",
+  "provider": "Pleiades ancient places",
+  "independent_provider_family": "Pleiades ancient places",
+  "theme": "История",
+  "data": "Античные топонимы, связи, координаты",
+  "source_urls": {
+    "official": "https://pleiades.stoa.org/",
+    "api_documentation": "https://pleiades.stoa.org/downloads"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "role": "tested file-signature",
+      "url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+      "base_url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+      "parameters": {},
+      "profile": "bounded sample; parameters identify tested scope; use official documentation for full options"
+    }
+  ],
+  "formats": {
+    "contract": "GZIP CSV dump",
+    "transport_mime": "application/x-gzip",
+    "observed_top_level": null,
+    "observed_fields": [],
+    "observed_dimensions": []
+  },
+  "authentication": {
+    "required_for_probe": false,
+    "production": "Нет"
+  },
+  "free_quota": {
+    "provider_rule": "Публичный dump",
+    "observed_header": null,
+    "allow_paid_fallback": false
+  },
+  "refresh": {
+    "published_cadence": "Версии выгрузок, редакционные правки",
+    "proposed_cache_ttl_seconds": 86400,
+    "incremental_strategy": "Загрузить GZIP по version/date или хэшу; история проверяется по provenance.",
+    "on_failure": "serve last verified snapshot with stale flag; exponential backoff; honor Retry-After"
+  },
+  "coverage": {
+    "geography": "Древний мир; особенно Средиземноморье и соседние регионы",
+    "temporal": "Античность и периоды по карточке места; единой левой/правой даты нет.",
+    "source_scope_only": true
+  },
+  "volume": {
+    "probe_bytes": 65536,
+    "content_range": "bytes 0-65535/6852150",
+    "file_total_bytes_if_disclosed": 6852150,
+    "provider_dataset_rows": null,
+    "provider_size_label": null,
+    "upstream_count_if_returned": null,
+    "note": "Наблюдаемые байты относятся к пробе, числовой результат API может быть count индекса; не оценка полного объёма."
+  },
+  "licensing_and_redistribution": {
+    "claimed_license": "CC BY 3.0; сохранить атрибуцию и provenance",
+    "terms_url": "https://pleiades.stoa.org/help/using-pleiades-data",
+    "evidence_level": "publisher terms/metadata; no legal warranty",
+    "public_display": "eligible_with_attribution_and_license_checks",
+    "raw_redistribution": "hold unless explicit scope and exception review",
+    "fixture_policy": "only a whitelisted minimal non-sensitive projection plus attribution from verified permissible source",
+    "attribution": "Pleiades ancient places; указывать название, идентификатор, версию, URL и требования издателя",
+    "release_gate": "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования."
+  },
+  "keys": {
+    "provider_dataset_key": "core:pleiades-ancient-places",
+    "entity_or_observation_key": "Pleiades identifier + source version"
+  },
+  "normalization": "EDTF/период/точность; исторический топоним не является полигоном политии.",
+  "limitations": [
+    "См. лицензию и условия. Бесплатный доступ не даёт автоматически права зеркалирования.",
+    "Точки и интервалы времени с атрибуцией; неоднозначные даты сохранять",
+    "Непустой ответ не подтверждает полноту, бессрочный доступ или SLA."
+  ],
+  "infra": {
+    "pipeline": "server-side allowlisted ingest; no API keys in frontend",
+    "no_paid_api": true,
+    "controlled_by_commercial_host": false,
+    "mvp_candidate": true
+  },
+  "verification": {
+    "url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+    "checked_at_utc": "2026-12-06T15:54:44.105136+00:00",
+    "http": 206,
+    "observed_bytes": 65536,
+    "content_type": "application/x-gzip",
+    "content_range": "bytes 0-65535/6852150",
+    "etag": "\"688e36-661f5ffee941f\"",
+    "last_modified": "Sun, 06 Dec 2026 12:10:48 GMT",
+    "rate_limit": null,
+    "kind": "file-signature",
+    "success": true,
+    "signature": "gzip"
+  },
+  "publisher_group": "Pleiades ancient places"
+}
