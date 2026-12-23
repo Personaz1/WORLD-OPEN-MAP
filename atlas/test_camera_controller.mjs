@@ -1,11 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createCameraController} from './camera-controller.mjs';
-function fixture(createGlobe){
+function fixture(createGlobe,allowGlobe){
   const flatCanvas={hidden:false},globeCanvas=new EventTarget(),mode=new EventTarget(),status={textContent:''};
   mode.options=[{value:'flat',disabled:false},{value:'globe',disabled:false}];mode.value='flat';
   let globe=null,draws=0;
-  const controller=createCameraController({flatCanvas,globeCanvas,mode,status,createGlobe,onGlobe:g=>{globe=g;},redraw:()=>draws++});
+  const controller=createCameraController({flatCanvas,globeCanvas,mode,status,createGlobe,allowGlobe,onGlobe:g=>{globe=g;},redraw:()=>draws++});
   return {flatCanvas,globeCanvas,mode,status,controller,get globe(){return globe;},get draws(){return draws;}};
 }
 const candidate=()=>({scheduled:0,stopped:0,schedule(){this.scheduled++;},stop(){this.stopped++;}});
@@ -28,4 +28,15 @@ test('loss during asynchronous initialization discards late renderer',async()=>{
 test('shutdown exception cannot block flat fallback',async()=>{
   const g={schedule(){},stop(){throw Error('lost renderer');}},f=fixture(async()=>g);await f.controller.init();
   f.globeCanvas.dispatchEvent(new Event('webglcontextlost'));assert.equal(f.globe,null);assert.equal(f.flatCanvas.hidden,false);assert.equal(f.globeCanvas.hidden,true);
+});
+
+test('unsupported thematic mode forces visible flat map and restores globe option on exit',async()=>{
+ let allowed=true;const g=candidate(),f=fixture(async()=>g,()=>allowed);await f.controller.init();
+ allowed=false;f.controller.sync();assert.equal(f.mode.value,'flat');assert.equal(f.flatCanvas.hidden,false);assert.equal(f.globeCanvas.hidden,true);assert.equal(f.mode.options[1].disabled,true);
+ f.mode.value='globe';f.controller.sync();assert.equal(f.mode.value,'flat');
+ allowed=true;f.controller.sync();assert.equal(f.mode.options[1].disabled,false);assert.equal(f.mode.value,'flat');
+ f.mode.value='globe';f.controller.sync();assert.equal(f.flatCanvas.hidden,true);
+});
+test('unsupported mode during initialization stays flat',async()=>{
+ const f=fixture(async()=>candidate(),()=>false);await f.controller.init();assert.equal(f.mode.value,'flat');assert.equal(f.globeCanvas.hidden,true);
 });

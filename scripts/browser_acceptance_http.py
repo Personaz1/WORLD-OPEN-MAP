@@ -47,6 +47,26 @@ def run(root, chrome):
                 assert spain.count() == 1
                 page.select_option('#territoryPicker',spain.get_attribute('value'))
                 assert page.locator('#countryName').inner_text() == 'Spain'
+                # Native advisor panel reuses current map context and admitted data.
+                page.locator('[data-dossier-tab=advisors]').click()
+                assert page.locator('#advisorPanel').is_visible()
+                assert 'Spain · 2025' == page.locator('#advisorContext').inner_text()
+                assert '49,355,143' in page.locator('[data-metric=population] strong').inner_text()
+                assert page.locator('#advisorCards article').count() == 4
+                page.locator('[data-metric=population] summary').click()
+                assert page.locator('[data-metric=population] details').get_attribute('open') is not None
+                page.select_option('#advisorRole','energy')
+                assert '288.315 TWh' in page.locator('[data-metric=generation] strong').inner_text()
+                choose_year('#worldYear',1960)
+                assert page.locator('#advisorContext').inner_text() == 'Spain · 1960'
+                assert page.locator('[data-metric=generation] strong').inner_text() == 'Unavailable'
+                page.select_option('#advisorRole','compute')
+                assert page.locator('#advisorCards article').count() == 0
+                assert 'No throughput estimate inferred' in page.locator('#advisorStatus').inner_text()
+                choose_year('#worldYear',2025)
+                page.select_option('#advisorRole','chief')
+                page.locator('[data-dossier-tab=population]').click()
+                print('ADVISORS: native selection, calendar, evidence and missingness verified', flush=True)
                 page.locator('#previousYear').click()
                 assert page.locator('#worldYear').input_value() == '2024'
                 page.locator('[data-world-mode=economy]').click()
@@ -322,7 +342,8 @@ def run(root, chrome):
                 page.wait_for_function("document.querySelector('#cameraStatus').textContent.includes('context lost')", timeout=10000)
                 assert page.locator('#canvas').is_visible()
                 assert canvas.is_hidden()
-                assert page.locator('#cameraMode option[value=globe]').is_disabled()
+                assert page.locator('#cameraMode option[value=globe]').evaluate('(option) => option.disabled === true')
+                assert page.locator('#cameraMode').input_value() == 'flat'
                 assert page.locator('#countryName').inner_text() == 'Spain'
                 assert page.locator('#layer').input_value() == 'real-gdp'
                 assert page.locator('#worldYear').input_value() == '1960'

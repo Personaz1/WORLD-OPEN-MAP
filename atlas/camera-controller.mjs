@@ -1,11 +1,14 @@
 // Camera lifecycle is independent from map data and selection state.
-export function createCameraController({flatCanvas,globeCanvas,mode,status,redraw,onGlobe,createGlobe}) {
+export function createCameraController({flatCanvas,globeCanvas,mode,status,redraw,onGlobe,createGlobe,allowGlobe=()=>true}) {
   const option=[...mode.options].find(o=>o.value==='globe');
   if(!option)throw Error('Missing globe camera option');
   let view=null,unavailable=false,started=false;
   option.disabled=true;mode.value='flat';flatCanvas.hidden=false;globeCanvas.hidden=true;
   function sync(){
-    const enabled=!!view&&mode.value==='globe';
+    const permitted=!!view&&allowGlobe();
+    option.disabled=!permitted;
+    if(!permitted)mode.value='flat';
+    const enabled=permitted&&mode.value==='globe';
     flatCanvas.hidden=enabled;globeCanvas.hidden=!enabled;
     redraw();if(enabled&&view)view.schedule();
   }
@@ -31,5 +34,5 @@ export function createCameraController({flatCanvas,globeCanvas,mode,status,redra
     view=candidate;onGlobe(view);option.disabled=false;mode.value='globe';
     status.textContent='Local WebGL · drag to rotate';sync();return true;
   }
-  return {init};
+  return {init,sync};
 }
