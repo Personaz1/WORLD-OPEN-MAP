@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 # No directory listing, wildcard directory rules, or arbitrary local file reads.
-ATLAS = '''agents.html agents.mjs agents.css evidence.html evidence.mjs evidence.css index.html atlas.js presentation.css presentation.mjs connected-world.mjs world-story.mjs decision-journal.mjs council.mjs simulation.mjs transition.mjs connected-ui.mjs cesium-world.mjs regional-story.mjs city-view.mjs live-earth.mjs water-reference.mjs freshwater.mjs food.mjs food-balance.mjs world-layers.mjs development.mjs world-meaning.mjs energy-metabolism.mjs sector-energy.mjs carrier-energy.mjs material-flow.mjs industry.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
+ATLAS = '''chat.html chat.mjs agents.html agents.mjs agents.css evidence.html evidence.mjs evidence.css index.html atlas.js presentation.css presentation.mjs connected-world.mjs world-story.mjs decision-journal.mjs council.mjs simulation.mjs transition.mjs connected-ui.mjs cesium-world.mjs regional-story.mjs city-view.mjs live-earth.mjs water-reference.mjs freshwater.mjs food.mjs food-balance.mjs world-layers.mjs development.mjs world-meaning.mjs energy-metabolism.mjs sector-energy.mjs carrier-energy.mjs material-flow.mjs industry.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
 compute-ui.mjs compute.html compute.mjs demography-ui.mjs demography.html
 demography.mjs energy-model.mjs energy-ui.mjs energy.html flow-sample.mjs
 globe-geo.mjs globe.mjs grid-balance.mjs linked-scenario.mjs rolling-backtest.mjs
@@ -49,9 +49,13 @@ def preflight(root):
     return root
 
 
-def handler(root, advisor=None, series=None, council=None, automation=None):
+def handler(root, advisor=None, series=None, council=None, automation=None, chat=None):
     class AtlasHandler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.path == '/api/council-chat':
+                if self.advisor_origin(False):
+                    self.advisor_json(200 if chat else 503, chat.history() if chat else {})
+                return
             if self.path.startswith('/api/agents/automation?'):
                 if not self.advisor_origin(False):
                     return
@@ -132,14 +136,15 @@ def handler(root, advisor=None, series=None, council=None, automation=None):
             return True
 
         def do_POST(self):
+            chat_request = self.path == '/api/council-chat'
             control = self.path == '/api/agents/automation'
             agent_request = control or self.path == '/api/agents'
-            if not agent_request and self.path != '/api/advisor/ask':
+            if not chat_request and not agent_request and self.path != '/api/advisor/ask':
                 self.send_error(501)
                 return
             if not self.advisor_origin(True):
                 return
-            if (council if agent_request else advisor) is None:
+            if (chat if chat_request else council if agent_request else advisor) is None:
                 self.advisor_json(503, {'error': 'advisor_disabled'})
                 return
             lengths = self.headers.get_all('Content-Length') or []
@@ -160,7 +165,9 @@ def handler(root, advisor=None, series=None, council=None, automation=None):
                 self.advisor_json(400, {'error': 'invalid_request'})
                 return
             try:
-                if control:
+                if chat_request:
+                    status, result = 200, chat.send(data)
+                elif control:
                     if automation is None:
                         self.advisor_json(503, {'error': 'automation_disabled'})
                         return
@@ -257,7 +264,7 @@ def main():
         print(f'Evidence unavailable: {exc}', file=sys.stderr)
         series = None
     from country_agents import Council
-    council = automation = None
+    council = automation = chat = None
     if series:
         state = root / '.civilization'
         state.mkdir(mode=0o700, exist_ok=True)
@@ -268,8 +275,12 @@ def main():
         from council_worker import Automation
         automation = Automation(council, args.autonomous)
         council.meter = automation.clients
+        from council_chat import CouncilChat
+        chat = CouncilChat(council, automation)
 
-    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root, advisor, series, council, automation)) as server:
+    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root, advisor, series, council, automation, chat)) as server:
+        if chat:
+            chat.start()
         if automation:
             automation.start()
         agents_url = f'http://127.0.0.1:{server.server_port}/atlas/agents.html'

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Общий чат · Civilization OS</title><link rel="stylesheet" href="evidence.css">
+<style>
+body{background:#edf2f7}.chat{max-width:950px;margin:auto;height:calc(100dvh - 66px);display:flex;flex-direction:column;padding:16px;gap:12px}
+h1{font-size:26px}header .bar{max-width:950px}.intro{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#messages{flex:1;overflow:auto;background:white;border:1px solid #d5dfe6;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;background:#eef5f7;border-radius:12px;padding:12px 16px;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg b{display:block;color:#006d71;font-size:13px;margin-bottom:4px}.msg.owner{align-self:flex-end;background:#d9eeeb}
+form{display:flex;flex-direction:column;background:white;border:1px solid #d5dfe6;border-radius:12px;padding:12px;gap:8px}
+textarea{font:inherit;resize:vertical;min-height:64px;border:1px solid #ccd7e2;border-radius:8px;padding:10px}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls select{width:auto;margin:0;max-width:65%;min-height:36px}.controls button{margin-left:auto}
+#status{padding:0;font-size:13px;color:#52667c}.primary{background:#096a67}
+</style><script type="module" src="chat.mjs"></script></head>
+<body><header><div class="wrap bar"><div class="brand">Civilization <b>OS</b></div><a href="agents.html">Советники</a><a href="./">Карта ↗</a></div></header>
+<main class="chat"><div class="intro"><div><h1>Общий чат совета</h1><p>Обращайтесь к одному советнику или ко всем.</p></div></div>
+<div id="messages" role="log" aria-live="polite"></div><div id="status" role="status">Подключение…</div>
+<form id="send"><textarea id="text" maxlength="2000" required placeholder="Напишите вопрос советникам…" aria-label="Сообщение"></textarea>
+<div class="controls"><label for="target">Кому</label><select id="target"><option value="all">Всем 227 советникам</option></select>
+<button class="primary" id="submit" disabled>Отправить</button></div></form></main></body></html>
