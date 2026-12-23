@@ -48,6 +48,8 @@ async function init(){
   $('target').options[0].textContent='Всем '+Object.keys(names).length+' советникам';
   for(const code of Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b],'ru')))
     $('target').add(new Option(names[code]+' · '+code,code));
+  const preset = new URLSearchParams(location.search).get('target');
+  if (preset && $('target').querySelector(`option[value="${preset}"]`)) $('target').value = preset;
   await refresh();
   setInterval(()=>{if(!document.hidden)refresh();},5000);
 }
