@@ -31,4 +31,44 @@
 <section data-dossier-panel="evidence"><p><a id="openEvidence" href="evidence.html">Compare annual evidence ↗</a></p><h2>Imported pilot dossier · 2024</h2><div id="dossier"></div><small id="scope">No territory selected.</small><div class="scenario" id="scenarioPanel" hidden><h2>What-if sandbox</h2><label>Generation change <output id="supplyLabel">0%</output><input id="supply" type="range" min="-50" max="100" step="5" value="0"></label><label>Population change <output id="populationLabel">0%</output><input id="population" type="range" min="-50" max="100" step="5" value="0"></label><div id="scenarioResult"></div><small>Hypothetical arithmetic only; not a forecast of demand, policy or economic effects.</small></div></section><section data-dossier-panel="population"><h2>Historical population</h2><p id="populationDossier" class="muted" aria-live="polite">Checking archive…</p><p><a data-workspace-tool="demography.html" href="demography.html">Population Intelligence · full series</a></p></section><section data-dossier-panel="economy"><h2>Historical nominal GDP</h2><p id="gdpDossier" class="muted" aria-live="polite">Checking archive…</p><p><a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD" target="_blank" rel="noopener noreferrer">WDI source and definition</a></p><small>Market exchange rates and inflation affect this indicator. No real-growth inference.</small></section><section data-dossier-panel="economy"><h2>Historical real GDP</h2><p id="realGdpDossier" class="muted" aria-live="polite">Checking direct WDI archive…</p><p><a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD" target="_blank" rel="noopener noreferrer">WDI source and definition</a></p><small>Constant 2015 US dollars; annual change uses consecutive observations from the same source vintage. Not PPP or welfare.</small></section><section data-dossier-panel="energy"><h2>Historical electricity</h2><p id="electricityDossier" class="muted" aria-live="polite">Checking Ember archive…</p><div id="electricityMix"></div><p><a href="https://ember-energy.org/data/yearly-electricity-data/" target="_blank" rel="noopener noreferrer">Ember source and methodology</a></p><small>Publisher annual demand, not final end-use consumption. Net imports are signed. Mix categories are not added to reported totals. Capacity is a publisher stock measure; no capacity factor inferred. Carbon intensity is the published generation measure. Missing is not zero.</small></section><section data-dossier-panel="trade"><h2>Historical international trade</h2><p id="tradeDossier" class="muted" aria-live="polite">Checking WDI archive…</p><div id="tradeValues"></div><p><a href="https://data.worldbank.org/indicator/NE.EXP.GNFS.CD" target="_blank" rel="noopener noreferrer">WDI exports</a> · <a href="https://data.worldbank.org/indicator/NE.IMP.GNFS.CD" target="_blank" rel="noopener noreferrer">WDI imports</a></p><small>Goods and services, current USD. Balance is exports minus imports, not current account. No bilateral routes inferred.</small></section><section data-dossier-panel="compute"><h2>Compute intelligence · national series</h2><p id="computeDossier" class="muted" aria-live="polite">Checking pinned national samples…</p><p><a data-workspace-tool="compute.html" href="compute.html">Historical series and source credits</a></p><small>Separate publisher scopes and years; not computing throughput or a measure of the selected polygon.</small></section><section data-dossier-panel="evidence"><h2>Object inspector</h2><pre id="detail">Select a map feature.</pre></section></aside></main>
 <footer id="source">Private research build. Data is read locally; no upstream requests or public distribution authorized.</footer>
 <dialog id="worldCouncil" aria-labelledby="councilTitle"><div class="council-head"><div><small>CIVILIZATION OS / DEVELOPMENT COUNCIL</small><h2 id="councilTitle">Choose the next decision</h2><strong id="councilTerritory"></strong></div><button id="councilClose" type="button" aria-label="Close council">Close</button></div><div class="council-missions"><button type="button" data-council-mission="energy">Energy transition</button><button type="button" data-council-mission="food">Food &amp; livestock</button><button type="button" data-council-mission="trade">Trade resilience</button></div><div id="councilContent"></div><div class="council-footer"><div><small>Launching replaces other active experiments. Observed data stay unchanged.</small><small id="councilLast"></small></div><button id="councilApply" type="button" disabled>Show on world</button></div></dialog><dialog id="worldJournal" aria-labelledby="journalTitle"><div class="council-head"><div><small>CIVILIZATION OS / EXPERIMENT HISTORY</small><h2 id="journalTitle">Decision journal</h2><strong>Compare · revisit · replay</strong></div><button id="journalClose" type="button">Close</button></div><div id="journalContent"></div><div class="council-footer"><div><small id="journalStorage"></small><small id="journalMessage" role="status"></small></div><button id="journalClear" type="button">Clear journal</button></div></dialog><script type="module" src="atlas.js"></script>
-</html>
+
+<style>
+#detail{display:none!important}
+#quick{position:fixed;right:16px;bottom:16px;width:260px;z-index:9999;background:#101f2a;border:1px solid #2b4654;border-radius:10px;padding:12px;font:14px/1.4 system-ui,sans-serif;color:#dce7e9}
+#quick input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid #2b4654;background:#0b1820;color:#dce7e9;font:inherit}
+#quick ul{list-style:none;margin:6px 0 0;padding:0}
+#quick li{padding:6px 8px;border-radius:6px;cursor:pointer}
+#quick li:hover{background:#16283a}
+#quick .card{margin-top:8px}
+#quick a{color:#e4c589}
+</style>
+<div id="quick">
+  <input id="qq" type="search" placeholder="Search country…" autocomplete="off">
+  <ul id="qr"></ul>
+  <div id="qc" class="card" hidden><span id="qcn"></span> · <a id="qch" href="#">Chat with advisor</a></div>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('qq'), qr=document.getElementById('qr'), qc=document.getElementById('qc'),
+      qcn=document.getElementById('qcn'), qch=document.getElementById('qch'), agents={};
+  q.addEventListener('input', function(){
+    var term=q.value.trim().toLowerCase(); qr.innerHTML='';
+    if(!term){qc.hidden=true;return;}
+    var hits=Object.entries(agents).filter(function(e){return e[1].toLowerCase().indexOf(term)>=0 || e[0].toLowerCase()===term;})
+      .sort(function(a,b){return a[1].localeCompare(b[1]);}).slice(0,10);
+    hits.forEach(function(h){
+      var li=document.createElement('li');
+      li.textContent=h[1]+' · '+h[0];
+      li.addEventListener('click', function(){
+        qcn.textContent=h[1]+' · '+h[0];
+        qch.href='/atlas/chat.html?target='+encodeURIComponent(h[0]);
+        qc.hidden=false; qr.innerHTML=''; q.value=h[1]+' · '+h[0];
+      });
+      qr.appendChild(li);
+    });
+    if(!hits.length){var li=document.createElement('li');li.textContent='No match';qr.appendChild(li);}
+  });
+  fetch('/api/agents').then(function(r){return r.json();}).then(function(d){agents=d.agents||{};}).catch(function(){});
+})();
+</script>
+</html>>
