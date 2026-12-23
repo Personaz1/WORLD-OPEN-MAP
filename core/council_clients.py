@@ -111,6 +111,21 @@ class Clients:
                 source="Crossref", status="metadata_only", query="https://api.crossref.org" + path)
         return list(output.values())[:3]
 
+    def chat(self, system, data):
+        """Local conversational text. Structured inference remains available for research."""
+        payload = dict(model=LOCAL_MODEL, stream=False, think=False, keep_alive="30s",
+                       options=dict(num_ctx=3072, num_predict=300, temperature=0.4),
+                       messages=[{"role": "system", "content": system},
+                                 {"role": "user", "content": canonical(data)}])
+        body, ticket, _ = self._fetch("ollama", http.client.HTTPConnection("127.0.0.1", 11474, timeout=150),
+                                      "/api/chat", canonical(payload).encode(),
+                                      {"Content-Type": "application/json"}, tokens=3072)
+        self.quota.settle(ticket, body["prompt_eval_count"] + body["eval_count"])
+        answer = body["message"]["content"]
+        if body.get("model") != LOCAL_MODEL or not isinstance(answer, str) or not answer.strip():
+            raise ValueError("Invalid local reply")
+        return answer.strip()
+
     def infer(self, system, data, fields, max_tokens=440):
         """fields maps output keys to a finite vocabulary or None for free text."""
         props = {k: ({"type": "string", "enum": v} if v else {"type": "string"})
