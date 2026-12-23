@@ -1,7 +1,7 @@
 """Offline checks for council chat relevance filtering."""
 import unittest
 
-from council_chat import _canned_answer, _relevant_facts
+from council_chat import _canned_answer, _relevant_facts, _reply_language
 
 
 FACTS = {
@@ -51,3 +51,10 @@ class BilingualFilterTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LanguageTests(unittest.TestCase):
+    def test_country_language(self):
+        self.assertEqual(_reply_language("ES"), "Spanish")
+        self.assertEqual(_reply_language("FR"), "French")
+        self.assertEqual(_reply_language("XX"), "English")
