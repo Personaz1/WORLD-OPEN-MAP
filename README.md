@@ -13,6 +13,10 @@ On macOS open **Civilization OS.command**. On other platforms run
 [Country agents](http://127.0.0.1:8123/atlas/agents.html).
 The atlas also links each selected territory to its advisor under **Advisors**.
 
+For the autonomous council — reviewed World Bank and Crossref lookups through
+metered reservations, a local model and a background service — see
+[Autonomous territory council](docs/autonomous-council.md).
+
 The first local pass prepares country briefs, source cards and peer comparisons
 from the bundled data. It requires no keys, model calls or downloads. Select a
 territory, topic and observation year. Download a leadership memo, follow the
