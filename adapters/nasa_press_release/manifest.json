@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "source_id": "nasa_press_release",
+  "url": "https://www.nasa.gov/wp-json/wp/v2/press-release/799137?_fields=id,link,date_gmt,status,type,title",
+  "publisher": "NASA",
+  "terms_url": "https://www.govinfo.gov/about",
+  "entrypoint": "adapter.py:parse"
+}

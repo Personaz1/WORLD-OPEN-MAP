@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "body_completed_at": "2026-12-23T03:02:37.198085+00:00",
+  "transport_sha256": "e2c19f4879abbd978cabe90debe732b5c8fffff3fd162cde5cec5a47ab6794ef",
+  "bytes": 285,
+  "retrieved_at": "2026-12-23T03:02:37.198229+00:00",
+  "before_count": 0,
+  "at_count": 1,
+  "kind": "news_claim",
+  "release_id": "25-002",
+  "published_at": "2025-01-10T16:01:30Z",
+  "claim_status": "reported_by_publisher"
+}

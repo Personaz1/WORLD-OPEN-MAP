@@ -1,0 +1,36 @@
+{
+  "dataset_id": "nasa_press_release",
+  "endpoint_id": "nasa_wordpress_press_release",
+  "workload_id": "one_press_release_25_002_metadata_live",
+  "reviewer": "Dot: one bounded factual NASA metadata projection, not maintainer approval",
+  "access": {
+    "result": "data_validated",
+    "evidence_url": "https://www.nasa.gov/wp-json/wp/v2/press-release/799137?_fields=id,link,date_gmt,status,type,title",
+    "checked_at": "2026-12-23T03:02:10.811095+00:00"
+  },
+  "cost": {
+    "result": "free_for_workload",
+    "evidence_url": "https://www.nasa.gov/wp-json/wp/v2/press-release/799137?_fields=id,link,date_gmt,status,type,title",
+    "checked_at": "2026-12-23T03:02:10.811095+00:00"
+  },
+  "billing": {
+    "result": "no_charge_possible",
+    "evidence_url": "https://www.nasa.gov/wp-json/wp/v2/press-release/799137?_fields=id,link,date_gmt,status,type,title",
+    "checked_at": "2026-12-23T03:02:10.811095+00:00"
+  },
+  "terms": {
+    "result": "ingestion_allowed",
+    "evidence_url": "https://www.govinfo.gov/about",
+    "checked_at": "2026-12-23T03:02:10.811095+00:00"
+  },
+  "redistribution": {
+    "result": "public_allowed",
+    "evidence_url": "https://www.govinfo.gov/about",
+    "checked_at": "2026-12-23T03:02:10.811095+00:00"
+  },
+  "attribution": {
+    "result": "requirements_satisfied",
+    "evidence_url": "https://www.nasa.gov/news-release/temperatures-rising-nasa-confirms-2024-warmest-year-on-record/",
+    "checked_at": "2026-12-23T03:02:10.811095+00:00"
+  }
+}
