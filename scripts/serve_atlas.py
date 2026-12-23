@@ -19,6 +19,10 @@ samples/urban-internet-minimal.json population-reference.mjs population-map.mjs 
 samples/population-reference.json samples/gdp-reference.json samples/real-gdp-reference.json annual-state.mjs real-gdp-reference.mjs ember-yearly.mjs samples/ember-yearly.json wdi-trade.mjs samples/wdi-trade.json eurostat-pairs.mjs electricity-pairs-ui.mjs electricity-pairs.html samples/eurostat-electricity-pairs.json baci-pairs.mjs merchandise-pairs-ui.mjs merchandise-pairs.html samples/baci-pairs-2023.json civil-graph.mjs civil-graph-ui.mjs civil-graph.html identity-registry.mjs identity-registry-ui.mjs identity-registry.html samples/identity-registry.json'''.split()
 ASSETS = frozenset(['atlas/' + name for name in ATLAS] + [
     'index.html', 'app.js', 'data/ne110.countries.json', 'data/map.json',
+    'atlas/experimental/dashboard.html', 'atlas/experimental/civil-graph.html',
+    'atlas/experimental/compute.html', 'atlas/experimental/evidence.html',
+    'atlas/experimental/identity-registry.html', 'atlas/experimental/scenario.html',
+    'atlas/experimental/world-graph.html',
     'data/sources.json', 'vendor/three.module.js', 'vendor/earth.jpg', 'vendor/h3-js.mjs', 'vendor/maplibre/maplibre-gl.js', 'vendor/maplibre/maplibre-gl.css', 'vendor/maplibre/LICENSE.txt',
 ])
 # Exact paths from the pinned browser distribution, never a directory wildcard.
