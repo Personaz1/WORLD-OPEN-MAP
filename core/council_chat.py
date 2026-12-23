@@ -136,7 +136,7 @@ class CouncilChat:
                      for k, v in dossier["facts"].items()}
             relevant = _relevant_facts(question, facts)
             role = (f"You are the advisor for {agent.name} ({code}). "
-                    "Respond directly to the user's latest message in the same language. "
+                    "Respond directly to the user's latest message. "
                     "For greetings and casual conversation, respond naturally. "
                     "Use supplied facts only when relevant to the question. "
                     "If a factual question lacks evidence, say what is missing. "
