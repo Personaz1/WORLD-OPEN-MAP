@@ -1,0 +1,36 @@
+{
+  "dataset_id": "noaa_gml_co2_monthly",
+  "endpoint_id": "erddap_tabledap_csv",
+  "workload_id": "one_month_2024_01_cc0_live",
+  "reviewer": "Dot, one scoped live run on the same endpoint and month verified in capture.json; not maintainer approval",
+  "access": {
+    "result": "data_validated",
+    "evidence_url": "https://erddap.gml.noaa.gov/erddap/tabledap/greenhouse_gases_co2_trends_monthly_global.csv?time,average,average_unc&time=2024-01-01T00:00:00Z",
+    "checked_at": "2026-12-22T23:38:46.184090+00:00"
+  },
+  "cost": {
+    "result": "free_for_workload",
+    "evidence_url": "https://erddap.gml.noaa.gov/erddap/tabledap/greenhouse_gases_co2_trends_monthly_global.csv?time,average,average_unc&time=2024-01-01T00:00:00Z",
+    "checked_at": "2026-12-22T23:38:46.184090+00:00"
+  },
+  "billing": {
+    "result": "no_charge_possible",
+    "evidence_url": "https://erddap.gml.noaa.gov/erddap/tabledap/greenhouse_gases_co2_trends_monthly_global.csv?time,average,average_unc&time=2024-01-01T00:00:00Z",
+    "checked_at": "2026-12-22T23:38:46.184090+00:00"
+  },
+  "terms": {
+    "result": "ingestion_allowed",
+    "evidence_url": "https://erddap.gml.noaa.gov/erddap/info/greenhouse_gases_co2_trends_monthly_global/index.html",
+    "checked_at": "2026-12-22T23:38:46.184090+00:00"
+  },
+  "redistribution": {
+    "result": "public_allowed",
+    "evidence_url": "https://erddap.gml.noaa.gov/erddap/info/greenhouse_gases_co2_trends_monthly_global/index.html",
+    "checked_at": "2026-12-22T23:38:46.184090+00:00"
+  },
+  "attribution": {
+    "result": "requirements_satisfied",
+    "evidence_url": "https://erddap.gml.noaa.gov/erddap/info/greenhouse_gases_co2_trends_monthly_global/index.html",
+    "checked_at": "2026-12-22T23:38:46.184090+00:00"
+  }
+}

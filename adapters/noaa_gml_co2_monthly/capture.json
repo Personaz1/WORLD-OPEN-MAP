@@ -1,0 +1,10 @@
+{
+  "url": "https://erddap.gml.noaa.gov/erddap/tabledap/greenhouse_gases_co2_trends_monthly_global.csv?time,average,average_unc&time=2024-01-01T00:00:00Z",
+  "status": 200,
+  "type": "text/csv",
+  "bytes": 91,
+  "sha256": "04a446d069b66f0b410970a48a378151531dcba6bcfb7d4e9d552b928f03f933",
+  "started_at": "2026-12-22T23:38:44.304461+00:00",
+  "retrieved_at": "2026-12-22T23:38:46.184090+00:00",
+  "http_last_modified": "Tue, 22 Dec 2026 23:38:46 GMT"
+}

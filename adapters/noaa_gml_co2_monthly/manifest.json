@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "source_id": "noaa_gml_co2_monthly",
+  "url": "https://erddap.gml.noaa.gov/erddap/tabledap/greenhouse_gases_co2_trends_monthly_global.csv?time,average,average_unc&time=2024-01-01T00:00:00Z",
+  "publisher": "NOAA Global Monitoring Laboratory",
+  "terms_url": "https://erddap.gml.noaa.gov/erddap/info/greenhouse_gases_co2_trends_monthly_global/index.html",
+  "entrypoint": "adapter.py:parse"
+}
