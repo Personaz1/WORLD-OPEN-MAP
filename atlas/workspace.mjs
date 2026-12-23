@@ -106,6 +106,14 @@ export function createWorkspace({document:doc,onSelect}){
     }
     picker.disabled=!features?.length;
     const selectedIndex=features?.findIndex(f=>f.properties===selected)??-1;picker.value=selectedIndex<0?'':String(selectedIndex);
+    const evidenceLink=$('openEvidence');
+    if(evidenceLink){
+      const code=selected?.iso3, end=Number(year.value);
+      const params=new URLSearchParams();
+      if(/^[A-Z]{3}$/.test(code))params.set('entity',code);
+      if(Number.isInteger(end)&&end>=1960&&end<=2025)params.set('end',String(end));
+      evidenceLink.href='evidence.html?'+params;
+    }
     const enabled=enabledLayers(),mode=modeForLayer(layer.value);
     for(const b of modeButtons){b.disabled=!modeLayer(b.dataset.worldMode,enabled);b.setAttribute('aria-pressed',String(b.dataset.worldMode===mode));}
     if(activeLayer!==layer.value){activeLayer=layer.value;showDossier(MODES[mode].dossier);}

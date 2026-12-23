@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 # No directory listing, wildcard directory rules, or arbitrary local file reads.
-ATLAS = '''index.html atlas.js presentation.css presentation.mjs connected-world.mjs world-story.mjs decision-journal.mjs council.mjs simulation.mjs transition.mjs connected-ui.mjs cesium-world.mjs regional-story.mjs city-view.mjs live-earth.mjs water-reference.mjs freshwater.mjs food.mjs food-balance.mjs world-layers.mjs development.mjs world-meaning.mjs energy-metabolism.mjs sector-energy.mjs carrier-energy.mjs material-flow.mjs industry.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
+ATLAS = '''evidence.html evidence.mjs evidence.css index.html atlas.js presentation.css presentation.mjs connected-world.mjs world-story.mjs decision-journal.mjs council.mjs simulation.mjs transition.mjs connected-ui.mjs cesium-world.mjs regional-story.mjs city-view.mjs live-earth.mjs water-reference.mjs freshwater.mjs food.mjs food-balance.mjs world-layers.mjs development.mjs world-meaning.mjs energy-metabolism.mjs sector-energy.mjs carrier-energy.mjs material-flow.mjs industry.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
 compute-ui.mjs compute.html compute.mjs demography-ui.mjs demography.html
 demography.mjs energy-model.mjs energy-ui.mjs energy.html flow-sample.mjs
 globe-geo.mjs globe.mjs grid-balance.mjs linked-scenario.mjs rolling-backtest.mjs
@@ -49,9 +49,12 @@ def preflight(root):
     return root
 
 
-def handler(root, advisor=None):
+def handler(root, advisor=None, series=None):
     class AtlasHandler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.path.startswith('/api/evidence'):
+                self.evidence_query()
+                return
             if self.path == '/api/advisor/status':
                 if not self.advisor_origin(False):
                     return
@@ -59,8 +62,37 @@ def handler(root, advisor=None):
                 return
             self.serve(True)
 
+        def evidence_query(self):
+            if not self.advisor_origin(False):
+                return
+            if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+                self.advisor_json(403, {"error": "same_origin_required"})
+                return
+            if series is None:
+                self.advisor_json(503, {"error": "reference_data_unavailable"})
+                return
+            from evidence_context import canonical
+            from workbench import catalog, from_query
+            path, _, query = self.path.partition("?")
+            if path == "/api/evidence/catalog" and not query:
+                result = catalog(series)
+            elif path == "/api/evidence" and 0 < len(query) <= 1024:
+                try:
+                    result = from_query(series, query)
+                except (ValueError, OverflowError):
+                    self.advisor_json(400, {"error": "invalid_query_or_budget"})
+                    return
+            else:
+                self.advisor_json(404, {"error": "unknown_evidence_route"})
+                return
+            # Emit exactly the bytes measured by the compiler.
+            self.send_json(200, canonical(result).encode("utf-8"))
+
         def advisor_json(self, status, value):
             data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode('utf-8')
+            self.send_json(status, data)
+
+        def send_json(self, status, data):
             self.send_response(status)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.send_header('Content-Length', str(len(data)))
@@ -165,6 +197,7 @@ def handler(root, advisor=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8123)
+    parser.add_argument('--open-evidence', action='store_true', help='open the local evidence workbench')
     parser.add_argument('--check', action='store_true', help='validate all allowlisted files without starting a server')
     args = parser.parse_args()
     root = preflight(Path(__file__).resolve().parents[1])
@@ -177,7 +210,19 @@ def main():
         advisor = configured_service()
     except (ValueError, OSError) as exc:
         parser.error('Invalid advisor configuration; check required settings and private ledger path.')
-    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root, advisor)) as server:
+    from reference_series import ReferenceSeries
+    try:
+        series = ReferenceSeries()
+    except (OSError, ValueError) as exc:
+        print(f'Evidence unavailable: {exc}', file=sys.stderr)
+        series = None
+    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root, advisor, series)) as server:
+        evidence_url = f'http://127.0.0.1:{server.server_port}/atlas/evidence.html'
+        if series:
+            print(f'Evidence: {evidence_url}', flush=True)
+        if args.open_evidence and series:
+            import webbrowser
+            webbrowser.open(evidence_url)
         print(f'Private atlas: http://127.0.0.1:{server.server_port}/atlas/', flush=True)
         try:
             server.serve_forever()
