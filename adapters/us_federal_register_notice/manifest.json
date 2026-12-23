@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "source_id": "us_federal_register_notice",
+  "url": "https://www.federalregister.gov/api/v1/documents/2024-06469.json?fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=pdf_url",
+  "publisher": "Office of Management and Budget",
+  "terms_url": "https://www.govinfo.gov/about",
+  "entrypoint": "adapter.py:parse"
+}

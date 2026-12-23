@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "body_completed_at": "2026-12-23T01:06:05.602649+00:00",
+  "transport_sha256": "0941e86def8894a5b877f3b07cd88d74defcab1bdfb0b0ca1a056959eaee4345",
+  "bytes": 316,
+  "retrieved_at": "2026-12-23T01:06:05.602763+00:00",
+  "before_count": 0,
+  "at_count": 1,
+  "kind": "official_document",
+  "document_id": "2024-06469",
+  "published_at": null,
+  "published_date": "2024-03-29"
+}
