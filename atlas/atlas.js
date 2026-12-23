@@ -21,11 +21,11 @@ import {populationColor} from './population-map.mjs';
 import {modelSkillRows,modelSkillColor} from './model-skill-map.mjs';
 import {loadComputeCatalog,territoryCompute} from './compute-catalog.mjs';
 import {loadBundle as load} from './bundle.mjs';
-import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs'; import {sampleFlow} from './flow-sample.mjs';
+import {historyAt, historyExtent, energyJoin} from './temporal.mjs'; import {loadGlobal} from './demography.mjs'; import {countrySystem, scenario, eventFeed} from './systems.mjs'; import {normalizeLegacyBoundaries} from './globe-geo.mjs';
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 let data = null, manifest = null, scale = 1, pan = [0,0], hits = [], drag = null, generation = 0;
-let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, flowDoc=null,computeCatalog=null,computeState="loading",mapPopulation=null,populationMatches=null,mapGdp=null,gdpMatches=null,gdpState='loading',mapRealGdp=null,realGdpMatches=null,realGdpState='loading',mapElectricity=null,electricityMatches=null,electricityState='loading',conditionalElectricityIntensity=null,mapTrade=null,tradeMatches=null,tradeState="loading";
+let demographics=null, selected=null, wdiGeneration=0, joined=null, globe=null, preview=false, computeCatalog=null,computeState="loading",mapPopulation=null,populationMatches=null,mapGdp=null,gdpMatches=null,gdpState='loading',mapRealGdp=null,realGdpMatches=null,realGdpState='loading',mapElectricity=null,electricityMatches=null,electricityState='loading',conditionalElectricityIntensity=null,mapTrade=null,tradeMatches=null,tradeState="loading";
 let resourceCatalog=null,resourceState='loading';
 for(const [key,spec] of Object.entries(RESOURCE_VIEWS)){const o=document.createElement('option');o.value=key;o.textContent=spec.label+' ('+spec.unit+')';o.disabled=true;$('resourceViews').append(o);}
 const status = s => $('status').textContent = s;
@@ -186,7 +186,6 @@ function updateWorld(history){
   historyPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value),first:Number($('worldYear').min),last:Number($('worldYear').max)});
   return scenarioMapControl.sync(territoryScenarioPanel.sync({boundaries:data?.boundaries??emptyBoundaries,catalogs:annualCatalogs(),selected,year:Number($('worldYear').value)}));
 }
-function updateFlow(){const mode=$('flowMode').value;if(!flowDoc){return null;}const flow=sampleFlow(flowDoc,mode);$('flowInfo').textContent=flow?'FR → ES · '+fmt(flow.gwh)+' GWh · '+(mode==='cbpf'?'physical net-positive component':'scheduled net-positive component')+' · 15 Jan 2025, 00:00–02:00 UTC · 8/8 intervals · rectangle integral · Energy-Charts.info / Fraunhofer ISE · CC BY 4.0'+($('cameraMode').value==='flat'?' · switch to 3D globe to see link.':''):'Pinned historical example available; choose a mode.';return flow;}
 function draw() {
   const rect=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(rect.width));canvas.height=Math.max(1,Math.round(rect.height));hits=[];
   ctx.fillStyle='#132434';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -239,7 +238,6 @@ function draw() {
     $('source').textContent='Hypothetical scenario using conditional publisher-code matches from WDI and Ember. Independent source vintages. Observed overlays hidden; other territories are not simulated.';
     return;
   }
-  const flow=updateFlow();
   let matched=joined.matched.size;
   const historicalElectricity=isElectricityView(key),electricityRows=historicalElectricity?electricityView(electricityMatches,key):null;
   const historicalTrade=isTradeView(key),tradeRows=historicalTrade?tradeView(tradeMatches,key):null;
@@ -248,8 +246,8 @@ function draw() {
   const useGlobe=globe&&$('cameraMode').value==='globe';
   if(connectedScene){$('worldCameraFlat').textContent=useGlobe?'2D':'3D';$('worldCameraPlay').setAttribute('aria-pressed',String($('connectedMotion').checked));}
   if(connectedScene&&!useGlobe)$('connectedCaption').textContent='WORLD STATE / '+popYear+' / Flat reference map (3D layers not drawn)';
-  if(useGlobe&&connectedScene){$('source').textContent='Annual reference archives · source attribution in dossiers · optional external terrain / imagery / USGS observations have separate source clocks and terms.';$('connectedCaption').textContent=connectedPanel.caption();$('mapModeTitle').textContent=useCesium?'CONNECTED EARTH / CESIUM':'CONNECTED EARTH / 3D';globe.setWorld(data.boundaries,new Map(),selected,false,[],null,connectedScene);globe.setConnected(connectedScene,connectedPanel.pick,connectedPanel.inspectEvent,connectedPanel.inspectWater);$('legend').textContent=globe.regional?.active?'Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.':'Gold markers: reference cities · lines: annual statistical links, not live movement. '+(connectedScene.liveEvents?.length?'USGS recent earthquakes (separate current clock). ':'')+'Select countries or places.';return;}
-  if(useGlobe){globe.setConnected(null);globe.setWorld(data.boundaries,mineralView?mineral.rows:resourceView?resource.rows:historicalTrade?tradeRows:historicalElectricity?electricityRows:key==='real-gdp'?realGdpMatches.matched:key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,mineralView?{kind:'minerals',max:mineral.max}:resourceView?key:historicalTrade?key:historicalElectricity?key:key==='real-gdp'?'real-gdp':key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})),flow);}
+  if(useGlobe&&connectedScene){$('source').textContent='Annual reference archives · source attribution in dossiers · optional external terrain / imagery / USGS observations have separate source clocks and terms.';$('connectedCaption').textContent=connectedPanel.caption();$('mapModeTitle').textContent=useCesium?'CONNECTED EARTH / CESIUM':'CONNECTED EARTH / 3D';globe.setWorld(data.boundaries,new Map(),selected,false,[],connectedScene);globe.setConnected(connectedScene,connectedPanel.pick,connectedPanel.inspectEvent,connectedPanel.inspectWater);$('legend').textContent=globe.regional?.active?'Regional reference · teal: bus · pink: salt · blue: river relationship · illustrative links.':'Gold markers: reference cities · lines: annual statistical links, not live movement. '+(connectedScene.liveEvents?.length?'USGS recent earthquakes (separate current clock). ':'')+'Select countries or places.';return;}
+  if(useGlobe){globe.setConnected(null);globe.setWorld(data.boundaries,mineralView?mineral.rows:resourceView?resource.rows:historicalTrade?tradeRows:historicalElectricity?electricityRows:key==='real-gdp'?realGdpMatches.matched:key==='gdp'?gdpMatches.matched:key==='population'?populationMatches.matched:joined.matched,selected,mineralView?{kind:'minerals',max:mineral.max}:resourceView?key:historicalTrade?key:historicalElectricity?key:key==='real-gdp'?'real-gdp':key==='gdp'?'gdp':key==='population'?'population':key==='energy',[...overlays].map(k=>({key:k,features:k==='history'?history.visible:data[k]})));}
   else {
   matched=0;
   const referenceImage=strategyWorld.background(ctx,currentCamera(),project);
@@ -268,7 +266,7 @@ function draw() {
     hits.push(...result.hits);
     $('strategyStatus').textContent=spec.label+' · '+popYear+' · '+spec.unit+' · '+result.visible.length+' visible, '+result.culled+' overlap-hidden. ? = unavailable. Select or zoom to inspect exact values. Tokens are territory totals, not locations.';
   }
-  hits.push(...strategyWorld.overlay(ctx,currentCamera(),project,flow));
+  hits.push(...strategyWorld.overlay(ctx,currentCamera(),project));
   }
   $('legend').textContent=mineralView?((mineral.group?.commodity??'USGS')+' · '+(mineral.group?.detail??'No selected series')+' · '+popYear+' · '+(mineral.group?.unit??'')+' · '+mineral.rows.size+'/'+mineral.total+' mapped; '+mineral.unmapped.length+' held/unmapped. Gold = numeric magnitude (fixed log scale across years within selected series); slate = zero; purple = withheld; amber = bounds/range; blue = qualitative/small; gray = unavailable. '+MINERAL_SCOPE):resourceView?(resource.spec.label+' · '+popYear+' · '+resource.spec.unit+' · '+resource.rows.size+'/'+resource.total+' matched. Dark gray = missing/held; slate = observed zero. '+(resource.spec.kind==='rent'?'WDI staff estimates; last numeric year 2021. Not physical reserves or production.':'Ember annual generation, not capacity.')+' Conditional publisher-code associations.'):historicalTrade?('Historical '+TRADE_VIEWS[key].label+' '+popYear+', current USD. '+(key==='trade-balance'?'Green = surplus; red = deficit; light gray = zero. ':'')+'Dark gray = missing or held. Code matches: '+tradeRows.size+'/'+tradeMatches.total+' features. WDI; modern reference boundaries.'):historicalElectricity?('Historical electricity '+ELECTRICITY_VIEWS[key].label+' '+popYear+', '+ELECTRICITY_VIEWS[key].unit+'. Gray = missing or held. Code matches: '+electricityRows.size+'/'+electricityMatches.total+' features. Ember; modern reference boundaries.') :key==='real-gdp'?('Real GDP '+gdpYear+', constant 2015 USD (fixed logarithmic color). Gray = missing or held. Code matches: '+realGdpMatches.matched.size+'/'+realGdpMatches.total+' features. Modern reference boundaries; statistical footprints unverified.'):key==='gdp'?`Nominal GDP ${gdpYear}, current USD (fixed logarithmic color). Gray = missing or held. Code matches: ${gdpMatches.matched.size}/${gdpMatches.total} features. Not real output. Modern reference boundaries; statistical footprints unverified.`:key==='population'?`Population ${popYear}, persons (fixed logarithmic color). Gray = missing or held. Code matches: ${populationMatches.matched.size}/${populationMatches.total} features. Modern reference boundaries; statistical footprints unverified.`:key==='energy'?`Total generation, TWh (log color). Gray = missing. Exact overview matches: ${matched}/${joined.total}. Held rows: ${joined.held.length}. Footprints not certified equivalent.`:key==='boundaries'?'Natural Earth cartographic boundaries; not a sovereignty determination.':key==='history'?`Source-date filter: ${history.visible.length}/${history.total} places; ${history.unknown} unknown intervals. Present-day reference boundaries, not historical borders.`:'Points aggregated into 12-pixel screen cells. Zoom to inspect.';
   if(preview){if(!['population','gdp','real-gdp'].includes(key)&&!isElectricityView(key)&&!isTradeView(key)&&!isResourceView(key)&&key!=='minerals')$('legend').textContent='Local Natural Earth reference geography · historical population, both GDP measures, electricity and trade available when loaded; other layers require a private world bundle.';$('source').textContent='Natural Earth 1:110m repository snapshot · public domain per DATA-LICENSES.md · not a current sovereignty statement. No live observations loaded.'+(mapPopulation?' | '+mapPopulation.provenance.attribution+' · '+(mapPopulation.provenance.source_url||mapPopulation.provenance.indicator_glossary_url||'World Bank WDI'):'')+(mapGdp?' | '+mapGdp.provenance.attribution+' · '+mapGdp.provenance.license_url+' · '+mapGdp.provenance.source_url:'')+(mapRealGdp?' | '+mapRealGdp.provenance.attribution+' · '+mapRealGdp.provenance.license_url+' · '+mapRealGdp.provenance.source_url+' · updated '+mapRealGdp.provenance.last_updated_as_reported:'')+(mapElectricity?' | '+mapElectricity.provenance.attribution+' · '+mapElectricity.provenance.license_url+' · '+mapElectricity.provenance.source_url+' · HTTP Last-Modified '+mapElectricity.provenance.source_http_last_modified:'')+(mapTrade?' | '+mapTrade.provenance.attribution+' · '+mapTrade.provenance.license_url+' · '+Object.values(mapTrade.provenance.source_urls).join(' · ')+' · updated '+mapTrade.provenance.last_updated_as_reported:'')+(resourceView&&resource.spec.kind==='rent'&&resourceCatalog?' | '+resourceCatalog.provenance.attribution+' · '+resourceCatalog.provenance.license_url+' · '+resourceCatalog.provenance.sources[resource.spec.indicator].api_url:'')+(mineralView?' | USGS MCS 2026 · CC0 · '+mineral.source+' · '+mineral.sourceSha:'');return;}
@@ -319,14 +317,6 @@ async function loadLocalOverview(){
     $('layer').disabled=false;status('Local reference map · '+boundaries.length+' features · select bundle for observations.');draw();
   }catch(err){if(token===generation&&!data)status('Select a local world bundle. Reference map unavailable.');}
 }
-$('flowMode').onchange=draw;
-async function loadFlowSample(){
-  try{
-    const response=await fetch('./samples/electricity-integral-minimal.json');if(!response.ok)throw Error('Sample unavailable');
-    const doc=await response.json();sampleFlow(doc,'cbpf');sampleFlow(doc,'cbet');
-    flowDoc=doc;$('flowMode').disabled=false;updateFlow();draw();
-  }catch(err){$('flowInfo').textContent='Historical sample unavailable or rejected.';}
-}
 async function initGdp(){
   try{mapGdp=await loadGdpReference();gdpState='ready';}
   catch(err){mapGdp=null;gdpState='failed';}
@@ -364,5 +354,5 @@ const emptyBoundaries=Object.freeze([]),historyPanel=createHistoryPanel(document
 const presentation=createPresentation();
 const connectedPanel=createConnectedPanel(document,{redraw:draw,select:p=>{selected=p;draw();},focus:xy=>globe?.focus(xy)});
 if(connectedPanel){$('cameraMode').value='globe';}
-new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();loadFlowSample();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();initResources();
+new ResizeObserver(draw).observe(canvas);draw();cameraController.init();loadLocalOverview();initCompute();loadReferencePopulation();initGdp();initRealGdp();initElectricity();initTrade();initResources();
 document.querySelector('[data-dossier-tab=resources]').addEventListener('click',updateResourceDossier);

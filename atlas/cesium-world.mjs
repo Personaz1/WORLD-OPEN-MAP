@@ -150,7 +150,7 @@ export class CesiumWorld {
    this.schedule();
   }catch{if(token===this.generation)this.surface=null;}
  }
- setWorld(features,energy,selected,mode,overlays,flow,connected){
+ setWorld(features,energy,selected,mode,overlays,connected){
   this.features=features;
   this.updateSurface(connected?.surface??'reference',connected?.terrain);
   if(this.lastFeatures===features&&this.selected===selected)return;

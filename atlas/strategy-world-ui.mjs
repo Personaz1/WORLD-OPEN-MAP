@@ -135,17 +135,11 @@ export function createStrategyWorld(doc,{redraw,zoomTo}){
   ctx.save();ctx.drawImage(imagery,sx,sy,sw,sh,x,y,right-x,bottom-y);ctx.fillStyle='rgba(8,19,28,.32)';ctx.fillRect(x,y,right-x,bottom-y);ctx.restore();
   return 'imagery';
  }
- function overlay(ctx,camera,project,flow){
+ function overlay(ctx,camera,project){
   if(!visible)return [];
   const res=strategyResolution(camera.scale),id=selection?cellAt(selection.lon,selection.lat,res):null;
   let grid=null;
   if($('strategyGrid').checked)grid=drawGrid(ctx,camera,project,id);
-  if(flow){
-   const [x,y]=project(flow.start),[u,v]=project(flow.end);
-   ctx.save();ctx.strokeStyle=flow.mode==='cbpf'?'#ffd18a':'#91e2ee';ctx.lineWidth=2;ctx.setLineDash([6,4]);
-   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.setLineDash([]);
-   const a=Math.atan2(v-y,u-x);ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(u-10*Math.cos(a-.45),v-10*Math.sin(a-.45));ctx.lineTo(u-10*Math.cos(a+.45),v-10*Math.sin(a+.45));ctx.closePath();ctx.fillStyle=ctx.strokeStyle;ctx.fill();ctx.restore();
-  }
   const places=drawPlaces(ctx,catalog,{camera,project,kinds:kinds(),selected:selection?.place});
   status.textContent='H3 R'+res+(grid?' · '+grid.cells.length+' cells'+(grid.limited?' (display cap)':''):' · grid hidden')+' · '+(catalog?places.visible.length+' visible · '+places.hidden+' overlap-hidden · '+number.format(catalog.records.length)+' reference places':loadState==='failed'?'catalog rejected':'catalog loading')+'.';
   return places.hits;
