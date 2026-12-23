@@ -126,6 +126,7 @@ function display(data, raw, api) {
   const years = Array.from({length:end-start+1}, (_,i) => start+i);
   const rows = new Map(data.evidence.map(row => [row.payload.entity + row.payload.year, row]));
   view = {indicator, entities, start, end, years, rows, raw, unit:labels[indicator][1]};
+  $('agent').href = 'agents.html?code=' + entities[0] + '&year=' + end;
   $('unit').textContent = view.unit;
   $('coverage').textContent = 'Наблюдений ' + rows.size + ' из ' + years.length*entities.length +
     (rows.size < years.length*entities.length ? '  ·  Пропуски не заполнены' : '');

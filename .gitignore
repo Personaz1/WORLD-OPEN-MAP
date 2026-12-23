@@ -5,3 +5,5 @@ __pycache__/
 node_modules/
 qa_*.png
 *.log
+# Local agent journals and machine-specific runtime state
+.civilization/

@@ -9,6 +9,8 @@ GitHub Issues are the reservation mechanism. Comment on an existing issue before
 | P1 typed evidence exchange contract | open | see DEVELOPMENT_PLAN.md |
 | P2 official document reference adapter | open | rights and access verification required |
 | P2 news metadata reference adapter | open | rights and access verification required |
+| P3/P6 offline reference query | local implementation | CLI, localhost and atlas share the reference series. Queries preserve gaps and provenance and enforce availability and byte caps. |
+| P6 country agents | local rules active, model run unverified | Territory-specific mandates and evidence, local memory, peer requests and leadership options with no external actions. |
 | P4 public fork contribution | open | same-repository Dot pilot is not external fork verification |
 
 Do not treat a reservation as a completed task. Keep negative results and link reproducible evidence.

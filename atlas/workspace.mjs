@@ -38,8 +38,27 @@ export function createWorkspace({document:doc,onSelect}){
   const $=id=>doc.getElementById(id),layer=$('layer'),year=$('worldYear'),picker=$('territoryPicker');
   const modeButtons=[...doc.querySelectorAll('[data-world-mode]')],tabs=[...doc.querySelectorAll('[data-dossier-tab]')];
   let features=null,activeDossier='overview',activeLayer=null,openTool=null;
+  let agentScope = '', lastBrief = '';
+  async function showAgentBrief(){
+    const node=$('agentBrief');
+    if(!node || activeDossier!=='advisors' || !agentScope || agentScope===lastBrief)return;
+    const scope=agentScope;
+    lastBrief=scope;
+    node.textContent='';
+    try{
+      const response=await fetch('/api/agents',{method:'POST',
+        headers:{'Content-Type':'application/json','X-Civilization-Advisor':'1'},body:scope});
+      if(!response.ok)return;
+      const data=await response.json();
+      if(agentScope!==scope)return;
+      const entry=data.history[0];
+      const latest=entry?.title??entry?.memo?.material??entry?.reply?.finding??entry?.report?.finding;
+      node.textContent=data.report.finding+(latest?' · '+latest:'');
+    }catch{if(scope===lastBrief)lastBrief='';}
+  }
   function showDossier(group){
     activeDossier=group;
+    showAgentBrief();
     for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.dossierTab===group));
     for(const panel of doc.querySelectorAll('[data-dossier-panel]'))panel.hidden=panel.dataset.dossierPanel!==group;
   }
@@ -106,9 +125,24 @@ export function createWorkspace({document:doc,onSelect}){
     }
     picker.disabled=!features?.length;
     const selectedIndex=features?.findIndex(f=>f.properties===selected)??-1;picker.value=selectedIndex<0?'':String(selectedIndex);
+    const fallback=selected?.publisher_adm0_a3;
+    const agentCode=selected?.iso3 || (fallback==='KOS'?'XKX':fallback);
+    const agentYear=Math.min(2025,Math.max(1960,Number(year.value)||2025));
+    const valid=/^[A-Z]{3}$/.test(agentCode);
+    const scope=valid?JSON.stringify({action:'read',code:agentCode,year:agentYear,focus:'auto'}):'';
+    if(agentScope!==scope){
+      agentScope=scope;
+      lastBrief='';
+      if($('agentBrief'))$('agentBrief').textContent='';
+    }
+    for(const id of ['openAgent','agentTool']){
+      const a=$(id);
+      if(a)a.href='agents.html'+(valid?'?code='+agentCode+'&year='+agentYear:'');
+    }
+    showAgentBrief();
     const evidenceLink=$('openEvidence');
     if(evidenceLink){
-      const code=selected?.iso3, end=Number(year.value);
+      const code=agentCode, end=Number(year.value);
       const params=new URLSearchParams();
       if(/^[A-Z]{3}$/.test(code))params.set('entity',code);
       if(Number.isInteger(end)&&end>=1960&&end<=2025)params.set('end',String(end));

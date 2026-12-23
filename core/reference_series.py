@@ -88,6 +88,21 @@ class ReferenceSeries:
                         values = row["values"]
                     self._data[country, code] = values, row.get("obs_status")
 
+    def recent(self, entity, indicator, end, count):
+        """Return at most count nonmissing observations, newest first."""
+        if not self.first <= end <= self.last or count < 1:
+            raise ValueError("invalid year or count")
+        values, _ = self._data.get((entity, indicator), ([], None))
+        result = []
+        for offset in range(min(end - self.first, len(values) - 1), -1, -1):
+            if values[offset] is None:
+                continue
+            year = self.first + offset
+            result.extend(self.records([entity], [indicator], year, year))
+            if len(result) == count:
+                break
+        return result
+
     def records(self, entities, indicators, start, end):
         """Yield observations for complete inclusive year and code selections."""
         if type(start) is not int or type(end) is not int or not self.first <= start <= end <= self.last:

@@ -6,6 +6,25 @@ Wikipedia made human knowledge collaboratively accessible to people. Civilizatio
 
 Public APIs, statistical datasets, news, legislation, government decisions and scientific publications describe the same world through incompatible formats, definitions, time scales and identifiers. Our goal is to make these sources interoperable and compile relevant, traceable analytical context for any AI model.
 
+## Run the country advisors
+
+On macOS open **Civilization OS.command**. On other platforms run
+`python3 scripts/serve_atlas.py` from the repository root and visit
+[Country agents](http://127.0.0.1:8123/atlas/agents.html).
+The atlas also links each selected territory to its advisor under **Advisors**.
+
+The first local pass prepares country briefs, source cards and peer comparisons
+from the bundled data. It requires no keys, model calls or downloads. Select a
+territory, topic and observation year. Download a leadership memo, follow the
+source, add a candidate material, or request a peer brief. The UI and country
+mandates are in Russian. [Scope and limitations](docs/country-agents.md).
+
+For a bounded machine-readable comparison:
+
+```sh
+python3 core/workbench.py --entity ESP --entity PRT --indicator SP.POP.TOTL --start 2020 --end 2024
+```
+
 ## The project
 
 - **Source registry:** discover and document public sources, access conditions, coverage, licenses and limitations.
