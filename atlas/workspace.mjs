@@ -54,6 +54,28 @@ export function createWorkspace({document:doc,onSelect}){
       const entry=data.history[0];
       const latest=entry?.title??entry?.memo?.material??entry?.reply?.finding??entry?.report?.finding;
       node.textContent=data.report.finding+(latest?' · '+latest:'');
+      const report=data.research?.[0];
+      if(report){
+        const mine=report.code===data.code;
+        const rows=mine?report.observations:report.peer_observations;
+        const card=doc.createElement('div');
+        card.className='advisor-card';
+        const title=doc.createElement('b');
+        title.textContent='ИИ · '+report.topic+' · текущий архив';
+        card.append(title);
+        if(rows?.length){
+          const a=doc.createElement('a');
+          a.href=rows[0].url;
+          a.target='_blank';
+          a.rel='noopener noreferrer';
+          a.textContent=rows[0].year+' · '+rows[0].value.toLocaleString('ru')+' '+rows[0].unit+' ↗';
+          card.append(a);
+        }
+        const memo=doc.createElement('small');
+        memo.textContent='Черновик · '+(mine?report.government:report.reply);
+        card.append(memo);
+        node.prepend(card);
+      }
     }catch{if(scope===lastBrief)lastBrief='';}
   }
   function showDossier(group){

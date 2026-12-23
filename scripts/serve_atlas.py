@@ -4,7 +4,7 @@ import json
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 
 # No directory listing, wildcard directory rules, or arbitrary local file reads.
 ATLAS = '''agents.html agents.mjs agents.css evidence.html evidence.mjs evidence.css index.html atlas.js presentation.css presentation.mjs connected-world.mjs world-story.mjs decision-journal.mjs council.mjs simulation.mjs transition.mjs connected-ui.mjs cesium-world.mjs regional-story.mjs city-view.mjs live-earth.mjs water-reference.mjs freshwater.mjs food.mjs food-balance.mjs world-layers.mjs development.mjs world-meaning.mjs energy-metabolism.mjs sector-energy.mjs carrier-energy.mjs material-flow.mjs industry.mjs geology.mjs inventory-ui.mjs strategy-map.mjs strategy-world.mjs strategy-world-ui.mjs strategy-terrain.mjs resources.mjs minerals.mjs mineral-map.mjs minerals-ui.mjs advisor-panel.mjs workspace.mjs workspace-embed.mjs territory-history.mjs territory-history-ui.mjs territory-scenario.mjs territory-scenario-ui.mjs scenario-map.mjs backtest.mjs bundle.mjs camera-controller.mjs compute-catalog.mjs
@@ -49,9 +49,21 @@ def preflight(root):
     return root
 
 
-def handler(root, advisor=None, series=None, council=None):
+def handler(root, advisor=None, series=None, council=None, automation=None):
     class AtlasHandler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.path.startswith('/api/agents/automation?'):
+                if not self.advisor_origin(False):
+                    return
+                if automation is None:
+                    self.advisor_json(503, {'error': 'automation_disabled'})
+                    return
+                try:
+                    query = parse_qs(urlsplit(self.path).query, strict_parsing=True, max_num_fields=1)
+                    self.advisor_json(200, automation.status(query["code"][0]))
+                except (KeyError, ValueError):
+                    self.advisor_json(400, {'error': 'invalid_territory'})
+                return
             if self.path == '/api/agents':
                 if self.advisor_origin(False):
                     if council is None:
@@ -120,7 +132,8 @@ def handler(root, advisor=None, series=None, council=None):
             return True
 
         def do_POST(self):
-            agent_request = self.path == '/api/agents'
+            control = self.path == '/api/agents/automation'
+            agent_request = control or self.path == '/api/agents'
             if not agent_request and self.path != '/api/advisor/ask':
                 self.send_error(501)
                 return
@@ -147,8 +160,16 @@ def handler(root, advisor=None, series=None, council=None):
                 self.advisor_json(400, {'error': 'invalid_request'})
                 return
             try:
-                if agent_request:
+                if control:
+                    if automation is None:
+                        self.advisor_json(503, {'error': 'automation_disabled'})
+                        return
+                    status, result = 200, automation.control(data)
+                elif agent_request:
                     status, result = 200, council.act(data)
+                    if automation and data['action'] == 'read':
+                        result['research'] = automation.reports(data['code'])
+
                 else:
                     status, result = advisor.ask(data)
             except ValueError:
@@ -214,6 +235,7 @@ def handler(root, advisor=None, series=None, council=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8123)
+    parser.add_argument('--autonomous', action='store_true', help='enable the queue on first run')
     parser.add_argument('--open-agents', action='store_true', help='open the local council')
     parser.add_argument('--open-evidence', action='store_true', help='open the local evidence workbench')
     parser.add_argument('--check', action='store_true', help='validate all allowlisted files without starting a server')
@@ -235,7 +257,7 @@ def main():
         print(f'Evidence unavailable: {exc}', file=sys.stderr)
         series = None
     from country_agents import Council
-    council = None
+    council = automation = None
     if series:
         state = root / '.civilization'
         state.mkdir(mode=0o700, exist_ok=True)
@@ -243,7 +265,13 @@ def main():
             parser.error('Agent journal must be local to this project')
         council = Council(series, state / 'agents.sqlite3')
         council.initialize()
-    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root, advisor, series, council)) as server:
+        from council_worker import Automation
+        automation = Automation(council, args.autonomous)
+        council.meter = automation.clients
+
+    with ThreadingHTTPServer(('127.0.0.1', args.port), handler(root, advisor, series, council, automation)) as server:
+        if automation:
+            automation.start()
         agents_url = f'http://127.0.0.1:{server.server_port}/atlas/agents.html'
         if council:
             print(f'Country agents: {agents_url}', flush=True)

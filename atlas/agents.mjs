@@ -32,6 +32,197 @@ function link(text, href) {
   a.target = '_blank';
   return a;
 }
+const automationURL='/api/agents/automation';
+const serviceNames={ollama:'Ollama',openrouter:'OpenRouter',worldbank:'Всемирный банк',crossref:'Crossref'};
+const timestamp=new Intl.DateTimeFormat('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let service, updating=false, requestId=0;
+
+function source(title,url) {
+  return /^https:\/\//i.test(url) ? link(title+' ↗',url) : el('span',title);
+}
+function reportCard(report,incoming) {
+  const {code,topic,indicator,model,peer,kind,created}=report;
+  const card=el('details','');
+  const summary=el('summary','');
+  const subject=label(topic)||topic||report.observations?.[0]?.title||indicators[indicator]?.[0]||indicator;
+  const title=incoming ? name(code)+' · '+subject : subject;
+  const kindLabel=kind==='review'?'Обзор':'Исследование';
+  summary.append(el('b',title),el('small',timestamp.format(new Date(created))+' · '+kindLabel+' · ИИ · '+model));
+  card.append(summary);
+  const noEvidence=!report.observations?.length&&!report.papers?.length;
+  const needsReview=Object.values(report).some(v=>typeof v==='string'&&/[\u4e00-\u9fff]/.test(v));
+  if(noEvidence)card.append(el('p','Источники по территории не найдены. Это пробел данных.'));
+  if(needsReview)card.append(el('p','Черновик требует языковой проверки. Подтверждённые ряды показаны ниже.'));
+  if (!incoming && !noEvidence && !needsReview) {
+    for (const [field,title] of Object.entries({analysis:'Вывод',government:'Предложение для правительства',sector:'Предложение для отрасли',risk:'Риск'})) {
+      if (report[field]) card.append(el('b',title),el('p',report[field]));
+    }
+  }
+  if (peer && !needsReview && (report.question||report.reply)) {
+    const dialog=el('section','');
+    const other=incoming?code:peer;
+    dialog.append(el('b',name(code)+' → '+name(peer)));
+    if (report.question) dialog.append(el('p',report.question));
+    if (report.reply) dialog.append(el('b','Ответ · '+name(peer)),el('p',report.reply));
+    dialog.append(link('Советник · '+name(other)+' ↗','agents.html?code='+encodeURIComponent(other)));
+    card.append(dialog);
+  }
+  const sources=el('ul','');
+  for (const item of [...(report.observations||[]),...(report.peer_observations||[])]) {
+    const li=el('li','');
+    const title=item.title||indicators[item.indicator||indicator]?.[0]||indicator;
+    li.append(source(item.code+' · '+title+' · '+item.year+' · '+number.format(item.value)+' '+(item.unit||''),item.url));
+    sources.append(li);
+  }
+  for (const paper of report.papers||[]) {
+    const li=el('li','');
+    li.append(source('Crossref · '+paper.title,paper.url));
+    sources.append(li);
+  }
+  if (sources.childElementCount) {
+    card.append(el('b','Источники и публикации для проверки'),sources);
+    const credits=new Set((report.observations||[]).map(o=>o.attribution).filter(Boolean));
+    for (const credit of credits) card.append(el('small',credit));
+  }
+  if(report.warnings?.length)card.append(el('small',report.warnings.join(' · ')));
+  if(report.papers?.length)card.append(el('small','Поиск по библиографии. Полные тексты не анализировались.'));
+  return card;
+}
+
+// Keep existing report nodes so polling never closes an expanded conversation.
+function showReports(id,rows,empty) {
+  const container=$(id);
+  const old=new Map(Array.from(container.children,node=>[node.dataset.id,node]));
+  if (!rows.length) {
+    if (container.textContent!==empty) container.replaceChildren(el('small',empty));
+    return;
+  }
+  const ids=new Set(rows.map(r=>String(r.id)));
+  for (const [key,node] of old) if (!ids.has(key)) node.remove();
+  rows.forEach((row,index)=>{
+    const key=String(row.id);
+    if (old.has(key)) return;
+    const node=reportCard(row,id==='incoming');
+    node.dataset.id=key;
+    node.open=index===0;
+    container.insertBefore(node,container.children[index]||null);
+  });
+}
+function serviceControls() {
+  $('toggle').disabled=$('enqueue').disabled=updating||!service;
+  if (service) {
+    $('toggle').textContent=service.enabled?'Пауза':'Продолжить';
+    $('toggle').title=service.enabled?'Приостановить обход всех территорий':'Продолжить обход всех территорий';
+  }
+}
+const outlines=new Map();
+function caption(code) {
+  const count=service?.mapped?.[code]||0;
+  $('mapCaption').textContent=name(code)+' · '+code+' · наблюдений в архиве ИИ — '+count;
+}
+function updateMap(data,code) {
+  for(const [id,path] of outlines) {
+    path.classList.toggle('mapped',!!data.mapped?.[id]);
+    path.classList.toggle('selected',id===code);
+    path.classList.toggle('working',id===data.active && id!==code);
+  }
+  $('mapCaption').textContent=name(code)+' · '+code+' · наблюдений в архиве ИИ — '+(data.mapped?.[code]||0);
+}
+async function loadMap() {
+  const rsp=await fetch('/data/ne110.countries.json');
+  if(!rsp.ok)throw new Error('map');
+  const geo=await rsp.json();
+  for(const {properties:p,geometry:g} of geo.features) {
+    let code=p.ISO_A3==='-99'?p.ADM0_A3:p.ISO_A3;
+    if(code==='KOS')code='XKX';
+    if(!catalog.agents[code])continue;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+    path.setAttribute('d',polys.flatMap(poly=>poly.map(ring=>'M'+ring.map(([x,y])=>x+','+(-y)).join('L')+'Z')).join(''));
+    path.setAttribute('fill-rule','evenodd');
+    path.setAttribute('aria-label',name(code));
+    path.setAttribute('role','button');
+    path.setAttribute('tabindex','0');
+    path.onfocus=path.onpointerenter=()=>caption(code);
+    path.onblur=path.onpointerleave=()=>caption($('country').value);
+    path.onclick=()=>{
+      if($('country').disabled)return;
+      $('country').value=code;
+      $('country').dispatchEvent(new Event('change'));
+    };
+    path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();path.onclick();}};
+    outlines.set(code,path);
+    $('councilMap').append(path);
+  }
+  if(service)updateMap(service,$('country').value);
+}
+function renderService(data,code) {
+  updateMap(data,code);
+  const {enabled,active,provider,completed,total,next_at,interval_minutes,limits,usage,reports}=data;
+  $('state').dataset.mode=active?'busy':enabled?'ready':'paused';
+  $('state').textContent=active?'В работе · '+(name(active)||active):enabled?'Включён':'На паузе';
+  const next=enabled&&next_at?'Следующий запуск '+timestamp.format(next_at*1000):'';
+  $('schedule').textContent=[serviceNames[provider]||provider,'Интервал '+interval_minutes+' мин',next,
+    active&&!enabled?'Пауза после текущей задачи':''].filter(Boolean).join('  ·  ');
+  $('coverage').hidden=false;
+  $('count').textContent='Исследовано территорий · '+completed+' из '+total;
+  $('progress').max=total;
+  $('progress').value=completed;
+  $('serviceError').hidden=!data.last_error;
+  $('serviceError').textContent=data.last_error?'Последняя попытка завершилась ошибкой. Проверьте доступность сервисов и лимиты запросов.':'';
+  $('quota').hidden=!limits;
+  const rows=[];
+  for(const [key,title] of Object.entries(serviceNames)) {
+    if (!limits?.[key]) continue;
+    const row=el('tr','');
+    row.append(el('td',title));
+    for(const period of ['rpm','rpd']) row.append(el('td',(usage?.[key]?.[period]??'—')+' / '+limits[key][period]));
+    rows.push(row);
+  }
+  $('usage').replaceChildren(...rows);
+  showReports('reports',reports.filter(r=>r.code===code),'Пока нет отчётов. Добавьте территорию в очередь.');
+  showReports('incoming',reports.filter(r=>r.peer===code),'Другие советники пока не обращались за консультацией.');
+}
+async function refreshService() {
+  const ticket=++requestId;
+  const code=$('country').value;
+  try {
+    const res=await fetch(automationURL+'?code='+encodeURIComponent(code),{cache:'no-store'});
+    if (!res.ok) throw new Error();
+    const data=await res.json();
+    if (ticket!==requestId) return;
+    renderService(data,code);
+    service=data;
+  } catch {
+    if (ticket!==requestId) return;
+    service=null;
+    $('state').dataset.mode='paused';
+    $('state').textContent='Нет связи';
+    $('coverage').hidden=$('quota').hidden=$('serviceError').hidden=true;
+    $('schedule').textContent='Не удалось обновить данные службы. Повторим через 15 секунд.';
+  }
+  serviceControls();
+}
+async function controlService(action) {
+  if (updating||!service) return;
+  const code=$('country').value;
+  updating=true;
+  requestId++;
+  serviceControls();
+  $('feedback').textContent='Отправляем запрос…';
+  try {
+    const res=await fetch(automationURL,{method:'POST',
+      headers:{'Content-Type':'application/json','X-Civilization-Advisor':'1'},body:JSON.stringify({action,code})});
+    if (!res.ok||!(await res.json()).ok) throw new Error();
+    $('feedback').textContent=action==='enqueue'?name(code)+' · запрос отправлен в очередь':action==='pause'?'Запрошена пауза для всех территорий.':'Обход всех территорий возобновлён.';
+  } catch {
+    $('feedback').textContent='Не удалось выполнить команду. Проверьте состояние службы.';
+  } finally {
+    await refreshService();
+    updating=false;
+    serviceControls();
+  }
+}
 function journal(entries) {
   const history=$('history');
   history.replaceChildren();
@@ -111,7 +302,7 @@ async function run(action) {
       $('question').value=$('question').defaultValue;
     }
   }
-  const controls=document.querySelectorAll('button,select,input,textarea');
+  const controls=document.querySelectorAll('#archive button,#workspace button,select,input,textarea');
   for(const field of controls)field.disabled=true;
   status(action==='think'?'Локальная модель готовит записку…':'');
   try {
@@ -146,7 +337,19 @@ async function init() {
   if(Array.from($('year').options).some(o=>o.value===params.get('year'))) $('year').value=params.get('year');
   $('model').textContent=catalog.model ? 'Локальная модель · '+catalog.model+' · запуск по запросу' :
     'Для генерации записок запустите Civilization OS.command с установленной моделью Ollama. Сводки и консультации работают автономно.';
-  for(const id of ['country','focus','year']) $(id).onchange=()=>run('read');
+  for(const id of ['focus','year']) $(id).onchange=()=>run('read');
+  $('country').onchange=()=>{
+    $('reports').replaceChildren();
+    $('incoming').replaceChildren();
+    $('feedback').textContent='';
+    refreshService();
+    run('read');
+  };
+  $('toggle').onclick=()=>controlService(service?.enabled?'pause':'resume');
+  $('enqueue').onclick=()=>controlService('enqueue');
+  refreshService();
+  loadMap().catch(()=>{$('councilMap').parentElement.hidden=true;});
+  setInterval(()=>{if (!updating&&!document.hidden) refreshService();},15000);
   for(const id of ['think','consult','material','cycle']) $(id).onclick=()=>run(id);
   $('note').onclick=()=>{
     const {report,code,facts,year}=current;
@@ -165,7 +368,7 @@ async function init() {
   };
   $('export').onclick=()=>{
     const a=el('a','');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({...current,research:service?.reports||[]},null,2)],{type:'application/json'}));
     a.download=current.agent_id+'-'+current.year+'.json';
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);

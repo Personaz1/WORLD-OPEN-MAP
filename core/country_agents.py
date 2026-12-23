@@ -77,6 +77,7 @@ class Council:
         self.agents = {code: CountryAgent(code, name, series) for code, name in roster.items()}
         self.database = database
         self.slot = BoundedSemaphore(1)
+        self.meter = None
         with closing(sqlite3.connect(database)) as db:
             db.execute("""CREATE TABLE IF NOT EXISTS journal (
                 id INTEGER PRIMARY KEY, owner TEXT NOT NULL, created TEXT NOT NULL,
@@ -193,7 +194,7 @@ class Council:
             if not self.slot.acquire(blocking=False):
                 raise BlockingIOError("Model busy")
             try:
-                memo, model = deliberate(dossier, self.history(code, year), question)
+                memo, model = deliberate(dossier, self.history(code, year), question, meter=self.meter)
             finally:
                 self.slot.release()
             entries.append((code, dict(kind="draft", model=model, question=question,

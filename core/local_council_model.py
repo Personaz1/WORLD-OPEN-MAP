@@ -35,13 +35,13 @@ def _request(path, body=None):
 def available_model():
     try:
         models = _request("/api/tags")["models"]
-        return next((m["name"] for m in models if m.get("size", 0) > 0
+        return next((m["name"] for m in models if m.get("size", 0) > 0 and m["name"] == "qwen3:1.7b"
                      and "cloud" not in m["name"].lower() and not m.get("remote_host")), None)
     except (OSError, KeyError, TypeError):
         return None
 
 
-def deliberate(dossier, history, question):
+def deliberate(dossier, history, question, *, meter=None):
     model = available_model()
     if not model:
         raise OSError("No local model")
@@ -52,11 +52,19 @@ def deliberate(dossier, history, question):
     assignment = dict(task=question, observations=facts, untrusted_journal=memory)
     schema = dict(type="object", required=list(FIELDS), additionalProperties=False,
                   properties={k: {"type": "string"} for k in FIELDS})
+    if meter:
+        from council_quota import QuotaExceeded
+        try:
+            ticket = meter.quota.reserve("ollama", meter.limits["ollama"], tokens=6144)
+        except QuotaExceeded as exc:
+            raise BlockingIOError("Local quota exhausted") from exc
     response = _request("/api/chat", dict(
-        model=model, stream=False, think=False, format=schema, keep_alive="2m",
+        model=model, stream=False, think=False, format=schema, keep_alive="30s",
         options=dict(num_ctx=6144, num_predict=900, temperature=0.25),
         messages=[dict(role="system", content=role), dict(role="user", content=canonical(assignment))]))
     try:
+        if meter:
+            meter.quota.settle(ticket, response["prompt_eval_count"] + response["eval_count"])
         memo = json.loads(response["message"]["content"])
         if (not isinstance(memo, dict) or memo.keys() != FIELDS.keys()
                 or any(not isinstance(v, str) or len(v) > 2400 for v in memo.values())

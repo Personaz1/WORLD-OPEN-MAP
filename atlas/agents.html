@@ -18,16 +18,55 @@
   <a href="./">Атлас ↗</a>
 </div></header>
 <main class="wrap">
-  <div class="heading"><div><h1>Советники стран</h1><p>Данные территории, варианты развития и обмен опытом</p></div>
+  <div class="heading"><div><h1>Советники стран</h1><p>Исследования, предложения и обмен опытом между территориями</p></div>
+    <a href="#archive">К локальной сводке ↓</a></div>
+  <section id="automation" class="panel" aria-label="Фоновая служба">
+    <div class="service">
+      <div>
+        <div class="serviceTitle"><h3>Автоматический обход</h3><span id="state">Подключение…</span></div>
+        <p id="schedule"></p>
+      </div>
+      <div id="coverage" hidden>
+        <p id="count"></p>
+        <progress id="progress" aria-labelledby="count"></progress>
+      </div>
+      <button id="toggle" disabled>Пауза</button>
+    </div>
+    <p id="serviceError" role="status" hidden></p>
+    <details id="quota" hidden>
+      <summary>Расход и лимиты запросов</summary>
+      <table>
+        <thead><tr><th>Сервис</th><th>За минуту</th><th>За сутки</th></tr></thead>
+        <tbody id="usage"></tbody>
+      </table>
+    </details>
+  </section>
+  <section class="panel" id="automatic">
+    <div class="territory">
+      <label>Территория<select id="country"></select></label>
+      <button class="primary" id="enqueue" disabled>В очередь</button>
+      <p role="status" id="feedback"></p>
+    </div>
+    <div class="councilMap">
+      <svg id="councilMap" viewBox="-180 -87 360 174" role="group" aria-label="Исследования по территориям"></svg>
+      <div class="mapInfo"><span id="mapCaption">Карта исследований</span><div><i class="selectedDot"></i>Выбрано  <i class="dataDot"></i>Есть данные  <i class="workDot"></i>В работе</div></div>
+    </div>
+    <div class="feed">
+      <div><h3>Исследования ИИ</h3><p>Предложения советника требуют проверки.</p>
+        <div id="reports"></div></div>
+      <div><h3>Входящие консультации</h3><p>Запросы других советников и ответы ИИ.</p>
+        <div id="incoming"></div></div>
+    </div>
+  </section>
+  <div class="heading" id="archive"><div><h2>Локальная сводка</h2><p>Выберите тему и год для работы с архивом Всемирного банка.</p></div>
     <div class="actions"><button id="note" disabled>Записка ↓</button><button id="export" disabled>Досье JSON ↓</button></div></div>
   <section class="panel controls">
-    <label>Территория<select id="country"></select></label>
     <label>Направление<select id="focus">
       <option value="auto">Выбор советника</option><option value="health">Здоровье</option>
       <option value="digital">Связь и интернет</option><option value="power">Электричество</option>
       <option value="economy">Экономика</option><option value="cities">Города</option><option value="trade">Торговля</option>
     </select></label>
-    <label>Данные по год<select id="year"></select></label>
+    <label>Последний год<select id="year"></select></label>
   </section>
   <div id="status" role="status">Загружаем советников…</div>
   <div id="workspace" hidden>
@@ -36,7 +75,7 @@
         <div class="identity"><div><span class="eyebrow" id="identity"></span><h2 id="countryName"></h2></div>
           <button id="cycle" class="primary">Запустить цикл</button></div>
         <div class="insight"><b id="topic"></b><div id="finding"></div><small id="basis"></small></div>
-        <p class="cycleHint">Советник сохранит карточку данных и запросит опыт страны с близким ВВП на человека по ППС за тот же год, если есть подходящие ряды.</p><h3>Варианты для обсуждения</h3><div id="proposals"></div>
+        <p class="cycleHint">Цикл сохранит карточку данных и запросит опыт страны с близким ВВП на человека по ППС за тот же год, если есть подходящие ряды. Варианты ниже составлены по шаблону.</p><h3>Варианты для обсуждения</h3><div id="proposals"></div>
         <h3>Что добавить на карту</h3><ul id="research"></ul>
       </article>
       <section class="panel"><div class="identity"><h3>Показатели территории</h3><a id="compare">Динамика ↗</a></div>
