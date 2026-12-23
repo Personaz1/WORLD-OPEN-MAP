@@ -10,6 +10,13 @@ FACTS = {
     "NY.GDP.PCAP.PP.KD": {"title": "ВВП на душу населения", "year": 2024, "value": 30000, "unit": "$"},
 }
 
+FACTS_EN = {
+    "EG.ELC.ACCS.ZS": {"title": "Access to electricity (% of population)", "year": 2024, "value": 100.0, "unit": "%"},
+    "SH.STA.BASS.ZS": {"title": "Population using at least basic sanitation services (% of population)",
+                       "year": 2024, "value": 99.9, "unit": "%"},
+    "NY.GDP.MKTP.CD": {"title": "GDP (current US$)", "year": 2024, "value": 1000000, "unit": "$"},
+}
+
 
 class ChatFilterTests(unittest.TestCase):
     def test_relevant_facts_selected(self):
@@ -28,6 +35,18 @@ class ChatFilterTests(unittest.TestCase):
     def test_canned_answer_follows_question_language(self):
         self.assertIn("нет", _canned_answer("а что с санитарными?"))
         self.assertIn("have data", _canned_answer("what about sanitation?"))
+
+
+class BilingualFilterTests(unittest.TestCase):
+    def test_russian_question_matches_english_title(self):
+        self.assertEqual(list(_relevant_facts("санитарные услуги", FACTS_EN)),
+                         ["SH.STA.BASS.ZS"])
+
+    def test_gdp_russian_question(self):
+        self.assertIn("NY.GDP.MKTP.CD", _relevant_facts("ВВП в долларах", FACTS_EN))
+
+    def test_electricity_russian_question(self):
+        self.assertIn("EG.ELC.ACCS.ZS", _relevant_facts("электричество", FACTS_EN))
 
 
 if __name__ == "__main__":

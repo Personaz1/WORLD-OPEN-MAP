@@ -28,12 +28,37 @@ def _stem(token):
     return token[:5] if len(token) >= 6 else token
 
 
+_EN_RU = {
+    "sanitation": "санитарная", "electricity": "электричество",
+    "internet": "интернет", "education": "образование",
+    "literacy": "грамотность", "mortality": "смертность",
+    "population": "население", "gdp": "ввп", "income": "доход",
+    "employment": "занятость", "urban": "город", "rural": "село",
+    "access": "доступ", "services": "услуга", "water": "вода",
+    "health": "медицина", "poverty": "бедность", "school": "школа",
+    "teachers": "учитель", "mobile": "мобильный", "telephone": "телефон",
+    "broadband": "широкополосный", "nutrition": "питание",
+    "female": "женщина", "male": "мужчина", "exports": "экспорт",
+    "imports": "импорт", "inflation": "инфляция",
+    "unemployment": "безработица",
+}
+
+
+def _fact_stems(fact):
+    title = str(fact.get("title", ""))
+    stems = {_stem(t) for t in _tokens(title)}
+    for token in _tokens(title):
+        ru = _EN_RU.get(token)
+        if ru:
+            stems.add(_stem(ru))
+    return stems
+
+
 def _relevant_facts(question, facts):
     q = {_stem(t) for t in _tokens(question)}
     if not q:
         return {}
-    return {k: f for k, f in facts.items()
-            if {_stem(t) for t in _tokens(str(f.get("title", "")))} & q}
+    return {k: f for k, f in facts.items() if _fact_stems(f) & q}
 
 
 def _canned_answer(question):
