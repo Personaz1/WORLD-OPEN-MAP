@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "body_read_started_at": "2026-12-23T00:02:48.344085+00:00",
+  "body_read_completed_at": "2026-12-23T00:02:48.345165+00:00",
+  "transport_sha256": "04a446d069b66f0b410970a48a378151531dcba6bcfb7d4e9d552b928f03f933",
+  "parser_started_at": "2026-12-23T00:02:48.345949+00:00",
+  "retrieved_at": "2026-12-23T00:02:48.345900+00:00",
+  "bytes": 91,
+  "raw_sha256": "04a446d069b66f0b410970a48a378151531dcba6bcfb7d4e9d552b928f03f933",
+  "before_count": 0,
+  "at_count": 1,
+  "value": 422.2,
+  "uncertainty": 0.14,
+  "unit": "micromol mol-1"
+}

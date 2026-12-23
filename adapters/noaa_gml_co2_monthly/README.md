@@ -1,6 +1,6 @@
 # NOAA GML: one independent SDK integration
 
-Refs #17. Base `2c080103f02f4b586459ba19a49f7214f7abca55`. The prototype establishes an independent contributor's path from a real public API capture to local structured context with **no core changes**. The acquisition was recorded separately, then reprocessed through the core's injected-transport boundary as a hash-verified replay. This was **not** a single in-runtime live fetch.
+Refs #17. Base `2c080103f02f4b586459ba19a49f7214f7abca55`. The prototype establishes an independent contributor's path from a real public API capture to local structured context with **no core changes**. The acquisition was recorded separately, then reprocessed through the core's injected-transport boundary as a hash-verified replay. This first run was **not** a single in-runtime live fetch. The independent recheck below verifies the live path on the updated base.
 
 ## Source and verified scope
 
@@ -23,4 +23,18 @@ python3 -m unittest discover -s "$P" -v
 python3 -m unittest discover -s core -q
 ```
 
-Actual native CLI result: one cited evidence record at capture completion, zero one microsecond before it. This is not a claim that the value was unknown in 2024. The SDK does not auto-import source code; that separation is useful, but the SDK docs lag the current runtime/index interfaces. One limitation remains for production-style live runs: the runtime requires `retrieved_at` before invoking the network callback, and the callback returns just bytes. No exact post-transfer timestamp is available in that call. See #17 for reproduction and proposed fix; do not predate a live snapshot to fake completion. No deployment or paid infrastructure. Revert the adapter-directory commit to roll back.
+Actual native CLI result: one cited evidence record at capture completion, zero one microsecond before it. This is not a claim that the value was unknown in 2024. The SDK does not auto-import source code; that separation is useful, but the SDK docs lag the current runtime/index interfaces. On the original base, one limitation applied to live runs: the runtime requires `retrieved_at` before invoking the network callback, and the callback returns just bytes. No exact post-transfer timestamp was available in that version. See #17 for the original reproduction. No deployment or paid infrastructure. Revert the adapter-directory commit to roll back.
+
+## Independent live recheck on current main
+
+Tested with Python 3.12.16 on base `82afc220cabbace2f6d117e9b2c168426798f0b9`, which provides a native post-fetch clock. This is a new bounded HTTP GET inside `run_adapter`, not fixture reuse. The runtime default clock ran after the body read and before the parser. The actual native CLI was run in two processes with adjacent cutoffs: **0** records 1 µs before retrieval and **1** exactly at retrieval. HTTP 200; raw bytes persisted and read back with the same SHA-256 as both transport and indexed context. The publisher returned 422.2 µmol/mol, uncertainty field 0.14. See `live-result.json` for the recorded evidence and UTC timestamps.
+
+```sh
+P=adapters/noaa_gml_co2_monthly
+W=$(mktemp -d)
+python3 "$P/live.py" "$W/state" "$P/live-review.json"
+python3 -m unittest discover -s "$P" -v  # 2 passed
+python3 -m unittest discover -s core -q # 147 passed
+```
+
+The example review is for this exact date, endpoint and workload, not production admission. Core enforces real-time review freshness; renew a stale review after independent validation, never by altering timestamps. The trusted callback remains responsible for the HTTP allowlist, refusing redirects, status, content type, limits and endpoint identity. Core does not independently authenticate the remote response or the reviewer. No core modification or external fork was used for this recheck.

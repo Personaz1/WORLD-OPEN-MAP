@@ -8,10 +8,10 @@ DAY = "2024-01-01"
 DOI = "https://doi.org/10.15138/9N0H-ZH07"
 CITATION = ("Lan, X., Tans, P. and K.W. Thoning: Trends in globally-averaged CO2 "
             "determined from NOAA Global Monitoring Laboratory measurements. "
-            "Version 2026-12 (month of capture). " + DOI)
+            "Version {capture_month} (month of capture). " + DOI)
 
 
-def parse(raw):
+def parse(raw, *, capture_month="2026-12"):
     rows = list(csv.reader(io.StringIO(raw.decode("utf-8"), newline=""), strict=True))
     if (rows[:2] != [["time", "average", "average_unc"],
                      ["UTC", "micromol mol-1", "micromol mol-1"]]
@@ -31,4 +31,4 @@ def parse(raw):
         value=value, source_uncertainty=uncertainty, uncertainty_variable="average_unc",
         seasonal_adjustment="not removed", source_dataset="greenhouse_gases_co2_trends_monthly_global",
         estimation_method="NOAA marine surface network global aggregate",
-        license="CC0-1.0", attribution=CITATION))
+        license="CC0-1.0", attribution=CITATION.format(capture_month=capture_month)))
