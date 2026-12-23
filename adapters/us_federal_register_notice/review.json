@@ -1,0 +1,36 @@
+{
+  "dataset_id": "us_federal_register_notice",
+  "endpoint_id": "federalregister_api_v1",
+  "workload_id": "one_notice_2024_06469_metadata_live",
+  "reviewer": "Dot: one five-field request, not maintainer approval",
+  "access": {
+    "result": "data_validated",
+    "evidence_url": "https://www.federalregister.gov/api/v1/documents/2024-06469.json?fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=pdf_url",
+    "checked_at": "2026-12-23T01:05:12+00:00"
+  },
+  "cost": {
+    "result": "free_for_workload",
+    "evidence_url": "https://www.federalregister.gov/api/v1/documents/2024-06469.json?fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=pdf_url",
+    "checked_at": "2026-12-23T01:05:12+00:00"
+  },
+  "billing": {
+    "result": "no_charge_possible",
+    "evidence_url": "https://www.federalregister.gov/api/v1/documents/2024-06469.json?fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=pdf_url",
+    "checked_at": "2026-12-23T01:05:12+00:00"
+  },
+  "terms": {
+    "result": "ingestion_allowed",
+    "evidence_url": "https://www.govinfo.gov/about",
+    "checked_at": "2026-12-23T01:05:12+00:00"
+  },
+  "redistribution": {
+    "result": "public_allowed",
+    "evidence_url": "https://www.govinfo.gov/about",
+    "checked_at": "2026-12-23T01:05:12+00:00"
+  },
+  "attribution": {
+    "result": "requirements_satisfied",
+    "evidence_url": "https://www.govinfo.gov/about",
+    "checked_at": "2026-12-23T01:05:12+00:00"
+  }
+}
